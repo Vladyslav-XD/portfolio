@@ -52,6 +52,17 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - Mail text: subject "New project enquiry: <name>" (was a long dash), empty company or budget stay empty (were "—"), the last line reads "Sent from vladfilon.com" (was "— sent from vladfilon.design").
 - `scripts/check-site-pages.mjs` checks the dialog names, step texts, labels, field attributes, error lines, chips, last-step actions, the phone sheet rules and the mail text (38 problems on the page before this step).
 
+### Step 6: Privacy, footer, recommendations, FAQ
+- Privacy on phones (point 15): a full-screen sheet with one scroll: sticky top bar (PRIVACY left, ✕ 44 × 44 right, 2 px rule under it), content 24 / 20 / 32 px, rows in one column. Laptops keep the centred dialog (36 px ✕ as on the board).
+- Privacy copy as on the boards site-privacy / site-laptop-privacy: new LOCATION / МІСЦЕ row (ipwho.is, get.geojs.io as a backup, distance only, nothing stored), "Last updated November 2026" / «Оновлено: листопад 2026»; no FONTS row (K4, all fonts are self-hosted).
+- Privacy dialog is named by its visible label PRIVACY / ПРИВАТНІСТЬ (was an English-only `aria-label`); focus goes to ✕ on open, Tab stays inside, Escape or ✕ returns focus to the footer link.
+- Footer (point 14, J9, C5): "Message me on WhatsApp →" is ink with paper text in both themes (no green); on phones it is a full-width 48 px, 16 px pill, the QR and "Scan the code or just tap below." are hidden and the box padding is 20 px. "Privacy" is underlined (1.5 px, offset 4 px) with a 44 px hit area on phones and laptops.
+- Recommendations on phones (point 16): one card at a time (photo, quote, name) with a pager under it: ← 44 px · "01 / 05" (polite live region) · → 44 px, named "Recommendations" / «Рекомендації», "Previous / Next recommendation" / «Попередня / Наступна рекомендація»; swipe left or right also works; no auto-advance; the card's own "01 / 05" and the hint are hidden. The six-line fold with "Read more" is gone: the board shows the whole quote.
+- Recommendations on laptops (point 16, C6): auto-advance stays; a "❚❚ Pause" / «❚❚ Пауза» pill (44 px, `aria-pressed`) switches to "▶ Play" / «▶ Далі»; hover and focus still pause; the hint reads "CLICK A BLOCK TO READ" / «НАТИСНИ НА БЛОК, ЩОБ ПРОЧИТАТИ». Under reduced motion nothing moves and the pill is hidden.
+- The five recommendation blocks take their name from what they show ("01 Dr Volodymyr Perelyhin" / «01 Д-р Володимир Перелигін») instead of an English-only `aria-label`.
+- FAQ: answers open to their real height (`grid-template-rows: 0fr → 1fr`) instead of `max-height: 1000px`, and a closed answer is hidden from focus and screen readers. Tallest answer measured: 394 px at 360 UA.
+- `scripts/check-site-pages.mjs` checks the Privacy name, rows and phone sheet rules, the footer pill and link, the pager, Pause pill and hint, the block names and the FAQ rule (26 problems on the page before this step).
+
 ## Check before merging
 - Phone menu on home and Paintings: label, ✕, and the screen reader name change with open / closed and with EN / УКР.
 - Work rows on a phone: tap opens one row at a time; Read the story and Let's Talk work; on a laptop, Tab reaches all 14 rows and each shows its detail.
@@ -59,6 +70,7 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - Laptop hero: drag a block once, the hint bar goes and stays gone after reload; ✕ does the same.
 - More about me on a phone: open it, scroll to the end (UNITED24 button visible), tap the cat (smiles, tap again to stop), open each habit; closed, Tab skips the whole panel.
 - Let's Talk on a phone: the sheet fills the screen, the keyboard does not hide the field being typed in, Continue / Send sit at the bottom; Send opens the mail app with the text filled in; "Open the email again" and "Copy the message" work; VoiceOver reads each error with its field.
+- Privacy on a phone: opens full screen, the top bar stays while the text scrolls, ✕ closes. Recommendations on a phone: ← / → and swipe change the card; VoiceOver reads the new count. On a laptop: Pause stops the blocks, Play starts them again.
 
 ---
 

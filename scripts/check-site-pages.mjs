@@ -230,6 +230,54 @@ for (const page of pages) {
   if (!/#vf-modal #vf-next\{ margin-top:auto;/.test(html) || !/#vf-modal \[data-done-actions\]\{[^}]*margin-top:auto/.test(html)) fail(page, "Let's Talk actions must sit at the bottom of the sheet on phones");
 }
 
+// Privacy, footer, recommendations, FAQ (points 14, 15, 16, J9, C5, C6, K4).
+{
+  const page = "index.html";
+  const html = readFileSync(path.join(root, page), "utf8");
+  const all = tags(html);
+  const byId = (id) => all.find((t) => t.attrs.id === id);
+
+  // Privacy: named by its visible label, LOCATION row, November 2026, no FONTS row; phones get a full-screen sheet.
+  const pv = byId("vf-privacy");
+  if (!pv || pv.attrs["aria-labelledby"] !== "vf-privacy-title" || "aria-label" in pv.attrs) fail(page, "#vf-privacy must be named by #vf-privacy-title (PRIVACY / ПРИВАТНІСТЬ)");
+  const pvt = byId("vf-privacy-title");
+  if (!pvt || pvt.attrs["data-en"] !== "PRIVACY" || pvt.attrs["data-ua"] !== "ПРИВАТНІСТЬ") fail(page, "#vf-privacy-title must read PRIVACY / ПРИВАТНІСТЬ");
+  if (!all.some((t) => t.attrs["data-en"] === "LOCATION" && t.attrs["data-ua"] === "МІСЦЕ")) fail(page, "Privacy LOCATION / МІСЦЕ row is missing");
+  if (!html.includes("for an approximate location based on your IP address. The site only uses it to work out the distance and does not store it.")) fail(page, "Privacy LOCATION text differs from the board");
+  if (!html.includes('data-en="Based in Dublin, Ireland · Last updated November 2026" data-ua="Дублін, Ірландія · Оновлено: листопад 2026"')) fail(page, "Privacy must say Last updated November 2026 / листопад 2026");
+  if (/Google Fonts/.test(html.slice(html.indexOf('id="vf-privacy"')))) fail(page, "Privacy must not have the FONTS row (K4)");
+  if (byId("vf-privacy-close")?.attrs.type !== "button") fail(page, "#vf-privacy-close must be a button");
+  for (const re of [/#vf-privacy \[data-pv-panel\]\{ width:100% !important; height:100% !important;/, /#vf-privacy \[data-pv-bar\]\{ position:sticky;/, /#vf-privacy #vf-privacy-close\{[^}]*width:44px !important; height:44px !important;/]) if (!re.test(html)) fail(page, `Privacy phone sheet rule ${re} is missing`);
+
+  // Footer: ink WhatsApp pill (no green), full width on phones with the QR and its line hidden; Privacy underlined, 44 px.
+  const wa = byId("vf-wa-foot");
+  if (!wa || /#1E7A4D/i.test(wa.attrs.style) || !/background:var\(--ink\); color:var\(--paper\)/.test(wa.attrs.style)) fail(page, "#vf-wa-foot must be ink with paper text (J9)");
+  if (!/#vf-root #vf-wa-foot\{ display:flex !important; width:100%; min-height:48px;/.test(html) || !/#vf-root \[data-wa-note\]\{ display:none !important; \}/.test(html)) fail(page, "phone footer: full-width 48 px WhatsApp pill, scan line hidden");
+  const po = byId("vf-privacy-open");
+  if (!po || po.attrs.type !== "button" || !/min-height:44px/.test(po.attrs.style) || !/text-decoration:underline; text-decoration-thickness:1\.5px; text-underline-offset:4px/.test(po.attrs.style)) fail(page, "footer Privacy must be an underlined 44 px button (C5)");
+
+  // Recommendations: pager on phones, Pause pill on laptops, new hint, no English-only names, no fold.
+  const pager = byId("vf-testi-pager");
+  if (!pager || pager.attrs.role !== "group" || pager.attrs["data-ua-aria"] !== "Рекомендації") fail(page, "#vf-testi-pager must be a group named Recommendations / Рекомендації");
+  for (const [id, ua] of [["vf-testi-prev", "Попередня рекомендація"], ["vf-testi-next", "Наступна рекомендація"]]) {
+    const b = byId(id);
+    if (!b || b.name !== "button" || b.attrs["data-ua-aria"] !== ua || !/width:44px; height:44px/.test(b.attrs.style)) fail(page, `#${id} must be a 44 px button named in both languages`);
+  }
+  if (byId("vf-testi-count")?.attrs["aria-live"] !== "polite") fail(page, "#vf-testi-count must be a polite live region");
+  const pause = byId("vf-testi-pause");
+  if (!pause || pause.attrs["aria-pressed"] !== "false" || !/min-height:44px/.test(pause.attrs.style) || !(pause.attrs["data-ua"] || "").endsWith(" Пауза")) fail(page, "#vf-testi-pause must be a 44 px aria-pressed pill, Pause / Пауза");
+  for (const s of ["> Play'", "> Далі'"]) if (!html.includes(s)) fail(page, `Pause pill must switch to ${s}`);
+  if (!all.some((t) => t.attrs["data-en"] === "CLICK A BLOCK TO READ" && t.attrs["data-ua"] === "НАТИСНИ НА БЛОК, ЩОБ ПРОЧИТАТИ")) fail(page, "hint must read CLICK A BLOCK TO READ / НАТИСНИ НА БЛОК, ЩОБ ПРОЧИТАТИ");
+  if (/HOVER TO PAUSE/.test(html)) fail(page, "old hint HOVER TO PAUSE is still there");
+  if (/aria-label="Recommendation from /.test(html)) fail(page, "recommendation blocks still have English-only names");
+  if (/data-tmore|-webkit-line-clamp:6/.test(html)) fail(page, "phone recommendations still fold quotes to six lines");
+  if (!/#vf-root #vf-testi \[data-t\]:not\(\[data-cur\]\)\{ display:none !important; \}/.test(html)) fail(page, "phones must show one recommendation at a time");
+
+  // FAQ: answers open to their real height and are hidden while closed (same rule as point 8).
+  if (/#vf-faq \[data-faq-a\]\{[^}]*max-height/.test(html) || /max-height:1000px/.test(html)) fail(page, "FAQ answers still use a max-height cap");
+  if (!/#vf-faq \[data-faq-a\] > div\{ min-height:0; overflow:hidden; visibility:hidden; \}/.test(html)) fail(page, "closed FAQ answers must be visibility:hidden");
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n${failures.length} problem(s) in the site pages.`);

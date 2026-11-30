@@ -88,7 +88,6 @@
     #vf-modal [data-step="2"] [data-actions]{ margin-top:auto; }
     #vf-modal [data-done-actions]{ flex-direction:column; align-items:stretch !important; margin-top:auto !important; padding-top:28px; }
     #vf-modal #vf-wa{ align-self:flex-start; }
-    #vf-root #vf-testi [data-tquote]:not([data-open]){ display:-webkit-box !important; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; }
     #vf-root #vf-hero-m{ display:flex !important; }
     #vf-root [data-mq-1col]{ grid-template-columns:1fr !important; }
     #vf-root [data-mq-2col], #vf-root [data-mq-2col]{ grid-template-columns:repeat(2,1fr) !important; }
@@ -100,6 +99,21 @@
     #vf-root #vf-habits-m{ display:grid !important; }
     #vf-root #vf-testi{ flex-direction:column !important; min-height:0 !important; }
     #vf-root #vf-testi [data-t]{ flex:none !important; background:var(--surface) !important; }
+    /* point 16: one recommendation at a time, pager under it, no number label, no laptop controls */
+    #vf-root #vf-testi [data-t]:not([data-cur]){ display:none !important; }
+    #vf-root #vf-testi [data-tnum], #vf-root [data-tctl]{ display:none !important; }
+    #vf-root #vf-testi-pager{ display:flex !important; }
+    #vf-root [data-wa-note]{ display:none !important; }
+    #vf-root [data-wa-box]{ padding:20px !important; }
+    #vf-root [data-wa-box] > div{ flex:1 1 auto; }
+    #vf-root #vf-wa-foot{ display:flex !important; width:100%; min-height:48px; box-sizing:border-box; align-items:center; justify-content:center; column-gap:.3em; margin-top:14px; font-size:16px !important; }
+    /* point 15: Privacy is a full-screen sheet with a sticky top bar and one scroll */
+    #vf-privacy{ padding:0 !important; align-items:stretch !important; }
+    #vf-privacy [data-pv-panel]{ width:100% !important; height:100% !important; max-height:none !important; border:0 !important; padding:0 !important; }
+    #vf-privacy [data-pv-bar]{ position:sticky; top:0; z-index:2; padding:10px 16px 10px 20px; background:var(--surface); border-bottom:2px solid var(--rule); }
+    #vf-privacy #vf-privacy-close{ position:static !important; width:44px !important; height:44px !important; }
+    #vf-privacy [data-pv-body]{ padding:24px 20px 32px; }
+    #vf-privacy [data-pv-body] h3{ margin:4px 0 12px !important; }
     #vf-root #vf-testi [data-tbtn], #vf-root #vf-testi [data-tprog]{ display:none !important; }
     #vf-root #vf-testi [data-tpanel]{ display:grid !important; width:auto !important; grid-template-columns:1fr !important; }
     #vf-root #vf-testi [data-tphoto]{ min-height:220px; order:-1; }
@@ -136,9 +150,11 @@
   #vf-worklist-m [data-wblack] [data-wpanel]{ box-shadow:inset 2.5px 0 0 var(--ink), inset -2.5px 0 0 var(--ink), inset 0 -2.5px 0 var(--ink); }
   #vf-root #vf-worklist-m button:focus-visible, #vf-root #vf-worklist-m a:focus-visible{ outline:3px solid currentColor; outline-offset:-6px; }
 
-  /* faq accordion — resting state via CSS (data-open); open/close animated with WAAPI in JS (immune to re-render transition restarts) */
-  #vf-faq [data-faq-a]{ max-height:0; overflow:hidden; }
-  #vf-faq [data-faq-item][data-open="1"] [data-faq-a]{ max-height:1000px; }
+  /* faq accordion: an answer opens to its real height (no max-height cap) and is hidden from focus and screen readers while closed */
+  #vf-faq [data-faq-a]{ display:grid; grid-template-rows:0fr; }
+  #vf-faq [data-faq-a] > div{ min-height:0; overflow:hidden; visibility:hidden; }
+  #vf-faq [data-faq-item][data-open="1"] [data-faq-a]{ grid-template-rows:1fr; }
+  #vf-faq [data-faq-item][data-open="1"] [data-faq-a] > div{ visibility:visible; }
   #vf-faq [data-faq-item][data-open="1"] [data-faq-sign]{ transform:rotate(45deg) !important; }
   #vf-faq [data-faq-q]:hover [data-faq-sign]{ color:var(--ink) !important; }
 
@@ -150,6 +166,9 @@
   #vf-modal input[aria-invalid="true"], #vf-modal textarea[aria-invalid="true"]{ border-bottom-color:var(--red) !important; margin-bottom:8px !important; }
   #vf-modal [data-budget][aria-pressed="true"]{ background:var(--ink) !important; color:var(--surface) !important; border-color:var(--ink) !important; }
   #vf-done-title:focus{ outline:none; }
+  /* recommendations: the pager is for phones, the Pause pill only where blocks move by themselves */
+  #vf-testi-pager{ display:none !important; }
+  #vf-testi-pause:not([data-on]){ display:none !important; }
   /* about — collapsible; the scroll margin keeps index.html#about below the header (as the nav click does) */
   #about{ scroll-margin-top:64px; }
   #vf-about-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s ease; }
@@ -1036,7 +1055,7 @@
     </div>
     <div id="vf-testi" style="display:flex; gap:5px; background:var(--rule); border:5px solid var(--rule); margin-top:36px; min-height:clamp(380px,42vw,520px);">
       <div data-t="0" data-color="var(--stone)" style="position:relative; flex:1 1 0px; min-width:0; overflow:hidden; background:var(--stone); display:flex; transition:flex-grow 1.1s cubic-bezier(.2,.8,.2,1), background-color .6s;">
-        <button data-tbtn data-cursor="1" aria-expanded="false" aria-label="Recommendation from Dr Volodymyr Perelyhin" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:var(--ink); transition:opacity .3s;">
+        <button type="button" data-tbtn data-cursor="1" aria-expanded="false" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:var(--ink); transition:opacity .3s;">
           <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">01</span>
           <span data-tname style="writing-mode:vertical-rl; transform:rotate(180deg); font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(14px,1.3vw,18px); letter-spacing:-0.01em; white-space:nowrap;" data-en="Dr Volodymyr Perelyhin" data-ua="Д-р Володимир Перелигін">Dr Volodymyr Perelyhin</span>
           <span style="width:52px; height:52px; overflow:hidden; flex:none; display:block;"><img loading="lazy" src="assets/images/home/testi-medtech.jpg" alt="" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:grayscale(1) contrast(1.05);"></span>
@@ -1052,7 +1071,7 @@
         <div data-tprog style="position:absolute; left:0; top:0; height:4px; width:100%; background:var(--ink); transform-origin:left; transform:scaleX(0); opacity:0; z-index:3; pointer-events:none;"></div>
       </div>
       <div data-t="1" data-color="#14110B" style="position:relative; flex:1 1 0px; min-width:0; overflow:hidden; background:#14110B; display:flex; transition:flex-grow 1.1s cubic-bezier(.2,.8,.2,1), background-color .6s;">
-        <button data-tbtn data-cursor="1" aria-expanded="false" aria-label="Recommendation from Oleh Taranenko" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:#F4F1E8; transition:opacity .3s;">
+        <button type="button" data-tbtn data-cursor="1" aria-expanded="false" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:#F4F1E8; transition:opacity .3s;">
           <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">02</span>
           <span data-tname style="writing-mode:vertical-rl; transform:rotate(180deg); font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(14px,1.3vw,18px); letter-spacing:-0.01em; white-space:nowrap;" data-en="Oleh Taranenko" data-ua="Олег Тараненко">Oleh Taranenko</span>
           <span style="width:52px; height:52px; overflow:hidden; flex:none; display:block;"><img loading="lazy" src="assets/images/home/testi-oleh4.jpg" alt="" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 40%; filter:grayscale(1) contrast(1.05);"></span>
@@ -1068,7 +1087,7 @@
         <div data-tprog style="position:absolute; left:0; top:0; height:4px; width:100%; background:var(--ink); transform-origin:left; transform:scaleX(0); opacity:0; z-index:3; pointer-events:none;"></div>
       </div>
       <div data-t="2" data-color="#D6231A" style="position:relative; flex:1 1 0px; min-width:0; overflow:hidden; background:#D6231A; display:flex; transition:flex-grow 1.1s cubic-bezier(.2,.8,.2,1), background-color .6s;">
-        <button data-tbtn data-cursor="1" aria-expanded="false" aria-label="Recommendation from Andrii Maglovanyi" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:#F4F1E8; transition:opacity .3s;">
+        <button type="button" data-tbtn data-cursor="1" aria-expanded="false" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:#F4F1E8; transition:opacity .3s;">
           <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">03</span>
           <span style="writing-mode:vertical-rl; transform:rotate(180deg); font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(14px,1.3vw,18px); letter-spacing:-0.01em; white-space:nowrap;">Andrii Maglovanyi</span>
           <span style="width:52px; height:52px; overflow:hidden; flex:none; display:block;"><img loading="lazy" src="assets/images/home/testi-andrii.jpg" alt="" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 25%; transform:scale(1); transform-origin:50% 30%; filter:grayscale(1) contrast(1.05);"></span>
@@ -1084,7 +1103,7 @@
         <div data-tprog style="position:absolute; left:0; top:0; height:4px; width:100%; background:var(--ink); transform-origin:left; transform:scaleX(0); opacity:0; z-index:3; pointer-events:none;"></div>
       </div>
       <div data-t="3" data-color="#1E3FCF" style="position:relative; flex:1 1 0px; min-width:0; overflow:hidden; background:#1E3FCF; display:flex; transition:flex-grow 1.1s cubic-bezier(.2,.8,.2,1), background-color .6s;">
-        <button data-tbtn data-cursor="1" aria-expanded="false" aria-label="Recommendation from Olexandr Zyerov" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:#F4F1E8; transition:opacity .3s;">
+        <button type="button" data-tbtn data-cursor="1" aria-expanded="false" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:#F4F1E8; transition:opacity .3s;">
           <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">04</span>
           <span style="writing-mode:vertical-rl; transform:rotate(180deg); font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(14px,1.3vw,18px); letter-spacing:-0.01em; white-space:nowrap;">Olexandr Zyerov</span>
           <span style="width:52px; height:52px; overflow:hidden; flex:none; display:block;"><img loading="lazy" src="assets/images/home/testi-olexandr.jpg" alt="" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%; transform:scale(1); transform-origin:50% 30%; filter:grayscale(1) contrast(1.05);"></span>
@@ -1100,7 +1119,7 @@
         <div data-tprog style="position:absolute; left:0; top:0; height:4px; width:100%; background:var(--ink); transform-origin:left; transform:scaleX(0); opacity:0; z-index:3; pointer-events:none;"></div>
       </div>
       <div data-t="4" data-color="#F2C200" style="position:relative; flex:1 1 0px; min-width:0; overflow:hidden; background:#F2C200; display:flex; transition:flex-grow 1.1s cubic-bezier(.2,.8,.2,1), background-color .6s;">
-        <button data-tbtn data-cursor="1" aria-expanded="false" aria-label="Recommendation from Anatolii Tverdokhlib" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:#14110B; transition:opacity .3s;">
+        <button type="button" data-tbtn data-cursor="1" aria-expanded="false" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0 14px; color:#14110B; transition:opacity .3s;">
           <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">05</span>
           <span style="writing-mode:vertical-rl; transform:rotate(180deg); font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(14px,1.3vw,18px); letter-spacing:-0.01em; white-space:nowrap;">Anatolii Tverdokhlib</span>
           <span style="width:52px; height:52px; overflow:hidden; flex:none; display:block;"><img loading="lazy" src="assets/images/home/testi-anatolii.jpg" alt="" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%; transform:scale(2.3); transform-origin:50% 16%; filter:grayscale(1) contrast(1.05);"></span>
@@ -1116,7 +1135,9 @@
         <div data-tprog style="position:absolute; left:0; top:0; height:4px; width:100%; background:var(--ink); transform-origin:left; transform:scaleX(0); opacity:0; z-index:3; pointer-events:none;"></div>
       </div>
     </div>
-    <div style="margin-top:14px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--muted);" data-en="HOVER TO PAUSE · TAP A BLOCK TO READ" data-ua="НАВЕДІТЬ, ЩОБ ЗУПИНИТИ · НАТИСНІТЬ БЛОК, ЩОБ ПРОЧИТАТИ">HOVER TO PAUSE · TAP A BLOCK TO READ</div>
+    <!-- phones: one card at a time with a pager; laptops: auto-advance with a Pause pill (point 16) -->
+    <div id="vf-testi-pager" role="group" aria-label="Recommendations" data-en-aria="Recommendations" data-ua-aria="Рекомендації" style="margin-top:16px; display:flex; align-items:center; justify-content:space-between;"><button type="button" id="vf-testi-prev" aria-label="Previous recommendation" data-en-aria="Previous recommendation" data-ua-aria="Попередня рекомендація" data-cursor="1" style="width:44px; height:44px; border:2px solid var(--rule); border-radius:50%; background:transparent; color:var(--ink); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none; padding:0;"><span aria-hidden="true">←</span></button><span id="vf-testi-count" aria-live="polite" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.1em;">01 / 05</span><button type="button" id="vf-testi-next" aria-label="Next recommendation" data-en-aria="Next recommendation" data-ua-aria="Наступна рекомендація" data-cursor="1" style="width:44px; height:44px; border:2px solid var(--rule); border-radius:50%; background:transparent; color:var(--ink); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none; padding:0;"><span aria-hidden="true">→</span></button></div>
+    <div data-tctl="" style="margin-top:14px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;"><button type="button" id="vf-testi-pause" aria-pressed="false" data-cursor="1" data-en="&lt;span aria-hidden=&quot;true&quot;&gt;❚❚&lt;/span&gt; Pause" data-ua="&lt;span aria-hidden=&quot;true&quot;&gt;❚❚&lt;/span&gt; Пауза" style="min-height:44px; padding:0 18px; border:2px solid var(--rule); border-radius:40px; background:transparent; color:var(--ink); font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; display:inline-flex; align-items:center; column-gap:.4em;"><span aria-hidden="true">❚❚</span> Pause</button><span data-en="CLICK A BLOCK TO READ" data-ua="НАТИСНИ НА БЛОК, ЩОБ ПРОЧИТАТИ" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--muted);">CLICK A BLOCK TO READ</span></div>
   </section>
 
   <!-- ===== FINAL CTA ===== -->
@@ -1140,12 +1161,12 @@
           <a href="https://github.com/Vladyslav-XD?tab=repositories" target="_blank" rel="noopener noreferrer" data-cursor="1" data-pill="1" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:600; font-size:15px; border:2px solid var(--ink); border-radius:40px; padding:9px 18px;">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div style="border:2px solid var(--ink); padding:24px; display:flex; gap:22px; align-items:center;">
+      <div data-wa-box="" style="border:2px solid var(--ink); padding:24px; display:flex; gap:22px; align-items:center;">
         <img loading="lazy" data-qr="1" src="assets/images/home/wa-qr.png" alt="WhatsApp QR code" style="width:124px; height:124px; flex:none; background:#F4F1E8; border:2px solid #14110B; display:block; padding:6px; object-fit:contain;">
         <div>
           <div style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:20px;">WhatsApp</div>
-          <div data-en="Scan the code or just tap below." data-ua="Скануй код або просто тисни нижче." style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; line-height:1.5; color:var(--muted); margin:6px 0 14px; max-width:200px;">Scan the code or just tap below.</div>
-          <a id="vf-wa-foot" href="https://wa.me/353874919855" target="_blank" rel="noopener noreferrer" data-cursor="1" data-en="Message me on WhatsApp &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Написати у WhatsApp &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" style="display:inline-block; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:14px; background:#1E7A4D; color:#F4F1E8; border-radius:999px; padding:9px 18px;">Message me on WhatsApp <span aria-hidden="true">→</span></a>
+          <div data-wa-note="" data-en="Scan the code or just tap below." data-ua="Скануй код або просто тисни нижче." style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; line-height:1.5; color:var(--muted); margin:6px 0 14px; max-width:200px;">Scan the code or just tap below.</div>
+          <a id="vf-wa-foot" href="https://wa.me/353874919855" target="_blank" rel="noopener noreferrer" data-cursor="1" data-en="Message me on WhatsApp &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Написати у WhatsApp &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" style="display:inline-block; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:14px; background:var(--ink); color:var(--paper); border-radius:999px; padding:9px 18px;">Message me on WhatsApp <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -1155,7 +1176,7 @@
         <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">© 2026</span>
       </div>
       <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
-        <button id="vf-privacy-open" data-cursor="1" data-en="Privacy" data-ua="Приватність" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); background:transparent; border:none; padding:0; cursor:pointer; letter-spacing:0.02em;">Privacy</button>
+        <button type="button" id="vf-privacy-open" data-cursor="1" data-en="Privacy" data-ua="Приватність" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); background:transparent; border:none; padding:0; cursor:pointer; letter-spacing:0.02em; min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:4px;">Privacy</button>
         <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="Dublin, Ireland" data-ua="Дублін, Ірландія">Dublin, Ireland</span>
       </div>
     </div>
@@ -1222,12 +1243,15 @@
     </div>
   </div>
 
-  <!-- ===== PRIVACY MODAL ===== -->
-  <div id="vf-privacy" role="dialog" aria-modal="true" aria-label="Privacy" style="position:fixed; inset:0; z-index:101; display:none; align-items:center; justify-content:center; padding:24px;">
+  <!-- ===== PRIVACY: centred dialog on laptops, full-screen sheet on phones (point 15) ===== -->
+  <div id="vf-privacy" role="dialog" aria-modal="true" aria-labelledby="vf-privacy-title" style="position:fixed; inset:0; z-index:101; display:none; align-items:center; justify-content:center; padding:24px;">
     <div id="vf-privacy-bg" style="position:absolute; inset:0; background:rgba(10,8,5,0.7);"></div>
-    <div style="position:relative; width:min(660px,100%); max-height:90vh; overflow:auto; background:var(--surface); color:var(--ink); border:3px solid var(--rule); padding:36px 38px 32px;">
-      <button id="vf-privacy-close" aria-label="Close" data-en-aria="Close" data-ua-aria="Закрити" data-cursor="1" style="position:absolute; right:18px; top:16px; width:36px; height:36px; border:2px solid var(--rule); background:transparent; color:var(--ink); border-radius:50%; cursor:pointer; font-size:16px;">✕</button>
-      <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:var(--blue-text);" data-en="PRIVACY" data-ua="ПРИВАТНІСТЬ">PRIVACY</div>
+    <div data-pv-panel="" style="position:relative; width:min(660px,100%); max-height:90vh; overflow:auto; background:var(--surface); color:var(--ink); border:3px solid var(--rule); padding:36px 38px 32px;">
+      <div data-pv-bar="" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div id="vf-privacy-title" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:var(--blue-text);" data-en="PRIVACY" data-ua="ПРИВАТНІСТЬ">PRIVACY</div>
+        <button type="button" id="vf-privacy-close" aria-label="Close" data-en-aria="Close" data-ua-aria="Закрити" data-cursor="1" style="position:absolute; right:18px; top:16px; width:36px; height:36px; padding:0; border:2px solid var(--rule); background:transparent; color:var(--ink); border-radius:50%; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; flex:none;"><span aria-hidden="true">✕</span></button>
+      </div>
+      <div data-pv-body="">
       <h3 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4vw,34px); line-height:0.98; letter-spacing:-0.02em; margin:12px 38px 8px 0;" data-en="How your data&lt;br&gt;is handled" data-ua="Як я поводжуся&lt;br&gt;з даними">How your data<br>is handled</h3>
       <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:15px; line-height:1.6; color:var(--muted); margin:0 0 6px; max-width:54ch;" data-en="This is a personal portfolio. I keep data handling minimal, manual and transparent. Here is exactly what happens." data-ua="Це особисте портфоліо. Я обробляю дані мінімально, вручну й прозоро. Ось що саме відбувається.">This is a personal portfolio. I keep data handling minimal, manual and transparent. Here is exactly what happens.</p>
 
@@ -1244,11 +1268,15 @@
         <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--ink); padding-top:16px; border-top:1.5px solid var(--hair);" data-en="ANALYTICS" data-ua="АНАЛІТИКА">ANALYTICS</div>
         <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:15px; line-height:1.55; margin:0; padding-top:16px; border-top:1.5px solid var(--hair);" data-en="Vercel Web Analytics (aggregate page views, no cookies) and Microsoft Clarity (anonymous session replay and heatmaps, used to improve the site). Clarity masks any text you type. No advertising cookies, no ad networks, no data selling. The Pace Tape component catalog (/pace-tape/widgetbook/) loads entirely from this site, with no requests to other servers. The music toggle keeps your choice (on or off) in your browser’s localStorage and the playback position in sessionStorage. The track is a file on this site; nothing is sent anywhere." data-ua="Vercel Web Analytics (загальна статистика переглядів, без кукі) та Microsoft Clarity (анонімні записи сесій і теплокарти, щоб покращувати сайт). Clarity маскує будь-який текст, який ти вводиш. Жодних рекламних кукі, рекламних мереж і продажу даних. Каталог компонентів Pace Tape (/pace-tape/widgetbook/) повністю завантажується з цього сайту, без запитів до інших серверів. Перемикач музики зберігає твій вибір (увімкнено чи вимкнено) у localStorage браузера, а позицію відтворення у sessionStorage. Трек лежить на цьому сайті, нікуди нічого не надсилається.">Vercel Web Analytics (aggregate page views, no cookies) and Microsoft Clarity (anonymous session replay and heatmaps, used to improve the site). Clarity masks any text you type. No advertising cookies, no ad networks, no data selling. The Pace Tape component catalog (/pace-tape/widgetbook/) loads entirely from this site, with no requests to other servers. The music toggle keeps your choice (on or off) in your browser’s localStorage and the playback position in sessionStorage. The track is a file on this site; nothing is sent anywhere.</p>
 
+        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--ink); padding-top:16px; border-top:1.5px solid var(--hair);" data-en="LOCATION" data-ua="МІСЦЕ">LOCATION</div>
+        <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:15px; line-height:1.55; margin:0; padding-top:16px; border-top:1.5px solid var(--hair);" data-en="To show how far you are from Dublin in More about me, your browser asks ipwho.is (or get.geojs.io as a backup) for an approximate location based on your IP address. The site only uses it to work out the distance and does not store it." data-ua="Щоб показати в розділі «Більше про мене», як далеко ти від Дубліна, браузер запитує в ipwho.is (або, як запасний варіант, у get.geojs.io) приблизне місце за твоєю IP-адресою. Сайт використовує це лише для відстані й нічого не зберігає.">To show how far you are from Dublin in More about me, your browser asks ipwho.is (or get.geojs.io as a backup) for an approximate location based on your IP address. The site only uses it to work out the distance and does not store it.</p>
+
         <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--ink); padding-top:16px; border-top:1.5px solid var(--hair);" data-en="YOUR RIGHTS" data-ua="ТВОЇ ПРАВА">YOUR RIGHTS</div>
         <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:15px; line-height:1.55; margin:0; padding-top:16px; border-top:1.5px solid var(--hair);" data-en="Email filon.design.ux@gmail.com any time to see or delete anything you have sent me." data-ua="Напиши на filon.design.ux@gmail.com будь-коли, щоб переглянути або видалити все, що ти надсилав.">Email filon.design.ux@gmail.com any time to see or delete anything you have sent me.</p>
       </div>
 
-      <p style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin:22px 0 0; padding-top:16px; border-top:1.5px solid var(--hair);" data-en="Based in Dublin, Ireland · Last updated October 2026" data-ua="Дублін, Ірландія · Оновлено: жовтень 2026">Based in Dublin, Ireland · Last updated October 2026</p>
+      <p style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin:22px 0 0; padding-top:16px; border-top:1.5px solid var(--hair);" data-en="Based in Dublin, Ireland · Last updated November 2026" data-ua="Дублін, Ірландія · Оновлено: листопад 2026">Based in Dublin, Ireland · Last updated November 2026</p>
+      </div>
     </div>
   </div>
 </div>
@@ -1692,38 +1720,6 @@ class Component extends DCLogic {
       }
     }
 
-    /* ---------- recommendations on phones: long quotes fold to six lines ---------- */
-    (() => {
-      const mqm = window.matchMedia ? window.matchMedia('(max-width:900px)') : null;
-      root.querySelectorAll('#vf-testi [data-tquote]').forEach((q) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('data-tmore', '');
-        btn.setAttribute('aria-expanded', 'false');
-        btn.style.cssText = "display:none; align-items:center; margin-top:10px; min-height:44px; padding:0 16px; border:2px solid var(--ink); border-radius:40px; background:transparent; color:var(--ink); font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; align-self:flex-start;";
-        const label = () => {
-          const ua = document.documentElement.getAttribute('lang') === 'uk';
-          const open = q.hasAttribute('data-open');
-          btn.textContent = open ? (ua ? 'Згорнути' : 'Collapse') : (ua ? 'Читати далі' : 'Read more');
-          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        };
-        btn.addEventListener('click', () => {
-          if (q.hasAttribute('data-open')) q.removeAttribute('data-open'); else q.setAttribute('data-open', '');
-          label();
-        });
-        q.insertAdjacentElement('afterend', btn);
-        const check = () => {
-          if (!(mqm && mqm.matches)) { btn.style.display = 'none'; return; }
-          const folded = q.hasAttribute('data-open') || q.scrollHeight > q.clientHeight + 2;
-          btn.style.display = folded ? 'inline-flex' : 'none';
-          label();
-        };
-        requestAnimationFrame(check);
-        if (mqm && mqm.addEventListener) mqm.addEventListener('change', check);
-        try { new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (_) {}
-      });
-    })();
-
     /* ---------- work rows: laptop hover and focus are CSS (see helmet) ---------- */
 
     /* ---------- work rows on phones: accordion, one row open at a time (point 5) ---------- */
@@ -1866,8 +1862,18 @@ class Component extends DCLogic {
     /* ---------- PRIVACY MODAL ---------- */
     const pModal = document.getElementById('vf-privacy');
     if (pModal) {
-      const pOpen = () => { pModal.style.display = 'flex'; document.body.style.overflow = 'hidden'; };
-      const pClose = () => { pModal.style.display = 'none'; document.body.style.overflow = ''; };
+      let pOpener = null;
+      const pc0 = document.getElementById('vf-privacy-close');
+      const pOpen = (e) => {
+        pOpener = (e && e.currentTarget) || null;
+        pModal.style.display = 'flex'; document.body.style.overflow = 'hidden';
+        const panel = pModal.querySelector('[data-pv-panel]'); if (panel) panel.scrollTop = 0;
+        setTimeout(() => pc0 && pc0.focus(), 40);
+      };
+      const pClose = () => {
+        pModal.style.display = 'none'; document.body.style.overflow = '';
+        if (pOpener && pOpener.isConnected) { try { pOpener.focus({ preventScroll: true }); } catch (_) {} }
+      };
       const pBtn = document.getElementById('vf-privacy-open');
       if (pBtn) {
         pBtn.addEventListener('click', pOpen);
@@ -1877,7 +1883,12 @@ class Component extends DCLogic {
       }
       const pc = document.getElementById('vf-privacy-close'); if (pc) pc.addEventListener('click', pClose);
       const pbg = document.getElementById('vf-privacy-bg'); if (pbg) pbg.addEventListener('click', pClose);
-      addEventListener('keydown', (e) => { if (e.key === 'Escape' && pModal.style.display === 'flex') pClose(); });
+      addEventListener('keydown', (e) => {
+        if (pModal.style.display !== 'flex') return;
+        if (e.key === 'Escape') { pClose(); return; }
+        /* Tab stays inside the dialog: the close button is its only control */
+        if (e.key === 'Tab' && pc0) { e.preventDefault(); pc0.focus(); }
+      });
     }
 
     /* ---------- button states (hover / press; focus via CSS) ---------- */
@@ -2016,10 +2027,14 @@ class Component extends DCLogic {
       const DUR = 20000, GROW = 7; let cur = 0, elapsed = 0, last = 0, paused = false, inView = false;
       items.forEach(it => { const n = it.querySelector('[data-tnum]'); if (n) n.textContent = n.textContent + ' / 0' + items.length; });
       const size = () => { const w = wrap.clientWidth - 5 * (items.length - 1); const active = Math.ceil(w * GROW / (GROW + items.length - 1)) + 1; items.forEach(it => { it.querySelector('[data-tpanel]').style.width = active + 'px'; }); };
+      const pad = (n) => (n < 10 ? '0' : '') + n;
+      const count = document.getElementById('vf-testi-count');
       const show = (k) => {
         cur = k; elapsed = 0;
+        if (count) count.textContent = pad(k + 1) + ' / ' + pad(items.length);
         items.forEach((it, i) => {
           const on = i === k, btn = it.querySelector('[data-tbtn]'), panel = it.querySelector('[data-tpanel]'), q = it.querySelector('[data-tquote]'), bar = it.querySelector('[data-tprog]');
+          it.toggleAttribute('data-cur', on);
           it.style.flexGrow = on ? GROW : 1;
           it.style.backgroundColor = on ? 'var(--surface)' : it.getAttribute('data-color');
           btn.style.opacity = on ? '0' : '1'; btn.style.pointerEvents = on ? 'none' : 'auto'; btn.tabIndex = on ? -1 : 0; btn.style.visibility = on ? 'hidden' : 'visible'; btn.setAttribute('aria-expanded', on ? 'true' : 'false');
@@ -2031,6 +2046,34 @@ class Component extends DCLogic {
       size(); show(0);
       addEventListener('resize', size);
       items.forEach((it, i) => it.querySelector('[data-tbtn]').addEventListener('click', () => show(i)));
+      /* phones: pager and swipe, no auto-advance */
+      const step = (d) => show((cur + d + items.length) % items.length);
+      const prev = document.getElementById('vf-testi-prev'), next = document.getElementById('vf-testi-next');
+      if (prev) prev.addEventListener('click', () => step(-1));
+      if (next) next.addEventListener('click', () => step(1));
+      let sx = null, sy = 0;
+      wrap.addEventListener('touchstart', (e) => { if (!mobile() || e.touches.length !== 1) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      wrap.addEventListener('touchend', (e) => {
+        if (sx === null || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      /* laptops: a visible Pause / Play pill (point 16, C6); hover and focus still pause */
+      let userPaused = false;
+      const pauseBtn = document.getElementById('vf-testi-pause');
+      const PAUSE = { en: '<span aria-hidden="true">❚❚</span> Pause', ua: '<span aria-hidden="true">❚❚</span> Пауза' };
+      const PLAY = { en: '<span aria-hidden="true">▶</span> Play', ua: '<span aria-hidden="true">▶</span> Далі' };
+      const paintPause = () => {
+        if (!pauseBtn) return;
+        const t = userPaused ? PLAY : PAUSE;
+        pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        pauseBtn.setAttribute('data-en', t.en); pauseBtn.setAttribute('data-ua', t.ua);
+        pauseBtn.innerHTML = this.lang === 'ua' ? t.ua : t.en;
+      };
+      if (pauseBtn) {
+        pauseBtn.toggleAttribute('data-on', !reduce);
+        pauseBtn.addEventListener('click', () => { userPaused = !userPaused; paintPause(); });
+      }
       let hover = false, idle = 0;
       const setPaused = () => { paused = hover || wrap.matches(':hover') || wrap.contains(document.activeElement); };
       ['pointerenter', 'pointerover', 'pointermove'].forEach(ev => wrap.addEventListener(ev, () => { hover = true; setPaused(); }));
@@ -2042,7 +2085,7 @@ class Component extends DCLogic {
         const tick = (t) => {
           const dt = last ? Math.min(t - last, 100) : 0; last = t;
           if (hover && !wrap.matches(':hover')) { hover = false; paused = false; }
-          if (!paused && inView && !document.hidden && !mobile()) {
+          if (!paused && !userPaused && inView && !document.hidden && !mobile()) {
             elapsed += dt; const p = Math.min(1, elapsed / DUR);
             items[cur].querySelector('[data-tprog]').style.transform = 'scaleX(' + p + ')';
             if (p >= 1) show((cur + 1) % items.length);
