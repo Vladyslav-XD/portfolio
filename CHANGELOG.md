@@ -16,6 +16,7 @@ The redesign needs one type system for English and Ukrainian on every page, no r
 - Brand red #E1251B → #D6231A (`--red` on every page, plus every hard-coded hex and `rgba(225,37,27,…)`). Cream on the new red is 4.52:1 (was 4.15:1). The perfectENGLISH logo, its palette swatch and `pe-*.dc.html` keep #E1251B: they are the product's colours.
   - Text on red is always cream #F4F1E8 at full strength: the "LIKE WHAT YOU SEE?" style eyebrows on the case-page CTA bands (were pink), the laptop hero number "01" and the coffee-audit labels (were 85 % opacity). Selected text is cream on red too.
 - Dark theme text: new tokens `--blue-text` and `--red-text` on every page (light: #1E3FCF / #D6231A; dark: #8FA2FF / #FF6B5E). Every text colour that used `--blue` / `--red` now uses them (field labels, FAQ numbers, the PRIVACY label, chart labels, More about me links, "NOT ART", nav hover); fills, borders and backgrounds keep `--blue` / `--red`. Home: the hard-coded goal labels, "AT WORK" labels and the UNITED24 link use the tokens too. Text on cards that stay light in both themes (Bookworm numbers, the perfectENGLISH "click to copy" hint, Tverdokhlib's "✗" rules) keeps the brand colour.
+- Copy: the Ukrainian apostrophe is ’ (U+2019) everywhere; the modifier letter apostrophe (U+02BC) is gone (Drug Dozy, home, Smart School, this file). Home hero line "Experience Designer" / «Дизайнер досвіду»; `<title>`, og:title and twitter:title "Vlad Filon — Experience Designer". The meta descriptions still say "User Experience Designer": the I3 text was not available, Vlad decides.
 
 ## Check before merging
 - English pages at 390 and 1440 px look as before, apart from button text.
@@ -168,10 +169,10 @@ Replace:
 Repo: Vladyslav-XD/portfolio · branch main. Built on main after commit 29b259b.
 
 ## Why
-The UA APPROACH paragraph read «взаємодію людини з компʼютером (MSc з компʼютерних наук, 2027)», with «компʼютер» twice in a row. Vlad chose to keep the degree name in English, as the old «(MSc у HCI, 2026)» did, and to keep the "human-computer interaction" lens as it is.
+The UA APPROACH paragraph read «взаємодію людини з комп’ютером (MSc з комп’ютерних наук, 2027)», with «комп’ютер» twice in a row. Vlad chose to keep the degree name in English, as the old «(MSc у HCI, 2026)» did, and to keep the "human-computer interaction" lens as it is.
 
 ## Changes
-- `index.html`, the UA APPROACH paragraph (desktop grid block and phone card): «(MSc з компʼютерних наук, 2027)» → «(MSc у Computer Science, 2027)». EN is unchanged.
+- `index.html`, the UA APPROACH paragraph (desktop grid block and phone card): «(MSc з комп’ютерних наук, 2027)» → «(MSc у Computer Science, 2027)». EN is unchanged.
 
 ## Checked
 - Desktop grid at 912, 1024, 1180, 1366, 1440, 1536 and 1900 px: the new UA text takes the same number of lines as the previous one at every width, and no line is cut off.
@@ -186,7 +187,7 @@ Repo: Vladyslav-XD/portfolio · branch main. Built on main after commit cef130a.
 Vlad: the home page should say "MSc in Computer Science, 2027" instead of "MSc in HCI, 2026".
 
 ## Changes
-- `index.html`, the APPROACH paragraph (desktop grid block and phone card): "(MSc in HCI, 2026)" → "(MSc in Computer Science, 2027)"; UA "(MSc у HCI, 2026)" → "(MSc з компʼютерних наук, 2027)". The rest of the paragraph is unchanged.
+- `index.html`, the APPROACH paragraph (desktop grid block and phone card): "(MSc in HCI, 2026)" → "(MSc in Computer Science, 2027)"; UA "(MSc у HCI, 2026)" → "(MSc з комп’ютерних наук, 2027)". The rest of the paragraph is unchanged.
 
 ## Checked
 - Desktop grid at 912, 1024, 1180, 1366, 1440, 1536 and 1900 px, EN and UA: the paragraph takes at most 6 lines, as the UA text already did at those widths, and no line is cut off by the block's fixed height.
