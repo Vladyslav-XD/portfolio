@@ -28,9 +28,19 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - Flex links and buttons whose arrow is `aria-hidden` keep a 0.3 em gap (step 1 wrapped the arrows and lost the space): hero "Selected Work ↓", the album link, footer pills on phones, "All 14 projects", Paintings "← Back".
 - `scripts/check-site-pages.mjs` also checks the work lists (14 rows each, keyboard reachable, ids resolve, named Read links) and that no page relies on a static `hidden` attribute (the x-dc runtime drops it; the "Next principle" button lost its unused one).
 
+### Step 3: Hero
+- Phones (point 11): tile 03 Design Engineering is black at bottom left, 04 Marketing Design yellow at bottom right; the DOM order stays 01–04, so reading order matches.
+- Phones (point 12, B4): tilt starts on load where the phone sends motion data, with no tap; an iPhone is asked once on load and otherwise on the first tap inside the hero (the tap still does its job); "Cancel" turns tilt off for the visit; nothing moves under reduced motion. The chip is status and off switch: "↻ Tap, then tilt" / «↻ Натисни і нахиляй» while a tap is still needed, "Tilt on ✓" / «Нахил увімкнено ✓» once data arrives.
+- Laptops (point 19, C1): the hero is 760 px high at least and grows when APPROACH needs more room in the current language (recomputed on resize, font load and language change); it no longer fills the window at a fixed height that clipped APPROACH. 760 px at 1280, 1440 and 1920 in EN and UA.
+- Laptops (point 19, C2): the hint moved out of the hero into a bar under it (paper background, 5 px rule): ink pill with cream text (13 / 12 px), yellow icon square, no bob or pulse animation, magenta gone. The ✕ "Hide the hint" / «Сховати підказку» (44 px) or the first move of a block hides the bar for good (`vf-hint-seen`); after ✕ focus goes to the "Selected Work" heading. "Restore balance" stays in the hero and no longer brings the hint back.
+- Laptops: hero service numbers at full opacity; the four service blocks have Ukrainian names («Послуга: …»).
+- `scripts/check-site-pages.mjs` checks the hero height rule, the hint bar and its close button, number opacity, the phone tile positions and the tilt chip texts.
+
 ## Check before merging
 - Phone menu on home and Paintings: label, ✕, and the screen reader name change with open / closed and with EN / УКР.
 - Work rows on a phone: tap opens one row at a time; Read the story and Let's Talk work; on a laptop, Tab reaches all 14 rows and each shows its detail.
+- Tilt on a real iPhone (permission dialog on the first hero tap, Cancel = off) and on Android (tilt at once, chip "Tilt on ✓").
+- Laptop hero: drag a block once, the hint bar goes and stays gone after reload; ✕ does the same.
 
 ---
 

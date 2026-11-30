@@ -61,9 +61,9 @@
   }
   #vf-root { background: var(--paper); }
   input, textarea { font-family: 'Hanken Grotesk','Fixel Text',sans-serif; }
-  @keyframes vfHintBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-  @keyframes vfHintPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(229,0,156,0.55); } 50% { box-shadow: 0 0 0 7px rgba(229,0,156,0); } }
-  #vf-hint-pill { animation: vfHintBob 2.4s ease-in-out infinite, vfHintPulse 2.4s ease-in-out infinite; }
+  /* hint bar under the laptop hero: shown by the page script until the first move or the close button */
+  #vf-hero-bar:not([data-on]){ display:none !important; }
+  #vf-hint-close:hover{ background:var(--ink) !important; color:var(--paper) !important; }
 
   /* mobile-qa */
   @media (max-width:900px){
@@ -71,6 +71,7 @@
     /* hero: hide interactive grid, show static De Stijl stack */
     #vf-root #top{ height:auto !important; min-height:0 !important; padding:0 !important; }
     #vf-root #vf-stage{ display:none !important; }
+    #vf-root #vf-hero-bar{ display:none !important; }
     #vf-root [data-qr]{ display:none !important; }
     #vf-root [data-pill]{ min-height:44px; display:inline-flex !important; align-items:center; column-gap:.3em; }
     #vf-modal{ padding:0 !important; align-items:flex-end !important; }
@@ -200,15 +201,15 @@
   </nav>
 
   <!-- ===== INTERACTIVE HERO ===== -->
-  <section id="top" data-screen-label="Hero" style="position:relative; background:var(--line); height:calc(100vh - 61px); min-height:680px; overflow:hidden; transition:background-color .4s;">
+  <section id="top" data-screen-label="Hero" style="position:relative; background:var(--line); min-height:760px; overflow:hidden; transition:background-color .4s;">
     <div id="vf-stage" style="position:absolute; inset:6px; touch-action:none;">
 
       <div id="vf-gridlines" style="position:absolute; inset:0; z-index:1; opacity:0; transition:opacity .2s; pointer-events:none; background-image:repeating-linear-gradient(to right, rgba(244,241,232,0.16) 0 1px, transparent 1px calc(100%/12)),repeating-linear-gradient(to bottom, rgba(244,241,232,0.16) 0 1px, transparent 1px calc(100%/8));"></div>
       <div id="vf-preview" style="position:absolute; z-index:2; border:2px dashed #F4F1E8; opacity:0; pointer-events:none; transition:opacity .12s;"></div>
 
       <!-- YELLOW service -->
-      <div data-block="yellow" data-col="9" data-row="6" data-w="3" data-h="2" data-mh="150" tabindex="0" role="group" aria-label="Service: Marketing Design" style="position:absolute; left:calc(75% + 3px); top:calc(75% + 3px); width:calc(25% - 6px); height:calc(25% - 6px); background:var(--yellow); color:#14110B; padding:22px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; z-index:10; cursor:grab;">
-        <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; opacity:.7;">04</span>
+      <div data-block="yellow" data-col="9" data-row="6" data-w="3" data-h="2" data-mh="150" tabindex="0" role="group" aria-label="Service: Marketing Design" data-en-aria="Service: Marketing Design" data-ua-aria="Послуга: Маркетинговий дизайн" style="position:absolute; left:calc(75% + 3px); top:calc(75% + 3px); width:calc(25% - 6px); height:calc(25% - 6px); background:var(--yellow); color:#14110B; padding:22px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; z-index:10; cursor:grab;">
+        <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">04</span>
         <div style="margin-top:auto;"><span data-en="Marketing&lt;br&gt;Design" data-ua="Маркетинговий&lt;br&gt;дизайн" style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(16px,1.7vw,23px); line-height:0.98;">Marketing<br>Design</span><div data-desc="" data-en="Digital campaigns, advertising and promotional assets designed to support brand and marketing goals." data-ua="Цифрові кампанії, реклама та промо-матеріали, створені на підтримку бренд- і маркетингових цілей." style="margin-top:8px; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:500; font-size:12.5px; line-height:1.4; opacity:0; max-height:0; overflow:hidden; transition:opacity .3s ease, max-height .35s ease;">Digital campaigns, advertising and promotional assets designed to support brand and marketing goals.</div></div>
       </div>
 
@@ -229,14 +230,14 @@
       </div>
 
       <!-- RED service -->
-      <div data-block="red" data-col="6" data-row="0" data-w="3" data-h="3" data-mh="120" tabindex="0" role="group" aria-label="Service: Product Design" style="position:absolute; left:calc(50% + 3px); top:calc(0% + 3px); width:calc(25% - 6px); height:calc(37.5% - 6px); background:var(--red); color:#F4F1E8; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; z-index:10; cursor:grab;">
+      <div data-block="red" data-col="6" data-row="0" data-w="3" data-h="3" data-mh="120" tabindex="0" role="group" aria-label="Service: Product Design" data-en-aria="Service: Product Design" data-ua-aria="Послуга: Продуктовий дизайн" style="position:absolute; left:calc(50% + 3px); top:calc(0% + 3px); width:calc(25% - 6px); height:calc(37.5% - 6px); background:var(--red); color:#F4F1E8; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; z-index:10; cursor:grab;">
         <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">01</span>
         <div style="margin-top:auto;"><span data-en="Product&lt;br&gt;Design" data-ua="Продуктовий&lt;br&gt;дизайн" style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(17px,1.7vw,23px); line-height:0.98;">Product<br>Design</span><div data-desc="" data-en="UX/UI for SaaS, CRM, web and mobile products: from research and user flows to polished, testable interfaces." data-ua="UX/UI для SaaS, CRM, веб- і мобільних продуктів: від дослідження та user flows до відпрацьованих інтерфейсів, готових до тестування." style="margin-top:8px; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:500; font-size:12.5px; line-height:1.4; opacity:0; max-height:0; overflow:hidden; transition:opacity .3s ease, max-height .35s ease;">UX/UI for SaaS, CRM, web and mobile products: from research and user flows to polished, testable interfaces.</div></div>
       </div>
 
       <!-- BLUE service -->
-      <div data-block="blue" data-col="6" data-row="3" data-w="3" data-h="3" data-mh="150" tabindex="0" role="group" aria-label="Service: Brand Identity" style="position:absolute; left:calc(50% + 3px); top:calc(37.5% + 3px); width:calc(25% - 6px); height:calc(37.5% - 6px); background:var(--blue); color:#F4F1E8; padding:22px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; z-index:10; cursor:grab;">
-        <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; opacity:.85;">02</span>
+      <div data-block="blue" data-col="6" data-row="3" data-w="3" data-h="3" data-mh="150" tabindex="0" role="group" aria-label="Service: Brand Identity" data-en-aria="Service: Brand Identity" data-ua-aria="Послуга: Бренд-айдентика" style="position:absolute; left:calc(50% + 3px); top:calc(37.5% + 3px); width:calc(25% - 6px); height:calc(37.5% - 6px); background:var(--blue); color:#F4F1E8; padding:22px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; z-index:10; cursor:grab;">
+        <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">02</span>
         <div style="margin-top:auto;"><span data-en="Brand&lt;br&gt;Identity" data-ua="Бренд-&lt;br&gt;айдентика" style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(18px,1.9vw,28px); line-height:0.98;">Brand<br>Identity</span><div data-desc="" data-en="Visual identities, logos and brand systems designed to build recognition, consistency and trust." data-ua="Візуальні ідентичності, логотипи та бренд-системи, що будують упізнаваність, послідовність і довіру." style="margin-top:8px; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:500; font-size:12.5px; line-height:1.4; opacity:0; max-height:0; overflow:hidden; transition:opacity .3s ease, max-height .35s ease;">Visual identities, logos and brand systems designed to build recognition, consistency and trust.</div></div>
       </div>
 
@@ -244,8 +245,8 @@
       
 
       <!-- BLACK service -->
-      <div data-block="black" data-col="6" data-row="6" data-w="3" data-h="2" data-mh="150" tabindex="0" role="group" aria-label="Service: Design Engineering" style="position:absolute; left:calc(50% + 3px); top:calc(75% + 3px); width:calc(25% - 6px); height:calc(25% - 6px); background:#14110B; color:#F4F1E8; padding:22px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; z-index:10; cursor:grab; border:2px solid var(--rule);">
-        <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; opacity:.6;">03</span>
+      <div data-block="black" data-col="6" data-row="6" data-w="3" data-h="2" data-mh="150" tabindex="0" role="group" aria-label="Service: Design Engineering" data-en-aria="Service: Design Engineering" data-ua-aria="Послуга: Дизайн-інженерія" style="position:absolute; left:calc(50% + 3px); top:calc(75% + 3px); width:calc(25% - 6px); height:calc(25% - 6px); background:#14110B; color:#F4F1E8; padding:22px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; z-index:10; cursor:grab; border:2px solid var(--rule);">
+        <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">03</span>
         <div style="margin-top:auto;"><span data-en="Design&lt;br&gt;Engineering" data-ua="Дизайн-&lt;br&gt;інженерія" style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(16px,1.7vw,23px); line-height:0.98;">Design<br>Engineering</span><div data-desc="" data-en="Turning design into functional prototypes and responsive interfaces through AI-assisted front-end implementation." data-ua="Дизайн, доведений до робочих прототипів і адаптивних інтерфейсів через AI-асистований front-end." style="margin-top:6px; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:500; font-size:12px; line-height:1.32; opacity:0; max-height:0; overflow:hidden; transition:opacity .3s ease, max-height .35s ease;">Turning design into functional prototypes and responsive interfaces through AI-assisted front-end implementation.</div></div>
       </div>
 
@@ -257,13 +258,6 @@
 
       <!-- transient controls -->
       <div id="vf-controls" style="position:absolute; left:0; bottom:0; z-index:60; display:flex; align-items:center; gap:10px; padding:14px 16px; pointer-events:none; opacity:0; transition:opacity .35s;">
-        <span id="vf-hint-pill" style="display:inline-flex; align-items:center; gap:11px; font-family:'Space Mono','IBM Plex Mono',monospace; color:#F4F1E8; background:#E5009C; border:2px solid #14110B; padding:9px 15px; white-space:nowrap;">
-          <span style="display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; background:#14110B; color:#F4F1E8; flex:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F4F1E8" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line><polyline points="8,7 12,3 16,7"></polyline><polyline points="8,17 12,21 16,17"></polyline><polyline points="7,8 3,12 7,16"></polyline><polyline points="17,8 21,12 17,16"></polyline></svg></span>
-          <span style="display:flex; flex-direction:column; gap:2px; line-height:1.2;">
-            <span data-en="Try building your own balance in &lt;i style=&quot;font-style:italic;&quot;&gt;Composition with Red, Yellow, and Blue&lt;/i&gt;" data-ua="Спробуй побудувати власну рівновагу у &lt;i style=&quot;font-style:italic;&quot;&gt;Composition with Red, Yellow, and Blue&lt;/i&gt;" style="font-weight:700; font-size:13px; letter-spacing:0.02em;">Try building your own balance in <i style="font-style:italic;">Composition with Red, Yellow, and Blue</i></span>
-            <span data-en="Drag, resize or arrow-key the blocks" data-ua="Тягни, масштабуй або рухай стрілками" style="font-weight:400; font-size:12px; letter-spacing:0.03em; color:#ffd0ee;">Drag, resize or arrow-key the blocks</span>
-          </span>
-        </span>
         <button id="vf-reset" data-en="&lt;span aria-hidden=&quot;true&quot;&gt;↺&lt;/span&gt; Restore balance" data-ua="&lt;span aria-hidden=&quot;true&quot;&gt;↺&lt;/span&gt; Повернути баланс" aria-label="Restore the hero layout to its balanced default" data-en-aria="Restore the hero layout to its balanced default" data-ua-aria="Повернути макет героя до збалансованого стану" style="pointer-events:auto; font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:12px; letter-spacing:0.04em; color:#F4F1E8; background:#14110B; border:2px solid #14110B; padding:9px 13px; cursor:pointer;"><span aria-hidden="true">↺</span> Restore balance</button>
       </div>
     </div>
@@ -281,8 +275,8 @@
         </div>
         <button type="button" data-mh-svc="" data-cursor="1" aria-haspopup="dialog" data-n="01" data-t-en="Product Design" data-t-ua="Продуктовий дизайн" data-d-en="UX/UI for SaaS, CRM, web and mobile products: from research and user flows to polished, testable interfaces." data-d-ua="UX/UI для SaaS, CRM, веб- і мобільних продуктів: від дослідження та user flows до відпрацьованих інтерфейсів, готових до тестування." style="grid-column:1; grid-row:2; background:var(--red); color:#F4F1E8; border:0; padding:14px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:8px; cursor:pointer; min-height:0; min-width:0; overflow:hidden;"><span style="display:flex; justify-content:space-between; width:100%;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">01</span><span aria-hidden="true" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:20px; line-height:1;">+</span></span><span data-en="Product&lt;br&gt;Design" data-ua="Продуктовий&lt;br&gt;дизайн" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px; line-height:1.04;">Product<br>Design</span></button>
         <button type="button" data-mh-svc="" data-cursor="1" aria-haspopup="dialog" data-n="02" data-t-en="Brand Identity" data-t-ua="Бренд-айдентика" data-d-en="Visual identities, logos and brand systems designed to build recognition, consistency and trust." data-d-ua="Візуальні ідентичності, логотипи та бренд-системи, що будують упізнаваність, послідовність і довіру." style="grid-column:1; grid-row:3; background:var(--blue); color:#F4F1E8; border:0; padding:14px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:8px; cursor:pointer; min-height:0; min-width:0; overflow:hidden;"><span style="display:flex; justify-content:space-between; width:100%;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">02</span><span aria-hidden="true" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:20px; line-height:1;">+</span></span><span data-en="Brand&lt;br&gt;Identity" data-ua="Бренд-&lt;br&gt;айдентика" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px; line-height:1.04;">Brand<br>Identity</span></button>
-        <button type="button" data-mh-svc="" data-cursor="1" aria-haspopup="dialog" data-n="03" data-t-en="Design Engineering" data-t-ua="Дизайн-інженерія" data-d-en="Turning design into functional prototypes and responsive interfaces through AI-assisted front-end implementation." data-d-ua="Дизайн, доведений до робочих прототипів і адаптивних інтерфейсів через AI-асистований front-end." style="grid-column:2; grid-row:4; background:var(--stone); color:var(--ink); border:0; padding:14px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:8px; cursor:pointer; min-height:0; min-width:0; overflow:hidden;"><span style="display:flex; justify-content:space-between; width:100%;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">03</span><span aria-hidden="true" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:20px; line-height:1;">+</span></span><span data-en="Design&lt;br&gt;Engineering" data-ua="Дизайн-&lt;br&gt;інженерія" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px; line-height:1.04;">Design<br>Engineering</span></button>
-        <button type="button" data-mh-svc="" data-cursor="1" aria-haspopup="dialog" data-n="04" data-t-en="Marketing Design" data-t-ua="Маркетинговий дизайн" data-d-en="Digital campaigns, advertising and promotional assets designed to support brand and marketing goals." data-d-ua="Цифрові кампанії, реклама та промо-матеріали, створені на підтримку бренд- і маркетингових цілей." style="grid-column:1; grid-row:4; background:var(--yellow); color:#14110B; border:0; padding:14px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:8px; cursor:pointer; min-height:0; min-width:0; overflow:hidden;"><span style="display:flex; justify-content:space-between; width:100%;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">04</span><span aria-hidden="true" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:20px; line-height:1;">+</span></span><span data-en="Marketing&lt;br&gt;Design" data-ua="Маркетинговий&lt;br&gt;дизайн" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px; line-height:1.04;">Marketing<br>Design</span></button>
+        <button type="button" data-mh-svc="" data-cursor="1" aria-haspopup="dialog" data-n="03" data-t-en="Design Engineering" data-t-ua="Дизайн-інженерія" data-d-en="Turning design into functional prototypes and responsive interfaces through AI-assisted front-end implementation." data-d-ua="Дизайн, доведений до робочих прототипів і адаптивних інтерфейсів через AI-асистований front-end." style="grid-column:1; grid-row:4; background:#14110B; color:#F4F1E8; border:0; padding:14px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:8px; cursor:pointer; min-height:0; min-width:0; overflow:hidden;"><span style="display:flex; justify-content:space-between; width:100%;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">03</span><span aria-hidden="true" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:20px; line-height:1;">+</span></span><span data-en="Design&lt;br&gt;Engineering" data-ua="Дизайн-&lt;br&gt;інженерія" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px; line-height:1.04;">Design<br>Engineering</span></button>
+        <button type="button" data-mh-svc="" data-cursor="1" aria-haspopup="dialog" data-n="04" data-t-en="Marketing Design" data-t-ua="Маркетинговий дизайн" data-d-en="Digital campaigns, advertising and promotional assets designed to support brand and marketing goals." data-d-ua="Цифрові кампанії, реклама та промо-матеріали, створені на підтримку бренд- і маркетингових цілей." style="grid-column:2; grid-row:4; background:var(--yellow); color:#14110B; border:0; padding:14px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:8px; cursor:pointer; min-height:0; min-width:0; overflow:hidden;"><span style="display:flex; justify-content:space-between; width:100%;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;">04</span><span aria-hidden="true" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:20px; line-height:1;">+</span></span><span data-en="Marketing&lt;br&gt;Design" data-ua="Маркетинговий&lt;br&gt;дизайн" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px; line-height:1.04;">Marketing<br>Design</span></button>
         <div style="grid-column:2; grid-row:2 / span 2; background:var(--portrait-bg); position:relative; overflow:hidden; min-height:0; transition:background-color .4s;">
           <img class="vf-portrait" src="assets/images/home/portrait-black-neutral.png" alt="Vlad Filon" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:50% 100%; pointer-events:none;">
           <button type="button" data-mh-principles="" data-cursor="1" aria-haspopup="dialog" data-en="Principles I work by" data-ua="Принципи, за якими працюю" style="position:absolute; top:8px; right:8px; min-height:44px; max-width:132px; padding:6px 12px; display:flex; align-items:center; white-space:normal; text-align:left; line-height:1.3; border:0; background:var(--ink); color:var(--surface); font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer;">Principles I work by</button>
@@ -290,7 +284,7 @@
       </div>
       <div style="height:58px; flex:none; background:var(--surface); border-top:2px solid var(--rule); display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 8px 0 20px;">
         <a href="#works" data-cursor="1" data-en="Selected Work &lt;span aria-hidden=&quot;true&quot;&gt;↓&lt;/span&gt;" data-ua="Вибрані роботи &lt;span aria-hidden=&quot;true&quot;&gt;↓&lt;/span&gt;" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; color:var(--ink); text-decoration:none; min-height:44px; display:flex; column-gap:.3em; align-items:center;">Selected Work <span aria-hidden="true">↓</span></a>
-        <button type="button" data-mh-tilt="" data-cursor="1" style="min-height:44px; padding:0 16px; border:2px solid var(--ink); border-radius:40px; background:transparent; color:var(--ink); font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; white-space:nowrap;">↻ Tilt the phone</button>
+        <button type="button" data-mh-tilt="" data-cursor="1" style="min-height:44px; padding:0 16px; border:2px solid var(--ink); border-radius:40px; background:transparent; color:var(--ink); font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; white-space:nowrap;">↻ Tap, then tilt</button>
       </div>
       <!-- APPROACH -->
       <div style="background:var(--stone); border:2px solid var(--rule); padding:24px 22px;">
@@ -311,6 +305,18 @@
   </section>
 
   <!-- ===== SELECTED WORK ===== -->
+  <!-- hint bar under the laptop hero (point 19, C2) -->
+  <div id="vf-hero-bar" style="background:var(--paper); border-bottom:5px solid var(--rule); padding:10px 16px; display:flex; align-items:center; gap:8px; min-height:66px;">
+    <span id="vf-hint-pill" style="display:inline-flex; align-items:center; gap:11px; font-family:'Space Mono','IBM Plex Mono',monospace; color:#F4F1E8; background:#14110B; border:2px solid #14110B; padding:8px 14px; white-space:nowrap; min-height:44px;">
+      <span aria-hidden="true" style="display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; background:var(--yellow); color:#14110B; flex:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#14110B" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line><polyline points="8,7 12,3 16,7"></polyline><polyline points="8,17 12,21 16,17"></polyline><polyline points="7,8 3,12 7,16"></polyline><polyline points="17,8 21,12 17,16"></polyline></svg></span>
+      <span style="display:flex; flex-direction:column; gap:2px; line-height:1.2;">
+        <span data-en="Try building your own balance in &lt;i style=&quot;font-style:italic;&quot;&gt;Composition with Red, Yellow, and Blue&lt;/i&gt;" data-ua="Спробуй побудувати власну рівновагу у &lt;i style=&quot;font-style:italic;&quot;&gt;Composition with Red, Yellow, and Blue&lt;/i&gt;" style="font-weight:700; font-size:13px; letter-spacing:0.02em;">Try building your own balance in <i style="font-style:italic;">Composition with Red, Yellow, and Blue</i></span>
+        <span data-en="Drag, resize or arrow-key the blocks" data-ua="Тягни, масштабуй або рухай стрілками" style="font-weight:400; font-size:12px; letter-spacing:0.03em; color:#F4F1E8;">Drag, resize or arrow-key the blocks</span>
+      </span>
+    </span>
+    <button type="button" id="vf-hint-close" aria-label="Hide the hint" data-en-aria="Hide the hint" data-ua-aria="Сховати підказку" style="width:44px; height:44px; flex:none; border:2px solid var(--rule); border-radius:50%; background:transparent; color:var(--ink); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;"><span aria-hidden="true">✕</span></button>
+  </div>
+
   <section id="works" data-screen-label="Work" style="background:var(--surface); color:var(--ink); border-top:5px solid var(--rule); padding:70px 48px 76px;">
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:34px; flex-wrap:wrap; gap:10px;">
       <h2 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(28px,4.2vw,56px); letter-spacing:-0.02em; margin:0;" data-en="Selected Work" data-ua="Вибрані роботи">Selected Work</h2>
@@ -1283,12 +1289,24 @@ class Component extends DCLogic {
           else { try { localStorage.removeItem('vf-hero-v7'); } catch (_) {} }
         }
       } catch (_) {}
-      const save = () => { try { localStorage.setItem('vf-hero-v7', JSON.stringify(state)); } catch (_) {} const r = document.getElementById('vf-reset'); if (r) r.style.display = 'inline-block'; };
+      const retireHint = () => { const bar = document.getElementById('vf-hero-bar'); if (bar) bar.removeAttribute('data-on'); try { localStorage.setItem('vf-hint-seen', '1'); } catch (_) {} };
+      const save = () => { try { localStorage.setItem('vf-hero-v7', JSON.stringify(state)); } catch (_) {} const r = document.getElementById('vf-reset'); if (r) r.style.display = 'inline-block'; retireHint(); };
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
       const isMobile = () => innerWidth < 900;
       const cellSize = () => { const r = stage.getBoundingClientRect(); return { cw: r.width / COLS, ch: r.height / ROWS }; };
       const place = (el, s) => { const { cw, ch } = cellSize(); el.style.left = (s.col*cw + GAP/2)+'px'; el.style.top = (s.row*ch + GAP/2)+'px'; el.style.width = (s.w*cw - GAP)+'px'; el.style.height = (s.h*ch - GAP)+'px'; };
 
+      /* the hero grows with its text (point 19, C1): at least 760 px, more when APPROACH needs it */
+      const HERO_MIN = 760;
+      const aboutEl = stage.querySelector('[data-block="about"]');
+      const heroHeight = () => {
+        if (!aboutEl) return HERO_MIN;
+        const cs = getComputedStyle(aboutEl);
+        const box = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        const need = box + [...aboutEl.children].reduce((sum, c) => sum + (c.dataset.resize ? 0 : c.offsetHeight), 0) + 10;
+        const rows = Math.max(state.about.h, DEFAULTS.about.h);
+        return Math.max(HERO_MIN, Math.ceil(2 * GAP + ROWS * (need + GAP) / rows));
+      };
       const render = () => {
         if (isMobile()) {
           section.style.height = 'auto'; stage.style.position = 'static'; stage.style.inset = 'auto';
@@ -1298,9 +1316,11 @@ class Component extends DCLogic {
           if (gridlines) gridlines.style.display = 'none';
           return;
         }
-        section.style.height = ''; stage.style.position = 'absolute'; stage.style.inset = '6px'; stage.style.display = 'block'; stage.style.padding = '0';
+        stage.style.position = 'absolute'; stage.style.inset = '6px'; stage.style.display = 'block'; stage.style.padding = '0';
         if (gridlines) gridlines.style.display = 'block';
         blockEls.forEach(el => { el.style.position = 'absolute'; el.style.marginBottom = '0'; place(el, state[el.dataset.block]); });
+        const h = heroHeight() + 'px';
+        if (section.style.height !== h) { section.style.height = h; blockEls.forEach(el => place(el, state[el.dataset.block])); }
         stage.querySelectorAll('.vf-portrait').forEach(im => { im.style.width = '100%'; im.style.height = '100%'; im.style.inset = '0'; });
       };
 
@@ -1392,29 +1412,22 @@ class Component extends DCLogic {
       });
 
       render(); addEventListener('resize', render); setTimeout(render, 200);
-      // intro hint — auto-shows & pulses for first-time visitors; afterwards still appears (calm) on hero hover
-      const pill = document.getElementById('vf-hint-pill');
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+      new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      const hintBar = document.getElementById('vf-hero-bar');
       let hintSeen = false;
       try { hintSeen = !!localStorage.getItem('vf-hint-seen'); } catch (_) {}
-      const retireHint = () => { if (pill) { pill.style.animation = 'none'; pill.style.display = 'none'; } try { localStorage.setItem('vf-hint-seen', '1'); } catch (_) {} };
-      const armRetire = () => {
-        section.addEventListener('pointerdown', retireHint, { once: true });
-        section.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow')) retireHint(); }, { once: true });
-      };
-      if (hintSeen && pill) { pill.style.animation = 'none'; pill.style.display = 'none'; }
-      else {
-        setTimeout(() => {
-          if (controls && !isMobile()) {
-            controls.style.transition = 'none';
-            controls.style.opacity = '1';
-            requestAnimationFrame(() => { controls.style.transition = 'opacity .35s'; });
-          }
-        }, 600);
-        armRetire();
-      }
+      if (hintBar && !hintSeen) hintBar.setAttribute('data-on', '');
+      const hintClose = document.getElementById('vf-hint-close');
+      if (hintClose) hintClose.addEventListener('click', () => {
+        const hadFocus = document.activeElement === hintClose;
+        retireHint();
+        const next = document.querySelector('#works h2');
+        if (hadFocus && next) { next.setAttribute('tabindex', '-1'); next.focus({ preventScroll: true }); }
+      });
       const reset = document.getElementById('vf-reset');
       const isDirty = () => blockEls.some(el => { const s = state[el.dataset.block], d = DEFAULTS[el.dataset.block]; return s.col !== d.col || s.row !== d.row || s.w !== d.w || s.h !== d.h; });
-      if (reset) { reset.style.display = isDirty() ? 'inline-block' : 'none'; reset.addEventListener('click', () => { blockEls.forEach(el => { state[el.dataset.block] = { ...DEFAULTS[el.dataset.block] }; el.style.transition = 'left .3s cubic-bezier(.5,0,.2,1), top .3s, width .3s, height .3s'; }); render(); try { localStorage.setItem('vf-hero-v7', JSON.stringify(state)); } catch (_) {} reset.style.display = 'none'; if (pill) { pill.style.display = 'inline-flex'; pill.style.animation = 'vfHintBob 2.4s ease-in-out infinite, vfHintPulse 2.4s ease-in-out infinite'; } try { localStorage.setItem('vf-hint-seen', ''); } catch (_) {} armRetire(); }); }
+      if (reset) { reset.style.display = isDirty() ? 'inline-block' : 'none'; reset.addEventListener('click', () => { blockEls.forEach(el => { state[el.dataset.block] = { ...DEFAULTS[el.dataset.block] }; el.style.transition = 'left .3s cubic-bezier(.5,0,.2,1), top .3s, width .3s, height .3s'; }); render(); try { localStorage.setItem('vf-hero-v7', JSON.stringify(state)); } catch (_) {} reset.style.display = 'none'; }); }
 
       /* portrait: a rotating design / composition quote on hover */
       const quotes = [
@@ -1554,17 +1567,23 @@ class Component extends DCLogic {
         const pbtn = mh.querySelector('[data-mh-principles]');
         if (pbtn) pbtn.addEventListener('click', () => showPrinciple(pbtn));
 
-        /* tilt: a mouse leans it on wide screens, the phone leans it after one tap */
+        /* tilt (point 12, B4): starts on load where the phone allows it; iPhone asks once, on the first tap in the hero */
         const chip = mh.querySelector('[data-mh-tilt]');
         const LABEL = {
-          idle: ['↻ Tilt the phone', '↻ Нахили телефон'],
+          wait: ['↻ Tap, then tilt', '↻ Натисни і нахиляй'],
           on: ['Tilt on ✓', 'Нахил увімкнено ✓'],
           off: ['Tilt is off', 'Нахил вимкнено'],
           na: ['Tilt not available', 'Нахил недоступний'],
           rm: ['Motion reduced', 'Рух зменшено']
         };
-        let tstate = reduced() ? 'rm' : 'idle';
-        const paintChip = () => { if (!chip) return; chip.textContent = T(LABEL[tstate][0], LABEL[tstate][1]); chip.disabled = tstate === 'rm'; };
+        let tstate = reduced() ? 'rm' : 'wait';
+        let listening = false, gotEvent = false, asked = false, refused = false;
+        const paintChip = () => {
+          if (!chip) return;
+          chip.textContent = T(LABEL[tstate][0], LABEL[tstate][1]);
+          chip.disabled = tstate === 'rm' || tstate === 'na' || (tstate === 'off' && refused);
+          chip.setAttribute('aria-pressed', tstate === 'on' ? 'true' : 'false');
+        };
         paintChip();
         try { new MutationObserver(paintChip).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (_) {}
         let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
@@ -1590,27 +1609,36 @@ class Component extends DCLogic {
         });
         mh.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
         const onOri = (e) => {
-          if (e.gamma == null || e.beta == null) return;
+          if (e.gamma == null || e.beta == null || tstate === 'rm' || tstate === 'off') return;
+          if (!gotEvent) { gotEvent = true; if (tstate === 'wait') { tstate = 'on'; paintChip(); } }
           tx = cl(e.gamma / 25);
           ty = cl((e.beta - 40) / 25);
           kick();
         };
-        if (chip) chip.addEventListener('click', async () => {
-          if (tstate === 'on') { window.removeEventListener('deviceorientation', onOri); tstate = 'idle'; tx = 0; ty = 0; kick(); paintChip(); return; }
-          try {
-            if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') {
-              const res = await window.DeviceOrientationEvent.requestPermission();
-              if (res !== 'granted') { tstate = 'off'; paintChip(); return; }
-            }
-            if (!('DeviceOrientationEvent' in window)) { tstate = 'na'; paintChip(); return; }
-            window.addEventListener('deviceorientation', onOri);
-            tstate = 'on';
-          } catch (_) {
-            tstate = 'na';
+        const listen = () => { if (!listening) { listening = true; window.addEventListener('deviceorientation', onOri); } };
+        const unlisten = () => { listening = false; window.removeEventListener('deviceorientation', onOri); tx = 0; ty = 0; kick(); };
+        // fromTap: called inside a real tap, so iOS may show its dialog; on load it can only pick up an earlier "Allow"
+        const start = async (fromTap) => {
+          if (reduced() || refused) return;
+          if (!('DeviceOrientationEvent' in window)) { if (fromTap) { tstate = 'na'; paintChip(); } return; }
+          const DOE = window.DeviceOrientationEvent;
+          if (typeof DOE.requestPermission === 'function') {
+            let res = '';
+            try { res = await DOE.requestPermission(); } catch (_) { return; }
+            if (res !== 'granted') { if (fromTap) { refused = true; tstate = 'off'; paintChip(); } return; }
           }
-          paintChip();
+          listen();
+          if (fromTap) setTimeout(() => { if (!gotEvent && tstate === 'wait') { tstate = 'na'; unlisten(); paintChip(); } }, 1000);
+        };
+        if (!reduced()) start(false);
+        // the first tap on a tile, the portrait or the name also asks; the tap still does its own job
+        comp.addEventListener('click', () => { if (tstate === 'wait' && !gotEvent && !asked) { asked = true; start(true); } }, true);
+        if (chip) chip.addEventListener('click', () => {
+          if (tstate === 'on') { tstate = 'off'; unlisten(); paintChip(); return; }
+          if (tstate === 'off' && !refused) { tstate = gotEvent ? 'on' : 'wait'; listen(); paintChip(); return; }
+          if (tstate === 'wait') { asked = true; start(true); }
         });
-        if (rmq && rmq.addEventListener) rmq.addEventListener('change', () => { tstate = reduced() ? 'rm' : 'idle'; if (reduced()) { tx = 0; ty = 0; cx = 0; cy = 0; apply(); window.removeEventListener('deviceorientation', onOri); } paintChip(); });
+        if (rmq && rmq.addEventListener) rmq.addEventListener('change', () => { if (reduced()) { tstate = 'rm'; unlisten(); cx = 0; cy = 0; apply(); } else { tstate = gotEvent ? 'on' : 'wait'; start(false); } paintChip(); });
       }
     }
 

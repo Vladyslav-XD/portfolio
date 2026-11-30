@@ -86,6 +86,41 @@ for (const page of pages) {
   for (const r of reads) if (!(r.attrs["data-ua-aria"] || "").startsWith("Читати історію: ")) fail(page, `"${r.attrs["data-en-aria"]}" has no Ukrainian name`);
 }
 
+// Hero (points 11, 12, 19, B4, C1, C2).
+{
+  const page = "index.html";
+  const html = readFileSync(path.join(root, page), "utf8");
+  const all = tags(html);
+  const byId = (id) => all.find((t) => t.attrs.id === id);
+
+  // Laptop: the hero grows with its text instead of filling the screen at a fixed height.
+  const top = byId("top");
+  if (!top || !/min-height:760px/.test(top.attrs.style || "") || /(^|[;\s])height:/.test(top.attrs.style || "")) fail(page, "#top must have min-height:760px and no fixed height (the page script sets what APPROACH needs)");
+
+  // Laptop: the hint sits in a bar under the hero, ink pill with cream text, no magenta, no pulsing, with a close button.
+  if (/#E5009C|#ffd0ee|vfHintBob|vfHintPulse/i.test(html)) fail(page, "old magenta pulsing hint is still there");
+  const barAt = html.indexOf('id="vf-hero-bar"'), topEnd = html.indexOf("</section>", html.indexOf('id="top"'));
+  if (barAt < 0 || barAt < topEnd) fail(page, "#vf-hero-bar must come after the hero section");
+  const close = byId("vf-hint-close");
+  if (!close || close.name !== "button" || close.attrs["data-en-aria"] !== "Hide the hint" || close.attrs["data-ua-aria"] !== "Сховати підказку") fail(page, "#vf-hint-close must be a button named Hide the hint / Сховати підказку");
+  if (html.indexOf('id="vf-hint-pill"') < barAt) fail(page, "#vf-hint-pill must sit inside the hint bar");
+
+  // Laptop: service numbers at full opacity.
+  for (const n of ["01", "02", "03", "04"]) {
+    const m = html.match(new RegExp(`letter-spacing:0\\.12em;([^"]*)">${n}</span>`));
+    if (m && /opacity/.test(m[1])) fail(page, `hero service number ${n} is faded`);
+  }
+
+  // Phone: 03 (black) bottom left, 04 (yellow) bottom right, DOM order unchanged.
+  const tiles = all.filter((t) => "data-mh-svc" in t.attrs);
+  const t3 = tiles.find((t) => t.attrs["data-n"] === "03"), t4 = tiles.find((t) => t.attrs["data-n"] === "04");
+  if (!t3 || !/grid-column:1; grid-row:4; background:#14110B/.test(t3.attrs.style)) fail(page, "phone tile 03 must be black at column 1, row 4");
+  if (!t4 || !/grid-column:2; grid-row:4; background:var\(--yellow\)/.test(t4.attrs.style)) fail(page, "phone tile 04 must be yellow at column 2, row 4");
+
+  // Phone: the tilt chip says when a tap is still needed, in both languages.
+  for (const s of ["↻ Tap, then tilt", "↻ Натисни і нахиляй", "Tilt on ✓", "Нахил увімкнено ✓"]) if (!html.includes(s)) fail(page, `tilt chip text "${s}" is missing`);
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n${failures.length} problem(s) in the site pages.`);
