@@ -1,3 +1,28 @@
+# Redesign part B: home, Paintings and 404 (2026-11-30)
+
+Repo: Vladyslav-XD/portfolio · branch redesign (not merged, not pushed). Part B of the redesign: index.html, art.html, 404.html and the CSS / JS they use, phone and laptop. Case pages, phone stories and the app privacy / support pages are not touched.
+
+## Why
+The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "Site · Ukrainian" settle the copy, sizes, colours and behaviour of the site pages; the spec docs give the reasons, aria, inert and motion.
+
+## Changes
+### Step 1: copy, hidden names, small visual fixes
+- Copy: tagline "I design products. And I can build them." / «Я проєктую продукти. І вмію їх створювати.»; hero button "Principles I work by" / «Принципи, за якими працюю» on two lines (also the panel header, without a count); "All 14 projects ↓" / «Усі 14 проєктів ↓»; FAQ label without a count; Ukrainian «Поговорімо» for Let's Talk (header, menu, FAQ answer, Paintings); «Маркетинговий дизайн», «Дизайн-інженерія», «КЛЮЧОВІ ОСОБЛИВОСТІ».
+- Dashes: the J8 / J17 pairs replace "—" in the site copy (home and Paintings intro); quotes, painting titles and the listed exceptions keep theirs.
+- Menu button: "MENU" / «МЕНЮ», and "CLOSE ✕" / «ЗАКРИТИ ✕» while the menu is open, 44 px target, `aria-expanded`; the phone menu is a `<nav>` landmark (home and Paintings).
+- Language switch: "EN / УКР"; the active language is bold and underlined, the other one #656051 in the laptop header (dark #9a9282) and `--muted` in the phone menu (was 40 % opacity).
+- Hidden names in Ukrainian (J13 / J19): home link, menu, close, theme and language buttons, painting viewer buttons; names follow the state (dark / light, open / closed). Arrows in link and button text are wrapped in `aria-hidden` spans (G7).
+- Sizes and contrast: every 10–11 px text on home and Paintings is 12 px; the row number and arrow on a hovered work row are at full strength; READ is `--muted` instead of 50 % opacity; the APPROACH label and "← Back" use #656051; #C5CFFB text (Paintings) is cream; album captions in red text use #FF6B5E; the pronunciation button is 44 px tall on phones.
+- Paintings: nav "About" / «Про мене» instead of "Personal"; the bare count "10" next to NOT ART is gone.
+- UNITED24 opens the English or Ukrainian site with the page language (G5).
+- `scripts/validate-static-site.mjs` skips the local `_handoff/` folder (design reference, never committed).
+- New `scripts/check-site-pages.mjs` (run with `node`): static checks on index, Paintings and 404: no text under 12 px, every `data-en` / `data-en-aria` has its Ukrainian pair, no «Зв’язок», the switch reads УКР, arrows in link and button labels are `aria-hidden`. It fails on the pages as they were before this step (195 problems).
+
+## Check before merging
+- Phone menu on home and Paintings: label, ✕, and the screen reader name change with open / closed and with EN / УКР.
+
+---
+
 # Redesign foundation: self-hosted fonts, red, dark-theme text, titles (2026-11-30)
 
 Repo: Vladyslav-XD/portfolio · branch redesign (not merged, not pushed). Task A of the redesign.

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const sourceExtensions = new Set([".html", ".css", ".js"]);
-const ignoredDirectories = new Set([".git", "node_modules", "_to_delete"]);
+const ignoredDirectories = new Set([".git", "node_modules", "_to_delete", "_handoff"]);
 // Generated builds copied in from other projects. Links to them are still checked;
 // their minified code is not scanned, as the patterns misread it.
 const generatedDirectories = new Set(["pace-tape/widgetbook"]);
