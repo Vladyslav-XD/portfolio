@@ -278,6 +278,53 @@ for (const page of pages) {
   if (!/#vf-faq \[data-faq-a\] > div\{ min-height:0; overflow:hidden; visibility:hidden; \}/.test(html)) fail(page, "closed FAQ answers must be visibility:hidden");
 }
 
+// Paintings (point 17, J4, J15, E27).
+{
+  const page = "art.html";
+  const html = readFileSync(path.join(root, page), "utf8");
+  const all = tags(html);
+  const byId = (id) => all.find((t) => t.attrs.id === id);
+
+  // The viewer is named by the painting title; prev, counter and next sit in one row under the painting.
+  const lb = byId("na-lightbox");
+  if (!lb || lb.attrs["aria-labelledby"] !== "na-lb-title" || "aria-label" in lb.attrs) fail(page, "#na-lightbox must be named by #na-lb-title");
+  const nav = html.indexOf('id="na-lb-nav"'), img = html.indexOf('id="na-lb-img"'), cap = html.indexOf("<figcaption", nav);
+  const inNav = (id) => { const at = html.indexOf(`id="${id}"`); return at > nav && at < cap; };
+  if (nav < 0 || nav < img || !["na-lb-prev", "na-lb-counter", "na-lb-next"].every(inNav)) fail(page, "prev, counter and next must sit in #na-lb-nav after the painting");
+  for (const [id, ua] of [["na-lb-prev", "Попередня картина"], ["na-lb-next", "Наступна картина"]]) {
+    const b = byId(id);
+    if (!b || b.attrs.type !== "button" || b.attrs["data-ua-aria"] !== ua || !/width:52px; height:52px/.test(b.attrs.style)) fail(page, `#${id} must be a 52 px button named in both languages`);
+  }
+  if (!/@media \(max-width:900px\)\{\n\s+#na-lb-prev, #na-lb-next \{ position:static;/.test(html)) fail(page, "phone viewer arrows must leave the painting (position:static under 900 px)");
+  if (byId("na-lb-close")?.attrs.type !== "button") fail(page, "#na-lb-close must be a button");
+  if (!html.includes("lbClose && lbClose.focus()") || !html.includes("opener.focus(")) fail(page, "viewer must move focus in on open and back to the card on close");
+
+  // Cards are named by what they show (VIEW + title + medium); the picture inside has an empty alt.
+  if (/aria-label="Open: /.test(html)) fail(page, "painting cards still have English-only names");
+  const cardImgs = all.filter((t) => t.name === "img" && t.attrs.class === "na-img");
+  if (cardImgs.length !== 10 || cardImgs.some((t) => t.attrs.alt !== "")) fail(page, "the 10 card pictures must have alt=\"\"");
+
+  // Footer home link: 24 px on laptops, 44 px on phones (J15).
+  const home = all.find((t) => "data-foot-home" in t.attrs);
+  if (!home || !/min-height:24px/.test(home.attrs.style) || !/#na-root \[data-foot-home\] \{ min-height:44px !important; \}/.test(html)) fail(page, "footer VLAD FILON link must be 24 px tall on laptops and 44 px on phones");
+}
+
+// 404 (B13).
+{
+  const page = "404.html";
+  const html = readFileSync(path.join(root, page), "utf8");
+  const all = tags(html);
+  const byId = (id) => all.find((t) => t.attrs.id === id);
+  if (!/<h1 [^>]*>404<\/h1>/.test(html)) fail(page, "\"404\" must be the page's h1");
+  const want = { t1: "КОМПОЗИЦІЮ ПОРУШЕНО", t2: "Ця сторінка випала з сітки. Рівновагу ще можна відновити." };
+  for (const [id, ua] of Object.entries(want)) if (byId(id)?.attrs["data-ua"] !== ua) fail(page, `#${id} must have the Ukrainian text «${ua}»`);
+  const btn = byId("restore");
+  if (!btn || btn.attrs.type !== "button" || !(btn.attrs["data-ua"] || "").endsWith(" Відновити рівновагу") || !/min-height:44px/.test(btn.attrs.style)) fail(page, "#restore must be a 44 px button, ← Відновити рівновагу in Ukrainian");
+  if (!/'Fixel Text'/.test(byId("t2")?.attrs.style || "") || !/'Fixel Text'/.test(btn?.attrs.style || "")) fail(page, "Ukrainian body text and button must fall back to Fixel Text, not Fixel Display");
+  if (!html.includes("/^uk\\b/i.test(")) fail(page, "404 must switch to Ukrainian when the browser's first language is Ukrainian");
+  for (const b of ["b1", "b2", "b3", "b4"]) if (byId(b)?.attrs["aria-hidden"] !== "true") fail(page, `decorative block #${b} must be aria-hidden`);
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n${failures.length} problem(s) in the site pages.`);

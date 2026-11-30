@@ -52,6 +52,15 @@
   .na-card:hover .na-img { transform:scale(1.035); }
 
 
+  /* painting viewer: arrows at the sides on laptops, in one row under the painting on phones (point 17) */
+  #na-lb-prev, #na-lb-next { position:fixed; top:50%; transform:translateY(-50%); z-index:3; }
+  #na-lb-prev { left:clamp(10px,2vw,28px); }
+  #na-lb-next { right:clamp(10px,2vw,28px); }
+  @media (max-width:900px){
+    #na-lb-prev, #na-lb-next { position:static; transform:none; border-color:rgba(244,241,232,.6) !important; background:transparent !important; font-size:22px !important; }
+    #na-lb-img { max-height:min(78vh, calc(100svh - 240px)) !important; }
+    #na-root [data-foot-home] { min-height:44px !important; }
+  }
   @media (max-width:760px){
     #na-hero { grid-template-columns:1fr !important; }
     #na-nav a[data-sec], #na-nav #na-talk { display:none !important; }
@@ -102,8 +111,8 @@
       <div style="display:flex; gap:30px; flex-wrap:wrap; margin-top:34px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px;">
       </div>
     </div>
-    <button data-art="0" data-full="assets/images/art/art-scream.webp" data-title-en="After Munch — The Scream" data-title-ua="За Мунком — Крик" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-cursor="1" aria-label="Open: After Munch — The Scream" style="border:none; padding:0; cursor:pointer; background:var(--ink); position:relative; min-height:540px; overflow:hidden; display:block;" class="na-card">
-      <img loading="lazy" class="na-img" src="assets/images/art/art-scream.webp" alt="After Munch — The Scream, oil on canvas" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block;">
+    <button data-art="0" data-full="assets/images/art/art-scream.webp" data-title-en="After Munch — The Scream" data-title-ua="За Мунком — Крик" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-cursor="1" style="border:none; padding:0; cursor:pointer; background:var(--ink); position:relative; min-height:540px; overflow:hidden; display:block;" class="na-card">
+      <img loading="lazy" class="na-img" src="assets/images/art/art-scream.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block;">
       <span class="na-view" style="position:absolute; left:18px; bottom:16px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:7px 12px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
     </button>
   </section>
@@ -118,56 +127,56 @@
 
       <div id="na-grid">
 
-        <button data-art="1" data-full="assets/images/art/art-shutters.webp" data-title-en="After Janiaczyk — Blue Shutters" data-title-ua="За Жаніачиком — Блакитні віконниці" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#D6231A" data-cursor="1" aria-label="Open: Blue Shutters" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-shutters.webp" alt="Blue Shutters — oil on canvas" style="width:100%; display:block;"></span>
+        <button data-art="1" data-full="assets/images/art/art-shutters.webp" data-title-en="After Janiaczyk — Blue Shutters" data-title-ua="За Жаніачиком — Блакитні віконниці" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#D6231A" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-shutters.webp" alt="" style="width:100%; display:block;"></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#D6231A;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="After Janiaczyk — Blue Shutters" data-ua="За Жаніачиком — Блакитні віконниці">After Janiaczyk — Blue Shutters</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on canvas" data-ua="Олія, полотно">Oil on canvas</span></span></span>
         </button>
 
-        <button data-art="2" data-full="assets/images/art/art-river.webp" data-title-en="Mountain River" data-title-ua="Гірська річка" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#1E3FCF" data-cursor="1" aria-label="Open: Mountain River" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-river.webp" alt="Mountain River — oil on canvas" style="width:100%; display:block;"></span>
+        <button data-art="2" data-full="assets/images/art/art-river.webp" data-title-en="Mountain River" data-title-ua="Гірська річка" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#1E3FCF" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-river.webp" alt="" style="width:100%; display:block;"></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#1E3FCF;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="Mountain River" data-ua="Гірська річка">Mountain River</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on canvas" data-ua="Олія, полотно">Oil on canvas</span></span></span>
         </button>
 
-        <button data-art="3" data-full="assets/images/art/art-tree.webp" data-title-en="Gloomy Day" data-title-ua="Похмурий день" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#F2C200" data-cursor="1" aria-label="Open: Bare Tree, Grey Day" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-tree.webp" alt="Bare Tree, Grey Day — oil on canvas" style="width:100%; display:block;"></span>
+        <button data-art="3" data-full="assets/images/art/art-tree.webp" data-title-en="Gloomy Day" data-title-ua="Похмурий день" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#F2C200" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-tree.webp" alt="" style="width:100%; display:block;"></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#F2C200;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="Gloomy Day" data-ua="Похмурий день">Gloomy Day</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on canvas" data-ua="Олія, полотно">Oil on canvas</span></span></span>
         </button>
 
-        <button data-art="4" data-full="assets/images/art/art-winter.webp" data-title-en="Winter Pines" data-title-ua="Зимові сосни" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#14110B" data-cursor="1" aria-label="Open: Winter Pines" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-winter.webp" alt="Winter Pines — oil on canvas" style="width:100%; display:block;"></span>
+        <button data-art="4" data-full="assets/images/art/art-winter.webp" data-title-en="Winter Pines" data-title-ua="Зимові сосни" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#14110B" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-winter.webp" alt="" style="width:100%; display:block;"></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#14110B;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="Winter Pines" data-ua="Зимові сосни">Winter Pines</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on canvas" data-ua="Олія, полотно">Oil on canvas</span></span></span>
         </button>
 
-        <button data-art="5" data-full="assets/images/art/art-swim.webp" data-title-en="Open Water Swimmers — self-portrait" data-title-ua="Плавці на відкритій воді — автопортрет" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#D6231A" data-cursor="1" aria-label="Open: Open Water" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden; position:relative;"><img loading="lazy" class="na-img" src="assets/images/art/art-swim.webp" alt="Open Water, on the easel — oil on canvas" style="width:100%; display:block;"><span style="position:absolute; left:12px; top:12px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#14110B; background:#F2C200; padding:5px 9px;" data-en="IN THE STUDIO" data-ua="У СТУДІЇ">IN THE STUDIO</span></span>
+        <button data-art="5" data-full="assets/images/art/art-swim.webp" data-title-en="Open Water Swimmers — self-portrait" data-title-ua="Плавці на відкритій воді — автопортрет" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#D6231A" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden; position:relative;"><img loading="lazy" class="na-img" src="assets/images/art/art-swim.webp" alt="" style="width:100%; display:block;"><span style="position:absolute; left:12px; top:12px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#14110B; background:#F2C200; padding:5px 9px;" data-en="IN THE STUDIO" data-ua="У СТУДІЇ">IN THE STUDIO</span></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#D6231A;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="Open Water Swimmers" data-ua="Плавці на відкритій воді">Open Water Swimmers</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on canvas" data-ua="Олія, полотно">Oil on canvas</span></span></span>
         </button>
 
-        <button data-art="6" data-full="assets/images/art/art-sculpture.webp" data-title-en="Flamingo in the City" data-title-ua="Фламінго у місті" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#1E3FCF" data-cursor="1" aria-label="Open: Red Arc, Grey City" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-sculpture.webp" alt="Red Arc, Grey City — oil on canvas" style="width:100%; display:block;"></span>
+        <button data-art="6" data-full="assets/images/art/art-sculpture.webp" data-title-en="Flamingo in the City" data-title-ua="Фламінго у місті" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#1E3FCF" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-sculpture.webp" alt="" style="width:100%; display:block;"></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#1E3FCF;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="Flamingo in the City" data-ua="Фламінго у місті">Flamingo in the City</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on canvas" data-ua="Олія, полотно">Oil on canvas</span></span></span>
         </button>
 
-        <button data-art="7" data-full="assets/images/art/art-autumn.webp" data-title-en="Autumn by the Water" data-title-ua="Осінь біля води" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#F2C200" data-cursor="1" aria-label="Open: Cabin, Autumn Lake" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-autumn.webp" alt="Cabin, Autumn Lake — oil on canvas" style="width:100%; display:block;"></span>
+        <button data-art="7" data-full="assets/images/art/art-autumn.webp" data-title-en="Autumn by the Water" data-title-ua="Осінь біля води" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#F2C200" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-autumn.webp" alt="" style="width:100%; display:block;"></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#F2C200;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="Autumn by the Water" data-ua="Осінь біля води">Autumn by the Water</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on canvas" data-ua="Олія, полотно">Oil on canvas</span></span></span>
         </button>
 
-        <button data-art="8" data-full="assets/images/art/art-coast.webp" data-title-en="Sea Stacks &amp; Gorse" data-title-ua="Морські скелі та дрік" data-medium-en="Oil on board" data-medium-ua="Олія, картон" data-accent="#14110B" data-cursor="1" aria-label="Open: Sea Stacks &amp; Gorse" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-coast.webp" alt="Sea Stacks &amp; Gorse — oil on canvas" style="width:100%; display:block;"></span>
+        <button data-art="8" data-full="assets/images/art/art-coast.webp" data-title-en="Sea Stacks &amp; Gorse" data-title-ua="Морські скелі та дрік" data-medium-en="Oil on board" data-medium-ua="Олія, картон" data-accent="#14110B" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-coast.webp" alt="" style="width:100%; display:block;"></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#14110B;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="Sea Stacks &amp; Gorse" data-ua="Морські скелі та дрік">Sea Stacks &amp; Gorse</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on board" data-ua="Олія, картон">Oil on board</span></span></span>
         </button>
 
-        <button data-art="9" data-full="assets/images/art/art-chicago.webp" data-title-en="Chicago, Looking Up" data-title-ua="Чикаго, дивлячись угору" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#F2C200" data-cursor="1" aria-label="Open: Chicago, Looking Up" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
-          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-chicago.webp" alt="Chicago, Looking Up — oil on canvas" style="width:100%; display:block;"></span>
+        <button data-art="9" data-full="assets/images/art/art-chicago.webp" data-title-en="Chicago, Looking Up" data-title-ua="Чикаго, дивлячись угору" data-medium-en="Oil on canvas" data-medium-ua="Олія, полотно" data-accent="#F2C200" data-cursor="1" class="na-card" style="display:block; width:100%; text-align:left; border:2px solid var(--rule); background:var(--surface); padding:0; cursor:pointer; position:relative; overflow:hidden;">
+          <span style="display:block; overflow:hidden;"><img loading="lazy" class="na-img" src="assets/images/art/art-chicago.webp" alt="" style="width:100%; display:block;"></span>
           <span class="na-view" style="position:absolute; left:14px; bottom:64px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; background:rgba(8,6,3,.55); padding:6px 11px;" data-en="VIEW" data-ua="ДИВИТИСЬ">VIEW</span>
           <span style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:2px solid var(--rule);"><span style="width:9px; height:9px; flex:none; background:#F2C200;"></span><span style="flex:1;"><span style="display:block; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:16px; letter-spacing:-0.01em;" data-en="Chicago, Looking Up" data-ua="Чикаго, дивлячись угору">Chicago, Looking Up</span><span style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:3px;" data-en="Oil on canvas" data-ua="Олія, полотно">Oil on canvas</span></span></span>
         </button>
@@ -189,20 +198,18 @@
 
   <!-- ===== FOOTER ===== -->
   <footer style="background:var(--surface); color:var(--ink); border-top:5px solid var(--rule); padding:40px clamp(20px,5vw,64px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-    <a href="index.html" data-cursor="1" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:15px;">VLAD FILON</a>
+    <a href="index.html" data-cursor="1" data-foot-home="" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:15px; display:inline-flex; align-items:center; min-height:24px;">VLAD FILON</a>
     <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="Dublin, Ireland · © 2026" data-ua="Дублін, Ірландія · © 2026">Dublin, Ireland · © 2026</span>
   </footer>
 
   <!-- ===== LIGHTBOX ===== -->
-  <div id="na-lightbox" role="dialog" aria-modal="true" aria-label="Painting viewer" style="position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:clamp(16px,4vw,56px);">
+  <div id="na-lightbox" role="dialog" aria-modal="true" aria-labelledby="na-lb-title" style="position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:clamp(16px,4vw,56px);">
     <div id="na-lb-bg" style="position:absolute; inset:0; background:rgba(8,6,3,.92);"></div>
-    <button id="na-lb-prev" aria-label="Previous painting" data-en-aria="Previous painting" data-ua-aria="Попередня картина" data-cursor="1" style="position:absolute; left:clamp(10px,2vw,28px); top:50%; transform:translateY(-50%); z-index:3; width:52px; height:52px; border:2px solid rgba(244,241,232,.4); background:rgba(8,6,3,.35); color:#F4F1E8; border-radius:50%; cursor:pointer; font-size:20px;">‹</button>
-    <button id="na-lb-next" aria-label="Next painting" data-en-aria="Next painting" data-ua-aria="Наступна картина" data-cursor="1" style="position:absolute; right:clamp(10px,2vw,28px); top:50%; transform:translateY(-50%); z-index:3; width:52px; height:52px; border:2px solid rgba(244,241,232,.4); background:rgba(8,6,3,.35); color:#F4F1E8; border-radius:50%; cursor:pointer; font-size:20px;">›</button>
-    <button id="na-lb-close" aria-label="Close" data-en-aria="Close" data-ua-aria="Закрити" data-cursor="1" style="position:absolute; right:clamp(14px,3vw,34px); top:clamp(14px,3vw,30px); z-index:3; width:46px; height:46px; border:2px solid rgba(244,241,232,.4); background:rgba(8,6,3,.35); color:#F4F1E8; border-radius:50%; cursor:pointer; font-size:17px;">✕</button>
+    <button type="button" id="na-lb-close" aria-label="Close" data-en-aria="Close" data-ua-aria="Закрити" data-cursor="1" style="position:absolute; right:clamp(14px,3vw,34px); top:clamp(14px,3vw,30px); z-index:3; width:46px; height:46px; border:2px solid rgba(244,241,232,.4); background:rgba(8,6,3,.35); color:#F4F1E8; border-radius:50%; cursor:pointer; font-size:17px;">✕</button>
     <figure style="position:relative; z-index:2; margin:0; max-width:100%; max-height:100%; display:flex; flex-direction:column; align-items:center; gap:16px;">
       <img loading="lazy" id="na-lb-img" src="assets/images/art/art-scream.webp" alt="" style="max-width:100%; max-height:78vh; object-fit:contain; border:3px solid #F4F1E8; display:block;">
+      <div id="na-lb-nav" style="display:flex; align-items:center; justify-content:center; gap:22px;"><button type="button" id="na-lb-prev" aria-label="Previous painting" data-en-aria="Previous painting" data-ua-aria="Попередня картина" data-cursor="1" style="width:52px; height:52px; border:2px solid rgba(244,241,232,.4); background:rgba(8,6,3,.35); color:#F4F1E8; border-radius:50%; cursor:pointer; font-size:20px; line-height:1; padding:0; display:flex; align-items:center; justify-content:center; flex:none;"><span aria-hidden="true">‹</span></button><span id="na-lb-counter" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.1em; min-width:64px; text-align:center; color:#F4F1E8;">01 / 10</span><button type="button" id="na-lb-next" aria-label="Next painting" data-en-aria="Next painting" data-ua-aria="Наступна картина" data-cursor="1" style="width:52px; height:52px; border:2px solid rgba(244,241,232,.4); background:rgba(8,6,3,.35); color:#F4F1E8; border-radius:50%; cursor:pointer; font-size:20px; line-height:1; padding:0; display:flex; align-items:center; justify-content:center; flex:none;"><span aria-hidden="true">›</span></button></div>
       <figcaption style="display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; justify-content:center; color:#F4F1E8;">
-        <span id="na-lb-counter" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:#F4F1E8;">01 / 10</span>
         <span id="na-lb-title" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(17px,2vw,24px); letter-spacing:-0.01em;">After Munch — The Scream</span>
         <span id="na-lb-medium" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:rgba(244,241,232,.7);">Oil on canvas</span>
       </figcaption>
@@ -266,8 +273,16 @@ class Component extends DCLogic {
       lbMedium.textContent = (this.lang === 'ua' ? c.dataset.mediumUa : c.dataset.mediumEn) || '';
       lbCounter.textContent = pad2(i + 1) + ' / ' + pad2(cards.length);
     };
-    const open = (i) => { cur = i; render(i); lb.style.display = 'flex'; document.body.style.overflow = 'hidden'; };
-    const close = () => { lb.style.display = 'none'; document.body.style.overflow = ''; };
+    let opener = null;
+    const lbClose = document.getElementById('na-lb-close');
+    const open = (i) => {
+      opener = cards[i] || null; cur = i; render(i); lb.style.display = 'flex'; document.body.style.overflow = 'hidden';
+      setTimeout(() => lbClose && lbClose.focus(), 40);
+    };
+    const close = () => {
+      lb.style.display = 'none'; document.body.style.overflow = '';
+      if (opener && opener.isConnected) { try { opener.focus({ preventScroll: true }); } catch (_) {} }
+    };
     const go = (d) => { if (cur < 0) return; cur = (cur + d + cards.length) % cards.length; render(cur); };
     cards.forEach((c, i) => c.addEventListener('click', () => open(i)));
     document.getElementById('na-lb-close').addEventListener('click', close);
@@ -279,6 +294,12 @@ class Component extends DCLogic {
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowRight') go(1);
       else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'Tab') {
+        const f = [...lb.querySelectorAll('button')].filter(b => b.getClientRects().length);
+        const i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
     });
 
     /* menu, theme and language controls: visible label and accessible name follow state and language */

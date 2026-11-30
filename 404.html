@@ -26,18 +26,25 @@
 <script src="/assets/js/vf-protect.js" defer></script>
 </head>
 <body>
-  <div class="blk" id="b1" style="left:9%; top:12%; width:120px; height:120px; background:var(--red); transform:rotate(-14deg); --dx:8px; --dy:-10px; --t:5s;"></div>
-  <div class="blk" id="b2" style="right:12%; top:16%; width:88px; height:150px; background:var(--blue); transform:rotate(9deg); --dx:-7px; --dy:8px; --t:6.2s;"></div>
-  <div class="blk" id="b3" style="left:22%; bottom:14%; width:96px; height:80px; background:var(--yellow); transform:rotate(22deg); --dx:6px; --dy:6px; --t:4.6s;"></div>
-  <div class="blk" id="b4" style="right:9%; bottom:11%; width:64px; height:64px; background:var(--ink); transform:rotate(-7deg); --dx:-8px; --dy:-6px; --t:5.6s;"></div>
+  <div class="blk" id="b1" aria-hidden="true" style="left:9%; top:12%; width:120px; height:120px; background:var(--red); transform:rotate(-14deg); --dx:8px; --dy:-10px; --t:5s;"></div>
+  <div class="blk" id="b2" aria-hidden="true" style="right:12%; top:16%; width:88px; height:150px; background:var(--blue); transform:rotate(9deg); --dx:-7px; --dy:8px; --t:6.2s;"></div>
+  <div class="blk" id="b3" aria-hidden="true" style="left:22%; bottom:14%; width:96px; height:80px; background:var(--yellow); transform:rotate(22deg); --dx:6px; --dy:6px; --t:4.6s;"></div>
+  <div class="blk" id="b4" aria-hidden="true" style="right:9%; bottom:11%; width:64px; height:64px; background:var(--ink); transform:rotate(-7deg); --dx:-8px; --dy:-6px; --t:5.6s;"></div>
   <main class="center">
-    <div style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:clamp(84px,16vw,150px); line-height:1; letter-spacing:-0.03em;">404</div>
-    <div id="t1" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.1em; font-weight:700;">THE COMPOSITION IS DISTURBED</div>
-    <div id="t2" style="color:var(--muted); font-size:15px; max-width:340px;">This page fell off the grid. The balance can still be restored.</div>
-    <button id="restore" style="margin-top:8px; background:var(--red); color:#F4F1E8; font-family:Archivo,'Fixel Display','Hanken Grotesk',sans-serif; font-weight:700; font-size:15px; padding:14px 28px; border:5px solid var(--ink); cursor:pointer;">← Restore balance</button>
+    <h1 style="margin:0; font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:84px; line-height:1; letter-spacing:-0.03em;">404</h1>
+    <div id="t1" data-en="THE COMPOSITION IS DISTURBED" data-ua="КОМПОЗИЦІЮ ПОРУШЕНО" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.1em; font-weight:700;">THE COMPOSITION IS DISTURBED</div>
+    <div id="t2" data-en="This page fell off the grid. The balance can still be restored." data-ua="Ця сторінка випала з сітки. Рівновагу ще можна відновити." style="color:var(--muted); font-family:Archivo,'Fixel Text','Hanken Grotesk',sans-serif; font-size:15px; max-width:340px;">This page fell off the grid. The balance can still be restored.</div>
+    <button type="button" id="restore" data-en="&lt;span aria-hidden=&quot;true&quot;&gt;←&lt;/span&gt; Restore balance" data-ua="&lt;span aria-hidden=&quot;true&quot;&gt;←&lt;/span&gt; Відновити рівновагу" style="margin-top:8px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; column-gap:.3em; background:var(--red); color:#F4F1E8; font-family:Archivo,'Fixel Text','Hanken Grotesk',sans-serif; font-weight:700; font-size:15px; padding:14px 28px; border:5px solid var(--ink); cursor:pointer;"><span aria-hidden="true">←</span> Restore balance</button>
   </main>
 <script>
   try { if (localStorage.getItem('vf-theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); } catch(_){}
+  /* B13: Ukrainian when the browser's first language is Ukrainian (the site keeps no language choice to read) */
+  var ua = false;
+  try { ua = /^uk\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || ''); } catch(_){}
+  if (ua) {
+    document.documentElement.setAttribute('lang', 'uk');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ua]'), function(el){ el.innerHTML = el.getAttribute('data-ua'); });
+  }
   var reduced = false;
   try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(_){}
   document.getElementById('restore').addEventListener('click', function(){
@@ -52,8 +59,10 @@
       b3.style.cssText += 'left:0px; top:155px; width:150px; height:90px; transform:rotate(0deg);';
       b4.style.cssText += 'left:155px; top:155px; width:90px; height:90px; transform:rotate(0deg);';
     }); });
-    document.getElementById('t1').textContent = 'BALANCE RESTORED';
-    document.getElementById('t2').textContent = 'Taking you back to the composition…';
+    if (!ua) {
+      document.getElementById('t1').textContent = 'BALANCE RESTORED';
+      document.getElementById('t2').textContent = 'Taking you back to the composition…';
+    }
     setTimeout(function(){ location.href = '/'; }, 1400);
   });
 </script>

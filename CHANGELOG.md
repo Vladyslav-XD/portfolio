@@ -63,6 +63,15 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - FAQ: answers open to their real height (`grid-template-rows: 0fr → 1fr`) instead of `max-height: 1000px`, and a closed answer is hidden from focus and screen readers. Tallest answer measured: 394 px at 360 UA.
 - `scripts/check-site-pages.mjs` checks the Privacy name, rows and phone sheet rules, the footer pill and link, the pager, Pause pill and hint, the block names and the FAQ rule (26 problems on the page before this step).
 
+### Step 7: Paintings and 404
+- Painting viewer on phones (point 17, board site-painting-open): ‹ · "01 / 10" · › sit in one row under the painting (52 px circles, cream outline) instead of on top of it; the painting is capped so the row and the caption fit (360 × 640 up to 390 × 844). Laptops keep the arrows at the screen edges; the counter sits on its own line under the painting (no laptop viewer board).
+- Viewer (J4, J13): the counter is cream #F4F1E8, 13 px; arrows are named "Previous / Next painting" / «Попередня / Наступна картина»; the dialog is named by the painting title in the page language (was an English-only "Painting viewer"); focus goes to ✕ on open, Tab stays inside, Escape or ✕ returns focus to the painting card.
+- Painting cards take their name from what they show ("VIEW After Munch — The Scream Oil on canvas" / «ДИВИТИСЬ За Мунком — Крик Олія, полотно») instead of an English-only "Open: …"; the picture inside has `alt=""`.
+- Footer "VLAD FILON" link: 24 px hit area on laptops, 44 px on phones (J15).
+- Paintings header (J4, E27): "← Back" and "/ УКР" at #656051 and "About" in the nav were done in step 1; nothing left.
+- 404 (B13): "404" is the page's `h1` (84 px, the board size); Ukrainian texts «КОМПОЗИЦІЮ ПОРУШЕНО», «Ця сторінка випала з сітки. Рівновагу ще можна відновити.», «← Відновити рівновагу» are shown when the browser's first language is Ukrainian (the site keeps no language choice to read); the page `lang` follows. Ukrainian body text and the button fall back to Fixel Text (was Fixel Display ExtraBold). The button is a 44 px `type="button"` with the arrow hidden from screen readers; the four coloured blocks are `aria-hidden`.
+- `scripts/check-site-pages.mjs` checks the viewer name, the nav row and its phone rule, the arrow names, focus handling, card names and alts, the footer link, the 404 `h1`, Ukrainian texts, fonts, button and blocks (20 problems on the pages before this step).
+
 ## Check before merging
 - Phone menu on home and Paintings: label, ✕, and the screen reader name change with open / closed and with EN / УКР.
 - Work rows on a phone: tap opens one row at a time; Read the story and Let's Talk work; on a laptop, Tab reaches all 14 rows and each shows its detail.
@@ -71,6 +80,7 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - More about me on a phone: open it, scroll to the end (UNITED24 button visible), tap the cat (smiles, tap again to stop), open each habit; closed, Tab skips the whole panel.
 - Let's Talk on a phone: the sheet fills the screen, the keyboard does not hide the field being typed in, Continue / Send sit at the bottom; Send opens the mail app with the text filled in; "Open the email again" and "Copy the message" work; VoiceOver reads each error with its field.
 - Privacy on a phone: opens full screen, the top bar stays while the text scrolls, ✕ closes. Recommendations on a phone: ← / → and swipe change the card; VoiceOver reads the new count. On a laptop: Pause stops the blocks, Play starts them again.
+- Paintings on a phone: open a painting, ‹ / › under it change the painting and the counter, the caption stays visible, ✕ closes and VoiceOver lands back on the card. 404 with the phone set to Ukrainian: Ukrainian texts, "Restore balance" works.
 
 ---
 
