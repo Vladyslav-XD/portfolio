@@ -18,8 +18,19 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - `scripts/validate-static-site.mjs` skips the local `_handoff/` folder (design reference, never committed).
 - New `scripts/check-site-pages.mjs` (run with `node`): static checks on index, Paintings and 404: no text under 12 px, every `data-en` / `data-en-aria` has its Ukrainian pair, no «Зв’язок», the switch reads УКР, arrows in link and button labels are `aria-hidden`. It fails on the pages as they were before this step (195 problems).
 
+### Step 2: Selected Work
+- Row texts 01–14 (lead line, description, ROLE, TOOLS, lists, AFTER LAUNCH, LANGUAGES, NDA line) in English and Ukrainian from the boards "Work · all 14 projects", "Phone · row NN · УКР", "site-laptop-home" and "Laptop · rows 01–06 open · УКР"; the old row texts are gone.
+- Phones (point 5, H1, H2, H5, H6, J6): an accordion, `#vf-worklist-m`. Each row is a `<button aria-expanded aria-controls>` (72 px, number · title · TYPE · YEAR · +/−); one row open at a time; the open row fills with its colour (black rows follow the theme with an ink frame). The panel ends with "Read the story →" + "Let's Talk →" in one framed block, or a full-width "Let's Talk →" for rows 12–14; "UNDER NDA · NO PUBLIC CASE" on rows 13–14. Read the story opens the case page; Let's Talk opens the Let's Talk form.
+- Laptops (H3, J16, G6): no TYPE / YEAR columns, a "TYPE · YEAR" line under the title; the detail (lead line + three columns) opens on hover and on keyboard focus, up to 360 px; row number, line and READ take the row text colour. Rows 12–14 are focusable groups. Each row link is named by its title + READ, described by its one-line description; the detail is hidden from screen readers inside links. Rows 07–14 have no laptop board: their columns follow the rule of rows 01–06 (ROLE and TOOLS, then one list per column).
+- "Read the story" links are named "Read the story: <project>" / «Читати історію: <project>» (G3).
+- "All 14 projects" shows rows 07–14 in both lists through `#works[data-all]`; collapsing moves focus back to the button if it was inside a hidden row.
+- The focus ring on a work row takes the row text colour (the blue ring would vanish on the blue and red rows).
+- Flex links and buttons whose arrow is `aria-hidden` keep a 0.3 em gap (step 1 wrapped the arrows and lost the space): hero "Selected Work ↓", the album link, footer pills on phones, "All 14 projects", Paintings "← Back".
+- `scripts/check-site-pages.mjs` also checks the work lists (14 rows each, keyboard reachable, ids resolve, named Read links) and that no page relies on a static `hidden` attribute (the x-dc runtime drops it; the "Next principle" button lost its unused one).
+
 ## Check before merging
 - Phone menu on home and Paintings: label, ✕, and the screen reader name change with open / closed and with EN / УКР.
+- Work rows on a phone: tap opens one row at a time; Read the story and Let's Talk work; on a laptop, Tab reaches all 14 rows and each shows its detail.
 
 ---
 

@@ -46,6 +46,9 @@ for (const page of pages) {
     }
   }
 
+  // The x-dc runtime drops a static hidden attribute, so closed things are hidden with CSS state instead.
+  for (const t of all) if ("hidden" in t.attrs) fail(page, `<${t.name}${t.attrs.id ? " #" + t.attrs.id : ""}> uses a static hidden attribute`);
+
   // Arrows in link and button labels are hidden from screen readers (G7).
   for (const t of all) {
     if (t.name !== "a" && t.name !== "button") continue;
@@ -56,6 +59,31 @@ for (const page of pages) {
       if (/[→←↓↗]/.test(bare)) fail(page, `<${t.name}> ${key}="${v.slice(0, 50)}" has an arrow outside an aria-hidden span`);
     }
   }
+}
+
+// Selected Work (point 5, H1-H3, G3, G6): 14 rows on laptop and on phones, all reachable by keyboard.
+{
+  const page = "index.html";
+  const all = tags(readFileSync(path.join(root, page), "utf8"));
+  const ids = new Set(all.map((t) => t.attrs.id).filter(Boolean));
+  const lapRows = all.filter((t) => "data-work" in t.attrs && (t.attrs["aria-labelledby"] || "").startsWith("vf-wt-"));
+  if (lapRows.length !== 14) fail(page, `laptop work list has ${lapRows.length} rows, expected 14`);
+  for (const r of lapRows) {
+    if (r.name === "a" && !r.attrs.href) fail(page, `laptop row ${r.attrs["aria-labelledby"]} is a link without href`);
+    if (r.name !== "a" && r.attrs.tabindex !== "0") fail(page, `laptop row ${r.attrs["aria-labelledby"]} without a case is not focusable`);
+    for (const ref of `${r.attrs["aria-labelledby"]} ${r.attrs["aria-describedby"] || ""}`.trim().split(/\s+/)) {
+      if (!ids.has(ref)) fail(page, `laptop row points to missing id #${ref}`);
+    }
+  }
+  const heads = all.filter((t) => "data-wbtn" in t.attrs);
+  if (heads.length !== 14) fail(page, `phone work list has ${heads.length} row buttons, expected 14`);
+  for (const h of heads) {
+    if (h.name !== "button" || h.attrs["aria-expanded"] !== "false") fail(page, `phone row ${h.attrs["aria-controls"]} must start as a closed <button aria-expanded="false">`);
+    if (!ids.has(h.attrs["aria-controls"])) fail(page, `phone row controls missing #${h.attrs["aria-controls"]}`);
+  }
+  const reads = all.filter((t) => (t.attrs["data-en-aria"] || "").startsWith("Read the story: "));
+  if (reads.length !== 11) fail(page, `${reads.length} "Read the story" links have a project name, expected 11 (rows 01-11)`);
+  for (const r of reads) if (!(r.attrs["data-ua-aria"] || "").startsWith("Читати історію: ")) fail(page, `"${r.attrs["data-en-aria"]}" has no Ukrainian name`);
 }
 
 if (failures.length) {
