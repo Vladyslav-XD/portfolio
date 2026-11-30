@@ -36,11 +36,18 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - Laptops: hero service numbers at full opacity; the four service blocks have Ukrainian names («Послуга: …»).
 - `scripts/check-site-pages.mjs` checks the hero height rule, the hint bar and its close button, number opacity, the phone tile positions and the tilt chip texts.
 
+### Step 4: More about me
+- Panel (point 8, J3): opens to its real height (`grid-template-rows: 0fr → 1fr`) instead of `max-height: 4400px`, which cut the last 650–900 px on phones; the closed panel is `inert` and hidden, so nothing inside it takes focus or is read out. Closing it with focus inside moves focus to the "More about me" button. Measured open: 4,334 px at 390 EN, 4,561 px at 360 UA, nothing clipped.
+- Cat (point 7, B11, C7): one `<button aria-pressed>` wraps the photo and the caption; the caption "My cat can smile. Pet him." / «Мій кіт вміє усміхатися. Погладь його.» is its name, the photo has `alt=""`, the caption sits under the photo on yellow; tap, click, Enter and Space toggle the smile, hover still works on a laptop. The photo starts 44 px lower, clear of "I'm a cat person.". The device-specific "hover / tap to see it" swap is gone.
+- Point 18, B10: the distance line and its footnote stay hidden until a distance is known (no "You're about — from my desk."); the footnote is full `--muted` (no opacity); the pronunciation pill has a line speaker icon instead of 🔊 and is 44 px high; chart text is no longer faded (not-done majors plain muted, the shown event gets a 2 px ink outline); NOW SHOWING sits on a solid ink strip; on phones the five habits are an accordion (56 px rows, first open, one at a time), laptops keep five columns; the fundraising links are 44 px pills.
+- `scripts/check-site-pages.mjs` checks the panel rule, the cat button, the pill icon, the distance line, chart opacity, NOW SHOWING, the habit accordion and the pills.
+
 ## Check before merging
 - Phone menu on home and Paintings: label, ✕, and the screen reader name change with open / closed and with EN / УКР.
 - Work rows on a phone: tap opens one row at a time; Read the story and Let's Talk work; on a laptop, Tab reaches all 14 rows and each shows its detail.
 - Tilt on a real iPhone (permission dialog on the first hero tap, Cancel = off) and on Android (tilt at once, chip "Tilt on ✓").
 - Laptop hero: drag a block once, the hint bar goes and stays gone after reload; ✕ does the same.
+- More about me on a phone: open it, scroll to the end (UNITED24 button visible), tap the cat (smiles, tap again to stop), open each habit; closed, Tab skips the whole panel.
 
 ---
 

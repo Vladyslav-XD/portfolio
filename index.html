@@ -85,6 +85,8 @@
     /* point 5: phones get the accordion list, laptops the hover list */
     #vf-root #vf-worklist{ display:none !important; }
     #vf-root #vf-worklist-m{ display:block !important; }
+    #vf-root #vf-habits-l{ display:none !important; }
+    #vf-root #vf-habits-m{ display:grid !important; }
     #vf-root #vf-testi{ flex-direction:column !important; min-height:0 !important; }
     #vf-root #vf-testi [data-t]{ flex:none !important; background:var(--surface) !important; }
     #vf-root #vf-testi [data-tbtn], #vf-root #vf-testi [data-tprog]{ display:none !important; }
@@ -131,8 +133,17 @@
 
   /* about — collapsible; the scroll margin keeps index.html#about below the header (as the nav click does) */
   #about{ scroll-margin-top:64px; }
-  #vf-about-panel{ max-height:0; overflow:hidden; }
-  #about[data-aopen="1"] #vf-about-panel{ max-height:4400px; }
+  #vf-about-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s ease; }
+  #vf-about-panel > [data-about-inner]{ min-height:0; overflow:hidden; visibility:hidden; transition:visibility 0s linear .45s; }
+  #about[data-aopen="1"] #vf-about-panel{ grid-template-rows:1fr; }
+  #about[data-aopen="1"] #vf-about-panel > [data-about-inner]{ visibility:visible; transition:visibility 0s linear 0s; }
+  /* point 18: the distance line and its footnote wait for a distance */
+  #about [data-dist-line]:not([data-on]), #about [data-dist-note]:not([data-on]){ display:none; }
+  /* point 7: the cat photo and caption are one button */
+  #vf-cat-btn:focus-visible{ outline:3px solid var(--blue); outline-offset:-4px; }
+  /* point 18: habits are an accordion on phones, five columns on laptops */
+  #vf-habits-m{ display:none; }
+  #vf-habits-m [data-hpanel]:not([data-on]){ display:none; }
   #about[data-aopen="1"] [data-about-sign]{ transform:rotate(45deg) !important; }
   #vf-about-btn:hover [data-about-sign]{ color:var(--ink) !important; }
 
@@ -150,7 +161,7 @@
   #vf-endurance [data-slot][data-on], #vf-endurance [data-f][data-on], #vf-endurance [data-cap][data-on]{ opacity:1; visibility:visible; transition:opacity .35s ease, visibility 0s linear 0s; }
   #vf-endurance [data-dot]{ opacity:.38; transition:opacity .2s; }
   #vf-endurance [data-dot][data-on]{ opacity:1; }
-  #vf-endurance [data-ev]:not([data-on]){ opacity:.55; }
+  #vf-endurance [data-ev][data-on]{ outline:2px solid var(--ink); outline-offset:3px; }
   #vf-endurance [data-endphoto]:focus-visible{ outline:3px solid var(--blue); outline-offset:-3px; }
   #vf-endurance [data-endnav]:hover{ background:var(--ink) !important; color:var(--paper) !important; }
   #vf-endurance [data-endnav]:active{ transform:translateY(1px); }
@@ -468,6 +479,7 @@
 
     <!-- collapsible panel -->
     <div id="vf-about-panel">
+      <div data-about-inner="">
       <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:5px; border-top:1.5px solid var(--hair);" data-mq-1col="1">
 
         <!-- left: the human -->
@@ -483,9 +495,9 @@
                 <span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(22px,2.2vw,30px); letter-spacing:-0.02em;">Vladyslav</span>
                 <span style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:16px; color:var(--muted);" data-en="(Vlad, for short)" data-ua="(Vlad, скорочено)">(Vlad, for short)</span>
               </div>
-              <button id="vf-pron" data-cursor="1" aria-label="Hear pronunciation" style="margin-top:16px; align-self:flex-start; display:inline-flex; align-items:center; gap:8px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; background:transparent; border:2px solid var(--ink); border-radius:40px; padding:5px 13px; cursor:pointer; color:var(--ink);">
+              <button type="button" id="vf-pron" data-cursor="1" aria-label="Hear pronunciation" style="min-height:44px; margin-top:16px; align-self:flex-start; display:inline-flex; align-items:center; gap:8px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; background:transparent; border:2px solid var(--ink); border-radius:40px; padding:5px 13px; cursor:pointer; color:var(--ink);">
                 <span>/vlɑːd/</span>
-                <span aria-hidden="true" style="font-size:14px; line-height:1;">🔊</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><polygon points="4,9 8,9 13,5 13,19 8,15 4,15"></polygon><path d="M16.5 9.5a4 4 0 0 1 0 5"></path><path d="M19 7a7.5 7.5 0 0 1 0 10"></path></svg>
               </button>
             </div>
 
@@ -493,8 +505,8 @@
             <div style="background:var(--surface); padding:30px 32px;">
               <div style="display:flex; align-items:center; gap:9px;"><span style="width:9px; height:9px; background:#1E3FCF; flex:none;"></span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:var(--muted);" data-en="LOCATION" data-ua="ЛОКАЦІЯ">LOCATION</span></div>
               <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:clamp(14px,1.25vw,16px); line-height:1.55; color:var(--ink); margin:14px 0 0;" data-en="I’m based in Dublin, Ireland, and work with clients and teams wherever they are." data-ua="Я базуюся в Дубліні, Ірландія, і працюю з клієнтами й командами, де б вони не були.">I’m based in Dublin, Ireland, and work with clients and teams wherever they are.</p>
-              <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:clamp(14px,1.25vw,16px); line-height:1.55; color:var(--ink); margin:8px 0 0;"><span data-en="You’re about " data-ua="Ти приблизно за ">You’re about </span><span id="vf-dist2" style="font-weight:800; color:var(--blue-text); white-space:nowrap;">—</span><span data-en=" from my desk. Far enough to be interesting, close enough to work together." data-ua=" від мого робочого столу. Досить далеко, щоб було цікаво, і досить близько, щоб працювати разом."> from my desk. Far enough to be interesting, close enough to work together.</span></p>
-              <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:9px; opacity:0.75;" data-en="* roughly, based on your IP address" data-ua="* приблизно, за твоєю IP-адресою">* roughly, based on your IP address</div>
+              <p data-dist-line="" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:clamp(14px,1.25vw,16px); line-height:1.55; color:var(--ink); margin:8px 0 0;"><span data-en="You’re about " data-ua="Ти приблизно за ">You’re about </span><span id="vf-dist2" style="font-weight:800; color:var(--blue-text); white-space:nowrap;"></span><span data-en=" from my desk. Far enough to be interesting, close enough to work together." data-ua=" від мого робочого столу. Досить далеко, щоб було цікаво, і досить близько, щоб працювати разом."> from my desk. Far enough to be interesting, close enough to work together.</span></p>
+              <div data-dist-note="" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:9px;" data-en="* roughly, based on your IP address" data-ua="* приблизно, за твоєю IP-адресою">* roughly, based on your IP address</div>
             </div>
 
             <!-- OUTSIDE WORK -->
@@ -514,10 +526,9 @@
         </div>
 
         <!-- right: pet -->
-        <div style="position:relative; background:#F2C200; min-height:480px; overflow:hidden; display:flex; flex-direction:column;">
+        <div style="position:relative; background:#F2C200; min-height:480px; overflow:hidden; display:flex; flex-direction:column; padding-top:44px;">
           <span style="position:absolute; top:26px; right:28px; z-index:2; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(15px,1.3vw,20px); letter-spacing:-0.01em; color:#14110B; text-align:right; max-width:55%;" data-en="I’m a cat person." data-ua="Я котолюб.">I’m a cat person.</span>
-          <img loading="lazy" id="vf-cat" src="assets/images/home/cat-vlad.webp" alt="My cat" style="margin-top:auto; width:86%; max-width:360px; align-self:center; display:block;">
-          <span style="position:absolute; bottom:20px; left:28px; z-index:2; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#14110B; opacity:0.7;" id="vf-cat-cap" data-en="My cat can smile — hover or tap to see it." data-ua="Мій кіт вміє усміхатися — наведи або торкнись, щоб побачити.">My cat can smile — hover or tap to see it.</span>
+          <button type="button" id="vf-cat-btn" aria-pressed="false" data-cursor="1" style="margin-top:auto; align-self:stretch; width:100%; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; text-align:left; font:inherit;"><span style="display:block; width:86%; max-width:360px;"><img loading="lazy" id="vf-cat" src="assets/images/home/cat-vlad.webp" alt="" draggable="false" style="width:100%; display:block;"></span><span id="vf-cat-cap" data-en="My cat can smile. Pet him." data-ua="Мій кіт вміє усміхатися. Погладь його." style="position:relative; display:block; align-self:stretch; padding:12px 28px 20px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#14110B; opacity:0.8;">My cat can smile. Pet him.</span></button>
         </div>
 
       </div>
@@ -542,12 +553,12 @@
                 <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; color:var(--muted);" data-en="2 / 6 DONE" data-ua="2 / 6 ПРОЙДЕНО">2 / 6 DONE</span>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:5px;">
-                <div style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; border:2px solid var(--hair); padding:9px 11px 8px;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="Tokyo" data-ua="Токіо">Tokyo</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); opacity:.55;">—:—:—</span></div>
-                <div style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; border:2px solid var(--hair); padding:9px 11px 8px;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="Boston" data-ua="Бостон">Boston</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); opacity:.55;">—:—:—</span></div>
+                <div style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; border:2px solid var(--hair); padding:9px 11px 8px;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="Tokyo" data-ua="Токіо">Tokyo</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">—:—:—</span></div>
+                <div style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; border:2px solid var(--hair); padding:9px 11px 8px;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="Boston" data-ua="Бостон">Boston</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">—:—:—</span></div>
                 <div data-ev="london" style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; background:#D6231A; padding:9px 11px 8px; transition:opacity .25s;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:#F4F1E8;" data-en="London" data-ua="Лондон">London</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; font-weight:700; color:#F4F1E8;">3:04:14</span></div>
-                <div style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; border:2px solid var(--hair); padding:9px 11px 8px;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="Berlin" data-ua="Берлін">Berlin</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); opacity:.55;">—:—:—</span></div>
+                <div style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; border:2px solid var(--hair); padding:9px 11px 8px;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="Berlin" data-ua="Берлін">Berlin</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">—:—:—</span></div>
                 <div data-ev="chicago" style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; background:#14110B; padding:9px 11px 8px; transition:opacity .25s;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:#F4F1E8;" data-en="Chicago" data-ua="Чикаго">Chicago</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; font-weight:700; color:#F4F1E8;">3:24:20</span></div>
-                <div style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; border:2px solid var(--hair); padding:9px 11px 8px;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="New York" data-ua="Нью-Йорк">New York</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); opacity:.55;">—:—:—</span></div>
+                <div style="display:flex; flex-direction:column; gap:5px; flex:1 1 84px; min-width:84px; border:2px solid var(--hair); padding:9px 11px 8px;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);" data-en="New York" data-ua="Нью-Йорк">New York</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">—:—:—</span></div>
               </div>
             </div>
 
@@ -706,7 +717,7 @@
               <div aria-hidden="true" style="position:absolute; top:17px; right:18px; z-index:4; display:flex; gap:6px; pointer-events:none;"><span data-dot="0" style="width:7px; height:7px; background:#F4F1E8;"></span><span data-dot="1" style="width:7px; height:7px; background:#F4F1E8;"></span></div>
             </div>
 
-            <div style="position:absolute; top:18px; left:20px; z-index:4; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; opacity:.5; pointer-events:none;" data-en="NOW SHOWING" data-ua="ЗАРАЗ ПОКАЗАНО">NOW SHOWING</div>
+            <div style="position:absolute; top:18px; left:20px; z-index:4; background:#14110B; padding:6px 10px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:#F4F1E8; pointer-events:none;" data-en="NOW SHOWING" data-ua="ЗАРАЗ ПОКАЗАНО">NOW SHOWING</div>
 
             <div data-cap="amsterdam" data-capf="0,1,2" style="position:absolute; left:0; right:0; bottom:0; padding:44px 24px 22px; background:linear-gradient(to top, rgba(8,6,3,.97) 0%, rgba(8,6,3,.93) 32%, rgba(8,6,3,.78) 58%, rgba(8,6,3,.42) 82%, rgba(8,6,3,0) 100%); z-index:3; pointer-events:none;">
               <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; line-height:1.45; color:#FF6B5E;" data-en="AMSTERDAM MARATHON · PB · SUB-3" data-ua="АМСТЕРДАМСЬКИЙ МАРАФОН · PB · SUB-3">AMSTERDAM MARATHON · PB · SUB-3</div>
@@ -812,7 +823,7 @@
           </div>
           
         </div>
-        <div style="display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.5px; background:var(--hair);" data-mq-2col="1">
+        <div id="vf-habits-l" style="display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.5px; background:var(--hair);">
           <div style="background:var(--surface); padding:24px 22px; display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;"><span style="width:9px; height:9px; background:#D6231A; flex:none;"></span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">01</span></div>
             <div style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(17px,1.4vw,20px); line-height:1.1; letter-spacing:-0.01em;" data-en="Planning" data-ua="Планування">Planning</div>
@@ -844,6 +855,18 @@
             <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--ink); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); display:block; margin-bottom:4px;" data-en="AT WORK" data-ua="У РОБОТІ">AT WORK</span><span style="" data-en="Time zones, changing teams, tools that come and go: I move between them without needing the perfect setup to start." data-ua="Я рухаюся між часовими поясами, змінними командами й інструментами, що приходять і йдуть, і не чекаю ідеальних умов, щоб почати.">Time zones, changing teams, tools that come and go: I move between them without needing the perfect setup to start.</span></p>
           </div>
         </div>
+        <div id="vf-habits-m" style="grid-template-columns:1fr; gap:1.5px; background:var(--hair);">
+          <div style="background:var(--surface);"><button type="button" data-hbtn="" aria-expanded="true" aria-controls="vf-habit-1" data-cursor="1" style="width:100%; min-height:56px; display:flex; align-items:center; gap:12px; padding:0 20px; background:transparent; border:0; color:var(--ink); text-align:left; cursor:pointer;"><span style="width:9px; height:9px; background:#D6231A; flex:none;"></span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">01</span><span data-en="Planning" data-ua="Планування" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(17px,1.4vw,20px); line-height:1.1; letter-spacing:-0.01em;">Planning</span><span data-hsign="" aria-hidden="true" style="margin-left:auto; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:22px; line-height:1;">−</span></button><div id="vf-habit-1" data-hpanel="" data-on="" style="padding:0 20px 20px;"><p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--muted); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--muted); display:block; margin-bottom:4px;" data-en="IN SPORT" data-ua="У СПОРТІ">IN SPORT</span><span style="" data-en="A 16-week block is written before the first run: peak weeks, recovery weeks, the taper." data-ua="16-тижневий блок розписаний до першого пробіжку: пікові тижні, відновлення, підводка.">A 16-week block is written before the first run: peak weeks, recovery weeks, the taper.</span></p>
+            <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--ink); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); display:block; margin-bottom:4px;" data-en="AT WORK" data-ua="У РОБОТІ">AT WORK</span><span style="" data-en="A project gets the same treatment: milestones first, then the work. Scope and deadlines are decided before pixels." data-ua="Проєкт отримує те саме: спершу віхи, потім робота. Обсяг і дедлайни визначаю до перших пікселів.">A project gets the same treatment: milestones first, then the work. Scope and deadlines are decided before pixels.</span></p></div></div>
+          <div style="background:var(--surface);"><button type="button" data-hbtn="" aria-expanded="false" aria-controls="vf-habit-2" data-cursor="1" style="width:100%; min-height:56px; display:flex; align-items:center; gap:12px; padding:0 20px; background:transparent; border:0; color:var(--ink); text-align:left; cursor:pointer;"><span style="width:9px; height:9px; background:#1E3FCF; flex:none;"></span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">02</span><span data-en="Priorities" data-ua="Пріоритети" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(17px,1.4vw,20px); line-height:1.1; letter-spacing:-0.01em;">Priorities</span><span data-hsign="" aria-hidden="true" style="margin-left:auto; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:22px; line-height:1;">+</span></button><div id="vf-habit-2" data-hpanel="" style="padding:0 20px 20px;"><p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--muted); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--muted); display:block; margin-bottom:4px;" data-en="IN SPORT" data-ua="У СПОРТІ">IN SPORT</span><span style="" data-en="Two worlds don’t fit in one day. Every week something is cut, on purpose, not by accident." data-ua="Два світи не вміщаються в один день. Щотижня щось відрізається, навмисно, а не випадково.">Two worlds don’t fit in one day. Every week something is cut, on purpose, not by accident.</span></p>
+            <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--ink); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--blue-text); display:block; margin-bottom:4px;" data-en="AT WORK" data-ua="У РОБОТІ">AT WORK</span><span style="" data-en="The same knife in design: the one flow that moves the metric ships first; the nice-to-haves wait their turn." data-ua="Той самий ніж у дизайні: спершу той потік, що рухає метрику; приємні дрібниці чекають своєї черги.">The same knife in design: the one flow that moves the metric ships first; the nice-to-haves wait their turn.</span></p></div></div>
+          <div style="background:var(--surface);"><button type="button" data-hbtn="" aria-expanded="false" aria-controls="vf-habit-3" data-cursor="1" style="width:100%; min-height:56px; display:flex; align-items:center; gap:12px; padding:0 20px; background:transparent; border:0; color:var(--ink); text-align:left; cursor:pointer;"><span style="width:9px; height:9px; background:#F2C200; flex:none;"></span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">03</span><span data-en="Adaptability" data-ua="Адаптивність" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(17px,1.4vw,20px); line-height:1.1; letter-spacing:-0.01em;">Adaptability</span><span data-hsign="" aria-hidden="true" style="margin-left:auto; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:22px; line-height:1;">+</span></button><div id="vf-habit-3" data-hpanel="" style="padding:0 20px 20px;"><p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--muted); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--muted); display:block; margin-bottom:4px;" data-en="IN SPORT" data-ua="У СПОРТІ">IN SPORT</span><span style="" data-en="Race day rarely matches the plan: heat, wind, a bad night. You adjust pace, not the goal." data-ua="День забігу рідко збігається з планом: спека, вітер, погана ніч. Змінюєш темп, а не ціль.">Race day rarely matches the plan: heat, wind, a bad night. You adjust pace, not the goal.</span></p>
+            <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--ink); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--muted); display:block; margin-bottom:4px;" data-en="AT WORK" data-ua="У РОБОТІ">AT WORK</span><span style="" data-en="A brief changes mid-sprint, data contradicts the hypothesis. The direction stays, and the route is redrawn without drama." data-ua="Бриф змінюється посеред спринту, дані спростовують гіпотезу. Напрям лишається, а маршрут перемальовується без драми.">A brief changes mid-sprint, data contradicts the hypothesis. The direction stays, and the route is redrawn without drama.</span></p></div></div>
+          <div style="background:var(--surface);"><button type="button" data-hbtn="" aria-expanded="false" aria-controls="vf-habit-4" data-cursor="1" style="width:100%; min-height:56px; display:flex; align-items:center; gap:12px; padding:0 20px; background:transparent; border:0; color:var(--ink); text-align:left; cursor:pointer;"><span style="width:9px; height:9px; background:var(--ink); flex:none;"></span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">04</span><span data-en="Support" data-ua="Підтримка" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(17px,1.4vw,20px); line-height:1.1; letter-spacing:-0.01em;">Support</span><span data-hsign="" aria-hidden="true" style="margin-left:auto; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:22px; line-height:1;">+</span></button><div id="vf-habit-4" data-hpanel="" style="padding:0 20px 20px;"><p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--muted); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--muted); display:block; margin-bottom:4px;" data-en="IN SPORT" data-ua="У СПОРТІ">IN SPORT</span><span style="" data-en="Nobody finishes a marathon alone: a coach, a training group, a partner at the fence at km 35." data-ua="Ніхто не фінішує марафон сам: тренер, група, партнерка біля огорожі на 35-му кілометрі.">Nobody finishes a marathon alone: a coach, a training group, a partner at the fence at km 35.</span></p>
+            <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--ink); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--ink); display:block; margin-bottom:4px;" data-en="AT WORK" data-ua="У РОБОТІ">AT WORK</span><span style="" data-en="I ask developers early, show work before it’s pretty, and give the same kind of support back: reviews, not verdicts." data-ua="Я рано питаю розробників, показую роботу до того, як вона гарна, і повертаю таку ж підтримку: рев’ю, а не вироки.">I ask developers early, show work before it’s pretty, and give the same kind of support back: reviews, not verdicts.</span></p></div></div>
+          <div style="background:var(--surface);"><button type="button" data-hbtn="" aria-expanded="false" aria-controls="vf-habit-5" data-cursor="1" style="width:100%; min-height:56px; display:flex; align-items:center; gap:12px; padding:0 20px; background:transparent; border:0; color:var(--ink); text-align:left; cursor:pointer;"><span style="width:9px; height:9px; background:#D6231A; flex:none;"></span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">05</span><span data-en="Flexibility" data-ua="Гнучкість" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(17px,1.4vw,20px); line-height:1.1; letter-spacing:-0.01em;">Flexibility</span><span data-hsign="" aria-hidden="true" style="margin-left:auto; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:22px; line-height:1;">+</span></button><div id="vf-habit-5" data-hpanel="" style="padding:0 20px 20px;"><p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--muted); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--muted); display:block; margin-bottom:4px;" data-en="IN SPORT" data-ua="У СПОРТІ">IN SPORT</span><span style="" data-en="A 6 a.m. swim, a lunchtime run, a rest day moved. The routine bends so the season doesn’t break." data-ua="Заплив о 6 ранку, пробіжка в обід, перенесений день відпочинку. Рутина гнеться, щоб сезон не зламався.">A 6 a.m. swim, a lunchtime run, a rest day moved. The routine bends so the season doesn’t break.</span></p>
+            <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:14px; line-height:1.5; color:var(--ink); margin:0;"><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); display:block; margin-bottom:4px;" data-en="AT WORK" data-ua="У РОБОТІ">AT WORK</span><span style="" data-en="Time zones, changing teams, tools that come and go: I move between them without needing the perfect setup to start." data-ua="Я рухаюся між часовими поясами, змінними командами й інструментами, що приходять і йдуть, і не чекаю ідеальних умов, щоб почати.">Time zones, changing teams, tools that come and go: I move between them without needing the perfect setup to start.</span></p></div></div>
+        </div>
       </div>
 
       <!-- ===== VOLUNTEERING & FUNDRAISING ===== -->
@@ -852,11 +875,12 @@
         <h3 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(24px,3.2vw,42px); line-height:1.0; letter-spacing:-0.02em; margin:0; max-width:18ch;" data-en="I run for more than a finish line." data-ua="Я біжу не лише заради фінішу.">I run for more than a finish line.</h3>
         <p style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-size:clamp(15px,1.35vw,18px); line-height:1.6; color:#F4F1E8; opacity:.92; margin:0; max-width:60ch;" data-en="Alongside design, I volunteer and use some of my races to raise funds for causes I care about. My current fundraising page is open below, and you can also support Ukraine directly through UNITED24." data-ua="Окрім дизайну, я волонтерю та частину своїх забігів присвячую збору коштів на важливі для мене цілі. Моя поточна сторінка збору відкрита нижче, а ще ти можеш підтримати Україну напряму через UNITED24.">Alongside design, I volunteer and use some of my races to raise funds for causes I care about. My current fundraising page is open below, and you can also support Ukraine directly through UNITED24.</p>
         <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-          <a href="https://eventmaster.ie/fundraising/pages/VF02760421" target="_blank" rel="noopener noreferrer" data-cursor="1" style="display:inline-flex; align-items:center; gap:8px; background:#F4F1E8; color:#14110B; font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:14px; letter-spacing:0.02em; padding:13px 22px; border:2px solid #F4F1E8;" style-hover="background:#F2C200; border-color:#F2C200;" data-en="My fundraising page &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Моя сторінка збору &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">My fundraising page <span aria-hidden="true">→</span></a>
-          <a href="https://u24.gov.ua/" data-href-en="https://u24.gov.ua/" data-href-ua="https://u24.gov.ua/uk" target="_blank" rel="noopener noreferrer" data-cursor="1" style="display:inline-flex; align-items:center; gap:8px; background:transparent; color:#F4F1E8; font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:14px; letter-spacing:0.02em; padding:13px 22px; border:2px solid #F4F1E8;" style-hover="background:#F4F1E8; color:var(--blue-text);" data-en="Support UNITED24 &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Підтримати UNITED24 &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">Support UNITED24 <span aria-hidden="true">→</span></a>
+          <a href="https://eventmaster.ie/fundraising/pages/VF02760421" target="_blank" rel="noopener noreferrer" data-cursor="1" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; border-radius:44px; background:#F4F1E8; color:#14110B; font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:14px; letter-spacing:0.02em; padding:13px 22px; border:2px solid #F4F1E8;" style-hover="background:#F2C200; border-color:#F2C200;" data-en="My fundraising page &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Моя сторінка збору &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">My fundraising page <span aria-hidden="true">→</span></a>
+          <a href="https://u24.gov.ua/" data-href-en="https://u24.gov.ua/" data-href-ua="https://u24.gov.ua/uk" target="_blank" rel="noopener noreferrer" data-cursor="1" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; border-radius:44px; background:transparent; color:#F4F1E8; font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:14px; letter-spacing:0.02em; padding:13px 22px; border:2px solid #F4F1E8;" style-hover="background:#F4F1E8; color:var(--blue-text);" data-en="Support UNITED24 &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Підтримати UNITED24 &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">Support UNITED24 <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
+      </div>
     </div>
 
   </section>
@@ -1881,11 +1905,25 @@ class Component extends DCLogic {
       const e = document.getElementById('vf-endurance');
       if (e) e.setAttribute('data-run', '1');
     };
-    if (aboutBtn && aboutSec) aboutBtn.addEventListener('click', () => {
-      const open = aboutSec.getAttribute('data-aopen') === '1';
-      if (open) { aboutSec.removeAttribute('data-aopen'); aboutBtn.setAttribute('aria-expanded', 'false'); }
-      else { aboutSec.setAttribute('data-aopen', '1'); aboutBtn.setAttribute('aria-expanded', 'true'); setTimeout(vfAnimateEndurance, 140); }
-    });
+    const aboutPanel = document.getElementById('vf-about-panel');
+    const setAbout = (open) => {
+      if (!aboutSec) return;
+      if (!open && aboutPanel && aboutPanel.contains(document.activeElement) && aboutBtn) aboutBtn.focus({ preventScroll: true });
+      aboutSec.toggleAttribute('data-aopen', false); if (open) aboutSec.setAttribute('data-aopen', '1');
+      if (aboutBtn) aboutBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (aboutPanel) aboutPanel.inert = !open;
+      if (open) setTimeout(vfAnimateEndurance, 140);
+    };
+    setAbout(!!aboutSec && aboutSec.getAttribute('data-aopen') === '1');
+    if (aboutBtn && aboutSec) aboutBtn.addEventListener('click', () => setAbout(aboutSec.getAttribute('data-aopen') !== '1'));
+    /* habits on phones: one open at a time */
+    const habitBtns = [...document.querySelectorAll('#vf-habits-m [data-hbtn]')];
+    const setHabit = (b, on) => {
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      const sign = b.querySelector('[data-hsign]'); if (sign) sign.textContent = on ? '−' : '+';
+      const p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.toggleAttribute('data-on', on);
+    };
+    habitBtns.forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-expanded') !== 'true'; habitBtns.forEach(o => setHabit(o, o === b && on)); }));
     /* recommendations — a composition that rebalances (echoes the hero grid) */
     (() => {
       const wrap = document.getElementById('vf-testi'); if (!wrap) return;
@@ -1934,11 +1972,7 @@ class Component extends DCLogic {
 
     /* nav "About" → expand the panel, then scroll to it */
     const openAbout = () => {
-      if (aboutSec.getAttribute('data-aopen') !== '1') {
-        aboutSec.setAttribute('data-aopen', '1');
-        if (aboutBtn) aboutBtn.setAttribute('aria-expanded', 'true');
-        setTimeout(vfAnimateEndurance, 140);
-      }
+      if (aboutSec.getAttribute('data-aopen') !== '1') setAbout(true);
       const mob = document.getElementById('vf-mobile');
       if (mob) mob.style.display = 'none';
       setTimeout(() => { window.scrollTo({ top: aboutSec.getBoundingClientRect().top + window.pageYOffset - 64, behavior: 'auto' }); }, 60);
@@ -2054,17 +2088,17 @@ class Component extends DCLogic {
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       } catch (e) { /* no speech support → silent */ }
     });
-    /* ---------- cat hover: neutral → smile ---------- */
-    const catImg = document.getElementById('vf-cat');
-    if (catImg) {
-      const catBlock = catImg.parentElement;
-      const _smile = new Image(); _smile.src = 'assets/images/home/cat-smile.webp';
-      catBlock.addEventListener('mouseenter', () => { catImg.src = 'assets/images/home/cat-smile.webp'; });
-      catBlock.addEventListener('mouseleave', () => { catImg.src = 'assets/images/home/cat-vlad.webp'; });
-      if (window.matchMedia('(hover: none)').matches) {
-        const cap = document.getElementById('vf-cat-cap');
-        if (cap) { cap.setAttribute('data-en', 'My cat can smile — tap to see it.'); cap.setAttribute('data-ua', 'Мій кіт вміє усміхатися — торкнись, щоб побачити.'); cap.textContent = cap.getAttribute(this.lang === 'ua' ? 'data-ua' : 'data-en'); }
-        catBlock.addEventListener('click', () => { catImg.src = catImg.src.includes('cat-smile') ? 'assets/images/home/cat-vlad.webp' : 'assets/images/home/cat-smile.webp'; });
+    /* ---------- cat (point 7): photo + caption are one toggle button; hover on a laptop is a bonus ---------- */
+    const catBtn = document.getElementById('vf-cat-btn'), catImg = document.getElementById('vf-cat');
+    if (catBtn && catImg) {
+      const CAT = 'assets/images/home/cat-vlad.webp', SMILE = 'assets/images/home/cat-smile.webp';
+      const _smile = new Image(); _smile.src = SMILE;
+      const showCat = (smile) => { catImg.src = smile ? SMILE : CAT; };
+      const catOn = () => catBtn.getAttribute('aria-pressed') === 'true';
+      catBtn.addEventListener('click', () => { const on = !catOn(); catBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); showCat(on); });
+      if (matchMedia('(hover: hover)').matches) {
+        catBtn.addEventListener('mouseenter', () => showCat(true));
+        catBtn.addEventListener('mouseleave', () => showCat(catOn()));
       }
     }
 
@@ -2075,6 +2109,7 @@ class Component extends DCLogic {
     let lastDist = null;
     const renderDist2 = () => {
       if (!dist2El || lastDist == null) return;
+      document.querySelectorAll('#about [data-dist-line], #about [data-dist-note]').forEach(e => e.setAttribute('data-on', ''));
       if (lastDist === 'dublin') { dist2El.textContent = this.lang === 'ua' ? 'кілька хвилин' : 'a few minutes'; return; }
       const km_ua = lastDist.toLocaleString('uk-UA'), km_en = lastDist.toLocaleString('en-US');
       dist2El.textContent = (this.lang === 'ua') ? ('≈' + km_ua + ' км') : ('≈' + km_en + ' km');

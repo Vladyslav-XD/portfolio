@@ -121,6 +121,52 @@ for (const page of pages) {
   for (const s of ["↻ Tap, then tilt", "↻ Натисни і нахиляй", "Tilt on ✓", "Нахил увімкнено ✓"]) if (!html.includes(s)) fail(page, `tilt chip text "${s}" is missing`);
 }
 
+// More about me (points 7, 8, 18, J3, B10, B11, C7).
+{
+  const page = "index.html";
+  const html = readFileSync(path.join(root, page), "utf8");
+  const all = tags(html);
+  const byId = (id) => all.find((t) => t.attrs.id === id);
+
+  // The panel opens to its real height and is inert while closed (no magic max-height).
+  if (/#vf-about-panel\{[^}]*max-height/.test(html) || /#vf-about-panel\{\s*max-height/.test(html) || html.includes("max-height:4400px")) fail(page, "About panel still uses a fixed max-height");
+  if (!html.includes('<div id="vf-about-panel">\n      <div data-about-inner="">')) fail(page, "About panel needs one [data-about-inner] wrapper for the grid-rows animation");
+  if (!html.includes("aboutPanel.inert = !open")) fail(page, "closed About panel must be inert");
+
+  // Cat: one toggle button named by its caption; the photo has an empty alt.
+  const cat = byId("vf-cat-btn"), img = byId("vf-cat"), cap = byId("vf-cat-cap");
+  if (!cat || cat.name !== "button" || cat.attrs["aria-pressed"] !== "false" || "aria-label" in cat.attrs) fail(page, "#vf-cat-btn must be a <button aria-pressed> without aria-label");
+  if (!img || img.attrs.alt !== "") fail(page, "#vf-cat must have alt=\"\" (the caption names the button)");
+  if (!cap || cap.attrs["data-en"] !== "My cat can smile. Pet him." || cap.attrs["data-ua"] !== "Мій кіт вміє усміхатися. Погладь його.") fail(page, "#vf-cat-cap must read My cat can smile. Pet him. / Мій кіт вміє усміхатися. Погладь його.");
+  if (/hover or tap|tap to see it|наведи|торкнись, щоб побачити/.test(html)) fail(page, "old device-specific cat caption is still there");
+  const catAt = html.indexOf('id="vf-cat-btn"');
+  if (html.indexOf('id="vf-cat"') < catAt || html.indexOf('id="vf-cat-cap"') < catAt) fail(page, "cat photo and caption must sit inside #vf-cat-btn");
+
+  // Pronunciation pill: line icon, no emoji; distance line waits for a distance.
+  if (html.includes("🔊")) fail(page, "pronunciation pill still uses the 🔊 emoji");
+  if (!/id="vf-pron"[^>]*>\s*<span>[^<]*<\/span>\s*<svg aria-hidden="true"/.test(html)) fail(page, "#vf-pron must show a line speaker icon (svg, aria-hidden)");
+  for (const k of ["data-dist-line", "data-dist-note"]) if (!all.some((t) => k in t.attrs)) fail(page, `[${k}] is missing (hidden until a distance is known)`);
+  if (/data-dist-note=""[^>]*opacity/.test(html)) fail(page, "distance footnote is faded");
+
+  // Charts: no faded text; NOW SHOWING on a solid strip.
+  if (/opacity:\.55;">—:—:—/.test(html) || /\[data-ev\]:not\(\[data-on\]\)\{\s*opacity/.test(html)) fail(page, "chart text is still faded with opacity");
+  const now = all.find((t) => t.attrs["data-en"] === "NOW SHOWING");
+  if (!now || !/background:#14110B/.test(now.attrs.style) || /opacity/.test(now.attrs.style)) fail(page, "NOW SHOWING must sit on a solid ink strip");
+
+  // Habits: phone accordion, first open; laptop keeps five columns.
+  const hb = all.filter((t) => "data-hbtn" in t.attrs);
+  if (hb.length !== 5) fail(page, `${hb.length} habit buttons, expected 5`);
+  hb.forEach((b, i) => {
+    if (b.name !== "button" || b.attrs["aria-expanded"] !== (i === 0 ? "true" : "false") || !byId(b.attrs["aria-controls"])) fail(page, `habit button ${i + 1} must be a <button aria-expanded aria-controls> (first open)`);
+  });
+  if (!byId("vf-habits-l")) fail(page, "laptop habit columns #vf-habits-l are missing");
+
+  // Fundraising buttons are 44 px pills.
+  const fund = all.filter((t) => t.name === "a" && /eventmaster\.ie|u24\.gov\.ua/.test(t.attrs.href || "") && /fundraising|UNITED24/.test(t.attrs["data-en"] || ""));
+  if (fund.length !== 2) fail(page, `${fund.length} fundraising buttons, expected 2`);
+  for (const a of fund) if (!/border-radius:44px/.test(a.attrs.style) || !/min-height:44px/.test(a.attrs.style)) fail(page, `fundraising button "${a.attrs["data-en"].slice(0, 20)}" must be a 44 px pill`);
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n${failures.length} problem(s) in the site pages.`);
