@@ -325,6 +325,20 @@ for (const page of pages) {
   for (const b of ["b1", "b2", "b3", "b4"]) if (byId(b)?.attrs["aria-hidden"] !== "true") fail(page, `decorative block #${b} must be aria-hidden`);
 }
 
+// Link preview image (I4): the home page points og:image and twitter:image at a 1200 × 630 PNG that exists.
+{
+  const page = "index.html";
+  const html = readFileSync(path.join(root, page), "utf8");
+  const url = "https://www.vladfilon.com/assets/meta/og-image.png";
+  for (const tag of [`<meta property="og:image" content="${url}">`, `<meta name="twitter:image" content="${url}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']) {
+    if (!html.includes(tag)) fail(page, `missing ${tag}`);
+  }
+  let png;
+  try { png = readFileSync(path.join(root, "assets/meta/og-image.png")); } catch { png = null; }
+  const isPng = png && png.subarray(1, 4).toString("latin1") === "PNG" && png.subarray(12, 16).toString("latin1") === "IHDR";
+  if (!isPng || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) fail(page, "assets/meta/og-image.png must be a 1200 × 630 PNG");
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n${failures.length} problem(s) in the site pages.`);

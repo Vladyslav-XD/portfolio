@@ -72,6 +72,11 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - 404 (B13): "404" is the page's `h1` (84 px, the board size); Ukrainian texts «КОМПОЗИЦІЮ ПОРУШЕНО», «Ця сторінка випала з сітки. Рівновагу ще можна відновити.», «← Відновити рівновагу» are shown when the browser's first language is Ukrainian (the site keeps no language choice to read); the page `lang` follows. Ukrainian body text and the button fall back to Fixel Text (was Fixel Display ExtraBold). The button is a 44 px `type="button"` with the arrow hidden from screen readers; the four coloured blocks are `aria-hidden`.
 - `scripts/check-site-pages.mjs` checks the viewer name, the nav row and its phone rule, the arrow names, focus handling, card names and alts, the footer link, the 404 `h1`, Ukrainian texts, fonts, button and blocks (20 problems on the pages before this step).
 
+### Step 8: Link preview image
+- `assets/meta/og-image.png` is the new card (I4, option 4 "Mondrian composition", board "Link preview · og-image.png"): 1200 × 630, "VLAD FILON", "DUBLIN, IRELAND", "Experience Designer", "I design products. And I can build them.", red / yellow / black / blue blocks, no photo. It replaces the "USER EXPERIENCE DESIGNER" card.
+- The home page's `og:image` and `twitter:image` already pointed to it; `scripts/check-site-pages.mjs` now checks those tags and that the file is a 1200 × 630 PNG.
+- Not changed: Paintings and the case pages point to `og-cover.png` (the older "UX/UI & PRODUCT DESIGNER" card).
+
 ## Check before merging
 - Phone menu on home and Paintings: label, ✕, and the screen reader name change with open / closed and with EN / УКР.
 - Work rows on a phone: tap opens one row at a time; Read the story and Let's Talk work; on a laptop, Tab reaches all 14 rows and each shows its detail.
@@ -81,6 +86,7 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - Let's Talk on a phone: the sheet fills the screen, the keyboard does not hide the field being typed in, Continue / Send sit at the bottom; Send opens the mail app with the text filled in; "Open the email again" and "Copy the message" work; VoiceOver reads each error with its field.
 - Privacy on a phone: opens full screen, the top bar stays while the text scrolls, ✕ closes. Recommendations on a phone: ← / → and swipe change the card; VoiceOver reads the new count. On a laptop: Pause stops the blocks, Play starts them again.
 - Paintings on a phone: open a painting, ‹ / › under it change the painting and the counter, the caption stays visible, ✕ closes and VoiceOver lands back on the card. 404 with the phone set to Ukrainian: Ukrainian texts, "Restore balance" works.
+- After deploy: paste vladfilon.com into a chat app (or a link preview debugger) and check the new card shows; caches may hold the old one for a while.
 
 ---
 
