@@ -91,14 +91,14 @@
     </div>
     <div style="background:var(--night); position:relative; min-height:640px; display:flex; flex-direction:column;">
       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid rgba(233,229,220,.12); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.12em; color:var(--ash);">
-        <span style="display:flex; align-items:center; gap:10px;"><span style="width:8px; height:8px; border-radius:50%; background:var(--ch); box-shadow:0 0 10px var(--ch);"></span><span data-en="LIVE · SCROLL, HOVER, ADD TO CART" data-ua="ЖИВИЙ САЙТ · СКРОЛЬ, НАВОДЬ, ДОДАВАЙ У КОШИК">LIVE · SCROLL, HOVER, ADD TO CART</span></span>
+        <span style="display:flex; align-items:center; gap:10px;"><span style="width:8px; height:8px; border-radius:50%; background:var(--ch); box-shadow:0 0 10px var(--ch);"></span><span data-en="LIVE · SCROLL, HOVER OR TAP, ADD TO CART" data-ua="ЖИВИЙ САЙТ · СКРОЛЬ, НАВОДЬ АБО ТИЦЯЙ, ДОДАВАЙ У КОШИК">LIVE · SCROLL, HOVER OR TAP, ADD TO CART</span></span>
         <a href="{{ siteUrl }}" data-cursor="1" style="color:var(--ch); border:1px solid var(--chdeep); padding:5px 10px; border-radius:2px;" data-en="OPEN FULL SITE ↗" data-ua="ВІДКРИТИ САЙТ ↗">OPEN FULL SITE ↗</a>
       </div>
       <sc-if value="{{ liveOn }}" hint-placeholder-val="{{ true }}">
         <iframe data-live-frame="1" src="https://charon-beta.vercel.app/" title="CHARON — live concept site" loading="lazy" style="display:block; width:100%; height:640px; flex:1; border:none; background:#0b0a0a;"></iframe>
       </sc-if>
       <sc-if value="{{ liveOff }}" hint-placeholder-val="{{ false }}">
-        <img src="assets/images/charon/charon-hero.png" alt="CHARON hero: “Everyone boards the boat.” and the 1 OBOL coin" style="display:block; width:100%; height:100%; object-fit:cover; object-position:top;">
+        <img src="assets/images/charon/charon-hero.webp" alt="CHARON hero: “Everyone boards the boat.” and the 1 OBOL coin" style="display:block; width:100%; height:100%; object-fit:cover; object-position:top;">
       </sc-if>
     </div>
     <div id="ch-ring" style="position: fixed; left: 98px; top: 259px; width: 12px; height: 12px; margin-left: -6px; margin-top: -6px; border: 1.5px solid var(--rule); border-radius: 50%; pointer-events: none; z-index: 91; opacity: 0; transition: width .2s,height .2s,margin .2s,opacity .3s; mix-blend-mode: difference"></div>
@@ -199,7 +199,7 @@
           <div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.12em; color:var(--muted); margin-top:auto;" data-en="DECISION" data-ua="РІШЕННЯ">DECISION</div>
           <p style="margin:0; font-size:15px; line-height:1.55;" data-en="Prove the tone in 3 seconds: preloader joke → headline → “1 OBOL”. If the humour offends, better it happens here, for free." data-ua="Довести тон за 3 секунди: жарт прелоадера → заголовок → «1 OBOL». Якщо гумор не зайде — краще тут, на першому екрані.">Prove the tone in 3 seconds: preloader joke → headline → “1 OBOL”. If the humour offends, better it happens here, for free.</p>
         </div>
-        <div style="background:#0b0a0a; display:flex; align-items:center; padding:20px;"><img src="assets/images/charon/charon-hero.png" alt="Hero: Everyone boards the boat, 1 OBOL coin" loading="lazy" style="display:block; width:100%; height:auto;"></div>
+        <div style="background:#0b0a0a; display:flex; align-items:center; padding:20px;"><img src="assets/images/charon/charon-hero.webp" alt="Hero: Everyone boards the boat, 1 OBOL coin" loading="lazy" style="display:block; width:100%; height:auto;"></div>
       </div>
       <div data-reveal="" data-grid style="display:grid; grid-template-columns:minmax(260px,1fr) 2fr; gap:5px; background:var(--rule);" data-mq-1col="1">
         <div style="background:var(--paper); padding:26px 24px; display:flex; flex-direction:column; gap:14px;">
@@ -215,7 +215,7 @@
           <div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.12em; color:var(--muted); margin-top:auto;" data-en="DECISION" data-ua="РІШЕННЯ">DECISION</div>
           <p style="margin:0; font-size:15px; line-height:1.55;" data-en="15 cards, every price visible, 4 filters. Selecting lights a candle on the card — the state is the reward." data-ua="15 карток, усі ціни видимі, 4 фільтри. Вибір запалює свічку на картці — сам стан стає нагородою.">15 cards, every price visible, 4 filters. Selecting lights a candle on the card — the state is the reward.</p>
         </div>
-        <div style="background:#0b0a0a; display:flex; align-items:center; padding:20px;"><img src="assets/images/charon/charon-services-lit.png" alt="Services grid with three lit cards" loading="lazy" style="display:block; width:100%; height:auto;"></div>
+        <div style="background:#0b0a0a; display:flex; align-items:center; padding:20px;"><img src="assets/images/charon/charon-services-lit.webp" alt="Services grid with three lit cards" loading="lazy" style="display:block; width:100%; height:auto;"></div>
       </div>
       <div data-reveal="" data-grid style="display:grid; grid-template-columns:minmax(260px,1fr) 2fr; gap:5px; background:var(--rule);" data-mq-1col="1">
         <div style="background:var(--paper); padding:26px 24px; display:flex; flex-direction:column; gap:14px;">
@@ -276,7 +276,7 @@
       </div>
       <div data-reveal="" style="background:#0b0a0a; padding:22px; display:flex; flex-direction:column; gap:14px;">
         <div style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--ch); color:#8c877c;" data-en="HERO · FINAL" data-ua="HERO · ФІНАЛ">HERO · FINAL</div>
-        <img src="assets/images/charon/charon-hero.png" alt="Final hero: Everyone boards the boat, 1 OBOL coin, three metrics" loading="lazy" style="display:block; width:100%; height:auto; border:1px solid rgba(233,229,220,.12);">
+        <img src="assets/images/charon/charon-hero.webp" alt="Final hero: Everyone boards the boat, 1 OBOL coin, three metrics" loading="lazy" style="display:block; width:100%; height:auto; border:1px solid rgba(233,229,220,.12);">
       </div>
       <div data-reveal="" style="background:var(--surface); padding:22px; display:flex; flex-direction:column; gap:14px;">
         <div style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--ch); color:var(--muted);" data-en="SERVICES · LOW-FI" data-ua="ПОСЛУГИ · LOW-FI">SERVICES · LOW-FI</div>
@@ -290,7 +290,7 @@
       </div>
       <div data-reveal="" style="background:#0b0a0a; padding:22px; display:flex; flex-direction:column; gap:14px;">
         <div style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--ch); color:#8c877c;" data-en="SERVICES · FINAL" data-ua="ПОСЛУГИ · ФІНАЛ">SERVICES · FINAL</div>
-        <img src="assets/images/charon/charon-services-lit.png" alt="Final services grid with three selected cards" loading="lazy" style="display:block; width:100%; height:auto; border:1px solid rgba(233,229,220,.12);">
+        <img src="assets/images/charon/charon-services-lit.webp" alt="Final services grid with three selected cards" loading="lazy" style="display:block; width:100%; height:auto; border:1px solid rgba(233,229,220,.12);">
       </div>
     </div>
   </section>
@@ -358,7 +358,7 @@
       </div>
     </div>
     <figure data-reveal="" style="margin:44px 0 0; border:2.5px solid var(--rule); background:#0b0a0a;">
-      <img src="assets/images/charon/charon-hero.png" alt="CHARON hero section: headline “Everyone boards the boat.”, the floating 1 OBOL coin and three metrics — 15 ways to go, 24/7, ∞ silence guaranteed" loading="lazy" style="display:block; width:100%; height:auto;">
+      <img src="assets/images/charon/charon-hero.webp" alt="CHARON hero section: headline “Everyone boards the boat.”, the floating 1 OBOL coin and three metrics — 15 ways to go, 24/7, ∞ silence guaranteed" loading="lazy" style="display:block; width:100%; height:auto;">
       <figcaption style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; color:#8c877c; padding:12px 16px; border-top:1px solid rgba(233,229,220,.12);" data-en="HERO · THE OBOL — FARE FOR THE FERRYMAN — FLOATS INSIDE A SLOW-SPINNING DASHED ORBIT" data-ua="HERO · ОБОЛ — ПЛАТА ПЕРЕВІЗНИКУ — ПЛАВАЄ В ПОВІЛЬНІЙ ПУНКТИРНІЙ ОРБІТІ">HERO · THE OBOL — FARE FOR THE FERRYMAN — FLOATS INSIDE A SLOW-SPINNING DASHED ORBIT</figcaption>
     </figure>
   </section>
@@ -402,7 +402,7 @@
       </div>
     </div>
     <figure data-reveal="" style="margin:44px 0 0; border:2.5px solid var(--rule); background:#0b0a0a;">
-      <img src="assets/images/charon/charon-horizon.png" alt="Cemetery horizon: a full-bleed SVG skyline of gravestones, a bare tree, a chapel and an iron fence under a violet moon, with fog drifting across the ground" loading="lazy" style="display:block; width:100%; height:auto;">
+      <img src="assets/images/charon/charon-horizon.webp" alt="Cemetery horizon: a full-bleed SVG skyline of gravestones, a bare tree, a chapel and an iron fence under a violet moon, with fog drifting across the ground" loading="lazy" style="display:block; width:100%; height:auto;">
       <figcaption style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; color:#8c877c; padding:12px 16px; border-top:1px solid rgba(233,229,220,.12);" data-en="CEMETERY HORIZON · ONE HAND-DRAWN SVG, 1440×240, BETWEEN THE HERO AND THE MANIFESTO — THE ONLY “ILLUSTRATION” ON THE SITE" data-ua="ЦВИНТАРНИЙ ГОРИЗОНТ · ОДИН НАМАЛЬОВАНИЙ ВРУЧНУ SVG 1440×240 МІЖ HERO І МАНІФЕСТОМ — ЄДИНА «ІЛЮСТРАЦІЯ» НА САЙТІ">CEMETERY HORIZON · ONE HAND-DRAWN SVG, 1440×240, BETWEEN THE HERO AND THE MANIFESTO — THE ONLY “ILLUSTRATION” ON THE SITE</figcaption>
     </figure>
   </section>
@@ -433,7 +433,7 @@
     <div data-grid style="display:grid; grid-template-columns:1fr 1fr; gap:5px; background:var(--rule); border:2.5px solid var(--rule); margin-top:44px;" data-mq-1col="1">
       <figure data-reveal="" style="margin:0; background:var(--paper); display:flex; flex-direction:column; min-width:0;">
         <div style="padding:20px 22px 16px; min-height:70px; display:flex; gap:14px; align-items:baseline;"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:28px; line-height:1; color:var(--ch);">1</span><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px; line-height:1.2;" data-en="Pick a ceremony" data-ua="Обери церемонію">Pick a ceremony</span></div>
-        <div style="background:#0b0a0a; flex:1; display:flex; align-items:flex-start; justify-content:center; padding:22px;"><img src="assets/images/charon/charon-services-lit.png" alt="Services grid: fifteen ceremony cards with tag, price and Add; Cremation, Human Composting and Cryonics selected with lit candles" loading="lazy" style="display:block; width:100%; height:auto; border:1px solid rgba(233,229,220,.14);"></div>
+        <div style="background:#0b0a0a; flex:1; display:flex; align-items:flex-start; justify-content:center; padding:22px;"><img src="assets/images/charon/charon-services-lit.webp" alt="Services grid: fifteen ceremony cards with tag, price and Add; Cremation, Human Composting and Cryonics selected with lit candles" loading="lazy" style="display:block; width:100%; height:auto; border:1px solid rgba(233,229,220,.14);"></div>
         <figcaption style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; color:var(--muted); padding:14px 16px; border-top:1.5px solid var(--hair); line-height:1.5;" data-en="15 CARDS · 4 FILTERS · A CHOSEN CARD LIGHTS ITS CANDLE" data-ua="15 КАРТОК · 4 ФІЛЬТРИ · ОБРАНА КАРТКА ЗАПАЛЮЄ СВІЧКУ">15 CARDS · 4 FILTERS · A CHOSEN CARD LIGHTS ITS CANDLE</figcaption>
       </figure>
       <figure data-reveal="" style="margin:0; background:var(--paper); display:flex; flex-direction:column; min-width:0;">

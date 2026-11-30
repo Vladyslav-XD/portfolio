@@ -1,3 +1,24 @@
+# Mobile round 1: lighter images and phone fixes (2026-11-20)
+
+Repo: Vladyslav-XD/portfolio · branch main. Built on main after the entry below.
+
+## Why
+The mobile audit: heavy PNG and JPG screens, a 17 MB video preloaded on every visit, a QR code nobody can scan on the phone it is shown on, small tap targets, two sticky bars on the coffee audit, long recommendations, and hints that only say "hover".
+
+## Changes
+- Images: 62 PNG and JPG files over 300 KB got WebP copies (max 1800 px wide, quality 82–85) and every page now points to the WebP: 160.7 MB → 16.3 MB. Originals stay in the repo. Portraits (built by name in code), og images and the QR code were left as they are.
+- My Eco Pharmacy: the landing video no longer preloads (`preload="none"`); the poster is WebP.
+- Home, phones only: the WhatsApp QR is hidden (the WhatsApp link stays); footer pills are at least 44 px high; recommendations fold to six lines with a "Read more / Читати далі" button.
+- Home, contact modal: close button 44 × 44; autofill for name, e-mail and company; on phones the panel sits at the bottom edge with a compact blue rail.
+- Home: both "Let’s Talk" buttons (header and mobile menu) use Hanken Grotesk instead of the browser's default button font.
+- Coffee audit, phones only: the severity filter scrolls with the page instead of sticking under the header.
+- Hints that said "hover" now say "hover or tap" (EN and UA): home (cat), Bookworm (journey map, columns), Tverdokhlib (anatomy), CHARON (live site).
+
+## Check before merging
+- 390 px and 1280 px: home, Bookworm, Race Planner, Language course, Tverdokhlib, CHARON, My Eco Pharmacy, Coffee audit, Art; images load, nothing is blurry at full width.
+
+---
+
 # Pace Tape support page: facts updated to 1.2.1 (2026-11-20)
 
 Repo: Vladyslav-XD/portfolio · branch main. Built on main after the entry below.

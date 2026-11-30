@@ -67,6 +67,12 @@
     /* hero: hide interactive grid, show static De Stijl stack */
     #vf-root #top{ height:auto !important; min-height:0 !important; padding:0 !important; }
     #vf-root #vf-stage{ display:none !important; }
+    #vf-root [data-qr]{ display:none !important; }
+    #vf-root [data-pill]{ min-height:44px; display:inline-flex !important; align-items:center; }
+    #vf-modal{ padding:0 !important; align-items:flex-end !important; }
+    #vf-modal [data-modal-panel]{ max-height:100svh !important; border-width:3px 0 0 !important; }
+    #vf-modal [data-modal-rail]{ min-height:0 !important; padding:18px 20px !important; }
+    #vf-root #vf-testi [data-tquote]:not([data-open]){ display:-webkit-box !important; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; }
     #vf-root #vf-hero-m{ display:flex !important; }
     #vf-root [data-mq-1col]{ grid-template-columns:1fr !important; }
     #vf-root [data-mq-2col], #vf-root [data-mq-2col]{ grid-template-columns:repeat(2,1fr) !important; }
@@ -155,7 +161,7 @@
       <div id="vf-music-dcell" style="display:none; align-items:center; padding:0 12px; border-left:1.5px solid var(--hair);"><button type="button" id="vf-music" data-mt="" data-cursor="1" aria-pressed="false" style="display:inline-flex; align-items:center; height:34px; padding:0 14px 0 15px; border-radius:40px; border:2px solid var(--ink); background:transparent; color:var(--ink); font-family:'Hanken Grotesk',sans-serif; font-size:14px; font-weight:600; letter-spacing:0; line-height:1; cursor:pointer; transition:background-color .25s cubic-bezier(.2,.8,.2,1), color .25s cubic-bezier(.2,.8,.2,1);"><span data-mt-label="" style="display:inline-block; overflow:hidden; white-space:nowrap; width:0; transition:width .35s cubic-bezier(.2,.8,.2,1);"><span data-mt-text="" style="display:inline-block;"></span></span><span aria-hidden="true" style="display:inline-flex; align-items:flex-end; gap:2px; height:14px; flex:none;"><span data-mt-bar="" style="display:block; width:3px; height:14px; transform-origin:50% 100%; transform:scaleY(.57); background:currentColor; transition:background-color .3s cubic-bezier(.2,.8,.2,1);"></span><span data-mt-bar="" style="display:block; width:3px; height:14px; transform-origin:50% 100%; transform:scaleY(.57); background:currentColor; transition:background-color .3s cubic-bezier(.2,.8,.2,1);"></span><span data-mt-bar="" style="display:block; width:3px; height:14px; transform-origin:50% 100%; transform:scaleY(.57); background:currentColor; transition:background-color .3s cubic-bezier(.2,.8,.2,1);"></span></span></button></div>
       <button id="vf-theme" data-cursor="1" aria-label="Switch to dark theme" style="display:flex; align-items:center; gap:7px; padding:0 16px; background:transparent; border:none; border-left:1.5px solid var(--hair); cursor:pointer; color:var(--ink); font-family:'Space Mono',monospace; font-size:14px;"><span id="vf-theme-icon" aria-hidden="true">☾</span></button>
       <button id="vf-lang" data-cursor="1" aria-label="Change language to Ukrainian" style="display:flex; align-items:center; gap:5px; padding:0 16px; background:transparent; border:none; border-left:1.5px solid var(--hair); cursor:pointer; color:var(--ink); font-family:'Space Mono',monospace; font-size:13px;"><span id="vf-lang-en" aria-hidden="true">EN</span><span aria-hidden="true" style="opacity:.4;">/</span><span id="vf-lang-ua" aria-hidden="true" style="opacity:.4;">UA</span></button>
-      <button data-open-talk="" data-cursor="1" data-en="Let’s Talk" data-ua="Зв’язок" style="display:flex; align-items:center; padding:0 24px; font-weight:700; font-size:14px; background:var(--red); color:#F4F1E8; border:none; border-left:5px solid var(--rule); cursor:pointer;">Let’s Talk</button>
+      <button data-open-talk="" data-cursor="1" data-en="Let’s Talk" data-ua="Зв’язок" style="display:flex; align-items:center; padding:0 24px; font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:14px; background:var(--red); color:#F4F1E8; border:none; border-left:5px solid var(--rule); cursor:pointer;">Let’s Talk</button>
     </nav>
     <div id="vf-music-mcell" style="display:none; align-items:center; padding:0 10px; border-left:1.5px solid var(--hair);"><button type="button" id="vf-music-m" data-mt="" data-mt-mobile="" data-cursor="1" aria-pressed="false" style="display:inline-flex; align-items:center; justify-content:center; height:44px; min-width:56px; padding:0 17px; border-radius:44px; border:2px solid var(--ink); background:transparent; color:var(--ink); font-family:'Hanken Grotesk',sans-serif; font-size:14px; font-weight:600; letter-spacing:0; line-height:1; cursor:pointer; transition:background-color .25s cubic-bezier(.2,.8,.2,1), color .25s cubic-bezier(.2,.8,.2,1);"><span data-mt-label="" style="display:inline-block; overflow:hidden; white-space:nowrap; width:0; transition:width .35s cubic-bezier(.2,.8,.2,1);"><span data-mt-text="" style="display:inline-block;"></span></span><span aria-hidden="true" style="display:inline-flex; align-items:flex-end; gap:2px; height:14px; flex:none;"><span data-mt-bar="" style="display:block; width:3px; height:14px; transform-origin:50% 100%; transform:scaleY(.57); background:currentColor; transition:background-color .3s cubic-bezier(.2,.8,.2,1);"></span><span data-mt-bar="" style="display:block; width:3px; height:14px; transform-origin:50% 100%; transform:scaleY(.57); background:currentColor; transition:background-color .3s cubic-bezier(.2,.8,.2,1);"></span><span data-mt-bar="" style="display:block; width:3px; height:14px; transform-origin:50% 100%; transform:scaleY(.57); background:currentColor; transition:background-color .3s cubic-bezier(.2,.8,.2,1);"></span></span></button></div>
     <button id="vf-burger" data-cursor="1" aria-label="Open menu" aria-expanded="false" aria-controls="vf-mobile" data-en-aria="Open menu" data-ua-aria="Відкрити меню" style="display:none; align-items:center; padding:0 22px; background:var(--ink); color:var(--paper); border:none; cursor:pointer; font-family:'Space Mono',monospace; font-weight:700; font-size:13px;">MENU</button>
@@ -169,7 +175,7 @@
       <button id="vf-mobile-theme" data-mobile-control="theme" type="button" aria-label="Switch to dark theme" style="display:flex; flex:1; min-height:52px; align-items:center; justify-content:space-between; gap:12px; padding:12px 24px; background:transparent; color:var(--ink); border:none; border-right:1.5px solid var(--hair); cursor:pointer; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.06em;"><span data-en="THEME" data-ua="ТЕМА">THEME</span><span id="vf-mobile-theme-icon" aria-hidden="true">☾</span></button>
       <button id="vf-mobile-lang" data-mobile-control="lang" type="button" aria-label="Change language to Ukrainian" style="display:flex; flex:1; min-height:52px; align-items:center; justify-content:space-between; gap:12px; padding:12px 24px; background:transparent; color:var(--ink); border:none; cursor:pointer; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.06em;"><span data-en="LANGUAGE" data-ua="МОВА">LANGUAGE</span><span style="display:flex; align-items:center; gap:5px;"><span id="vf-mobile-lang-en" aria-hidden="true">EN</span><span aria-hidden="true" style="opacity:.4;">/</span><span id="vf-mobile-lang-ua" aria-hidden="true" style="opacity:.4;">UA</span></span></button>
     </div>
-    <button data-open-talk="" data-en="Let’s Talk →" data-ua="Зв’язок →" style="display:block; width:100%; text-align:left; padding:16px 24px; font-weight:700; background:var(--red); color:#F4F1E8; border:none; cursor:pointer;">Let’s Talk →</button>
+    <button data-open-talk="" data-en="Let’s Talk →" data-ua="Зв’язок →" style="display:block; width:100%; text-align:left; padding:16px 24px; font-family:'Hanken Grotesk',sans-serif; font-size:16px; font-weight:700; min-height:52px; background:var(--red); color:#F4F1E8; border:none; cursor:pointer;">Let’s Talk →</button>
   </div>
 
   <!-- ===== INTERACTIVE HERO ===== -->
@@ -462,8 +468,8 @@
         <!-- right: pet -->
         <div style="position:relative; background:#F2C200; min-height:480px; overflow:hidden; display:flex; flex-direction:column;">
           <span style="position:absolute; top:26px; right:28px; z-index:2; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(15px,1.3vw,20px); letter-spacing:-0.01em; color:#14110B; text-align:right; max-width:55%;" data-en="I’m a cat person." data-ua="Я котолюб.">I’m a cat person.</span>
-          <img loading="lazy" id="vf-cat" src="assets/images/home/cat-vlad.png" alt="My cat" style="margin-top:auto; width:86%; max-width:360px; align-self:center; display:block;">
-          <span style="position:absolute; bottom:20px; left:28px; z-index:2; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#14110B; opacity:0.7;" id="vf-cat-cap" data-en="My cat can smile — hover to see it." data-ua="Мій кіт вміє усміхатися — наведи, щоб побачити.">My cat can smile — hover to see it.</span>
+          <img loading="lazy" id="vf-cat" src="assets/images/home/cat-vlad.webp" alt="My cat" style="margin-top:auto; width:86%; max-width:360px; align-self:center; display:block;">
+          <span style="position:absolute; bottom:20px; left:28px; z-index:2; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#14110B; opacity:0.7;" id="vf-cat-cap" data-en="My cat can smile — hover or tap to see it." data-ua="Мій кіт вміє усміхатися — наведи або торкнись, щоб побачити.">My cat can smile — hover or tap to see it.</span>
         </div>
 
       </div>
@@ -604,17 +610,17 @@
               <div aria-hidden="true" style="position:absolute; top:17px; right:18px; z-index:4; display:flex; gap:6px; pointer-events:none;"><span data-dot="0" style="width:7px; height:7px; background:#F4F1E8;"></span><span data-dot="1" style="width:7px; height:7px; background:#F4F1E8;"></span><span data-dot="2" style="width:7px; height:7px; background:#F4F1E8;"></span><span data-dot="3" style="width:7px; height:7px; background:#F4F1E8;"></span></div>
             </div>
             <div data-slot="london" style="position:absolute; inset:0;">
-              <img data-f="0" data-src="assets/images/home/end-london.png" alt="London Marathon — with my wife" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%;">
+              <img data-f="0" data-src="assets/images/home/end-london.webp" alt="London Marathon — with my wife" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%;">
             </div>
             <div data-slot="chicago" style="position:absolute; inset:0;">
-              <img data-f="0" data-src="assets/images/home/end-chicago.png" alt="Chicago Marathon finish" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:50% 36%;">
+              <img data-f="0" data-src="assets/images/home/end-chicago.webp" alt="Chicago Marathon finish" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:50% 36%;">
             </div>
             <div data-slot="dublin" style="position:absolute; inset:0;">
               <img data-f="0" data-src="assets/images/home/end-dublin.webp" alt="Fastlane 10K, Dublin — personal best 37:15" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:45% 18%;">
             </div>
             <div data-slot="orta" style="position:absolute; inset:0;">
-              <img data-f="0" data-src="assets/images/home/end-orta-solo.png" alt="Oceanman Lago d’Orta" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 28%;">
-              <img data-f="1" data-src="assets/images/home/end-orta.png" alt="Lake Orta open water" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 26%;">
+              <img data-f="0" data-src="assets/images/home/end-orta-solo.webp" alt="Oceanman Lago d’Orta" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 28%;">
+              <img data-f="1" data-src="assets/images/home/end-orta.webp" alt="Lake Orta open water" loading="lazy" decoding="async" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 26%;">
               <div aria-hidden="true" style="position:absolute; top:17px; right:18px; z-index:4; display:flex; gap:6px; pointer-events:none;"><span data-dot="0" style="width:7px; height:7px; background:#F4F1E8;"></span><span data-dot="1" style="width:7px; height:7px; background:#F4F1E8;"></span></div>
             </div>
             <div data-slot="croatia" style="position:absolute; inset:0;">
@@ -1044,7 +1050,7 @@
         </div>
       </div>
       <div style="border:2px solid var(--ink); padding:24px; display:flex; gap:22px; align-items:center;">
-        <img loading="lazy" src="assets/images/home/wa-qr.png" alt="WhatsApp QR code" style="width:124px; height:124px; flex:none; background:#F4F1E8; border:2px solid #14110B; display:block; padding:6px; object-fit:contain;">
+        <img loading="lazy" data-qr="1" src="assets/images/home/wa-qr.png" alt="WhatsApp QR code" style="width:124px; height:124px; flex:none; background:#F4F1E8; border:2px solid #14110B; display:block; padding:6px; object-fit:contain;">
         <div>
           <div style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:20px;">WhatsApp</div>
           <div data-en="Scan the code — or just tap below." data-ua="Скануй код — або просто тисни нижче." style="font-family:'Space Mono',monospace; font-size:12px; line-height:1.5; color:var(--muted); margin:6px 0 14px; max-width:200px;">Scan the code — or just tap below.</div>
@@ -1067,9 +1073,9 @@
   <!-- ===== LET'S TALK MODAL ===== -->
   <div id="vf-modal" role="dialog" aria-modal="true" aria-label="Start a project" style="position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:24px;">
     <div id="vf-modal-bg" style="position:absolute; inset:0; background:rgba(10,8,5,0.7);"></div>
-    <div style="position:relative; width:min(860px,100%); max-height:92vh; overflow:auto; background:var(--surface); color:var(--ink); border:3px solid var(--rule); display:grid; grid-template-columns:300px 1fr;" data-mq-1col="1">
+    <div data-modal-panel="" style="position:relative; width:min(860px,100%); max-height:92vh; overflow:auto; background:var(--surface); color:var(--ink); border:3px solid var(--rule); display:grid; grid-template-columns:300px 1fr;" data-mq-1col="1">
       <!-- left rail -->
-      <div style="background:var(--blue); color:#F4F1E8; padding:34px 30px; display:flex; flex-direction:column; justify-content:space-between; min-height:460px;">
+      <div data-modal-rail="" style="background:var(--blue); color:#F4F1E8; padding:34px 30px; display:flex; flex-direction:column; justify-content:space-between; min-height:460px;">
         <div>
           <div id="vf-step-ind" style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.1em; border:1.5px solid #F4F1E8; border-radius:40px; padding:5px 12px; display:inline-block;">1 / 2 STEPS</div>
           <h3 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:34px; line-height:0.95; letter-spacing:-0.02em; margin:26px 0 0;" data-en="Let’s create&lt;br&gt;something." data-ua="Створімо&lt;br&gt;щось разом.">Let’s create<br>something.</h3>
@@ -1078,16 +1084,16 @@
       </div>
       <!-- form -->
       <div style="padding:34px 34px 30px; position:relative;">
-        <button id="vf-modal-close" aria-label="Close" data-cursor="1" style="position:absolute; right:18px; top:16px; width:36px; height:36px; border:2px solid var(--rule); background:transparent; color:var(--ink); border-radius:50%; cursor:pointer; font-size:16px;">✕</button>
+        <button id="vf-modal-close" aria-label="Close" data-cursor="1" style="position:absolute; right:12px; top:12px; width:44px; height:44px; z-index:2; border:2px solid var(--rule); background:transparent; color:var(--ink); border-radius:50%; cursor:pointer; font-size:16px;">✕</button>
         <!-- STEP 1 -->
         <div data-step="1">
           <h4 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:26px; margin:6px 0 24px;" data-en="Your contact details" data-ua="Твої контакти">Your contact details</h4>
           <label for="vf-f-name" style="display:block; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; color:var(--blue); margin-bottom:6px;">YOUR NAME *</label>
-          <input id="vf-f-name" type="text" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:22px;">
+          <input id="vf-f-name" type="text" autocomplete="name" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:22px;">
           <label for="vf-f-email" style="display:block; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; color:var(--blue); margin-bottom:6px;">EMAIL *</label>
-          <input id="vf-f-email" type="email" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:22px;">
+          <input id="vf-f-email" type="email" autocomplete="email" inputmode="email" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:22px;">
           <label for="vf-f-company" style="display:block; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; color:var(--blue); margin-bottom:6px;">COMPANY</label>
-          <input id="vf-f-company" type="text" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:30px;">
+          <input id="vf-f-company" type="text" autocomplete="organization" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:30px;">
           <button id="vf-next" data-cursor="1" data-en="Continue →" data-ua="Далі →" style="font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:16px; background:var(--blue); color:#F4F1E8; border:none; border-radius:44px; padding:13px 26px; cursor:pointer;">Continue →</button>
           <div id="vf-err1" style="font-family:'Space Mono',monospace; font-size:12px; color:var(--red); margin-top:14px; display:none;" data-en="Please add your name and a valid email." data-ua="Додай ім’я та коректний email.">Please add your name and a valid email.</div>
         </div>
@@ -1554,6 +1560,38 @@ class Component extends DCLogic {
       }
     }
 
+    /* ---------- recommendations on phones: long quotes fold to six lines ---------- */
+    (() => {
+      const mqm = window.matchMedia ? window.matchMedia('(max-width:900px)') : null;
+      root.querySelectorAll('#vf-testi [data-tquote]').forEach((q) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-tmore', '');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.style.cssText = "display:none; align-items:center; margin-top:10px; min-height:44px; padding:0 16px; border:2px solid var(--ink); border-radius:40px; background:transparent; color:var(--ink); font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; align-self:flex-start;";
+        const label = () => {
+          const ua = document.documentElement.getAttribute('lang') === 'uk';
+          const open = q.hasAttribute('data-open');
+          btn.textContent = open ? (ua ? 'Згорнути' : 'Collapse') : (ua ? 'Читати далі' : 'Read more');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        btn.addEventListener('click', () => {
+          if (q.hasAttribute('data-open')) q.removeAttribute('data-open'); else q.setAttribute('data-open', '');
+          label();
+        });
+        q.insertAdjacentElement('afterend', btn);
+        const check = () => {
+          if (!(mqm && mqm.matches)) { btn.style.display = 'none'; return; }
+          const folded = q.hasAttribute('data-open') || q.scrollHeight > q.clientHeight + 2;
+          btn.style.display = folded ? 'inline-flex' : 'none';
+          label();
+        };
+        requestAnimationFrame(check);
+        if (mqm && mqm.addEventListener) mqm.addEventListener('change', check);
+        try { new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (_) {}
+      });
+    })();
+
     /* ---------- work rows hover — now handled by CSS :hover (see helmet) ---------- */
 
     /* ---------- Work: show all ---------- */
@@ -1917,13 +1955,13 @@ class Component extends DCLogic {
     const catImg = document.getElementById('vf-cat');
     if (catImg) {
       const catBlock = catImg.parentElement;
-      const _smile = new Image(); _smile.src = 'assets/images/home/cat-smile.png';
-      catBlock.addEventListener('mouseenter', () => { catImg.src = 'assets/images/home/cat-smile.png'; });
-      catBlock.addEventListener('mouseleave', () => { catImg.src = 'assets/images/home/cat-vlad.png'; });
+      const _smile = new Image(); _smile.src = 'assets/images/home/cat-smile.webp';
+      catBlock.addEventListener('mouseenter', () => { catImg.src = 'assets/images/home/cat-smile.webp'; });
+      catBlock.addEventListener('mouseleave', () => { catImg.src = 'assets/images/home/cat-vlad.webp'; });
       if (window.matchMedia('(hover: none)').matches) {
         const cap = document.getElementById('vf-cat-cap');
         if (cap) { cap.setAttribute('data-en', 'My cat can smile — tap to see it.'); cap.setAttribute('data-ua', 'Мій кіт вміє усміхатися — торкнись, щоб побачити.'); cap.textContent = cap.getAttribute(this.lang === 'ua' ? 'data-ua' : 'data-en'); }
-        catBlock.addEventListener('click', () => { catImg.src = catImg.src.includes('cat-smile') ? 'assets/images/home/cat-vlad.png' : 'assets/images/home/cat-smile.png'; });
+        catBlock.addEventListener('click', () => { catImg.src = catImg.src.includes('cat-smile') ? 'assets/images/home/cat-vlad.webp' : 'assets/images/home/cat-smile.webp'; });
       }
     }
 
