@@ -24,8 +24,8 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  #mf-root { --paper:#F4F1E8; --surface:#F4F1E8; --ink:#14110B; --rule:#14110B; --muted:#8a8576; --hair:#d3ccba; --stone:#DEDCD6; --red:#D6231A; --blue:#1E3FCF; --yellow:#F2C200; --teal:#188294; --orange:#E25737; }
-  #mf-root[data-theme="dark"] { --paper:#0c0b07; --surface:#17150f; --ink:#F4F1E8; --rule:#6b6052; --muted:#9a9282; --hair:#322c23; --stone:#211f19; }
+  #mf-root { --paper:#F4F1E8; --surface:#F4F1E8; --ink:#14110B; --rule:#14110B; --muted:#8a8576; --hair:#d3ccba; --stone:#DEDCD6; --red:#D6231A; --blue-text:#1E3FCF; --red-text:#D6231A; --blue:#1E3FCF; --yellow:#F2C200; --teal:#188294; --orange:#E25737; }
+  #mf-root[data-theme="dark"] { --blue-text:#8FA2FF; --red-text:#FF6B5E; --paper:#0c0b07; --surface:#17150f; --ink:#F4F1E8; --rule:#6b6052; --muted:#9a9282; --hair:#322c23; --stone:#211f19; }
   ::selection { background:#D6231A; color:#F4F1E8; }
   a { color:inherit; text-decoration:none; }
   #mf-root button:focus-visible, #mf-root a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
@@ -224,8 +224,8 @@
           <div data-reveal="" style="position:relative; width:100%; max-width:380px; margin:24px auto 0; aspect-ratio:1/1; background:#FEFEFE; border:1px solid var(--hair); background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px); background-size:25% 25%;">
             <div style="position:absolute; left:25%; right:25%; top:0; height:25%; display:flex; align-items:center; justify-content:center;"><img loading="lazy" src="assets/images/tverdokhlib/trt-runner-figure.png" alt="Clear-space module measuring the top margin" style="height:100%; width:auto; opacity:.5;"></div>
             <div style="position:absolute; left:0; top:37.5%; width:25%; height:25%; display:flex; align-items:center; justify-content:center;"><img loading="lazy" src="assets/images/tverdokhlib/trt-runner-figure.png" alt="Clear-space module measuring the side margin" style="height:100%; width:auto; opacity:.5; transform:rotate(-90deg);"></div>
-            <span style="position:absolute; left:50%; top:11.5%; transform:translate(-50%,-50%); background:var(--surface); padding:1px 6px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--blue);">X</span>
-            <span style="position:absolute; left:11.5%; top:50%; transform:translate(-50%,-50%); background:var(--surface); padding:1px 6px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--blue);">X</span>
+            <span style="position:absolute; left:50%; top:11.5%; transform:translate(-50%,-50%); background:var(--surface); padding:1px 6px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--blue-text);">X</span>
+            <span style="position:absolute; left:11.5%; top:50%; transform:translate(-50%,-50%); background:var(--surface); padding:1px 6px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--blue-text);">X</span>
             <div style="position:absolute; left:25%; right:25%; top:25%; bottom:25%; border:1.5px dashed var(--blue); display:flex; align-items:center; justify-content:center;"><img loading="lazy" src="assets/images/tverdokhlib/trt-emblem-full.svg" alt="Primary emblem" style="height:94%; width:auto;"></div>
             <div style="position:absolute; left:25%; right:25%; bottom:13%; height:1px; background:var(--teal);"></div>
             <span style="position:absolute; left:50%; bottom:14.5%; transform:translateX(-50%); background:var(--surface); padding:0 6px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--teal);">3 cm</span>
@@ -241,7 +241,7 @@
             <div style="position:absolute; left:33.333%; right:33.333%; top:0; height:33.333%; display:flex; align-items:center; justify-content:center;"><img loading="lazy" src="assets/images/tverdokhlib/trt-runner-figure.png" alt="Clear-space module measuring the top margin" style="height:100%; width:auto; opacity:.5;"></div>
             <div style="position:absolute; left:0; top:33.333%; width:33.333%; height:33.333%; display:flex; align-items:center; justify-content:center;"><img loading="lazy" src="assets/images/tverdokhlib/trt-runner-figure.png" alt="Clear-space module measuring the side margin" style="height:100%; width:auto; opacity:.5; transform:rotate(-90deg);"></div>
             <div style="position:absolute; inset:33.333%; border:1.5px dashed var(--blue); display:flex; align-items:center; justify-content:center;"><img loading="lazy" src="assets/images/tverdokhlib/trt-emblem-compact.svg" alt="Compact mark" style="height:100%; width:auto;"></div>
-            <span style="position:absolute; left:50%; top:16.666%; transform:translate(-50%,-50%); background:var(--surface); padding:1px 6px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--blue);">X</span>
+            <span style="position:absolute; left:50%; top:16.666%; transform:translate(-50%,-50%); background:var(--surface); padding:1px 6px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--blue-text);">X</span>
             <span style="position:absolute; right:13%; bottom:7%; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--teal);">min 320 px</span>
           </div>
           <p style="font-weight:500; font-size:14.5px; line-height:1.5; margin:18px 0 0; color:var(--muted); text-align:center;" data-en="Same module at small scale. Minimum size 15 mm / 320 px." data-ua="Той самий модуль на малому масштабі. Мінімальний розмір 15 мм / 320 px.">Same module at small scale. Minimum size 15 mm / 320 px.</p>
@@ -315,7 +315,7 @@
           <p style="font-weight:500; font-size:14.5px; line-height:1.5; margin:16px 0 0; color:var(--muted);" data-en="Full colour on light and on the lane orange; the reversed badge on teal and ink. Always keep strong contrast." data-ua="Повний колір на світлому й на помаранчі; реверсний бейдж на бірюзі та чорному. Завжди тримай контраст.">Full colour on light and on lane orange; the reversed badge on teal and ink. Always keep strong contrast.</p>
         </div>
         <div>
-          <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:14px;" data-en="DON’T" data-ua="НЕ МОЖНА">DON’T</div>
+          <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:14px;" data-en="DON’T" data-ua="НЕ МОЖНА">DON’T</div>
           <div data-reveal="" data-col2="" style="display:grid; grid-template-columns:1fr 1fr; gap:5px; background:var(--rule); border:2px solid var(--rule);">
             <div style="background:#FEFEFE; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; padding:20px; position:relative;"><img loading="lazy" src="assets/images/tverdokhlib/trt-emblem-full.svg" alt="Don't stretch" style="height:90px; width:150px; object-fit:fill;"><span style="position:absolute; left:12px; bottom:10px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--red);" data-en="✗ stretch" data-ua="✗ розтягувати">✗ stretch</span></div>
             <div style="background:#FEFEFE; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; padding:20px; position:relative;"><img loading="lazy" src="assets/images/tverdokhlib/trt-emblem-full.svg" alt="Don't recolor" style="height:120px; width:auto; filter:grayscale(1) sepia(1) hue-rotate(250deg) saturate(4);"><span style="position:absolute; left:12px; bottom:10px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--red);" data-en="✗ recolour" data-ua="✗ перефарбовувати">✗ recolour</span></div>

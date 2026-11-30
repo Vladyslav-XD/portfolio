@@ -124,8 +124,8 @@
     })();
 
     if (mods.navred) (function () {
-      root.querySelectorAll('#' + prefix + '-nav a[style*="var(--red)"]').forEach(function (el) { el.style.transition = 'filter .15s'; el.addEventListener('mouseenter', function () { el.style.filter = 'brightness(0.93)'; }); el.addEventListener('mouseleave', function () { el.style.filter = 'none'; }); });
-      root.querySelectorAll('#' + prefix + '-nav a:not([style*="var(--red)"])').forEach(function (el) { el.style.transition = 'color .15s'; el.addEventListener('mouseenter', function () { el.style.color = 'var(--red)'; }); el.addEventListener('mouseleave', function () { el.style.color = ''; }); });
+      root.querySelectorAll('#' + prefix + '-nav a[style*="var(--red"]').forEach(function (el) { el.style.transition = 'filter .15s'; el.addEventListener('mouseenter', function () { el.style.filter = 'brightness(0.93)'; }); el.addEventListener('mouseleave', function () { el.style.filter = 'none'; }); });
+      root.querySelectorAll('#' + prefix + '-nav a:not([style*="var(--red"])').forEach(function (el) { el.style.transition = 'color .15s'; el.addEventListener('mouseenter', function () { el.style.color = 'var(--red-text)'; }); el.addEventListener('mouseleave', function () { el.style.color = ''; }); });
     })();
 
     if (mods.reveal) (function () {

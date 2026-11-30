@@ -23,8 +23,8 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  :root, #rp-root { --paper:#F4F1E8; --surface:#F4F1E8; --ink:#14110B; --rule:#14110B; --muted:#8a8576; --hair:#d3ccba; --stone:#DEDCD6; --red:#D6231A; --blue:#1E3FCF; --yellow:#F2C200; --mag:#E5009C; --green:#1F8A5B; --amber:#D99000; --dark:#100e0a; }
-  :root[data-theme="dark"], #rp-root[data-theme="dark"] { --paper:#0c0b07; --surface:#17150f; --ink:#F4F1E8; --rule:#6b6052; --muted:#9a9282; --hair:#322c23; --stone:#211f19; }
+  :root, #rp-root { --paper:#F4F1E8; --surface:#F4F1E8; --ink:#14110B; --rule:#14110B; --muted:#8a8576; --hair:#d3ccba; --stone:#DEDCD6; --red:#D6231A; --blue-text:#1E3FCF; --red-text:#D6231A; --blue:#1E3FCF; --yellow:#F2C200; --mag:#E5009C; --green:#1F8A5B; --amber:#D99000; --dark:#100e0a; }
+  :root[data-theme="dark"], #rp-root[data-theme="dark"] { --blue-text:#8FA2FF; --red-text:#FF6B5E; --paper:#0c0b07; --surface:#17150f; --ink:#F4F1E8; --rule:#6b6052; --muted:#9a9282; --hair:#322c23; --stone:#211f19; }
   ::selection { background:#E5009C; color:#fff; }
   a { color:inherit; text-decoration:none; }
   #rp-root button:focus-visible, #rp-root a:focus-visible { outline:3px solid var(--mag); outline-offset:2px; }
@@ -118,7 +118,7 @@
   <section style="background:var(--paper); border-bottom:5px solid var(--rule); padding:78px 48px;" data-mq-pad="1">
     <div style="display:grid; grid-template-columns:0.8fr 1.2fr; gap:48px; align-items:start;" data-mq-1col="1">
       <div>
-        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">00 / PRODUCT OVERVIEW</div>
+        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">00 / PRODUCT OVERVIEW</div>
         <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(28px,3.6vw,46px); line-height:1.0; letter-spacing:-0.02em; margin:0; max-width:420px;" data-en="A joyful place where kids fall in love with reading." data-ua="Радісне місце, де діти закохуються в читання.">A joyful place where kids fall in love with reading.</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:22px; max-width:620px;">
@@ -139,7 +139,7 @@
   <section style="background:var(--paper); border-bottom:5px solid var(--rule); padding:0;">
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; background:var(--rule);" data-mq-1col="1">
       <div style="background:var(--surface); padding:64px 48px;" data-mq-pad="1">
-        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">01 / THE PROBLEM</div>
+        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">01 / THE PROBLEM</div>
         <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,3.4vw,44px); line-height:1.0; letter-spacing:-0.02em; margin:0 0 24px; max-width:460px;" data-en="Reading apps aren’t built for young readers." data-ua="Застосунки для читання не створені для юних читачів.">Reading apps aren’t built for young readers.</h2>
         <p data-reveal style="font-weight:500; font-size:16.5px; line-height:1.6; color:var(--ink); margin:0;" data-en="Most reading platforms are designed for adults — dense catalogues, e-commerce flows and grown-up reviews. Children find them confusing and unsafe, while parents worry about privacy, screen time and who their kids talk to. Young readers need a space that feels like play, keeps them safe, and gently builds the habit of reading." data-ua="Більшість платформ для читання створені для дорослих — переобтяжені каталоги, е-комерція та «дорослі» відгуки. Дітям у них незрозуміло й небезпечно, а батьки переживають за приватність, екранний час і те, з ким спілкується дитина. Юним читачам потрібен простір, що відчувається як гра, береже їх і м’яко формує звичку читати.">Most reading platforms are designed for adults — dense catalogues, e-commerce flows and grown-up reviews. Children find them confusing and unsafe, while parents worry about privacy, screen time and who their kids talk to. Young readers need a space that feels like play, keeps them safe, and gently builds the habit of reading.</p>
       </div>
@@ -157,7 +157,7 @@
 
   <!-- 02 RESEARCH -->
   <section style="background:var(--surface); border-bottom:5px solid var(--rule); padding:78px 48px;" data-mq-pad="1">
-    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">02 / USER RESEARCH</div>
+    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">02 / USER RESEARCH</div>
     <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4vw,52px); line-height:1.0; letter-spacing:-0.02em; margin:0; max-width:760px;" data-en="I researched with both kids and their parents." data-ua="Я досліджував і дітей, і їхніх батьків.">I researched with both kids and their parents.</h2>
     <p data-reveal style="font-weight:500; font-size:16px; line-height:1.6; color:var(--muted); max-width:680px; margin:22px 0 40px;" data-en="A survey of 25 families, plus interviews with children (7–12) and their parents, captured how kids find books today — and what parents need to feel safe letting them explore online." data-ua="Опитування 25 родин разом з інтерв’ю з дітьми (7–12) та батьками показало, як діти знаходять книжки сьогодні — і що потрібно батькам, щоб спокійно відпускати їх онлайн.">A survey of 25 families, plus interviews with children (7–12) and their parents, captured how kids find books today — and what parents need to feel safe letting them explore online.</p>
 
@@ -207,7 +207,7 @@
 
   <!-- 03 PERSONA -->
   <section style="background:var(--paper); border-bottom:5px solid var(--rule); padding:78px 48px;" data-mq-pad="1">
-    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">03 / USER PERSONAS</div>
+    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">03 / USER PERSONAS</div>
     <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4vw,50px); line-height:1.0; letter-spacing:-0.02em; margin:0; max-width:760px;" data-en="Two people decide: the child and the parent." data-ua="Рішення ухвалюють двоє: дитина і батьки.">Two people decide: the child and the parent.</h2>
     <p data-reveal style="font-weight:500; font-size:16px; line-height:1.6; color:var(--muted); max-width:680px; margin:22px 0 40px;" data-en="A child is the everyday user, but a parent grants access and trust. I designed for both — the explorer and the gatekeeper. Hover a card to bring it forward." data-ua="Дитина — щоденний користувач, але доступ і довіру дають батьки. Я проєктував для обох — для дослідника й для «воротаря». Наведи на картку, щоб винести її вперед.">A child is the everyday user, but a parent grants access and trust. I designed for both — the explorer and the gatekeeper. Hover a card to bring it forward.</p>
 
@@ -247,7 +247,7 @@
       <div data-persona data-reveal style="background:var(--surface); color:var(--ink); border:2px solid var(--rule); padding:32px; display:flex; flex-direction:column;">
         <div style="display:flex; align-items:center; gap:18px;">
           <div data-avatar style="width:74px; height:74px; border-radius:50%; background:var(--red); color:#F4F1E8; font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:28px; display:flex; align-items:center; justify-content:center; flex:none; animation:bwFloat 3.6s ease-in-out infinite, bwPulse 2.8s ease-in-out infinite; animation-play-state:paused, running;">O</div>
-          <div><div style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:26px; line-height:1;">Olena Koval</div><div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:6px;">36 · HR manager · Sofia’s mum</div><div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; color:var(--red); margin-top:6px;" data-en="THE GATEKEEPER" data-ua="«ВОРОТАР»">THE GATEKEEPER</div></div>
+          <div><div style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:26px; line-height:1;">Olena Koval</div><div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:6px;">36 · HR manager · Sofia’s mum</div><div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; color:var(--red-text); margin-top:6px;" data-en="THE GATEKEEPER" data-ua="«ВОРОТАР»">THE GATEKEEPER</div></div>
         </div>
         <p style="font-weight:500; font-size:15px; line-height:1.55; margin:20px 0 0; color:var(--ink);" data-en="“I want her to love reading — but I need to know it’s safe and not just more screen time.”" data-ua="«Хочу, щоб вона полюбила читати — але мені треба знати, що це безпечно й не просто ще один екран.»">“I want her to love reading — but I need to know it’s safe and not just more screen time.”</p>
         <!-- animated trust meter -->
@@ -264,7 +264,7 @@
             </ul>
           </div>
           <div>
-            <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; color:var(--red); margin-bottom:10px;" data-en="FEARS" data-ua="СТРАХИ">FEARS</div>
+            <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; color:var(--red-text); margin-bottom:10px;" data-en="FEARS" data-ua="СТРАХИ">FEARS</div>
             <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; font-weight:500; font-size:14px; line-height:1.4; color:var(--ink);">
               <li data-en="Strangers contacting her child" data-ua="Незнайомці пишуть дитині">Strangers contacting her child</li>
               <li data-en="Inappropriate books or reviews" data-ua="Невідповідні книжки чи відгуки">Inappropriate books or reviews</li>
@@ -314,7 +314,7 @@
 
   <!-- 05 PRIORITISATION -->
   <section style="background:var(--paper); border-bottom:5px solid var(--rule); padding:78px 48px;" data-mq-pad="1">
-    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">05 / PRIORITISATION</div>
+    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">05 / PRIORITISATION</div>
     <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4vw,50px); line-height:1.0; letter-spacing:-0.02em; margin:0; max-width:720px;" data-en="An Impact–Effort matrix decided what ships first." data-ua="Матриця «Цінність–Зусилля» визначила, що йде першим.">An Impact–Effort matrix decided what ships first.</h2>
     <p data-reveal style="font-weight:500; font-size:16px; line-height:1.6; color:var(--muted); max-width:660px; margin:22px 0 40px;" data-en="Brainstormed features were mapped by value and effort, so the team could focus on the high-value work that defines the product." data-ua="Згенеровані фічі змаповано за цінністю та зусиллями, щоб команда сфокусувалась на високоцінній роботі, яка визначає продукт.">Brainstormed features were mapped by value and effort, so the team could focus on the high-value work that defines the product.</p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; background:var(--rule); border:2px solid var(--rule);" data-mq-1col="1">
@@ -327,12 +327,12 @@
         </ul>
       </div>
       <div data-reveal style="background:var(--surface); padding:26px; border-top:5px solid var(--red);">
-        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--red); margin-bottom:14px;" data-en="HIGH VALUE · HIGH EFFORT — INVEST" data-ua="ВИСОКА ЦІННІСТЬ · ВЕЛИКІ ЗУСИЛЛЯ — ІНВЕСТУВАТИ">HIGH VALUE · HIGH EFFORT — INVEST</div>
+        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--red-text); margin-bottom:14px;" data-en="HIGH VALUE · HIGH EFFORT — INVEST" data-ua="ВИСОКА ЦІННІСТЬ · ВЕЛИКІ ЗУСИЛЛЯ — ІНВЕСТУВАТИ">HIGH VALUE · HIGH EFFORT — INVEST</div>
         <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; font-weight:600; font-size:14.5px; line-height:1.4;">
-          <li style="display:flex; gap:10px;"><span style="color:var(--red);">★</span><span data-en="Recommendation engine that analyses reading taste" data-ua="Рушій рекомендацій, що аналізує смак читача">Recommendation engine that analyses reading taste</span></li>
-          <li style="display:flex; gap:10px;"><span style="color:var(--red);">★</span><span data-en="Interactive themed discussion forums" data-ua="Інтерактивні тематичні форуми">Interactive themed discussion forums</span></li>
-          <li style="display:flex; gap:10px;"><span style="color:var(--red);">★</span><span data-en="Achievements & rewards system" data-ua="Система досягнень і нагород">Achievements & rewards system</span></li>
-          <li style="display:flex; gap:10px;"><span style="color:var(--red);">★</span><span data-en="“Read Together” virtual reading rooms" data-ua="Віртуальні кімнати «Читаємо разом»">“Read Together” virtual reading rooms</span></li>
+          <li style="display:flex; gap:10px;"><span style="color:var(--red-text);">★</span><span data-en="Recommendation engine that analyses reading taste" data-ua="Рушій рекомендацій, що аналізує смак читача">Recommendation engine that analyses reading taste</span></li>
+          <li style="display:flex; gap:10px;"><span style="color:var(--red-text);">★</span><span data-en="Interactive themed discussion forums" data-ua="Інтерактивні тематичні форуми">Interactive themed discussion forums</span></li>
+          <li style="display:flex; gap:10px;"><span style="color:var(--red-text);">★</span><span data-en="Achievements & rewards system" data-ua="Система досягнень і нагород">Achievements & rewards system</span></li>
+          <li style="display:flex; gap:10px;"><span style="color:var(--red-text);">★</span><span data-en="“Read Together” virtual reading rooms" data-ua="Віртуальні кімнати «Читаємо разом»">“Read Together” virtual reading rooms</span></li>
         </ul>
       </div>
       <div data-reveal style="background:var(--surface); padding:26px; border-top:5px solid var(--muted);">
@@ -343,7 +343,7 @@
         </ul>
       </div>
       <div data-reveal style="background:var(--surface); padding:26px; border-top:5px solid var(--blue);">
-        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--blue); margin-bottom:14px;" data-en="LOW VALUE · HIGH EFFORT — AVOID" data-ua="НИЗЬКА ЦІННІСТЬ · ВЕЛИКІ ЗУСИЛЛЯ — УНИКАТИ">LOW VALUE · HIGH EFFORT — AVOID</div>
+        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--blue-text); margin-bottom:14px;" data-en="LOW VALUE · HIGH EFFORT — AVOID" data-ua="НИЗЬКА ЦІННІСТЬ · ВЕЛИКІ ЗУСИЛЛЯ — УНИКАТИ">LOW VALUE · HIGH EFFORT — AVOID</div>
         <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; font-weight:600; font-size:14.5px; line-height:1.4; color:var(--muted);">
           <li style="display:flex; gap:10px;"><span>·</span><span data-en="Branch-style mind-mapped discussions" data-ua="Деревоподібні обговорення (mind-map)">Branch-style mind-mapped discussions</span></li>
           <li style="display:flex; gap:10px;"><span>·</span><span data-en="Reader Exchange for swapping printed books" data-ua="Обмін паперовими книжками між читачами">Reader Exchange for swapping printed books</span></li>
@@ -355,7 +355,7 @@
   <!-- 06 CJM -->
   <section style="background:var(--surface); border-bottom:5px solid var(--rule); padding:78px 0;">
     <div style="padding:0 48px;">
-      <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">06 / CUSTOMER JOURNEY MAP</div>
+      <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">06 / CUSTOMER JOURNEY MAP</div>
       <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4vw,50px); line-height:1.0; letter-spacing:-0.02em; margin:0; max-width:760px;" data-en="The full journey — goal, emotion and fix at every stage." data-ua="Повний шлях — ціль, емоція та рішення на кожному етапі.">The full journey — goal, emotion and fix at every stage.</h2>
       <p data-reveal style="font-weight:500; font-size:16px; line-height:1.6; color:var(--muted); max-width:680px; margin:22px 0 30px;" data-en="Six stages mapped across seven layers — goals, touchpoints, actions, emotions, barriers, ideas and solutions. Hover or tap a stage to follow it down the map." data-ua="Шість етапів у семи шарах — цілі, точки контакту, дії, емоції, бар’єри, ідеї та рішення. Наведи на етап або торкнись його, щоб простежити його вниз картою.">Six stages mapped across seven layers — goals, touchpoints, actions, emotions, barriers, ideas and solutions. Hover or tap a stage to follow it down the map.</p>
       <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:24px;" data-scrollhint data-en="↔ scroll · hover or tap a column" data-ua="↔ гортай · наведи на колонку або торкнись її">↔ scroll · hover or tap a column</div>
@@ -369,7 +369,7 @@
 
   <!-- 07 USER FLOW -->
   <section style="background:var(--paper); border-bottom:5px solid var(--rule); padding:78px 48px;" data-mq-pad="1">
-    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">07 / USER FLOW</div>
+    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">07 / USER FLOW</div>
     <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4vw,50px); line-height:1.0; letter-spacing:-0.02em; margin:0; max-width:760px;" data-en="Three core journeys, with every decision mapped." data-ua="Три ключові шляхи — із кожним рішенням.">Three core journeys, with every decision mapped.</h2>
     <p data-reveal style="font-weight:500; font-size:16px; line-height:1.6; color:var(--muted); max-width:660px; margin:22px 0 44px;" data-en="I traced every action and branch — from a child’s first registration (with parental approval) through discovery, community participation and account management — so nothing dead-ends." data-ua="Я простежив кожну дію й гілку — від першої реєстрації дитини (з батьківським підтвердженням) через пошук, участь у спільноті та керування акаунтом — щоб жоден крок не вев у глухий кут.">I traced every action and branch — from a child’s first registration (with parental approval) through discovery, community participation and account management — so nothing dead-ends.</p>
     <div style="display:flex; gap:18px; flex-wrap:wrap; margin:-22px 0 36px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; color:var(--muted);">
@@ -379,7 +379,7 @@
     </div>
     <div style="display:flex; flex-direction:column; gap:40px;">
       <div data-flow-lane style="border:2.5px solid var(--rule); background:var(--surface);">
-        <div style="display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:2.5px solid var(--rule); background:var(--paper);"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:900; color:var(--red); font-size:22px;">A</span><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px;" data-en="ONBOARD · with parental approval" data-ua="ОНБОРДИНГ · з батьківським підтвердженням">ONBOARD · with parental approval</span></div>
+        <div style="display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:2.5px solid var(--rule); background:var(--paper);"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:900; color:var(--red-text); font-size:22px;">A</span><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px;" data-en="ONBOARD · with parental approval" data-ua="ОНБОРДИНГ · з батьківським підтвердженням">ONBOARD · with parental approval</span></div>
         <div style="padding:26px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px;">
           <span data-flow-node style="background:var(--ink); color:var(--paper); padding:10px 14px;" data-en="Open app" data-ua="Відкрити застосунок">Open app</span>
           <span data-flow-arrow style="color:var(--muted); font-size:16px;">→</span>
@@ -387,7 +387,7 @@
           <span data-flow-arrow style="color:var(--muted); font-size:16px;">→</span>
           <span data-flow-node style="display:flex; flex-direction:column; gap:6px;">
             <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--green); min-width:30px;" data-en="YES" data-ua="ТАК">YES</span><span style="border:1.5px solid var(--rule); padding:7px 12px;" data-en="Log in" data-ua="Увійти">Log in</span></span>
-            <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--red); min-width:30px;" data-en="NO" data-ua="НІ">NO</span><span style="border:1.5px solid var(--rule); padding:7px 12px;" data-en="Register (name, age, avatar)" data-ua="Реєстрація (ім’я, вік, аватар)">Register (name, age, avatar)</span></span>
+            <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--red-text); min-width:30px;" data-en="NO" data-ua="НІ">NO</span><span style="border:1.5px solid var(--rule); padding:7px 12px;" data-en="Register (name, age, avatar)" data-ua="Реєстрація (ім’я, вік, аватар)">Register (name, age, avatar)</span></span>
           </span>
           <span data-flow-arrow style="color:var(--muted); font-size:16px;">→</span>
           <span data-flow-node style="display:inline-flex; align-items:center; gap:8px; background:var(--yellow); color:var(--ink); padding:10px 14px;"><span style="width:9px;height:9px;background:var(--ink);transform:rotate(45deg);display:inline-block;"></span><span data-en="Under 13?" data-ua="Менше 13?">Under 13?</span></span>
@@ -400,14 +400,14 @@
         </div>
       </div>
       <div data-flow-lane style="border:2.5px solid var(--rule); background:var(--surface);">
-        <div style="display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:2.5px solid var(--rule); background:var(--paper);"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:900; color:var(--blue); font-size:22px;">B</span><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px;" data-en="DISCOVER &amp; ENGAGE" data-ua="ПОШУК І ВЗАЄМОДІЯ">DISCOVER &amp; ENGAGE</span></div>
+        <div style="display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:2.5px solid var(--rule); background:var(--paper);"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:900; color:var(--blue-text); font-size:22px;">B</span><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:17px;" data-en="DISCOVER &amp; ENGAGE" data-ua="ПОШУК І ВЗАЄМОДІЯ">DISCOVER &amp; ENGAGE</span></div>
         <div style="padding:26px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px;">
           <span data-flow-node style="border:1.5px solid var(--rule); padding:7px 12px;" data-en="Browse / search books" data-ua="Огляд / пошук">Browse / search books</span>
           <span data-flow-arrow style="color:var(--muted); font-size:16px;">→</span>
           <span data-flow-node style="display:inline-flex; align-items:center; gap:8px; background:var(--yellow); color:var(--ink); padding:10px 14px;"><span style="width:9px;height:9px;background:var(--ink);transform:rotate(45deg);display:inline-block;"></span><span data-en="Found a book?" data-ua="Знайшов книжку?">Found a book?</span></span>
           <span data-flow-arrow style="color:var(--muted); font-size:16px;">→</span>
           <span data-flow-node style="display:flex; flex-direction:column; gap:6px;">
-            <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--red); min-width:30px;" data-en="NO" data-ua="НІ">NO</span><span style="border:1.5px solid var(--rule); padding:7px 12px;" data-en="Filter by genre / age ↺" data-ua="Фільтр за жанром / віком ↺">Filter by genre / age ↺</span></span>
+            <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--red-text); min-width:30px;" data-en="NO" data-ua="НІ">NO</span><span style="border:1.5px solid var(--rule); padding:7px 12px;" data-en="Filter by genre / age ↺" data-ua="Фільтр за жанром / віком ↺">Filter by genre / age ↺</span></span>
             <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--green); min-width:30px;" data-en="YES" data-ua="ТАК">YES</span><span style="background:var(--blue); color:#F4F1E8; padding:7px 12px;" data-en="Book details &amp; reviews" data-ua="Деталі й відгуки">Book details &amp; reviews</span></span>
           </span>
           <span data-flow-arrow style="color:var(--muted); font-size:16px;">→</span>
@@ -440,7 +440,7 @@
           <span data-flow-arrow style="color:var(--muted); font-size:16px;">→</span>
           <span data-flow-node style="display:flex; flex-direction:column; gap:6px;">
             <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--green); min-width:30px;" data-en="YES" data-ua="ТАК">YES</span><span style="background:var(--ink); color:var(--paper); padding:7px 12px;" data-en="Confirmation · back to dashboard" data-ua="Підтвердження · на дашборд">Confirmation · back to dashboard</span></span>
-            <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--red); min-width:30px;" data-en="NO" data-ua="НІ">NO</span><span style="border:1.5px solid var(--rule); padding:7px 12px;" data-en="Discard ↺" data-ua="Відхилити ↺">Discard ↺</span></span>
+            <span style="display:flex; align-items:center; gap:8px;"><span style="font-size:10px; color:var(--red-text); min-width:30px;" data-en="NO" data-ua="НІ">NO</span><span style="border:1.5px solid var(--rule); padding:7px 12px;" data-en="Discard ↺" data-ua="Відхилити ↺">Discard ↺</span></span>
           </span>
         </div>
       </div>
@@ -449,12 +449,12 @@
 
   <!-- 08 TIMELINE -->
   <section style="background:var(--paper); border-bottom:5px solid var(--rule); padding:78px 48px;" data-mq-pad="1">
-    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">08 / DESIGN TIMELINE</div>
+    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">08 / DESIGN TIMELINE</div>
     <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4vw,50px); line-height:1.0; letter-spacing:-0.02em; margin:0 0 44px; max-width:720px;" data-en="Six weeks, understand to test." data-ua="Шість тижнів — від розуміння до тесту.">Six weeks, understand to test.</h2>
     <div style="display:flex; flex-direction:column; gap:2px; background:var(--rule); border:2px solid var(--rule);">
-      <div data-reveal style="background:var(--surface); display:grid; grid-template-columns:150px 1fr 130px; gap:18px; align-items:center; padding:18px 22px;" data-mq-1col="1"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:18px; color:var(--red);" data-en="Understand" data-ua="Розуміння">Understand</span><span style="font-weight:500; font-size:14.5px; color:var(--ink);" data-en="User research, interviews, competitive analysis" data-ua="Дослідження, інтерв’ю, аналіз конкурентів">User research, interviews, competitive analysis</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right;" data-en="Week 1" data-ua="Тиждень 1">Week 1</span></div>
+      <div data-reveal style="background:var(--surface); display:grid; grid-template-columns:150px 1fr 130px; gap:18px; align-items:center; padding:18px 22px;" data-mq-1col="1"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:18px; color:var(--red-text);" data-en="Understand" data-ua="Розуміння">Understand</span><span style="font-weight:500; font-size:14.5px; color:var(--ink);" data-en="User research, interviews, competitive analysis" data-ua="Дослідження, інтерв’ю, аналіз конкурентів">User research, interviews, competitive analysis</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right;" data-en="Week 1" data-ua="Тиждень 1">Week 1</span></div>
       <div data-reveal style="background:var(--surface); display:grid; grid-template-columns:150px 1fr 130px; gap:18px; align-items:center; padding:18px 22px;" data-mq-1col="1"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:18px; color:var(--yellow);" data-en="Define" data-ua="Визначення">Define</span><span style="font-weight:500; font-size:14.5px; color:var(--ink);" data-en="Personas, empathy map, user journey" data-ua="Персони, мапа емпатії, шлях користувача">Personas, empathy map, user journey</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right;" data-en="Week 2" data-ua="Тиждень 2">Week 2</span></div>
-      <div data-reveal style="background:var(--surface); display:grid; grid-template-columns:150px 1fr 130px; gap:18px; align-items:center; padding:18px 22px;" data-mq-1col="1"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:18px; color:var(--blue);" data-en="Ideate" data-ua="Ідеація">Ideate</span><span style="font-weight:500; font-size:14.5px; color:var(--ink);" data-en="User flow, card sorting, information architecture" data-ua="Юзер-флоу, card sorting, інформаційна архітектура">User flow, card sorting, information architecture</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right;" data-en="Week 3" data-ua="Тиждень 3">Week 3</span></div>
+      <div data-reveal style="background:var(--surface); display:grid; grid-template-columns:150px 1fr 130px; gap:18px; align-items:center; padding:18px 22px;" data-mq-1col="1"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:18px; color:var(--blue-text);" data-en="Ideate" data-ua="Ідеація">Ideate</span><span style="font-weight:500; font-size:14.5px; color:var(--ink);" data-en="User flow, card sorting, information architecture" data-ua="Юзер-флоу, card sorting, інформаційна архітектура">User flow, card sorting, information architecture</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right;" data-en="Week 3" data-ua="Тиждень 3">Week 3</span></div>
       <div data-reveal style="background:var(--surface); display:grid; grid-template-columns:150px 1fr 130px; gap:18px; align-items:center; padding:18px 22px;" data-mq-1col="1"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:18px; color:var(--amber);" data-en="Design" data-ua="Дизайн">Design</span><span style="font-weight:500; font-size:14.5px; color:var(--ink);" data-en="Wireframes, hi-fi design, prototype" data-ua="Вайрфрейми, hi-fi дизайн, прототип">Wireframes, hi-fi design, prototype</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right;" data-en="Weeks 4–5" data-ua="Тижні 4–5">Weeks 4–5</span></div>
       <div data-reveal style="background:var(--surface); display:grid; grid-template-columns:150px 1fr 130px; gap:18px; align-items:center; padding:18px 22px;" data-mq-1col="1"><span style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:18px; color:var(--green);" data-en="Test" data-ua="Тест">Test</span><span style="font-weight:500; font-size:14.5px; color:var(--ink);" data-en="Feedback, conclusions, future concept" data-ua="Фідбек, висновки, майбутній концепт">Feedback, conclusions, future concept</span><span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right;" data-en="Week 6" data-ua="Тиждень 6">Week 6</span></div>
     </div>
@@ -462,7 +462,7 @@
 
   <!-- 09 STYLE GUIDE (UI opener) -->
   <section style="background:var(--surface); color:var(--ink); border-bottom:5px solid var(--rule); padding:80px 48px;" data-mq-pad="1">
-    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:8px;">09 / STYLE GUIDE</div>
+    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:8px;">09 / STYLE GUIDE</div>
     <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--muted); margin-bottom:22px;" data-en="The UI section opens with the system that holds it together" data-ua="Розділ UI відкривається системою, що його тримає">The UI section opens with the system that holds it together</div>
     <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4.4vw,56px); line-height:1.0; letter-spacing:-0.02em; margin:0 0 16px; max-width:720px;" data-en="A warm system, built for young eyes." data-ua="Тепла система — для юних очей.">A warm system, built for young eyes.</h2>
     <p data-reveal style="font-weight:500; font-size:16px; line-height:1.6; color:var(--muted); max-width:680px; margin:0 0 44px;" data-en="Before any screen, I fixed the building blocks — colour, type and components — so every page feels like the same friendly, safe place." data-ua="Перед будь-яким екраном я зафіксував будівельні блоки — колір, типографіку й компоненти — щоб кожна сторінка відчувалась одним дружнім, безпечним місцем.">Before any screen, I fixed the building blocks — colour, type and components — so every page feels like the same friendly, safe place.</p>
@@ -520,7 +520,7 @@
 
   <!-- 10 USER TESTING -->
   <section style="background:var(--paper); border-bottom:5px solid var(--rule); padding:78px 48px;" data-mq-pad="1">
-    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:18px;">10 / USER TESTING &amp; ITERATION</div>
+    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:18px;">10 / USER TESTING &amp; ITERATION</div>
     <h2 data-reveal style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4vw,50px); line-height:1.0; letter-spacing:-0.02em; margin:0; max-width:760px;" data-en="Testing turned feedback into fixes." data-ua="Тестування перетворило фідбек на правки.">Testing turned feedback into fixes.</h2>
     <p data-reveal style="font-weight:500; font-size:16px; line-height:1.6; color:var(--muted); max-width:680px; margin:22px 0 40px;" data-en="Testing sessions probed navigation, readability and access to core features. Each issue became a targeted change — here are the ones that mattered most." data-ua="Сесії тестування перевіряли навігацію, читабельність і доступ до ключових фіч. Кожна проблема стала точковою зміною — ось найважливіші.">Testing sessions probed navigation, readability and access to core features. Each issue became a targeted change — here are the ones that mattered most.</p>
     <div style="display:flex; flex-direction:column; gap:2px; background:var(--rule); border:2px solid var(--rule);">
@@ -534,14 +534,14 @@
 
   <!-- 11 KEY SCREENS -->
   <section data-screen-label="Key screens" style="background:var(--surface); color:var(--ink); border-bottom:5px solid var(--rule); padding:80px 48px;" data-mq-pad="1">
-    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red); margin-bottom:8px;">11 / KEY SCREENS</div>
+    <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--red-text); margin-bottom:8px;">11 / KEY SCREENS</div>
     <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--muted); margin-bottom:22px;" data-en="Shown in the product’s own visual language" data-ua="У власній візуальній мові продукту">Shown in the product’s own visual language</div>
     <h2 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:clamp(26px,4.4vw,56px); line-height:1.0; letter-spacing:-0.02em; margin:0 0 36px; max-width:680px;" data-en="The product, screen by screen." data-ua="Продукт, екран за екраном.">The product, screen by screen.</h2>
     <div style="max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:60px;">
 
       <figure style="margin:0;">
         <figcaption style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; margin-bottom:14px; flex-wrap:wrap;">
-          <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; color:var(--red); flex:none;" data-en="01 · HOME" data-ua="01 · ГОЛОВНА">01 · HOME</span>
+          <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; color:var(--red-text); flex:none;" data-en="01 · HOME" data-ua="01 · ГОЛОВНА">01 · HOME</span>
           <span style="font-size:13.5px; line-height:1.5; color:var(--muted); max-width:560px; text-align:right; flex:1; min-width:240px;" data-en="Landing — hero, trending books this week, and the “safe space” pillars for parents." data-ua="Лендінг — герой, популярні книжки тижня та стовпи безпеки для батьків.">Landing — hero, trending books this week, and the “safe space” pillars for parents.</span>
         </figcaption>
         <div style="border:2px solid var(--ink); border-radius:13px; overflow:hidden; box-shadow:0 26px 54px rgba(20,17,11,0.20); background:#FBF6E3;">
@@ -555,7 +555,7 @@
 
       <figure style="margin:0;">
         <figcaption style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; margin-bottom:14px; flex-wrap:wrap;">
-          <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; color:var(--blue); flex:none;" data-en="02 · DISCOVER" data-ua="02 · ПОШУК">02 · DISCOVER</span>
+          <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; color:var(--blue-text); flex:none;" data-en="02 · DISCOVER" data-ua="02 · ПОШУК">02 · DISCOVER</span>
           <span style="font-size:13.5px; line-height:1.5; color:var(--muted); max-width:560px; text-align:right; flex:1; min-width:240px;" data-en="Search and browse by genre; every book carries a community rating and the kid’s own rating." data-ua="Пошук і перегляд за жанром; кожна книжка має оцінку спільноти та власну оцінку дитини.">Search and browse by genre; every book carries a community rating and the kid’s own rating.</span>
         </figcaption>
         <div style="border:2px solid var(--ink); border-radius:13px; overflow:hidden; box-shadow:0 26px 54px rgba(20,17,11,0.20); background:#FBF6E3;">
@@ -662,8 +662,8 @@ class Component extends DCLogic {
 
     
 
-    document.querySelectorAll('#rp-nav a[style*="var(--red)"]').forEach(el => { el.style.transition = 'filter .15s'; el.addEventListener('mouseenter', () => { el.style.filter = 'brightness(0.93)'; }); el.addEventListener('mouseleave', () => { el.style.filter = 'none'; }); });
-    document.querySelectorAll('#rp-nav a:not([style*="var(--red)"])').forEach(el => { el.style.transition = 'color .15s'; el.addEventListener('mouseenter', () => { el.style.color = 'var(--mag)'; }); el.addEventListener('mouseleave', () => { el.style.color = ''; }); });
+    document.querySelectorAll('#rp-nav a[style*="var(--red"]').forEach(el => { el.style.transition = 'filter .15s'; el.addEventListener('mouseenter', () => { el.style.filter = 'brightness(0.93)'; }); el.addEventListener('mouseleave', () => { el.style.filter = 'none'; }); });
+    document.querySelectorAll('#rp-nav a:not([style*="var(--red"])').forEach(el => { el.style.transition = 'color .15s'; el.addEventListener('mouseenter', () => { el.style.color = 'var(--mag)'; }); el.addEventListener('mouseleave', () => { el.style.color = ''; }); });
 
     const nc = document.querySelector('[data-nextcard]');
     if (nc) { nc.addEventListener('mouseenter', () => { nc.style.background = 'var(--ink)'; nc.style.color = 'var(--paper)'; }); nc.addEventListener('mouseleave', () => { nc.style.background = ''; nc.style.color = ''; }); }
@@ -808,7 +808,7 @@ class Component extends DCLogic {
         b.style.cssText = 'text-align:left; display:flex; gap:16px; align-items:center; padding:16px 18px; border:1.5px solid ' + (on?'var(--red)':'var(--hair)') + '; background:' + (on?'rgba(214,35,26,0.07)':'transparent') + '; color:var(--ink); cursor:pointer; transition:border-color .15s,background .15s; font-family:Archivo,sans-serif;';
         const num = document.createElement('span');
         num.textContent = String(i+1).padStart(2,'0');
-        num.style.cssText = 'font-family:\'Space Mono\',\'IBM Plex Mono\',monospace; font-size:12px; color:' + (on?'var(--red)':'var(--muted)') + '; min-width:22px;';
+        num.style.cssText = 'font-family:\'Space Mono\',\'IBM Plex Mono\',monospace; font-size:12px; color:' + (on?'var(--red-text)':'var(--muted)') + '; min-width:22px;';
         const txt = document.createElement('span');
         const lang = this.lang === 'ua' ? 'ua' : 'en';
         txt.innerHTML = '<span style="display:block; font-family:\'Archivo Expanded\',sans-serif; font-weight:700; font-size:16px; line-height:1.1;">' + (lang==='ua'?s.ua:s.en) + '</span><span style="display:block; font-weight:500; font-size:13px; line-height:1.45; color:var(--muted); margin-top:5px;">' + (lang==='ua'?s.dUa:s.dEn) + '</span>';

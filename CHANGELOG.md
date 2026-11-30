@@ -15,6 +15,7 @@ The redesign needs one type system for English and Ukrainian on every page, no r
   - Still on Google Fonts: Nunito on My Eco Pharmacy (Vlad decides), and Mulish inside `pe-*.dc.html`, which this task does not edit (they load on the Language course page).
 - Brand red #E1251B → #D6231A (`--red` on every page, plus every hard-coded hex and `rgba(225,37,27,…)`). Cream on the new red is 4.52:1 (was 4.15:1). The perfectENGLISH logo, its palette swatch and `pe-*.dc.html` keep #E1251B: they are the product's colours.
   - Text on red is always cream #F4F1E8 at full strength: the "LIKE WHAT YOU SEE?" style eyebrows on the case-page CTA bands (were pink), the laptop hero number "01" and the coffee-audit labels (were 85 % opacity). Selected text is cream on red too.
+- Dark theme text: new tokens `--blue-text` and `--red-text` on every page (light: #1E3FCF / #D6231A; dark: #8FA2FF / #FF6B5E). Every text colour that used `--blue` / `--red` now uses them (field labels, FAQ numbers, the PRIVACY label, chart labels, More about me links, "NOT ART", nav hover); fills, borders and backgrounds keep `--blue` / `--red`. Home: the hard-coded goal labels, "AT WORK" labels and the UNITED24 link use the tokens too. Text on cards that stay light in both themes (Bookworm numbers, the perfectENGLISH "click to copy" hint, Tverdokhlib's "✗" rules) keeps the brand colour.
 
 ## Check before merging
 - English pages at 390 and 1440 px look as before, apart from button text.
