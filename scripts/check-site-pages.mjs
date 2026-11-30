@@ -167,6 +167,69 @@ for (const page of pages) {
   for (const a of fund) if (!/border-radius:44px/.test(a.attrs.style) || !/min-height:44px/.test(a.attrs.style)) fail(page, `fundraising button "${a.attrs["data-en"].slice(0, 20)}" must be a 44 px pill`);
 }
 
+// Let's Talk (points 6, 13, B9, E26, G1).
+{
+  const page = "index.html";
+  const html = readFileSync(path.join(root, page), "utf8");
+  const all = tags(html);
+  const byId = (id) => all.find((t) => t.attrs.id === id);
+  const has = (id, en, ua) => {
+    const t = byId(id) || all.find((x) => x.attrs["data-en"] === en);
+    if (!t || t.attrs["data-en"] !== en || t.attrs["data-ua"] !== ua) fail(page, `Let's Talk: "${en}" / "${ua}" is missing${id ? ` on #${id}` : ""}`);
+  };
+
+  const modal = byId("vf-modal");
+  if (!modal || modal.attrs["data-en-aria"] !== "Start a project" || modal.attrs["data-ua-aria"] !== "Почати проєкт") fail(page, "#vf-modal must be named Start a project / Почати проєкт");
+  const close = byId("vf-modal-close");
+  if (!close || close.attrs.type !== "button" || close.attrs["data-ua-aria"] !== "Закрити") fail(page, "#vf-modal-close must be a button named Close / Закрити");
+
+  // Step pill and labels.
+  has("vf-step-ind", "STEP 1 OF 2", "КРОК 1 З 2");
+  for (const s of ["'STEP 2 OF 2', 'КРОК 2 З 2'", "'LAST STEP', 'ОСТАННІЙ КРОК'"]) if (!html.includes(s)) fail(page, `Let's Talk step pill text ${s} is missing`);
+  if (/1 \/ 2 STEPS|'SENT'/.test(html)) fail(page, "old step pill text (1 / 2 STEPS, SENT) is still used");
+  for (const [en, ua] of [["YOUR NAME *", "ТВОЄ ІМ’Я *"], ["EMAIL *", "EMAIL *"], ["COMPANY", "КОМПАНІЯ"], ["PROJECT IDEA *", "ІДЕЯ ПРОЄКТУ *"], ["Dublin, Ireland", "Дублін, Ірландія"]]) has(null, en, ua);
+
+  // Fields: autocomplete, required, keyboard hints (G1).
+  const want = { "vf-f-name": ["name", true], "vf-f-email": ["email", true], "vf-f-company": ["organization", false] };
+  for (const [id, [ac, req]] of Object.entries(want)) {
+    const t = byId(id);
+    if (!t || t.attrs.autocomplete !== ac || ("required" in t.attrs) !== req || !t.attrs.enterkeyhint) fail(page, `#${id} needs autocomplete="${ac}"${req ? ", required" : ""} and enterkeyhint`);
+  }
+  if (byId("vf-f-email")?.attrs.type !== "email") fail(page, "#vf-f-email must be type=email");
+  if (!("required" in (byId("vf-f-idea")?.attrs || {}))) fail(page, "#vf-f-idea must be required");
+
+  // Errors: one per field, "!" hidden from screen readers, linked by aria-describedby from the script.
+  for (const [id, en, ua] of [["vf-err-name", "Enter your name", "Вкажи ім’я"], ["vf-err-email", "Enter a valid email", "Вкажи правильний email"], ["vf-err-idea", "Add a few words about the project", "Додай кілька слів про проєкт"]]) {
+    if (!byId(id) || !("data-err" in byId(id).attrs)) fail(page, `#${id} error line is missing`);
+    has(null, en, ua);
+  }
+  if (!/<span aria-hidden="true"[^>]*>!<\/span>/.test(html)) fail(page, "error lines need an aria-hidden ! mark");
+  for (const s of ["setAttribute('aria-invalid', 'true')", "setAttribute('aria-describedby', errId)"]) if (!html.includes(s)) fail(page, `Let's Talk script must ${s}`);
+  if (/id="vf-err1"|id="vf-err2"/.test(html)) fail(page, "old shared error lines #vf-err1 / #vf-err2 are still there");
+
+  // Budget chips are 44 px toggle buttons.
+  const chips = all.filter((t) => "data-budget" in t.attrs);
+  if (chips.length !== 4) fail(page, `${chips.length} budget chips, expected 4`);
+  for (const c of chips) if (c.attrs.type !== "button" || c.attrs["aria-pressed"] !== "false" || !/min-height:44px/.test(c.attrs.style)) fail(page, `budget chip "${c.attrs["data-budget"]}" must be a 44 px <button type="button" aria-pressed="false">`);
+
+  // Last step: open again, copy, WhatsApp; nothing claims the message was sent.
+  has("vf-mail-again", "Open the email again", "Відкрити лист ще раз");
+  has("vf-copy", "Copy the message", "Скопіювати текст");
+  if (byId("vf-copy")?.attrs.type !== "button") fail(page, "#vf-copy must be a button");
+  const wa = byId("vf-wa");
+  if (!wa || !/^https:\/\/wa\.me\//.test(wa.attrs.href || "") || !(wa.attrs["data-en"] || "").startsWith("Or write on WhatsApp") || !(wa.attrs["data-ua"] || "").startsWith("Або напиши у WhatsApp")) fail(page, "#vf-wa must link to wa.me: Or write on WhatsApp / Або напиши у WhatsApp");
+  if (byId("vf-copy-status")?.attrs.role !== "status") fail(page, "#vf-copy-status must be a role=status line");
+  for (const s of ["'Copied ✓', 'Скопійовано ✓'"]) if (!html.includes(s)) fail(page, `copy confirmation ${s} is missing`);
+
+  // Steps follow a state attribute; the mail text has no long dashes and names the real domain.
+  if (/data-step="[^"]*" style="[^"]*display:none/.test(html)) fail(page, "Let's Talk steps must be shown with [data-on], not inline display:none");
+  if (/enquiry —|sent from vladfilon\.design|co \|\| '—'|budget \|\| '—'/.test(html)) fail(page, "mail text still uses long dashes or the old domain");
+
+  // Phone: a full-screen sheet with the actions at the bottom (point 6, E26).
+  if (!/#vf-modal \[data-modal-panel\]\{ width:100% !important; height:100% !important;/.test(html)) fail(page, "Let's Talk must be a full-screen sheet on phones");
+  if (!/#vf-modal #vf-next\{ margin-top:auto;/.test(html) || !/#vf-modal \[data-done-actions\]\{[^}]*margin-top:auto/.test(html)) fail(page, "Let's Talk actions must sit at the bottom of the sheet on phones");
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n${failures.length} problem(s) in the site pages.`);

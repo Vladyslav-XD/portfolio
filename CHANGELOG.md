@@ -42,12 +42,23 @@ The canvas boards "Site · phone", "Site · laptop", "Site · dark theme" and "S
 - Point 18, B10: the distance line and its footnote stay hidden until a distance is known (no "You're about — from my desk."); the footnote is full `--muted` (no opacity); the pronunciation pill has a line speaker icon instead of 🔊 and is 44 px high; chart text is no longer faded (not-done majors plain muted, the shown event gets a 2 px ink outline); NOW SHOWING sits on a solid ink strip; on phones the five habits are an accordion (56 px rows, first open, one at a time), laptops keep five columns; the fundraising links are 44 px pills.
 - `scripts/check-site-pages.mjs` checks the panel rule, the cat button, the pill icon, the distance line, chart opacity, NOW SHOWING, the habit accordion and the pills.
 
+### Step 5: Let's Talk
+- Phones (point 6, E26): a full-screen sheet instead of a bottom sheet. Compact blue rail (step pill, 28 px title, address · "Dublin, Ireland" on one line, ✕ with a cream outline in the rail); the form fills the rest and the actions sit at the bottom of the screen. Steps 1 and 2 fit 390 × 844 and 360 × 844 without scrolling, also with every error shown. Laptops keep the side rail; the city reads "Dublin, Ireland" on its own line.
+- Texts (point 13, B9): step pill "STEP 1 OF 2" / «КРОК 1 З 2», "STEP 2 OF 2", "LAST STEP" / «ОСТАННІЙ КРОК» (was "1 / 2 STEPS" and "SENT"); labels in Ukrainian («ТВОЄ ІМ’Я *», «КОМПАНІЯ», «ІДЕЯ ПРОЄКТУ *»); dialog named "Start a project" / «Почати проєкт».
+- Errors (point 13, G1): one line under each field instead of one shared line under the button: 2 px red underline, red "!" (hidden from screen readers) and 13 px ink text, "Enter your name" / «Вкажи ім’я», "Enter a valid email" / «Вкажи правильний email», "Add a few words about the project" / «Додай кілька слів про проєкт». The field gets `aria-invalid` and `aria-describedby` while the error shows, focus goes to the first wrong field, the error clears as soon as the value is fixed.
+- Budget chips: 44 px `<button type="button" aria-pressed>`; the chosen one is ink with surface text; a second tap clears it.
+- Last step: "Open the email again" / «Відкрити лист ще раз» (red pill, same mailto), "Copy the message" / «Скопіювати текст» (outline pill; reads "Copied ✓" / «Скопійовано ✓» for 2 s and a status line announces it), "Or write on WhatsApp →" / «Або напиши у WhatsApp →». Focus moves to the "Your mail app is opening…" title.
+- Form (G1): `autocomplete` name / email / organization, `type="email"`, `required`, `enterkeyhint`; Enter moves to the next field and then continues. Tab stays inside the open dialog; Escape or ✕ closes it and returns focus to the button that opened it.
+- Mail text: subject "New project enquiry: <name>" (was a long dash), empty company or budget stay empty (were "—"), the last line reads "Sent from vladfilon.com" (was "— sent from vladfilon.design").
+- `scripts/check-site-pages.mjs` checks the dialog names, step texts, labels, field attributes, error lines, chips, last-step actions, the phone sheet rules and the mail text (38 problems on the page before this step).
+
 ## Check before merging
 - Phone menu on home and Paintings: label, ✕, and the screen reader name change with open / closed and with EN / УКР.
 - Work rows on a phone: tap opens one row at a time; Read the story and Let's Talk work; on a laptop, Tab reaches all 14 rows and each shows its detail.
 - Tilt on a real iPhone (permission dialog on the first hero tap, Cancel = off) and on Android (tilt at once, chip "Tilt on ✓").
 - Laptop hero: drag a block once, the hint bar goes and stays gone after reload; ✕ does the same.
 - More about me on a phone: open it, scroll to the end (UNITED24 button visible), tap the cat (smiles, tap again to stop), open each habit; closed, Tab skips the whole panel.
+- Let's Talk on a phone: the sheet fills the screen, the keyboard does not hide the field being typed in, Continue / Send sit at the bottom; Send opens the mail app with the text filled in; "Open the email again" and "Copy the message" work; VoiceOver reads each error with its field.
 
 ---
 

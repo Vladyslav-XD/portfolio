@@ -74,9 +74,20 @@
     #vf-root #vf-hero-bar{ display:none !important; }
     #vf-root [data-qr]{ display:none !important; }
     #vf-root [data-pill]{ min-height:44px; display:inline-flex !important; align-items:center; column-gap:.3em; }
-    #vf-modal{ padding:0 !important; align-items:flex-end !important; }
-    #vf-modal [data-modal-panel]{ max-height:100svh !important; border-width:3px 0 0 !important; }
-    #vf-modal [data-modal-rail]{ min-height:0 !important; padding:18px 20px !important; }
+    /* Let's Talk is a full-screen sheet; the actions sit at the bottom (point 6, E26) */
+    #vf-modal{ padding:0 !important; align-items:stretch !important; }
+    #vf-modal [data-modal-panel]{ width:100% !important; height:100% !important; max-height:none !important; border:0 !important; display:flex !important; flex-direction:column; }
+    #vf-modal [data-modal-rail]{ flex:none; min-height:0 !important; padding:16px 20px 18px !important; justify-content:flex-start !important; gap:14px; }
+    #vf-modal [data-modal-rail] h3{ font-size:28px !important; margin-top:16px !important; }
+    #vf-modal [data-rail-sep], #vf-modal [data-rail-city]{ display:inline !important; }
+    #vf-modal #vf-modal-close{ right:16px !important; top:12px !important; border-color:#F4F1E8 !important; color:#F4F1E8 !important; }
+    #vf-modal [data-modal-form]{ flex:1 0 auto; display:flex; flex-direction:column; padding:24px 20px 28px !important; }
+    #vf-modal [data-step][data-on]{ flex:1 0 auto; display:flex !important; flex-direction:column; }
+    #vf-modal [data-step="done"]{ justify-content:flex-start !important; min-height:0 !important; padding-top:8px; }
+    #vf-modal #vf-next{ margin-top:auto; align-self:flex-start; }
+    #vf-modal [data-step="2"] [data-actions]{ margin-top:auto; }
+    #vf-modal [data-done-actions]{ flex-direction:column; align-items:stretch !important; margin-top:auto !important; padding-top:28px; }
+    #vf-modal #vf-wa{ align-self:flex-start; }
     #vf-root #vf-testi [data-tquote]:not([data-open]){ display:-webkit-box !important; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; }
     #vf-root #vf-hero-m{ display:flex !important; }
     #vf-root [data-mq-1col]{ grid-template-columns:1fr !important; }
@@ -131,6 +142,14 @@
   #vf-faq [data-faq-item][data-open="1"] [data-faq-sign]{ transform:rotate(45deg) !important; }
   #vf-faq [data-faq-q]:hover [data-faq-sign]{ color:var(--ink) !important; }
 
+  /* Let's Talk: steps, errors and budget chips follow state attributes (point 13, G1) */
+  #vf-modal [data-step]:not([data-on]), #vf-modal [data-err]:not([data-on]){ display:none !important; }
+  #vf-modal [data-step="done"]{ display:flex; flex-direction:column; justify-content:center; min-height:300px; }
+  #vf-modal [data-rail-sep]{ display:none; }
+  #vf-modal [data-rail-city]{ display:block; }
+  #vf-modal input[aria-invalid="true"], #vf-modal textarea[aria-invalid="true"]{ border-bottom-color:var(--red) !important; margin-bottom:8px !important; }
+  #vf-modal [data-budget][aria-pressed="true"]{ background:var(--ink) !important; color:var(--surface) !important; border-color:var(--ink) !important; }
+  #vf-done-title:focus{ outline:none; }
   /* about — collapsible; the scroll margin keeps index.html#about below the header (as the nav click does) */
   #about{ scroll-margin-top:64px; }
   #vf-about-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s ease; }
@@ -1142,55 +1161,62 @@
     </div>
   </footer>
 
-  <!-- ===== LET'S TALK MODAL ===== -->
-  <div id="vf-modal" role="dialog" aria-modal="true" aria-label="Start a project" style="position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:24px;">
+  <!-- ===== LET'S TALK MODAL: side rail on laptops, full-screen sheet on phones (points 6, 13, E26, G1) ===== -->
+  <div id="vf-modal" role="dialog" aria-modal="true" aria-label="Start a project" data-en-aria="Start a project" data-ua-aria="Почати проєкт" style="position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:24px;">
     <div id="vf-modal-bg" style="position:absolute; inset:0; background:rgba(10,8,5,0.7);"></div>
     <div data-modal-panel="" style="position:relative; width:min(860px,100%); max-height:92vh; overflow:auto; background:var(--surface); color:var(--ink); border:3px solid var(--rule); display:grid; grid-template-columns:300px 1fr;" data-mq-1col="1">
-      <!-- left rail -->
+      <button type="button" id="vf-modal-close" aria-label="Close" data-en-aria="Close" data-ua-aria="Закрити" data-cursor="1" style="position:absolute; right:12px; top:12px; width:44px; height:44px; z-index:2; padding:0; border:2px solid var(--rule); background:transparent; color:var(--ink); border-radius:50%; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center;"><span aria-hidden="true">✕</span></button>
+      <!-- rail -->
       <div data-modal-rail="" style="background:var(--blue); color:#F4F1E8; padding:34px 30px; display:flex; flex-direction:column; justify-content:space-between; min-height:460px;">
         <div>
-          <div id="vf-step-ind" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; border:1.5px solid #F4F1E8; border-radius:40px; padding:5px 12px; display:inline-block;">1 / 2 STEPS</div>
+          <div id="vf-step-ind" data-en="STEP 1 OF 2" data-ua="КРОК 1 З 2" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; border:1.5px solid #F4F1E8; border-radius:40px; padding:5px 12px; display:inline-block;">STEP 1 OF 2</div>
           <h3 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:34px; line-height:0.95; letter-spacing:-0.02em; margin:26px 0 0;" data-en="Let’s create&lt;br&gt;something." data-ua="Створімо&lt;br&gt;щось разом.">Let’s create<br>something.</h3>
         </div>
-        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; line-height:1.7; color:#F4F1E8;">filon.design.ux@gmail.com<br>Dublin · Ireland</div>
+        <div style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; line-height:1.7; color:#F4F1E8;"><span data-rail-mail="">filon.design.ux@gmail.com</span><span data-rail-sep="" aria-hidden="true"> · </span><span data-rail-city="" style="white-space:nowrap;" data-en="Dublin, Ireland" data-ua="Дублін, Ірландія">Dublin, Ireland</span></div>
       </div>
       <!-- form -->
-      <div style="padding:34px 34px 30px; position:relative;">
-        <button id="vf-modal-close" aria-label="Close" data-en-aria="Close" data-ua-aria="Закрити" data-cursor="1" style="position:absolute; right:12px; top:12px; width:44px; height:44px; z-index:2; border:2px solid var(--rule); background:transparent; color:var(--ink); border-radius:50%; cursor:pointer; font-size:16px;">✕</button>
+      <div data-modal-form="" style="padding:34px 34px 30px; position:relative;">
         <!-- STEP 1 -->
-        <div data-step="1">
+        <div data-step="1" data-on="">
           <h4 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:26px; margin:6px 0 24px;" data-en="Your contact details" data-ua="Твої контакти">Your contact details</h4>
-          <label for="vf-f-name" style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:6px;">YOUR NAME *</label>
-          <input id="vf-f-name" type="text" autocomplete="name" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:22px;">
-          <label for="vf-f-email" style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:6px;">EMAIL *</label>
-          <input id="vf-f-email" type="email" autocomplete="email" inputmode="email" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:22px;">
-          <label for="vf-f-company" style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:6px;">COMPANY</label>
-          <input id="vf-f-company" type="text" autocomplete="organization" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:18px; outline:none; margin-bottom:30px;">
-          <button id="vf-next" data-cursor="1" data-en="Continue &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Далі &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:16px; background:var(--blue); color:#F4F1E8; border:none; border-radius:44px; padding:13px 26px; cursor:pointer;">Continue <span aria-hidden="true">→</span></button>
-          <div id="vf-err1" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--red-text); margin-top:14px; display:none;" data-en="Please add your name and a valid email." data-ua="Додай ім’я та коректний email.">Please add your name and a valid email.</div>
+          <label for="vf-f-name" data-en="YOUR NAME *" data-ua="ТВОЄ ІМ’Я *" style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:6px;">YOUR NAME *</label>
+          <input id="vf-f-name" type="text" autocomplete="name" required="" enterkeyhint="next" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); outline:none; font-size:18px; margin-bottom:22px;">
+          <p id="vf-err-name" data-err="" style="display:flex; align-items:center; gap:8px; margin:0 0 18px; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:600; font-size:13px; line-height:1.3; color:var(--ink);"><span aria-hidden="true" style="flex:none; width:18px; height:18px; border-radius:50%; background:var(--red); color:#F4F1E8; font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:12px; line-height:18px; text-align:center;">!</span><span data-en="Enter your name" data-ua="Вкажи ім’я">Enter your name</span></p>
+          <label for="vf-f-email" data-en="EMAIL *" data-ua="EMAIL *" style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:6px;">EMAIL *</label>
+          <input id="vf-f-email" type="email" autocomplete="email" inputmode="email" required="" enterkeyhint="next" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); outline:none; font-size:18px; margin-bottom:22px;">
+          <p id="vf-err-email" data-err="" style="display:flex; align-items:center; gap:8px; margin:0 0 18px; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:600; font-size:13px; line-height:1.3; color:var(--ink);"><span aria-hidden="true" style="flex:none; width:18px; height:18px; border-radius:50%; background:var(--red); color:#F4F1E8; font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:12px; line-height:18px; text-align:center;">!</span><span data-en="Enter a valid email" data-ua="Вкажи правильний email">Enter a valid email</span></p>
+          <label for="vf-f-company" data-en="COMPANY" data-ua="КОМПАНІЯ" style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:6px;">COMPANY</label>
+          <input id="vf-f-company" type="text" autocomplete="organization" enterkeyhint="next" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); outline:none; font-size:18px; margin-bottom:30px;">
+          <button type="button" id="vf-next" data-cursor="1" data-en="Continue &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Далі &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:16px; background:var(--blue); color:#F4F1E8; border:none; border-radius:44px; padding:13px 26px; min-height:48px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; column-gap:.3em;">Continue <span aria-hidden="true">→</span></button>
         </div>
         <!-- STEP 2 -->
-        <div data-step="2" style="display:none;">
+        <div data-step="2">
           <h4 style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:26px; margin:6px 0 24px;" data-en="Share your idea" data-ua="Розкажи про ідею">Share your idea</h4>
-          <label for="vf-f-idea" style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:6px;">PROJECT IDEA *</label>
-          <textarea id="vf-f-idea" rows="3" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); font-size:17px; outline:none; resize:vertical; margin-bottom:26px;"></textarea>
-          <label style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:12px;" data-en="BUDGET RANGE" data-ua="БЮДЖЕТ">BUDGET RANGE</label>
-          <div id="vf-budgets" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px;">
-            <button data-budget="&lt; €1k" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; padding:9px 14px; border:2px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer;">&lt; €1k</button>
-            <button data-budget="€1–2k" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; padding:9px 14px; border:2px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer;">€1–2k</button>
-            <button data-budget="€2–5k" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; padding:9px 14px; border:2px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer;">€2–5k</button>
-            <button data-budget="Let’s discuss" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; padding:9px 14px; border:2px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer;" data-en="Let’s discuss" data-ua="Обговоримо">Let’s discuss</button>
+          <label for="vf-f-idea" data-en="PROJECT IDEA *" data-ua="ІДЕЯ ПРОЄКТУ *" style="display:block; font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:6px;">PROJECT IDEA *</label>
+          <textarea id="vf-f-idea" rows="3" required="" style="width:100%; padding:10px 0; background:transparent; border:none; border-bottom:2px solid var(--rule); color:var(--ink); outline:none; font-size:17px; resize:vertical; margin-bottom:26px;"></textarea>
+          <p id="vf-err-idea" data-err="" style="display:flex; align-items:center; gap:8px; margin:0 0 18px; font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:600; font-size:13px; line-height:1.3; color:var(--ink);"><span aria-hidden="true" style="flex:none; width:18px; height:18px; border-radius:50%; background:var(--red); color:#F4F1E8; font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:12px; line-height:18px; text-align:center;">!</span><span data-en="Add a few words about the project" data-ua="Додай кілька слів про проєкт">Add a few words about the project</span></p>
+          <div id="vf-budget-label" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue-text); margin-bottom:12px;" data-en="BUDGET RANGE" data-ua="БЮДЖЕТ">BUDGET RANGE</div>
+          <div id="vf-budgets" role="group" aria-labelledby="vf-budget-label" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px;">
+            <button type="button" aria-pressed="false" data-budget="&lt; €1k" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; padding:9px 14px; border:2px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer; min-height:44px; display:flex; align-items:center; justify-content:center;">&lt; €1k</button>
+            <button type="button" aria-pressed="false" data-budget="€1–2k" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; padding:9px 14px; border:2px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer; min-height:44px; display:flex; align-items:center; justify-content:center;">€1–2k</button>
+            <button type="button" aria-pressed="false" data-budget="€2–5k" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; padding:9px 14px; border:2px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer; min-height:44px; display:flex; align-items:center; justify-content:center;">€2–5k</button>
+            <button type="button" aria-pressed="false" data-budget="Let’s discuss" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:13px; padding:9px 14px; border:2px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer; min-height:44px; display:flex; align-items:center; justify-content:center;" data-en="Let’s discuss" data-ua="Обговоримо">Let’s discuss</button>
           </div>
-          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
-            <button id="vf-back" data-cursor="1" data-en="&lt;span aria-hidden=&quot;true&quot;&gt;←&lt;/span&gt; Back" data-ua="&lt;span aria-hidden=&quot;true&quot;&gt;←&lt;/span&gt; Назад" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:15px; background:transparent; color:var(--ink); border:2px solid var(--rule); border-radius:44px; padding:12px 22px; cursor:pointer;"><span aria-hidden="true">←</span> Back</button>
-            <button id="vf-send" data-cursor="1" data-en="Send message &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Надіслати &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:16px; background:var(--red); color:#F4F1E8; border:none; border-radius:44px; padding:13px 26px; cursor:pointer;">Send message <span aria-hidden="true">→</span></button>
+          <div data-actions="" style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <button type="button" id="vf-back" data-cursor="1" data-en="&lt;span aria-hidden=&quot;true&quot;&gt;←&lt;/span&gt; Back" data-ua="&lt;span aria-hidden=&quot;true&quot;&gt;←&lt;/span&gt; Назад" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:15px; background:transparent; color:var(--ink); border:2px solid var(--rule); border-radius:44px; padding:12px 22px; min-height:48px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; column-gap:.3em;"><span aria-hidden="true">←</span> Back</button>
+            <button type="button" id="vf-send" data-cursor="1" data-en="Send message &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Надіслати &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:16px; background:var(--red); color:#F4F1E8; border:none; border-radius:44px; padding:13px 26px; min-height:48px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; column-gap:.3em;">Send message <span aria-hidden="true">→</span></button>
           </div>
-          <div id="vf-err2" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:12px; color:var(--red-text); margin-top:14px; display:none;" data-en="Please describe your idea briefly." data-ua="Опиши ідею коротко.">Please describe your idea briefly.</div>
         </div>
-        <!-- DONE -->
-        <div data-step="done" style="display:none; min-height:300px; display:none; flex-direction:column; justify-content:center;">
-          <div style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:30px; line-height:1.05;" data-en="Your mail app is opening…" data-ua="Поштовий застосунок відкривається…">Your mail app is opening…</div>
+        <!-- LAST STEP: nothing is sent yet, the mail app only opens -->
+        <div data-step="done">
+          <div id="vf-done-title" tabindex="-1" style="font-family:'Archivo Expanded',sans-serif; font-weight:800; font-size:30px; line-height:1.05;" data-en="Your mail app is opening…" data-ua="Поштовий застосунок відкривається…">Your mail app is opening…</div>
           <p style="font-weight:500; font-size:16px; line-height:1.55; color:var(--muted); margin:16px 0 0; max-width:380px;" data-en="A pre-filled email to filon.design.ux@gmail.com just opened. Hit send and I’ll get back to you soon." data-ua="Відкрився лист до filon.design.ux@gmail.com з усіма деталями. Натисни «надіслати», і я скоро відповім.">A pre-filled email to filon.design.ux@gmail.com just opened. Hit send and I’ll get back to you soon.</p>
+          <div data-done-actions="" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px;">
+            <a id="vf-mail-again" data-cursor="1" data-en="Open the email again" data-ua="Відкрити лист ще раз" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:16px; background:var(--red); color:#F4F1E8; border-radius:44px; min-height:48px; padding:12px 24px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">Open the email again</a>
+            <button type="button" id="vf-copy" data-cursor="1" data-en="Copy the message" data-ua="Скопіювати текст" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:700; font-size:16px; background:transparent; color:var(--ink); border:2px solid var(--rule); border-radius:44px; min-height:48px; padding:10px 24px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">Copy the message</button>
+            <a id="vf-wa" href="https://wa.me/353874919855" target="_blank" rel="noopener noreferrer" data-cursor="1" data-en="Or write on WhatsApp &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" data-ua="Або напиши у WhatsApp &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;" style="font-family:'Hanken Grotesk','Fixel Text',sans-serif; font-weight:600; font-size:16px; color:var(--ink); text-decoration:underline; text-underline-offset:4px; min-height:44px; display:inline-flex; align-items:center; column-gap:.3em;">Or write on WhatsApp <span aria-hidden="true">→</span></a>
+          </div>
+          <span id="vf-copy-status" role="status" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;"></span>
         </div>
       </div>
     </div>
@@ -1737,46 +1763,103 @@ class Component extends DCLogic {
       });
     }
 
-    /* ---------- LET'S TALK MODAL ---------- */
+    /* ---------- LET'S TALK MODAL (points 6, 13, E26, G1) ---------- */
     const modal = document.getElementById('vf-modal');
     if (modal) {
-      const stepInd = document.getElementById('vf-step-ind');
+      const tr = (en, ua) => (this.lang === 'ua' ? ua : en);
+      const byId = (id) => document.getElementById(id);
+      const stepInd = byId('vf-step-ind');
       const panes = { 1: modal.querySelector('[data-step="1"]'), 2: modal.querySelector('[data-step="2"]'), done: modal.querySelector('[data-step="done"]') };
-      let budget = '';
+      const fName = byId('vf-f-name'), fEmail = byId('vf-f-email'), fCompany = byId('vf-f-company'), fIdea = byId('vf-f-idea');
+      const STEP = { 1: ['STEP 1 OF 2', 'КРОК 1 З 2'], 2: ['STEP 2 OF 2', 'КРОК 2 З 2'], done: ['LAST STEP', 'ОСТАННІЙ КРОК'] };
+      let budget = '', message = '', opener = null;
       const setStep = (n) => {
-        panes[1].style.display = n === 1 ? 'block' : 'none';
-        panes[2].style.display = n === 2 ? 'block' : 'none';
-        panes.done.style.display = n === 'done' ? 'flex' : 'none';
-        if (stepInd) stepInd.textContent = (n === 'done' ? 'SENT' : (n + ' / 2 STEPS'));
+        Object.keys(panes).forEach(k => panes[k] && panes[k].toggleAttribute('data-on', k === String(n)));
+        if (stepInd) { stepInd.setAttribute('data-en', STEP[n][0]); stepInd.setAttribute('data-ua', STEP[n][1]); stepInd.textContent = tr(STEP[n][0], STEP[n][1]); }
+        const panel = modal.querySelector('[data-modal-panel]'); if (panel) panel.scrollTop = 0;
       };
-      const open = () => { modal.style.display = 'flex'; setStep(1); document.body.style.overflow = 'hidden'; const f = document.getElementById('vf-f-name'); setTimeout(() => f && f.focus(), 60); };
-      const close = () => { modal.style.display = 'none'; document.body.style.overflow = ''; };
+      /* errors: red underline, "!" and a line of text, linked to the field only while shown */
+      const showErr = (field, errId, bad) => {
+        if (bad) { field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', errId); }
+        else { field.removeAttribute('aria-invalid'); field.removeAttribute('aria-describedby'); }
+        const e = byId(errId); if (e) e.toggleAttribute('data-on', bad);
+      };
+      const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      const RULES = [[fName, 'vf-err-name', () => !!fName.value.trim()], [fEmail, 'vf-err-email', () => emailOk(fEmail.value.trim())], [fIdea, 'vf-err-idea', () => !!fIdea.value.trim()]];
+      RULES.forEach(([f, id, ok]) => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true' && ok()) showErr(f, id, false); }));
+      [fName, fEmail, fIdea].forEach(f => f.setAttribute('required', ''));
+      const focusables = () => [...modal.querySelectorAll('button, a[href], input, textarea')].filter(el => el.getClientRects().length);
+      const open = (e) => {
+        opener = (e && e.currentTarget) || null;
+        RULES.forEach(([f, id]) => showErr(f, id, false));
+        modal.style.display = 'flex'; setStep(1); document.body.style.overflow = 'hidden';
+        setTimeout(() => fName && fName.focus(), 60);
+      };
+      const close = () => {
+        modal.style.display = 'none'; document.body.style.overflow = '';
+        if (opener && opener.isConnected && opener.getClientRects().length) { try { opener.focus({ preventScroll: true }); } catch (_) {} }
+      };
       root.querySelectorAll('[data-open-talk]').forEach(b => b.addEventListener('click', open));
       if (location.hash === '#cta' || location.hash === '#talk') setTimeout(open, 350);
-      document.getElementById('vf-modal-close').addEventListener('click', close);
-      document.getElementById('vf-modal-bg').addEventListener('click', close);
-      addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') close(); });
-      const emailOk = (v) => /.+@.+\..+/.test(v);
-      document.getElementById('vf-next').addEventListener('click', () => {
-        const nm = document.getElementById('vf-f-name').value.trim(), em = document.getElementById('vf-f-email').value.trim();
-        const err = document.getElementById('vf-err1');
-        if (!nm || !emailOk(em)) { err.style.display = 'block'; return; } err.style.display = 'none'; setStep(2);
-        const t = document.getElementById('vf-f-idea'); setTimeout(() => t && t.focus(), 60);
+      byId('vf-modal-close').addEventListener('click', close);
+      byId('vf-modal-bg').addEventListener('click', close);
+      /* Escape closes; Tab stays inside the dialog */
+      addEventListener('keydown', (e) => {
+        if (modal.style.display !== 'flex') return;
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key !== 'Tab') return;
+        const f = focusables(); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1], inside = modal.contains(document.activeElement);
+        if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
       });
-      document.getElementById('vf-back').addEventListener('click', () => setStep(1));
-      modal.querySelectorAll('[data-budget]').forEach(b => b.addEventListener('click', () => {
-        budget = b.dataset.budget;
-        modal.querySelectorAll('[data-budget]').forEach(x => { x.style.background = 'transparent'; x.style.color = 'var(--ink)'; });
-        b.style.background = 'var(--blue)'; b.style.color = '#F4F1E8';
+      byId('vf-next').addEventListener('click', () => {
+        const badName = !fName.value.trim(), badEmail = !emailOk(fEmail.value.trim());
+        showErr(fName, 'vf-err-name', badName); showErr(fEmail, 'vf-err-email', badEmail);
+        if (badName || badEmail) { (badName ? fName : fEmail).focus(); return; }
+        setStep(2); setTimeout(() => fIdea && fIdea.focus(), 60);
+      });
+      /* Enter moves to the next field, then continues */
+      [fName, fEmail, fCompany].forEach((f, i, list) => f.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        e.preventDefault(); if (list[i + 1]) list[i + 1].focus(); else byId('vf-next').click();
       }));
-      document.getElementById('vf-send').addEventListener('click', () => {
-        const idea = document.getElementById('vf-f-idea').value.trim(), err = document.getElementById('vf-err2');
-        if (!idea) { err.style.display = 'block'; return; } err.style.display = 'none';
-        const nm = document.getElementById('vf-f-name').value.trim(), em = document.getElementById('vf-f-email').value.trim(), co = document.getElementById('vf-f-company').value.trim();
-        const subject = 'New project enquiry — ' + (nm || 'Website');
-        const body = `Name: ${nm}\nEmail: ${em}\nCompany: ${co || '—'}\nBudget: ${budget || '—'}\n\nProject idea:\n${idea}\n\n— sent from vladfilon.design`;
-        window.location.href = 'mailto:filon.design.ux@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      byId('vf-back').addEventListener('click', () => { setStep(1); setTimeout(() => fName && fName.focus(), 60); });
+      modal.querySelectorAll('[data-budget]').forEach(b => b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        modal.querySelectorAll('[data-budget]').forEach(x => x.setAttribute('aria-pressed', x === b && on ? 'true' : 'false'));
+        budget = on ? b.dataset.budget : '';
+      }));
+      byId('vf-send').addEventListener('click', () => {
+        const idea = fIdea.value.trim();
+        showErr(fIdea, 'vf-err-idea', !idea);
+        if (!idea) { fIdea.focus(); return; }
+        const nm = fName.value.trim(), em = fEmail.value.trim(), co = fCompany.value.trim();
+        const subject = 'New project enquiry: ' + (nm || 'Website');
+        const body = `Name: ${nm}\nEmail: ${em}\nCompany: ${co}\nBudget: ${budget}\n\nProject idea:\n${idea}\n\nSent from vladfilon.com`;
+        const mailto = 'mailto:filon.design.ux@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        message = 'To: ' + mailto.slice(7, mailto.indexOf('?')) + '\nSubject: ' + subject + '\n\n' + body;
+        const again = byId('vf-mail-again'); if (again) again.setAttribute('href', mailto);
+        window.location.href = mailto;
         setStep('done');
+        setTimeout(() => { const t = byId('vf-done-title'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }, 60);
+      });
+      /* last step: copy the composed message; the label says so for 2 s and a status line announces it */
+      const copyBtn = byId('vf-copy'), copyStatus = byId('vf-copy-status');
+      if (copyBtn) copyBtn.addEventListener('click', async () => {
+        let ok = false;
+        try { await navigator.clipboard.writeText(message); ok = true; }
+        catch (_) {
+          try {
+            const ta = document.createElement('textarea'); ta.value = message; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            modal.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); copyBtn.focus();
+          } catch (_) {}
+        }
+        if (!ok) return;
+        const done = tr('Copied ✓', 'Скопійовано ✓');
+        copyBtn.textContent = done; if (copyStatus) copyStatus.textContent = done;
+        clearTimeout(copyBtn._vfT);
+        copyBtn._vfT = setTimeout(() => { copyBtn.textContent = tr('Copy the message', 'Скопіювати текст'); if (copyStatus) copyStatus.textContent = ''; }, 2000);
       });
     }
 
@@ -1806,7 +1889,7 @@ class Component extends DCLogic {
       const r = () => { el.style.transform = 'none'; };
       el.addEventListener('pointerup', r); el.addEventListener('pointercancel', r);
     };
-    root.querySelectorAll('#vf-next, #vf-send, #vf-wa, #vf-wa-foot, #vf-reset, #vf-modal-close, #vf-burger, #vf-theme, #vf-lang, #vf-mobile [data-open-talk]').forEach(lift);
+    root.querySelectorAll('#vf-next, #vf-send, #vf-mail-again, #vf-wa, #vf-wa-foot, #vf-reset, #vf-modal-close, #vf-burger, #vf-theme, #vf-lang, #vf-mobile [data-open-talk]').forEach(lift);
     // CTA "Start a project" — crisp invert (cream → ink), no muddy brightness filter
     const ctaBtn = root.querySelector('#cta button');
     if (ctaBtn) {
