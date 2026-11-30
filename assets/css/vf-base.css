@@ -162,5 +162,45 @@
   unicode-range: U+0400-04FF, U+2116, U+20B4;
 }
 
+/* IBM Plex Mono · ₴ and №: the npm Cyrillic files above lack them. Google's cyrillic-ext file has ₴,
+   its cyrillic file has №; each is limited to that one sign, so nothing else changes. Declared after the
+   Ukrainian faces, so these are tried first for the two signs. */
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ua/ibm-plex-mono-cyrillic-ext-normal-400.woff2') format('woff2');
+  unicode-range: U+20B4;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ua/ibm-plex-mono-cyrillic-normal-400.woff2') format('woff2');
+  unicode-range: U+2116;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/ua/ibm-plex-mono-cyrillic-ext-normal-700.woff2') format('woff2');
+  unicode-range: U+20B4;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/ua/ibm-plex-mono-cyrillic-normal-700.woff2') format('woff2');
+  unicode-range: U+2116;
+}
+
 /* Form controls take the page font, not the browser default (point 20). */
 button, input, select, textarea { font-family: inherit; }
