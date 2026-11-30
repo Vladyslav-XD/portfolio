@@ -58,7 +58,7 @@
             button.type = 'button';
             button.id = prefix + '-mobile-' + id;
             button.setAttribute('data-mobile-control', id);
-            button.style.cssText = 'display:flex; flex:1; min-height:52px; align-items:center; justify-content:space-between; gap:12px; padding:12px 24px; background:transparent; color:var(--ink); border:none; border-right:1.5px solid var(--hair); cursor:pointer; font-family:Space Mono,monospace; font-size:12px; letter-spacing:.06em;';
+            button.style.cssText = 'display:flex; flex:1; min-height:52px; align-items:center; justify-content:space-between; gap:12px; padding:12px 24px; background:transparent; color:var(--ink); border:none; border-right:1.5px solid var(--hair); cursor:pointer; font-family:"Space Mono","IBM Plex Mono",monospace; font-size:12px; letter-spacing:.06em;';
             var label = document.createElement('span');
             label.setAttribute('data-en', labelEn);
             label.setAttribute('data-ua', labelUa);

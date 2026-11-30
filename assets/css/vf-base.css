@@ -1,0 +1,166 @@
+/* vladfilon.com: self-hosted fonts and base rules, linked from every page.
+   Latin: Archivo (variable), Hanken Grotesk 400–700 and Space Mono 400/700,
+   the files fonts.googleapis.com served. Ukrainian partners (Cyrillic, № and ₴ only):
+   Fixel Display ExtraBold and Fixel Text 400–700 (MacPaw, OFL), IBM Plex Mono 400/700 (IBM, OFL).
+   Stacks: display Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif ·
+   body 'Hanken Grotesk', 'Fixel Text', sans-serif · labels 'Space Mono', 'IBM Plex Mono', monospace.
+   Licences: assets/fonts/<family>/OFL.txt, assets/fonts/ua/*-OFL.txt.
+   The Archivo file is the full variable font (wdth 62–125 %, wght 100–900). Its faces below expose only
+   125 % at 700–900, the set Google served, so every Archivo text renders exactly as before (any other
+   width or weight clamps to it). Widen the descriptors when the redesign needs other widths. */
+
+/* archivo · latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700 900;
+  font-stretch: 125%;
+  font-display: swap;
+  src: url('../fonts/archivo/archivo-latin-ext-normal-100-900.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* archivo · latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700 900;
+  font-stretch: 125%;
+  font-display: swap;
+  src: url('../fonts/archivo/archivo-latin-normal-100-900.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* hanken-grotesk · latin-ext */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/hanken-grotesk/hanken-grotesk-latin-ext-normal-400-700.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* hanken-grotesk · latin */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/hanken-grotesk/hanken-grotesk-latin-normal-400-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* space-mono · latin-ext */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/space-mono/space-mono-latin-ext-normal-400.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* space-mono · latin */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/space-mono/space-mono-latin-normal-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* space-mono · latin-ext */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/space-mono/space-mono-latin-ext-normal-700.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* space-mono · latin */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/space-mono/space-mono-latin-normal-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Fixel Display · Ukrainian */
+@font-face {
+  font-family: 'Fixel Display';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  font-display: swap;
+  src: url('../fonts/ua/FixelDisplay-ExtraBold.woff2') format('woff2');
+  unicode-range: U+0400-04FF, U+2116, U+20B4;
+}
+
+/* Fixel Text · Ukrainian */
+@font-face {
+  font-family: 'Fixel Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ua/FixelText-Regular.woff2') format('woff2');
+  unicode-range: U+0400-04FF, U+2116, U+20B4;
+}
+
+/* Fixel Text · Ukrainian */
+@font-face {
+  font-family: 'Fixel Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/ua/FixelText-Medium.woff2') format('woff2');
+  unicode-range: U+0400-04FF, U+2116, U+20B4;
+}
+
+/* Fixel Text · Ukrainian */
+@font-face {
+  font-family: 'Fixel Text';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/ua/FixelText-SemiBold.woff2') format('woff2');
+  unicode-range: U+0400-04FF, U+2116, U+20B4;
+}
+
+/* Fixel Text · Ukrainian */
+@font-face {
+  font-family: 'Fixel Text';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/ua/FixelText-Bold.woff2') format('woff2');
+  unicode-range: U+0400-04FF, U+2116, U+20B4;
+}
+
+/* IBM Plex Mono · Ukrainian */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ua/IBMPlexMono-Regular-Cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-04FF, U+2116, U+20B4;
+}
+
+/* IBM Plex Mono · Ukrainian */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/ua/IBMPlexMono-Bold-Cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-04FF, U+2116, U+20B4;
+}
+
+/* Form controls take the page font, not the browser default (point 20). */
+button, input, select, textarea { font-family: inherit; }

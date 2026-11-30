@@ -1,3 +1,25 @@
+# Redesign foundation: self-hosted fonts, red, dark-theme text, titles (2026-11-30)
+
+Repo: Vladyslav-XD/portfolio · branch redesign (not merged, not pushed). Task A of the redesign.
+
+## Why
+The redesign needs one type system for English and Ukrainian on every page, no requests to Google Fonts, and a few token and copy fixes before page work starts.
+
+## Changes
+- Fonts are self-hosted; no page links Google Fonts any more, except two kept on purpose (below).
+  - `assets/css/vf-base.css`, linked from every page: Archivo, Hanken Grotesk and Space Mono (the Latin files Google served), plus the Ukrainian partners Fixel Display ExtraBold, Fixel Text 400–700 (MacPaw) and IBM Plex Mono 400/700 Cyrillic (IBM), each limited to `U+0400-04FF, U+2116, U+20B4`. Licences sit next to the files.
+  - Stacks: display `Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif`; body `'Hanken Grotesk', 'Fixel Text', sans-serif`; labels `'Space Mono', 'IBM Plex Mono', monospace`.
+  - Archivo is the variable file, but its faces expose only 125 % width at 700–900, the set Google served, so English text keeps its exact widths. Mulish and Space Grotesk keep the weights Google served for the same reason.
+  - Product fonts on case pages (Sofia Sans Extra Condensed, Cormorant, IBM Plex Mono Latin, Mulish, Space Grotesk, Lexend) are self-hosted in `assets/css/fonts-<case>.css`, linked only on that case page.
+  - Form controls take the page font: `button, input, select, textarea { font-family: inherit; }`. Buttons that showed the browser default (Arial) now show Hanken Grotesk: Drug Dozy, My Eco Pharmacy, Race Planner, Tverdokhlib.
+  - Still on Google Fonts: Nunito on My Eco Pharmacy (Vlad decides), and Mulish inside `pe-*.dc.html`, which this task does not edit (they load on the Language course page).
+
+## Check before merging
+- English pages at 390 and 1440 px look as before, apart from button text.
+- Ukrainian text everywhere renders in Fixel or IBM Plex Mono, never a system font.
+
+---
+
 # Mobile round 1: lighter images and phone fixes (2026-11-20)
 
 Repo: Vladyslav-XD/portfolio · branch main. Built on main after the entry below.

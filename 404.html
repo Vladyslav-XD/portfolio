@@ -6,13 +6,16 @@
 <title>404 — Vlad Filon</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/assets/meta/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@700;800&family=Archivo:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/vf-base.css">
 <style>
+  /* This page uses Archivo at normal width (400–700), as it did with Google Fonts. */
+  @font-face { font-family:'Archivo'; font-style:normal; font-weight:400 700; font-stretch:100%; font-display:swap;
+    src:url('/assets/fonts/archivo/archivo-latin-normal-100-900.woff2') format('woff2');
+    unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   :root{ --paper:#F4F1E8; --ink:#14110B; --muted:#6f6a59; --red:#E1251B; --blue:#1E3FCF; --yellow:#F2C200; }
   html[data-theme="dark"]{ --paper:#0c0b07; --ink:#F4F1E8; --muted:#9a9282; }
   html,body{ margin:0; min-height:100%; }
-  body{ background:var(--paper); color:var(--ink); font-family:'Archivo',sans-serif; overflow-x:hidden; }
+  body{ background:var(--paper); color:var(--ink); font-family:Archivo,'Fixel Display','Hanken Grotesk',sans-serif; overflow-x:hidden; }
   a{ color:var(--blue); }
   .blk{ position:absolute; border:5px solid var(--ink); transition:left 1s cubic-bezier(.6,0,.2,1), top 1s cubic-bezier(.6,0,.2,1), width 1s cubic-bezier(.6,0,.2,1), height 1s cubic-bezier(.6,0,.2,1), transform 1s cubic-bezier(.6,0,.2,1); }
   @keyframes drift{ 0%,100%{ margin:0 0; } 50%{ margin:var(--dy,-8px) var(--dx,6px); } }
@@ -29,9 +32,9 @@
   <div class="blk" id="b4" style="right:9%; bottom:11%; width:64px; height:64px; background:var(--ink); transform:rotate(-7deg); --dx:-8px; --dy:-6px; --t:5.6s;"></div>
   <main class="center">
     <div style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:clamp(84px,16vw,150px); line-height:1; letter-spacing:-0.03em;">404</div>
-    <div id="t1" style="font-family:'Space Mono',monospace; font-size:14px; letter-spacing:0.1em; font-weight:700;">THE COMPOSITION IS DISTURBED</div>
+    <div id="t1" style="font-family:'Space Mono','IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.1em; font-weight:700;">THE COMPOSITION IS DISTURBED</div>
     <div id="t2" style="color:var(--muted); font-size:15px; max-width:340px;">This page fell off the grid. The balance can still be restored.</div>
-    <button id="restore" style="margin-top:8px; background:var(--red); color:#F4F1E8; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; padding:14px 28px; border:5px solid var(--ink); cursor:pointer;">← Restore balance</button>
+    <button id="restore" style="margin-top:8px; background:var(--red); color:#F4F1E8; font-family:Archivo,'Fixel Display','Hanken Grotesk',sans-serif; font-weight:700; font-size:15px; padding:14px 28px; border:5px solid var(--ink); cursor:pointer;">← Restore balance</button>
   </main>
 <script>
   try { if (localStorage.getItem('vf-theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); } catch(_){}
