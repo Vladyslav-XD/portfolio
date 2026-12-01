@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Vlad Filon</title>
+<title>404 · Vlad Filon</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/assets/meta/favicon.png">
 <link rel="stylesheet" href="/assets/css/vf-base.css">
@@ -59,10 +59,8 @@
       b3.style.cssText += 'left:0px; top:155px; width:150px; height:90px; transform:rotate(0deg);';
       b4.style.cssText += 'left:155px; top:155px; width:90px; height:90px; transform:rotate(0deg);';
     }); });
-    if (!ua) {
-      document.getElementById('t1').textContent = 'BALANCE RESTORED';
-      document.getElementById('t2').textContent = 'Taking you back to the composition…';
-    }
+    document.getElementById('t1').textContent = ua ? 'РІВНОВАГУ ВІДНОВЛЕНО' : 'BALANCE RESTORED';
+    document.getElementById('t2').textContent = ua ? 'Повертаю тебе до композиції…' : 'Taking you back to the composition…';
     setTimeout(function(){ location.href = '/'; }, 1400);
   });
 </script>

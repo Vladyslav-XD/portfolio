@@ -1,3 +1,26 @@
+# Redesign part B, answers: titles, names, preview image, local React (2026-12-01)
+
+Repo: Vladyslav-XD/portfolio · branch redesign (not merged, not pushed). Vlad's answers to the part B questions, plus two small tasks.
+
+## Why
+Part B left English-only hidden names and image descriptions, long dashes in titles and names, an `aria-pressed` Pause pill whose label also changed, an old link preview card on Paintings and the case pages, and React loaded from unpkg.com.
+
+## Changes
+### Titles, hidden names, album captions (answers 1–3, 5–9)
+- Titles: "Vlad Filon · Experience Designer" (home `<title>`, `og:title`, `twitter:title`; the three descriptions are unchanged), "Not Art · Paintings · Vlad Filon" (Paintings `<title>` and `og:title`), "404 · Vlad Filon".
+- Hidden names in both languages: Approach block / Блок «Підхід», Portrait of Vlad Filon / Портрет Влада Філона, Hear pronunciation / Послухати вимову, Details / Деталі (the sheet keeps its Principles / Service name in both languages after opening), "Vlad Filon, home" / «Влад Філон, на головну» (home and Paintings), "Beyond the desk: photo album" / «Поза роботою: фотоальбом», "Oceanman Kyiv: finish and relay" / «Oceanman Київ: фініш і естафета», name block «Блок імені. Стрілки рухають, Shift зі стрілками змінює розмір.».
+- Image descriptions now switch with EN / УКР: new `data-en-alt` / `data-ua-alt` pair, applied by the page's language switch like `data-en-aria`. 21 album photos and 2 album videos read as listed by Vlad (English " — " became ": "), the WhatsApp QR is «QR-код WhatsApp». People's names, "Vlad Filon" and "Oceanman Lago d’Orta" stay the same in both languages.
+- Album captions: "From the island to the mainland, with my wife." / «З острова на материк разом із дружиною.», «Ретроспектива ще триває.», «Заплив відбувся за розкладом.»; «Естафета — це…» and «Друге місце — …» keep their dash (Ukrainian grammar).
+- Pause pill: no `aria-pressed`; its spoken name is its visible label, "❚❚ Pause" / «❚❚ Пауза» or "▶ Play" / «▶ Далі». No visual change.
+- 404 after the click in Ukrainian: «РІВНОВАГУ ВІДНОВЛЕНО», «Повертаю тебе до композиції…».
+- Confirmed as they are: ipwho.is and get.geojs.io (F6), «Дизайн-інженерія» (F7), 1C in row 13, the Privacy LOCATION row, "Dublin, Ireland" with a comma (already so on every page).
+- `scripts/check-site-pages.mjs` checks the titles, that no hidden name or image description has a long dash, that every one has its Ukrainian pair (apart from plain names and the script-set theme / language names), the album captions and the 404 texts (69 problems on the pages before this change).
+
+## Check before merging
+- Home in Ukrainian with VoiceOver: the album photos and videos, the portrait, the QR code and the Pause pill are read in Ukrainian; Pause is read as "Пауза" / "Далі", not as a toggle.
+
+---
+
 # Redesign part B: home, Paintings and 404 (2026-11-30)
 
 Repo: Vladyslav-XD/portfolio · branch redesign (not merged, not pushed). Part B of the redesign: index.html, art.html, 404.html and the CSS / JS they use, phone and laptop. Case pages, phone stories and the app privacy / support pages are not touched.

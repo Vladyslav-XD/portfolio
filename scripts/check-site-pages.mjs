@@ -33,6 +33,7 @@ for (const page of pages) {
     if ("data-en" in a && !("data-ua" in a)) fail(page, `<${t.name}> data-en="${a["data-en"].slice(0, 40)}" has no data-ua`);
     if ("data-en-aria" in a && !("data-ua-aria" in a)) fail(page, `<${t.name}> data-en-aria="${a["data-en-aria"]}" has no data-ua-aria`);
     if ("data-aria-en" in a && !("data-aria-ua" in a)) fail(page, `<${t.name}> data-aria-en="${a["data-aria-en"]}" has no data-aria-ua`);
+    if ("data-en-alt" in a && !("data-ua-alt" in a)) fail(page, `<${t.name}> data-en-alt="${a["data-en-alt"]}" has no data-ua-alt`);
   }
 
   // Let's Talk is «Поговорімо» in Ukrainian (H4).
@@ -265,7 +266,8 @@ for (const page of pages) {
   }
   if (byId("vf-testi-count")?.attrs["aria-live"] !== "polite") fail(page, "#vf-testi-count must be a polite live region");
   const pause = byId("vf-testi-pause");
-  if (!pause || pause.attrs["aria-pressed"] !== "false" || !/min-height:44px/.test(pause.attrs.style) || !(pause.attrs["data-ua"] || "").endsWith(" Пауза")) fail(page, "#vf-testi-pause must be a 44 px aria-pressed pill, Pause / Пауза");
+  if (!pause || "aria-pressed" in pause.attrs || !/min-height:44px/.test(pause.attrs.style) || !(pause.attrs["data-ua"] || "").endsWith(" Пауза")) fail(page, "#vf-testi-pause must be a 44 px pill named by its label Pause / Пауза, without aria-pressed");
+  if (/pauseBtn\.setAttribute\('aria-pressed'/.test(html)) fail(page, "the Pause pill must not get aria-pressed from the script");
   for (const s of ["> Play'", "> Далі'"]) if (!html.includes(s)) fail(page, `Pause pill must switch to ${s}`);
   if (!all.some((t) => t.attrs["data-en"] === "CLICK A BLOCK TO READ" && t.attrs["data-ua"] === "НАТИСНИ НА БЛОК, ЩОБ ПРОЧИТАТИ")) fail(page, "hint must read CLICK A BLOCK TO READ / НАТИСНИ НА БЛОК, ЩОБ ПРОЧИТАТИ");
   if (/HOVER TO PAUSE/.test(html)) fail(page, "old hint HOVER TO PAUSE is still there");
@@ -323,6 +325,51 @@ for (const page of pages) {
   if (!/'Fixel Text'/.test(byId("t2")?.attrs.style || "") || !/'Fixel Text'/.test(btn?.attrs.style || "")) fail(page, "Ukrainian body text and button must fall back to Fixel Text, not Fixel Display");
   if (!html.includes("/^uk\\b/i.test(")) fail(page, "404 must switch to Ukrainian when the browser's first language is Ukrainian");
   for (const b of ["b1", "b2", "b3", "b4"]) if (byId(b)?.attrs["aria-hidden"] !== "true") fail(page, `decorative block #${b} must be aria-hidden`);
+}
+
+// Answers to the part B questions (sections A–C): titles, hidden names and alts in both languages, album captions, 404.
+{
+  const want = {
+    "index.html": { title: "Vlad Filon · Experience Designer", og: "Vlad Filon · Experience Designer", tw: "Vlad Filon · Experience Designer" },
+    "art.html": { title: "Not Art · Paintings · Vlad Filon", og: "Not Art · Paintings · Vlad Filon" },
+    "404.html": { title: "404 · Vlad Filon" },
+  };
+  // Alts and names that are only names of people, projects, events or apps stay the same in both languages.
+  const sameInBoth = new Set(["Vlad Filon", "Oceanman Lago d’Orta", "Volodymyr Perelyhin", "Oleh Taranenko", "Andrii Maglovanyi", "Olexandr Zyerov", "Anatolii Tverdokhlib"]);
+  // These names are set by the page script in the page language (theme and language buttons).
+  const setByScript = new Set(["vf-theme", "vf-lang", "vf-mobile-theme", "vf-mobile-lang", "na-theme", "na-lang"]);
+  for (const page of pages) {
+    const html = readFileSync(path.join(root, page), "utf8");
+    const all = tags(html);
+    const w = want[page];
+    const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+    if (title !== w.title) fail(page, `<title> must be "${w.title}" (is "${title}")`);
+    const og = all.find((t) => t.name === "meta" && t.attrs.property === "og:title")?.attrs.content;
+    const tw = all.find((t) => t.name === "meta" && t.attrs.name === "twitter:title")?.attrs.content;
+    if ((w.og || og) && og !== w.title) fail(page, `og:title must equal the <title> (is "${og}")`);
+    if ((w.tw || tw) && tw !== w.title) fail(page, `twitter:title must equal the <title> (is "${tw}")`);
+    // No long dash in a hidden name or an image description (painting titles live in data-title-*, not here).
+    for (const t of all) for (const k of ["aria-label", "data-en-aria", "data-ua-aria", "data-aria-en", "data-aria-ua", "alt", "data-en-alt", "data-ua-alt"]) {
+      if ((t.attrs[k] || "").includes("—")) fail(page, `<${t.name}> ${k}="${t.attrs[k].slice(0, 60)}" has a long dash`);
+    }
+    // Every image description and hidden name has its Ukrainian pair, apart from plain names and script-set names.
+    for (const t of all) {
+      const a = t.attrs;
+      if (a.alt && !("data-ua-alt" in a) && !sameInBoth.has(a.alt)) fail(page, `<${t.name}> alt="${a.alt.slice(0, 50)}" has no data-ua-alt`);
+      if (a["aria-label"] && !("data-ua-aria" in a || "data-aria-ua" in a) && !setByScript.has(a.id) && !sameInBoth.has(a["aria-label"])) fail(page, `<${t.name}> aria-label="${a["aria-label"].slice(0, 50)}" has no Ukrainian pair`);
+    }
+  }
+  const index = readFileSync(path.join(root, "index.html"), "utf8");
+  if (!index.includes("root.querySelectorAll('[data-en-alt]')")) fail("index.html", "alt texts must switch with the page language ([data-en-alt] / [data-ua-alt])");
+  if (!index.includes('content="Vlad Filon — Experience Designer (UX and product) based in Dublin, Ireland.')) fail("index.html", "meta description must stay as it was");
+  for (const [en, ua] of [["From the island to the mainland, with my wife.", "З острова на материк разом із дружиною."], ["Retrospective in progress.", "Ретроспектива ще триває."]]) {
+    if (!index.includes(`data-en="${en}" data-ua="${ua}"`)) fail("index.html", `album caption must read "${en}" / «${ua}»`);
+  }
+  if (!index.includes("Заплив відбувся за розкладом.")) fail("index.html", "album caption must read «Заплив відбувся за розкладом.»");
+  for (const kept of ["Естафета — це командна робота із секундоміром.", "Друге місце — першокласне озеро."]) if (!index.includes(kept)) fail("index.html", `album caption «${kept}» must keep its dash`);
+  if (/Dublin · Ireland|Дублін · Ірландія/.test(index)) fail("index.html", "the city is written with a comma: Dublin, Ireland / Дублін, Ірландія");
+  const nf = readFileSync(path.join(root, "404.html"), "utf8");
+  for (const s of ["'РІВНОВАГУ ВІДНОВЛЕНО'", "'Повертаю тебе до композиції…'"]) if (!nf.includes(s)) fail("404.html", `after-click text ${s} is missing`);
 }
 
 // Link preview image (I4): the home page points og:image and twitter:image at a 1200 × 630 PNG that exists.
