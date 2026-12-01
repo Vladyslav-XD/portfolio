@@ -5,7 +5,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync,
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DEFAULT_LANG, LANGS, missingLanguages, pagePath, pick } from './lib/i18n.mjs';
-import { bundleCss, hashedName, moduleGraph, publishModules } from './lib/assets.mjs';
+import { bundleCss, hashedName, moduleGraph, publishModules, squeezeJs } from './lib/assets.mjs';
 import { imageSize } from './lib/images.mjs';
 import { robotsTxt, sitemapXml } from './lib/sitemap.mjs';
 
@@ -65,7 +65,7 @@ function publishStyles(page) {
 
 /** boot.js and the modules of a page, each under a hashed name with its imports rewritten. */
 function publishScripts(page, known) {
-  const bootCode = readFileSync(path.join(SRC, 'scripts/boot.js'), 'utf8');
+  const bootCode = squeezeJs(readFileSync(path.join(SRC, 'scripts/boot.js'), 'utf8'));
   const bootName = hashedName('boot.js', bootCode);
   write(`${SITE}/${bootName}`, bootCode);
   const modules = publishModules(moduleGraph(path.join(SRC, 'scripts', page.script)), known);
@@ -91,12 +91,14 @@ function context({ page, lang, pages, site, legacyRoutes, assets, image }) {
     throw new Error(`href(): unknown page "${id}"`);
   };
   const other = LANGS.find((entry) => entry.code !== lang).code;
+  const softPages = pages.filter((entry) => entry.soft !== false).flatMap((entry) => LANGS.map((language) => pagePath(entry.file, language.code)));
   return {
     lang,
     page,
     assets,
     image,
     href,
+    softPages,
     t: (value) => pick(value, lang),
     path: pagePath(page.file, lang),
     absolute: (pathname) => site.origin + pathname,

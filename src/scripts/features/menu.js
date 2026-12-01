@@ -3,7 +3,7 @@
 
 const LAPTOP = '(min-width: 900px)';
 
-export function init() {
+export function init({ signal }) {
   const button = document.querySelector('[data-js="menu-button"]');
   const menu = document.querySelector('[data-js="phone-menu"]');
   if (!button || !menu) return;
@@ -18,7 +18,7 @@ export function init() {
     whenOpen.hidden = !open;
   };
 
-  button.addEventListener('click', () => set(!menu.hasAttribute('data-open')));
-  for (const link of menu.querySelectorAll('a')) link.addEventListener('click', () => set(false));
-  matchMedia(LAPTOP).addEventListener('change', (event) => { if (event.matches) set(false); });
+  button.addEventListener('click', () => set(!menu.hasAttribute('data-open')), { signal });
+  for (const link of menu.querySelectorAll('a')) link.addEventListener('click', () => set(false), { signal });
+  matchMedia(LAPTOP).addEventListener('change', (event) => { if (event.matches) set(false); }, { signal });
 }

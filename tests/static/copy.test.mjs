@@ -23,7 +23,8 @@ function copyOf(root) {
   };
   visit(root);
   for (const node of elements(root)) {
-    if (node.tag === 'meta' && /^(viewport|robots|og:url|og:image|og:type|twitter:card)$/.test(node.attrs.property || node.attrs.name || '')) continue;
+    // Not copy: settings for the browser, search engines and the site's own scripts.
+    if (node.tag === 'meta' && /^(viewport|robots|og:url|og:image|og:type|twitter:card|vf-.+)$/.test(node.attrs.property || node.attrs.name || '')) continue;
     for (const [attr, value] of Object.entries(node.attrs)) if (TEXT_ATTRIBUTES.test(attr) && value.trim()) out.push(value.trim());
   }
   return out;
@@ -39,6 +40,17 @@ for (const built of builtPages) {
 }
 
 for (const built of builtPages.filter((page) => page.lang === 'uk')) {
+  test(`${built.url}: the title, the description and the Open Graph texts are Ukrainian`, () => {
+    const root = readTree(built.file);
+    const head = elements(root).filter((node) => node.tag === 'title' || (node.tag === 'meta' && /^(description|og:title|og:description)$/.test(node.attrs.name || node.attrs.property || '')));
+    assert.ok(head.some((node) => node.tag === 'title'), 'a title');
+    for (const node of head) {
+      const text = node.tag === 'title' ? node.children.map((child) => child.text).join('') : node.attrs.content;
+      const ukrainian = /[А-Яа-яІіЇїЄєҐґ]/.test(text);
+      assert.ok(ukrainian || allowed.latinOnUkrainianPages.allowed.includes(text), `${node.tag === 'title' ? 'title' : node.attrs.name || node.attrs.property} is "${text}"`);
+    }
+  });
+
   test(`${built.url}: no English text left`, () => {
     for (const text of copyOf(readTree(built.file))) {
       const latinOnly = /[A-Za-z]{2,}/.test(text) && !/[А-Яа-яІіЇїЄєҐґ]/.test(text);

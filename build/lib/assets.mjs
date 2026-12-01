@@ -21,6 +21,27 @@ export function squeezeCss(css) {
   return lines.map((line) => line.trim()).filter(Boolean).join('\n') + '\n';
 }
 
+/**
+ * Drops whole-line comments, indentation and empty lines from a script. Code is never touched:
+ * a comment after code on the same line stays, and a file with a template literal that spans lines
+ * is returned as it is, because a line inside it could look like a comment.
+ */
+export function squeezeJs(code) {
+  const lines = code.split('\n');
+  const backticks = (line) => (line.replace(/\\`/g, '').match(/`/g) || []).length;
+  if (lines.some((line) => backticks(line) % 2 === 1)) return code;
+  const out = [];
+  let inBlock = false;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (inBlock) { if (line.includes('*/')) inBlock = false; continue; }
+    if (line === '' || line.startsWith('//')) continue;
+    if (line.startsWith('/*')) { inBlock = !line.includes('*/'); continue; }
+    out.push(line);
+  }
+  return out.join('\n') + '\n';
+}
+
 /** Joins style sheets in the given order. */
 export function bundleCss(files, read = (file) => readFileSync(file, 'utf8')) {
   return squeezeCss(files.map(read).join('\n'));
@@ -43,7 +64,7 @@ export function rewriteImports(code, rename) {
  * Follows the imports of an entry module.
  * Returns the modules in dependency order (a module comes after everything it imports).
  */
-export function moduleGraph(entry, read = (file) => readFileSync(file, 'utf8')) {
+export function moduleGraph(entry, read = (file) => squeezeJs(readFileSync(file, 'utf8'))) {
   const order = [];
   const seen = new Set();
   const visit = (file, trail) => {

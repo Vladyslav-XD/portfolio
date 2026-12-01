@@ -7,7 +7,7 @@ function block(event) {
   if (event.target instanceof Element && event.target.closest(MEDIA)) event.preventDefault();
 }
 
-export function init() {
-  document.addEventListener('contextmenu', block, true);
-  document.addEventListener('dragstart', block, true);
+export function init({ signal }) {
+  document.addEventListener('contextmenu', block, { capture: true, signal });
+  document.addEventListener('dragstart', block, { capture: true, signal });
 }

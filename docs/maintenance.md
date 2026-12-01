@@ -6,9 +6,10 @@ What keeps the site correct without anyone remembering to do anything, and what 
 
 | When | Where | What |
 |---|---|---|
-| Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test`: build, then unit, static, legacy and browser tests |
+| Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test` on the current Node LTS: build, then unit, static, legacy and browser tests |
+| Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and fails once |
 | Every deploy | Vercel, `vercel.json` → `buildCommand` | build, then unit, static and legacy tests. If one fails, the deploy stops and the live site stays as it was |
-| 1st of every month | GitHub Actions, same workflow | `npm test` on the Node version in `.nvmrc` and on the newest Node release |
+| 1st of every month | GitHub Actions, `.github/workflows/monthly.yml` | `npm test` on the current Node LTS and on the newest Node release; then the workflow switches itself on again |
 
 Nothing is posted when a run is green. When a run fails, GitHub emails the repository owner (GitHub's default for failed workflows) and the commit gets a red mark.
 
@@ -18,7 +19,20 @@ Locally the same thing is one command:
 npm test
 ```
 
-It needs Node (version in `.nvmrc`) and Google Chrome. If Chrome is somewhere unusual, set `CHROME_BIN` to its path.
+It needs Node (the current LTS or newer) and Google Chrome. If Chrome is somewhere unusual, set `CHROME_BIN` to its path.
+
+### Node versions take care of themselves
+
+`engines.node` in `package.json` is `>=26`, a lower bound only, and `.nvmrc` is `lts/*`. Vercel therefore builds with each new LTS from the first deploy after it appears, and CI runs on the current LTS. Nobody bumps a version. If a new Node breaks something, the build or the tests in Vercel's build command fail and nothing is deployed; the monthly run on the newest Node release shows it months earlier.
+
+### The monthly run and GitHub's 60 days
+
+The repository is public, and GitHub switches scheduled workflows off in a public repository after 60 days without repository activity. Its documentation does not define "activity" and does not say that switching a workflow on again resets the 60 days, so this cannot be promised. Two things are in place:
+
+1. Every monthly run ends with `gh workflow enable monthly.yml` (the job has `actions: write`, nothing else has).
+2. Every push runs the job "Monthly check is switched on". If the monthly workflow is not active, it switches it on and fails that run once, with the reason in the log, so a gap is never silent.
+
+The monthly workflow is a file of its own, so even if GitHub switches it off, the CI on pushes keeps running.
 
 ## What each group of tests guards
 
@@ -30,13 +44,18 @@ It needs Node (version in `.nvmrc`) and Google Chrome. If Chrome is somewhere un
 - `twins`: every English page has a Ukrainian page with the same structure.
 - `copy`: no long dash outside `tests/static/allowed.json`; no English left on Ukrainian pages.
 - `budgets`: HTML, CSS and JS sizes per page; hashed names.
+- `scripts`: every published script parses; no script or style sheet names another host.
+- `unused`: every file in `dist/` is used by something, or is on the generated list of unreferenced legacy files.
 - `sitemap`: `sitemap.xml` and `robots.txt`.
 
 **Legacy** (`tests/legacy/`): the checks written during the redesign for the pages that are not rebuilt yet (the home page and local references). They go away as `build/legacy.json` empties.
 
 **Browser** (`tests/browser/`): headless Chrome, driven by `tests/lib/chrome.mjs`, against `dist/` served with the headers of `vercel.json`.
 - `pages`: every rebuilt page at 360, 390, 1280 and 1440 px, both languages, light and dark, with and without reduced motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast 4.5:1 (3:1 large), keyboard order and visible focus, nothing focusable inside closed panels, no console errors, no request to another host.
-- `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript.
+- `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript; the focus ring (3:1 against the surface around every control, both themes, viewer open and closed); the skip link (44 px); the cursor ring (mouse only).
+- `soft-navigation`: a swap keeps the same audio playing, sets address, language, title, canonical and description, moves focus to the `h1`, restores scroll on Back; ten swaps leave no duplicate listeners; a page of another kind brings its style sheet and features; a failed fetch is a normal load.
+- `analytics`: no analytics on a local address; Vercel Web Analytics from the site's own origin on a public address; no request to clarity.ms from any page, rebuilt or legacy.
+- `legacy-bridge`: the way between legacy and rebuilt pages, Back included.
 
 ## When a run is red
 
@@ -51,6 +70,10 @@ Open the failed run; the message of the first failing test says what is wrong an
 | `is in Latin letters on a Ukrainian page` | English text on a `/uk/` page | translate it in `src/data`, or add a name to `tests/static/allowed.json` |
 | `shows "…" but is called "…"` | a control's spoken name does not contain its visible text | fix the name in the component |
 | `points to a missing file` / `no element with id` | a broken link or anchor | fix the address |
+| `these files are deployed but nothing points to them` | a new file in `dist/` that no page, style sheet or script uses | use it, move it out of `public/`, or delete it. Only for a legacy file: `npm run build && node tests/lib/references.mjs --write` regenerates the list |
+| `has no description` (build) | a page that may be indexed lacks a description in a language | add it to the page's data |
+| `focus rings under 3:1` | a control's focus ring is too close to the surface around it | set `--focus-colour` for that surface (see architecture, "Focus ring") |
+| `GitHub had switched the monthly check off` | the monthly workflow was disabled for inactivity | nothing: the job has switched it on again; the next run is green |
 | `update the CSP rule "source" in vercel.json` | `build/legacy.json` changed | copy the expected value from the message into `vercel.json` |
 | `console errors` with `Content Security Policy` | a page tried to use inline code or another host | move the code to a file in `src/`, or the asset to `public/` |
 | `requests to other hosts` | a page asked another site for something | host the file in `public/` |
@@ -61,7 +84,6 @@ Open the failed run; the message of the first failing test says what is wrong an
 
 ## What still needs a person
 
-- **Node LTS.** When Vercel makes a newer LTS the default, change `.nvmrc` and `engines` in `package.json` to it. The monthly job on the newest Node shows in advance whether anything breaks.
 - **Texts and design.** Nothing checks that a sentence is good or that a page is beautiful.
 - **The Vercel preview.** Headers (`vercel.json`) are tested locally through `build/serve.mjs`, which reads the same file; the first deploy after a change to `vercel.json` is worth one look at the preview.
 

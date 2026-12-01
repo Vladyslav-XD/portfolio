@@ -2,6 +2,8 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* Paper behind the page too, so an overscroll does not show white. */
+html { background: var(--paper); }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font-family: inherit; }
 [hidden] { display: none !important; }
@@ -24,11 +26,13 @@ img, video, picture {
   font-family: var(--font-body);
   transition: background-color var(--time-theme), color var(--time-theme);
 }
-.page__main:focus { outline: none; }
+/* Places that take focus from a script (the skip link's target, the heading after a soft navigation) show no ring. */
+.page__main:focus,
+h1[tabindex="-1"]:focus { outline: none; }
 
 .page a:focus-visible,
 .page button:focus-visible {
-  outline: var(--focus-ring);
+  outline: var(--focus-width) solid var(--focus-colour);
   outline-offset: var(--focus-offset);
 }
 
@@ -64,6 +68,9 @@ html:not(.js) .u-js-only { display: none !important; }
   left: var(--space-10);
   top: -100px;
   z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
   padding: var(--space-12) var(--space-20);
   background: var(--black);
   color: var(--cream);
@@ -71,7 +78,7 @@ html:not(.js) .u-js-only { display: none !important; }
   font-weight: 700;
   font-size: var(--text-14);
 }
-.skip-link:focus { top: var(--space-10); outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.skip-link:focus { top: var(--space-10); outline: var(--focus-width) solid var(--focus-colour); outline-offset: var(--focus-offset); }
 
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after {

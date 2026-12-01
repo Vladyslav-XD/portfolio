@@ -1,0 +1,44 @@
+# Once a month, with no push needed: the same build and tests on the current Node LTS and on the newest Node
+# release, so a problem with the next Node major, or with a new Chrome on the runner, shows up early.
+# Nothing is posted when a run is green. GitHub emails the owner when a run fails.
+
+name: Monthly check
+
+on:
+  schedule:
+    - cron: '17 5 1 * *' # 05:17 UTC on the 1st of every month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['lts/*', 'latest']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  # GitHub switches scheduled workflows off in a public repository after 60 days without activity.
+  # Each run switches this workflow on again with GitHub's own CLI. GitHub's documentation does not say
+  # that this resets the 60 days, so ci.yml also checks the state on every push (job "monthly-is-on").
+  keep-enabled:
+    name: Keep this workflow switched on
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh workflow enable monthly.yml

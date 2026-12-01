@@ -9,12 +9,20 @@ ${ctx.alternates.map((alt) => html`<link rel="alternate" hreflang="${alt.lang}" 
 }
 
 function openGraph(ctx, { title, description }) {
-  return html`<meta property="og:type" content="website">
+  return html`<meta name="description" content="${description}">
+<meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${ctx.absolute(ctx.path)}">
 <meta property="og:image" content="${ctx.absolute(site.ogImage)}">
 <meta name="twitter:card" content="summary_large_image">
+`;
+}
+
+/** For the scripts: the pages soft navigation may swap in, and where the analytics script lives. */
+function scriptSettings(ctx) {
+  return html`<meta name="vf-pages" content="${ctx.softPages.join(' ')}">
+<meta name="vf-analytics" content="${site.analyticsScript}">
 `;
 }
 
@@ -24,17 +32,18 @@ ${ctx.assets.preload.map((href) => html`<link rel="modulepreload" href="${href}"
 }
 
 /**
- * props: ctx, title, description (with `share: true` prints Open Graph tags), robots,
- * indexable (canonical + hreflang), skipLink, htmlAttrs, bodyAttrs, body.
+ * props: ctx, title, description, robots, indexable (canonical, hreflang, description and Open Graph tags),
+ * skipLink, htmlAttrs, bodyAttrs, body. A page that search engines may index must have a description.
  */
-export function layout({ ctx, title, description, share = false, robots, indexable = true, skipLink = true, htmlAttrs = {}, bodyAttrs = {}, body }) {
+export function layout({ ctx, title, description, robots, indexable = true, skipLink = true, htmlAttrs = {}, bodyAttrs = {}, body }) {
+  if (indexable && !description) throw new Error(`Page "${ctx.page.id}" (${ctx.lang}) has no description`);
   return html`<!doctype html>
 <html lang="${ctx.lang}"${attrs(htmlAttrs)}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-${indexable ? seoLinks(ctx) : null}${share ? openGraph(ctx, { title, description }) : null}${robots ? html`<meta name="robots" content="${robots}">\n` : null}<link rel="icon" type="image/png" href="${site.icon}">
+${indexable ? seoLinks(ctx) : null}${indexable ? openGraph(ctx, { title, description }) : null}${robots ? html`<meta name="robots" content="${robots}">\n` : null}${scriptSettings(ctx)}<link rel="icon" type="image/png" href="${site.icon}">
 <link rel="stylesheet" href="${ctx.assets.css}">
 ${scripts(ctx)}
 </head>

@@ -13,8 +13,8 @@ function apply(theme) {
   try { localStorage.setItem(KEY, theme); } catch (error) { /* storage is blocked: the choice lasts for this page */ }
 }
 
-export function init() {
+export function init({ signal }) {
   for (const button of document.querySelectorAll('[data-js="theme-toggle"]')) {
-    button.addEventListener('click', () => apply(current() === 'dark' ? 'light' : 'dark'));
+    button.addEventListener('click', () => apply(current() === 'dark' ? 'light' : 'dark'), { signal });
   }
 }

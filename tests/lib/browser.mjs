@@ -8,19 +8,26 @@ import { DIST, hosting, requireDist } from './site.mjs';
 export const WIDTHS = [360, 390, 1280, 1440];
 export const heightFor = (width) => (width < 900 ? 844 : 900);
 
-export async function startBrowser() {
+/**
+ * options: overrides (a Map of path → content served instead of the file), publicHost (a host name that Chrome
+ * resolves to the test server, so the site sees itself on a public address).
+ */
+export async function startBrowser({ overrides, publicHost } = {}) {
   requireDist();
-  const server = await serve({ root: DIST, config: hosting });
-  const chrome = await launchChrome();
+  const server = await serve({ root: DIST, config: hosting, overrides });
+  const chrome = await launchChrome({ args: publicHost ? [`--host-resolver-rules=MAP ${publicHost} 127.0.0.1`] : [] });
   return {
     url: server.url,
+    publicUrl: publicHost ? `http://${publicHost}:${server.port}` : null,
     /**
      * Opens a page. options: width, theme ('light' | 'dark'), reducedMotion, language (browser language tag),
-     * scripts (false switches JavaScript off). The result has `errors` and `requests` filled in as the page runs.
+     * scripts (false switches JavaScript off), inject (a script that runs before the page's own, on every load),
+     * origin (another address of the server, see publicHost). The result has `errors` and `requests` filled in
+     * as the page runs.
      */
     async open(pathname, options = {}) {
       const page = await chrome.openPage();
-      const { width = 1280, theme = 'light', reducedMotion = false, language = 'en-IE,en', scripts = true } = options;
+      const { width = 1280, theme = 'light', reducedMotion = false, language = 'en-IE,en', scripts = true, inject, origin = server.url } = options;
       page.errors = [];
       page.requests = [];
       page.on((message) => record(message, page));
@@ -29,12 +36,13 @@ export async function startBrowser() {
       await page.language(language);
       await page.media({ 'prefers-reduced-motion': reducedMotion ? 'reduce' : 'no-preference' });
       // The theme and the music choice live in localStorage: set them on a blank page of the site first.
-      await page.goto(`${server.url}/robots.txt`, 0);
+      await page.goto(`${origin}/robots.txt`, 0);
       await page.evaluate(`localStorage.setItem('vf-theme', ${JSON.stringify(theme)}); localStorage.setItem('vf-music', 'off'); sessionStorage.clear()`);
       page.errors.length = 0;
       page.requests.length = 0;
       if (!scripts) await page.send('Emulation.setScriptExecutionDisabled', { value: true });
-      await page.goto(server.url + pathname);
+      if (inject) await page.send('Page.addScriptToEvaluateOnNewDocument', { source: inject });
+      await page.goto(origin + pathname);
       return page;
     },
     async close() {
@@ -198,6 +206,41 @@ export const contrast = `() => { ${HELPERS}
     const value = ratio(over([colour[0], colour[1], colour[2], colour[3] * opacity], behind), behind);
     if (value < (large ? 3 : 4.5)) out.push(label(el) + ' has contrast ' + value.toFixed(2) + ':1');
   }
+  return out;
+}`;
+
+/**
+ * Focus ring against its surroundings. For every control that can take keyboard focus (inside the open dialog
+ * when there is one): the ring it shows, and the surface it lies on, which is the nearest background painted
+ * behind the control. Returns [{ name, ring, surface, ratio }]; a control without a visible ring has ratio 0.
+ * Call it after one Tab press, so that focus set by the check shows the ring as it does for a keyboard user.
+ */
+export const focusRingContrast = `() => { ${HELPERS}
+  const rgba = (value) => { const m = value.match(/[\\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const over = (top, bottom) => [0, 1, 2].map((i) => top[i] * top[3] + bottom[i] * (1 - top[3]));
+  const surfaceBehind = (el) => {
+    const layers = [];
+    for (let e = el.parentElement; e; e = e.parentElement) {
+      const colour = rgba(getComputedStyle(e).backgroundColor);
+      if (colour && colour[3] > 0) { layers.push(colour); if (colour[3] >= 1) break; }
+    }
+    return layers.reduceRight((below, layer) => over(layer, below), [255, 255, 255]);
+  };
+  const hex = (c) => '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  const scope = document.querySelector('dialog[open]') || document;
+  const out = [];
+  for (const el of scope.querySelectorAll('a[href], button')) {
+    if (el.tabIndex < 0 || !el.getClientRects().length || (scope === document && el.closest('dialog'))) continue;
+    el.focus({ preventScroll: true });
+    const cs = getComputedStyle(el);
+    const ring = rgba(cs.outlineColor);
+    const drawn = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 && ring && ring[3] > 0;
+    const surface = surfaceBehind(el);
+    out.push({ name: label(el), control: String(el.className).split(' ').pop(), ring: drawn ? hex(ring) : 'none', surface: hex(surface), ratio: drawn ? Math.round(ratio(ring, surface) * 100) / 100 : 0 });
+  }
+  if (document.activeElement) document.activeElement.blur();
   return out;
 }`;
 

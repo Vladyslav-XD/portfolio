@@ -31,7 +31,7 @@
   transition: none;
 }
 .page .music-toggle:focus-visible {
-  outline: 3px solid #1E3FCF;
+  outline: var(--focus-width) solid var(--focus-colour);
   outline-offset: 2px;
 }
 

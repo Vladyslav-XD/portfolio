@@ -36,13 +36,14 @@ async function debuggingPort(profile) {
   throw new Error('Chrome did not start within 15 seconds.');
 }
 
-/** Starts Chrome. Resolves to { openPage(), close() }. */
-export async function launchChrome() {
+/** Starts Chrome. `args` are extra command-line switches. Resolves to { openPage(), close() }. */
+export async function launchChrome({ args = [] } = {}) {
   const profile = mkdtempSync(path.join(tmpdir(), 'vf-chrome-'));
   const flags = [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--lang=en-IE',
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio', '--disable-gpu',
     ...(process.platform === 'linux' ? ['--no-sandbox'] : []),
+    ...args,
     'about:blank',
   ];
   const chrome = spawn(findChrome(), flags, { stdio: 'ignore' });
@@ -87,9 +88,11 @@ async function connect(url) {
       for (const listener of listeners) listener(message);
     }
   };
+  // Every command gets an answer or fails after 30 seconds, so a stuck browser is an error with a name, not a hang.
   const send = (method, params = {}) => new Promise((resolve, reject) => {
     const id = ++nextId;
-    pending.set(id, { resolve, reject });
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Chrome did not answer ${method} within 30 seconds`)); }, 30000);
+    pending.set(id, { resolve: (value) => { clearTimeout(timer); resolve(value); }, reject: (error) => { clearTimeout(timer); reject(error); } });
     socket.send(JSON.stringify({ id, method, params }));
   });
   const page = pageApi(send, listeners, () => socket.close());
@@ -127,6 +130,7 @@ function pageApi(send, listeners, disconnect) {
       const phone = width < 900;
       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: phone });
       await send('Emulation.setTouchEmulationEnabled', { enabled: phone });
+      await sleep(150); // let the page lay itself out for the new size before the next action
     },
     /** features: { 'prefers-reduced-motion': 'reduce' } and the like. */
     media(features) {
@@ -142,8 +146,9 @@ function pageApi(send, listeners, disconnect) {
       await sleep(40);
     },
     async mouseMove(x, y) { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }); },
-    async click(x, y) {
-      for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+    /** modifiers: 2 = Ctrl, 4 = Meta, 8 = Shift. */
+    async click(x, y, modifiers = 0) {
+      for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1, modifiers });
       await sleep(60);
     },
     async tap(x, y) {

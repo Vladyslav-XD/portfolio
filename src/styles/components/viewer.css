@@ -14,6 +14,7 @@
   border: 0;
   background: var(--veil);
   color: var(--cream);
+  --focus-colour: var(--focus-on-dark);
 }
 .viewer[open] {
   display: flex;

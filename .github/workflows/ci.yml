@@ -1,6 +1,5 @@
 # Builds the site and runs every test: unit, static, legacy and browser (headless Chrome on the runner).
-# Runs on every push and pull request, and once a month also on the newest Node release,
-# so a problem with the next Node major shows up before it becomes the LTS.
+# Runs on every push and pull request, on the current Node LTS.
 # Nothing is posted when a run is green. GitHub emails the owner when a run fails.
 
 name: CI
@@ -8,19 +7,17 @@ name: CI
 on:
   push:
   pull_request:
-  schedule:
-    - cron: '17 5 1 * *' # 05:17 UTC on the 1st of every month
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
   test:
-    name: Build and test (Node from .nvmrc)
+    name: Build and test (Node LTS)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -30,14 +27,28 @@ jobs:
           node-version-file: .nvmrc
       - run: npm test
 
-  next-node:
-    name: Build and test (newest Node)
-    if: github.event_name == 'schedule'
+  # GitHub switches scheduled workflows off in a public repository after 60 days without activity.
+  # Every push checks that the monthly workflow is still on. If it is not, this job switches it back on
+  # and fails once, so the gap is never silent.
+  monthly-is-on:
+    name: Monthly check is switched on
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: latest
-      - run: npm test
+      - name: Check the state of monthly.yml
+        run: |
+          state=$(gh api "repos/$GH_REPO/actions/workflows/monthly.yml" --jq .state 2>/dev/null || echo unknown)
+          echo "monthly.yml: $state"
+          case "$state" in
+            active) exit 0 ;;
+            unknown) echo "::notice::monthly.yml is not on the default branch yet, nothing to check."; exit 0 ;;
+          esac
+          gh workflow enable monthly.yml
+          echo "::error::GitHub had switched the monthly check off ($state). It is switched on again now; this run fails once so that the gap is not silent."
+          exit 1

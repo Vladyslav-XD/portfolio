@@ -141,6 +141,10 @@ html[lang="uk"] .balance__copy[lang="en"] { display: none; }
   font-size: var(--text-15);
   cursor: pointer;
 }
+.balance__restore:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset);
+}
 @media (prefers-reduced-motion: reduce) {
   .balance__block {
     animation: none !important;

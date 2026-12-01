@@ -1,0 +1,87 @@
+// Soft navigation between rebuilt pages: a link is still a real link, but a plain click swaps the page in
+// place, so the music keeps playing. The addresses it may handle are listed in <meta name="vf-pages">.
+// Everything else (legacy pages, downloads, new tabs, modified clicks, #anchors) is left to the browser,
+// and so is any page that fails to load or swap.
+// Each swap calls history.pushState with the new address, which Vercel Web Analytics counts as a page view.
+
+import { loadPage, warm } from '../navigation/page-loader.js';
+import { discard, prepare, swap } from '../navigation/page-swap.js';
+import { createScrollMemory } from '../navigation/scroll-memory.js';
+import { createAnnouncer, focusHeading } from '../navigation/announcer.js';
+
+const keyOf = (url) => url.pathname + url.search;
+
+function softPages() {
+  const list = document.querySelector('meta[name="vf-pages"]');
+  return new Set(list ? list.content.split(' ').filter(Boolean) : []);
+}
+
+/** The address a link leads to when soft navigation may handle it, otherwise null. */
+function softAddress(link, pages) {
+  if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return null;
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin || !pages.has(url.pathname)) return null;
+  if (keyOf(url) === keyOf(location) && url.hash) return null;
+  return url;
+}
+
+const linkOf = (event) => (event.target instanceof Element ? event.target.closest('a[href]') : null);
+const isPlainClick = (event) => !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+
+function leave(stopPage) {
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  stopPage();
+}
+
+/** startPage and stopPage come from app.js: they start and stop the features of the page in the document. */
+export function init({ startPage, stopPage }) {
+  const pages = softPages();
+  if (!pages.size) return;
+  const scroll = createScrollMemory();
+  const announce = createAnnouncer();
+  let shown = keyOf(location);
+  let latest = 0;
+
+  const show = async (url, { push }) => {
+    const ticket = ++latest;
+    let pushed = false;
+    try {
+      const next = await loadPage(url);
+      const ready = await prepare(next);
+      if (ticket !== latest) { discard(ready); return; }
+      leave(stopPage);
+      if (push) { scroll.push(url); pushed = true; }
+      swap(next, ready);
+      shown = keyOf(url);
+      startPage(ready.features);
+      focusHeading();
+      announce(document.title);
+      scrollTo(0, push ? 0 : scroll.position());
+    } catch (error) {
+      if (ticket !== latest) return;
+      if (push && !pushed) location.assign(url.href);
+      else location.reload();
+    }
+  };
+
+  document.addEventListener('click', (event) => {
+    const url = isPlainClick(event) ? softAddress(linkOf(event), pages) : null;
+    if (!url) return;
+    event.preventDefault();
+    if (keyOf(url) === shown) scrollTo(0, 0);
+    else show(url, { push: true });
+  });
+
+  document.addEventListener('pointerenter', (event) => {
+    const url = softAddress(linkOf(event), pages);
+    if (url && keyOf(url) !== shown) warm(url).catch(() => {});
+  }, true);
+
+  addEventListener('popstate', () => {
+    if (keyOf(location) === shown) return; // a #anchor on this page
+    scroll.traverse();
+    // A legacy page's soft navigation may have left an entry that belongs to another page: load it for real.
+    if (pages.has(location.pathname)) show(new URL(location.href), { push: false });
+    else location.reload();
+  });
+}

@@ -1,6 +1,7 @@
-/* A small ring that follows the mouse. The script moves it with transform. */
+/* A small ring that follows the mouse. The script moves it with transform. Mouse devices only. */
 
 .cursor-ring {
+  display: none;
   position: fixed;
   left: 0;
   top: 0;
@@ -17,3 +18,6 @@
   transition: width .2s, height .2s, margin .2s, opacity .3s;
 }
 .cursor-ring[data-state="on"] { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .cursor-ring { display: block; }
+}

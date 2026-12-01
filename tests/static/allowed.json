@@ -12,7 +12,7 @@
     ]
   },
   "latinOnUkrainianPages": {
-    "about": "Texts in Latin letters that may appear on a Ukrainian page: names, the language switch, and the page title and description, which have no Ukrainian text yet.",
-    "allowed": ["VF", "VLAD FILON", "FAQ", "EN", "404", "404 · Vlad Filon", "Not Art · Paintings · Vlad Filon", "Personal oil and acrylic paintings by Vlad Filon."]
+    "about": "Texts in Latin letters that may appear on a Ukrainian page: names and the language switch. The title of the 404 page is the same in both languages.",
+    "allowed": ["VF", "VLAD FILON", "FAQ", "EN", "404", "404 · Vlad Filon"]
   }
 }

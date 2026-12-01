@@ -89,6 +89,7 @@
   background: var(--black);
   color: var(--cream);
   border-top: var(--rule-thick) solid var(--rule);
+  --focus-colour: var(--focus-on-dark);
 }
 .art-closing__inner {
   display: flex;
@@ -137,6 +138,8 @@
 @media (max-width: 620px) {
   .art-wall__grid { column-count: 1; }
 }
+/* The lead rises on a real page load only, not when soft navigation swaps the page in. */
+:root[data-navigation="soft"] .art-hero__lead { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .art-hero__lead { animation: none; }
 }

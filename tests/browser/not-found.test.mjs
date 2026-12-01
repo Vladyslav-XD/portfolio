@@ -2,7 +2,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { clickOn, startBrowser, tapOn } from '../lib/browser.mjs';
+import { clickOn, focusRingContrast, problems, startBrowser, tapOn } from '../lib/browser.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -99,3 +99,12 @@ test('the blocks drift until the balance is restored', options, () => withPage('
   const names = await page.evaluate(`[...document.querySelectorAll('.balance__block')].map((block) => getComputedStyle(block).animationName)`);
   assert.deepEqual(names, ['balance-drift', 'balance-drift', 'balance-drift', 'balance-drift']);
 }));
+
+for (const theme of ['light', 'dark']) {
+  test(`focus ring on the 404 page, ${theme} theme: at least 3:1 against the page`, options, () => withPage('/404.html', { width: 1280, theme }, async (page) => {
+    await page.press('Tab');
+    const rings = await problems(page, focusRingContrast);
+    assert.equal(rings.length, 1);
+    assert.ok(rings[0].ratio >= 3, `${rings[0].ring} on ${rings[0].surface} is ${rings[0].ratio}:1`);
+  }));
+}

@@ -86,11 +86,12 @@
   color: var(--muted);
 }
 
-/* Hero: the picture covers the whole card, no caption. */
+/* Hero: the picture covers the whole card, no caption. Its focus ring lies on the dark rules around it. */
 .painting-card--hero {
   min-height: 540px;
   border: none;
   background: var(--ink);
+  --focus-colour: var(--focus-on-dark);
 }
 .painting-card--hero .painting-card__image {
   position: absolute;

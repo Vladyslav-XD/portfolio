@@ -73,7 +73,11 @@
   --rule-hair: 1.5px;
   --radius-pill: 44px;
   --radius-round: 50%;
-  --focus-ring: 3px solid var(--blue);
+  /* Focus ring: blue on light surfaces, light blue on dark ones (3:1 against what is around it). */
+  --focus-on-light: #1E3FCF;
+  --focus-on-dark: #8FA2FF;
+  --focus-colour: var(--focus-on-light);
+  --focus-width: 3px;
   --focus-offset: 3px;
 
   /* Targets */
@@ -103,4 +107,5 @@
   --header-muted: #9a9282;
   --red-text: #FF6B5E;
   --blue-text: #8FA2FF;
+  --focus-colour: var(--focus-on-dark);
 }

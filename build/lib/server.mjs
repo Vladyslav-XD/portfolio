@@ -53,10 +53,16 @@ function sendFile(req, res, file, status, extra) {
   res.end(req.method === 'HEAD' ? undefined : body);
 }
 
-function handle(req, res, root, config) {
+function handle(req, res, root, config, overrides) {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { pathname = '/'; }
   const extra = { 'Cache-Control': 'public, max-age=0, must-revalidate', ...headersFor(pathname, config) };
+  if (overrides.has(pathname)) {
+    const body = Buffer.from(overrides.get(pathname));
+    res.writeHead(200, { ...extra, 'Content-Type': TYPES[path.extname(pathname).toLowerCase()] || 'application/octet-stream', 'Content-Length': body.length });
+    res.end(req.method === 'HEAD' ? undefined : body);
+    return;
+  }
   const file = resolveFile(root, pathname);
   if (file) { sendFile(req, res, file, 200, extra); return; }
   const notFound = path.join(root, '404.html');
@@ -67,11 +73,12 @@ function handle(req, res, root, config) {
 
 /**
  * Starts the server. port 0 picks a free port.
+ * overrides: a Map of path → content that is served instead of the file (the tests use it to stage a page).
  * Resolves to { url, port, close() }.
  */
-export function serve({ root, config = {}, port = 0, host = '127.0.0.1' }) {
+export function serve({ root, config = {}, port = 0, host = '127.0.0.1', overrides = new Map() }) {
   const base = path.resolve(root);
-  const server = createServer((req, res) => handle(req, res, base, config));
+  const server = createServer((req, res) => handle(req, res, base, config, overrides));
   return new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, host, () => {

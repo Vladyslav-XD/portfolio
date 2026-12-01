@@ -8,7 +8,8 @@ const sourceExtensions = new Set([".html", ".css", ".js"]);
 const ignoredDirectories = new Set([".git", "node_modules", "_to_delete", "_handoff"]);
 // Generated builds copied in from other projects. Links to them are still checked;
 // their minified code is not scanned, as the patterns misread it.
-const generatedDirectories = new Set(["pace-tape/widgetbook"]);
+// assets/site holds the rebuilt pages' own CSS and JS; tests/static/links.test.mjs checks those pages.
+const generatedDirectories = new Set(["pace-tape/widgetbook", "assets/site"]);
 
 function walk(directory) {
   const files = [];

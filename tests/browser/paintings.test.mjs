@@ -2,7 +2,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { clickOn, contrast, noSidewaysScroll, noSmallText, phoneTargets, problems, settle, startBrowser, tapOn } from '../lib/browser.mjs';
+import { WIDTHS, clickOn, contrast, focusRingContrast, noSidewaysScroll, noSmallText, phoneTargets, problems, settle, startBrowser, tapOn } from '../lib/browser.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -181,16 +181,67 @@ test('skip link: the first Tab shows it, Enter moves to the content', options, (
   assert.equal(await page.evaluate('document.activeElement.id'), 'main');
 }));
 
-test('cursor ring and image protection', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
-  const ring = `(() => { const el = document.querySelector('[data-js="cursor-ring"]'); return { state: el.getAttribute('data-state'), moved: el.style.transform !== '' }; })()`;
-  assert.equal((await page.evaluate(ring)).state, null, 'hidden until the mouse moves');
+test('cursor ring: hidden until the mouse moves, then it follows the mouse; images are protected', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
+  const ring = `(() => { const el = document.querySelector('[data-js="cursor-ring"]'); const cs = getComputedStyle(el); return { state: el.getAttribute('data-state'), shown: cs.display !== 'none' && cs.opacity !== '0', moved: el.style.transform !== '' }; })()`;
+  assert.deepEqual(await page.evaluate(ring), { state: null, shown: false, moved: false }, 'hidden before the first mouse move');
+  await page.evaluate(`dispatchEvent(new PointerEvent('pointermove', { pointerType: 'touch', clientX: 300, clientY: 300, bubbles: true }))`);
+  await page.sleep(200);
+  assert.equal((await page.evaluate(ring)).state, null, 'a touch move on a mouse device does not show it');
   await page.mouseMove(400, 300);
-  await page.sleep(300);
-  assert.deepEqual(await page.evaluate(ring), { state: 'on', moved: true });
+  await page.sleep(500);
+  assert.deepEqual(await page.evaluate(ring), { state: 'on', shown: true, moved: true });
   const blocked = await page.evaluate(`['contextmenu', 'dragstart'].map((type) => !document.querySelector('.painting-card__image').dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true })))`);
   assert.deepEqual(blocked, [true, true], 'no context menu and no drag on a painting');
   assert.deepEqual(page.errors, []);
 }));
+
+test('cursor ring: never after a tap on a phone', options, () => withPage('/art.html', { width: 390 }, async (page) => {
+  const ring = `(() => { const el = document.querySelector('[data-js="cursor-ring"]'); return { state: el.getAttribute('data-state'), display: getComputedStyle(el).display, moved: el.style.transform !== '' }; })()`;
+  await tapOn(page, '.art-wall__title');
+  await tapOn(page, '.art-hero__lead');
+  await page.sleep(300);
+  assert.deepEqual(await page.evaluate(ring), { state: null, display: 'none', moved: false });
+  await tapOn(page, '.art-wall__card');
+  await page.sleep(300);
+  assert.equal(await page.evaluate(`document.querySelector('[data-js="viewer"]').open`), true, 'the tap itself works');
+  assert.deepEqual(await page.evaluate(ring), { state: null, display: 'none', moved: false }, 'also with the viewer open');
+}));
+
+for (const [pathname, text] of [['/art.html', 'Skip to content'], ['/uk/art.html', 'Перейти до вмісту']]) {
+  for (const width of WIDTHS) {
+    test(`skip link on ${pathname} at ${width} px is at least 44 px high`, options, () => withPage(pathname, { width }, async (page) => {
+      await page.press('Tab');
+      const link = await page.evaluate(`(() => { const el = document.activeElement; const r = el.getBoundingClientRect(); return { text: el.textContent, height: r.height, top: r.top, right: r.right, window: innerWidth }; })()`);
+      assert.equal(link.text, text);
+      assert.ok(link.height >= 44, `the skip link is ${link.height} px high`);
+      assert.ok(link.top >= 0 && link.right <= link.window, 'it is inside the window');
+    }));
+  }
+}
+
+// The hero painting lies on the rule colour. In the dark theme that is #6b6052, where the approved ring
+// #8FA2FF reaches 2.6:1, not 3:1. Open question for Vlad (step 1 follow-up report); delete this entry when it is settled.
+const RING_BELOW_3 = [{ control: 'painting-card--hero', theme: 'dark' }];
+
+for (const theme of ['light', 'dark']) {
+  for (const [name, width, prepare] of [
+    ['page', 1280, async () => {}],
+    ['phone menu open', 390, async (page) => { await tapOn(page, '[data-js="menu-button"]'); }],
+    ['viewer open', 1280, async (page) => { await clickOn(page, '.art-wall__card'); await page.sleep(300); }],
+    ['viewer open on a phone', 390, async (page) => { await tapOn(page, '.art-wall__card'); await page.sleep(300); }],
+  ]) {
+    test(`focus ring, ${theme} theme, ${name}: at least 3:1 against the surface around every control`, options, () => withPage('/art.html', { width, theme }, async (page) => {
+      await prepare(page);
+      await page.press('Tab');
+      const rings = await problems(page, focusRingContrast);
+      assert.ok(rings.length >= 3, 'controls were measured');
+      const known = (ring) => RING_BELOW_3.some((entry) => entry.control === ring.control && entry.theme === theme);
+      const low = rings.filter((ring) => ring.ratio < 3 && !known(ring));
+      assert.deepEqual(low, [], 'focus rings under 3:1');
+      for (const ring of rings.filter(known)) assert.ok(ring.ratio < 3, `${ring.control} now reaches ${ring.ratio}:1: delete it from RING_BELOW_3`);
+    }));
+  }
+}
 
 test('without JavaScript: content is readable, the menu is open, the language link works', options, () => withPage('/art.html', { width: 390, scripts: false }, async (page) => {
   await page.sleep(900);

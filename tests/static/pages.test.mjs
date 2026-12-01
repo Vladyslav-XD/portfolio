@@ -40,6 +40,15 @@ for (const built of builtPages) {
     assert.deepEqual(alternates, { ...expected, 'x-default': site.origin + pagePath(built.page.file, LANGS[0].code) });
   });
 
+  test(`${name} description: required when the page may be indexed, the same in the Open Graph tags`, () => {
+    const meta = (key) => { const node = find(head, (el) => el.tag === 'meta' && (el.attrs.name === key || el.attrs.property === key)); return node ? node.attrs.content : undefined; };
+    const robots = meta('robots') || '';
+    if (/noindex/.test(robots)) { assert.equal(meta('description'), undefined, 'a noindex page needs no description'); return; }
+    assert.ok((meta('description') || '').length > 20, 'a description');
+    assert.equal(meta('og:description'), meta('description'));
+    assert.equal(meta('og:title'), textOf(find(head, (node) => node.tag === 'title')));
+  });
+
   test(`${name} no inline styles, scripts or event handlers`, () => {
     for (const node of all) {
       assert.ok(!('style' in node.attrs), `${describe(node)} has a style attribute`);

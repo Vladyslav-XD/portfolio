@@ -1,11 +1,11 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { cspSource } from '../../build/lib/hosting.mjs';
 import { headersFor, serve, sourceToRegExp } from '../../build/lib/server.mjs';
-import { hosting, legacy } from '../lib/site.mjs';
+import { hosting, legacy, ROOT } from '../lib/site.mjs';
 
 const cspRule = hosting.headers.find((rule) => rule.headers.some((header) => header.key === 'Content-Security-Policy'));
 const csp = cspRule.headers.find((header) => header.key === 'Content-Security-Policy').value;
@@ -41,6 +41,14 @@ test('every address gets the security headers; hashed files are cached for a yea
   assert.match(headers['Permissions-Policy'], /camera=\(\).*microphone=\(\).*geolocation=\(\)/);
   assert.equal(headersFor('/assets/site/art.0123456789.css', hosting)['Cache-Control'], 'public, max-age=31536000, immutable');
   assert.equal(headersFor('/art.html', hosting)['Cache-Control'], undefined);
+});
+
+test('package.json has no dependencies and follows the Node LTS without manual bumps', () => {
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  for (const key of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) assert.ok(!(key in manifest), `package.json must not have ${key}`);
+  assert.deepEqual(Object.keys(manifest.scripts), ['build', 'test']);
+  assert.match(manifest.engines.node, /^>=\d+$/, 'a lower bound only, so Vercel moves to each new LTS by itself');
+  assert.equal(readFileSync(path.join(ROOT, '.nvmrc'), 'utf8').trim(), 'lts/*');
 });
 
 test('every "source" in vercel.json is a valid pattern', () => {

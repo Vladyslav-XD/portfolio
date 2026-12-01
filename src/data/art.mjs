@@ -1,9 +1,8 @@
 // Copy of the Paintings page.
 
 export const art = {
-  // The Ukrainian title and description are the English ones: no Ukrainian text exists yet (step 1 report, questions).
-  title: { en: 'Not Art · Paintings · Vlad Filon', uk: 'Not Art · Paintings · Vlad Filon' },
-  description: { en: 'Personal oil and acrylic paintings by Vlad Filon.', uk: 'Personal oil and acrylic paintings by Vlad Filon.' },
+  title: { en: 'Not Art · Paintings · Vlad Filon', uk: 'Не арт · Картини · Влад Філон' },
+  description: { en: 'Personal oil and acrylic paintings by Vlad Filon.', uk: 'Особисті картини Влада Філона олією та акрилом.' },
 
   kicker: { en: 'NOT ART', uk: 'НЕ АРТ' },
   heading: { en: ['Paintings', 'nobody', 'asked for'], uk: ['Картини,', 'яких ніхто', 'не просив'] },

@@ -20,7 +20,7 @@ function keepTabInside(dialog, event) {
   (event.shiftKey ? buttons[buttons.length - 1] : buttons[0]).focus();
 }
 
-export function init() {
+export function init({ signal }) {
   const dialog = document.querySelector('[data-js="viewer"]');
   const paintings = [...document.querySelectorAll('[data-js="painting"]')];
   if (!dialog || !paintings.length || typeof dialog.showModal !== 'function') return;
@@ -39,14 +39,14 @@ export function init() {
     part(dialog, 'counter').textContent = `${pad(current + 1)} / ${pad(paintings.length)}`;
   };
 
-  paintings.forEach((painting, index) => painting.addEventListener('click', () => { show(index); dialog.showModal(); }));
-  part(dialog, 'close').addEventListener('click', () => dialog.close());
-  part(dialog, 'previous').addEventListener('click', () => show(current - 1));
-  part(dialog, 'next').addEventListener('click', () => show(current + 1));
-  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  paintings.forEach((painting, index) => painting.addEventListener('click', () => { show(index); dialog.showModal(); }, { signal }));
+  part(dialog, 'close').addEventListener('click', () => dialog.close(), { signal });
+  part(dialog, 'previous').addEventListener('click', () => show(current - 1), { signal });
+  part(dialog, 'next').addEventListener('click', () => show(current + 1), { signal });
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); }, { signal });
   dialog.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight') show(current + 1);
     else if (event.key === 'ArrowLeft') show(current - 1);
     else if (event.key === 'Tab') keepTabInside(dialog, event);
-  });
+  }, { signal });
 }

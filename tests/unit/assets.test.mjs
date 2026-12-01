@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { bundleCss, fingerprint, hashedName, importsOf, moduleGraph, publishModules, rewriteImports, squeezeCss } from '../../build/lib/assets.mjs';
+import { bundleCss, fingerprint, hashedName, importsOf, moduleGraph, publishModules, rewriteImports, squeezeCss, squeezeJs } from '../../build/lib/assets.mjs';
 
 test('fingerprint() is 10 hex characters and follows the content', () => {
   assert.match(fingerprint('a'), /^[0-9a-f]{10}$/);
@@ -16,6 +16,17 @@ test('hashedName() puts the hash before the extension', () => {
 test('squeezeCss() drops comments, indentation and empty lines, and nothing else', () => {
   const css = '/* header */\n.a {\n  color: red; /* why */\n\n  margin: 0 auto;\n}\n';
   assert.equal(squeezeCss(css), '.a {\ncolor: red;\nmargin: 0 auto;\n}\n');
+});
+
+test('squeezeJs() drops whole-line comments, indentation and empty lines, and keeps every line of code', () => {
+  const code = "// Header\n/**\n * Doc block\n */\nexport function a() {\n  // why\n  const url = 'https://x/y'; // stays\n\n  return url; /* stays */\n}\n/* one line */\n";
+  assert.equal(squeezeJs(code), "export function a() {\nconst url = 'https://x/y'; // stays\nreturn url; /* stays */\n}\n");
+});
+
+test('squeezeJs() leaves a file alone when a template literal spans lines', () => {
+  const code = 'const text = `first\n  // not a comment\nlast`;\n';
+  assert.equal(squeezeJs(code), code);
+  assert.equal(squeezeJs('const a = `one ${b} line`;\n  // gone\n'), 'const a = `one ${b} line`;\n');
 });
 
 test('bundleCss() joins files in the given order', () => {

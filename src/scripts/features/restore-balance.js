@@ -7,7 +7,7 @@ function isPlainClick(event) {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
-export function init() {
+export function init({ signal }) {
   const stage = document.querySelector('[data-js="balance"]');
   if (!stage) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,6 +20,7 @@ export function init() {
     stage.setAttribute('data-state', 'restored');
     for (const line of stage.querySelectorAll('[data-js="balance-idle"]')) line.hidden = true;
     for (const line of stage.querySelectorAll('[data-js="balance-done"]')) line.hidden = false;
-    setTimeout(() => { location.href = link.href; }, SETTLE_MS);
-  });
+    const timer = setTimeout(() => { location.href = link.href; }, SETTLE_MS);
+    signal.addEventListener('abort', () => clearTimeout(timer));
+  }, { signal });
 }

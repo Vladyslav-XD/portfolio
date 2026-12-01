@@ -40,7 +40,7 @@ function phoneMenu(ctx, current) {
 export function siteHeader({ ctx, current }) {
   const home = ctx.href('home');
   return html`<header class="site-header">
-<div class="site-header__bar"><a class="site-header__home" href="${home}" aria-label="${ctx.t(labels.home)}"><span class="logo-mark t-display" aria-hidden="true">${site.logo}</span></a><a class="site-header__back t-label" href="${home}">${arrow('←')} ${ctx.t(labels.back)}</a>${siteNav(ctx, current)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
+<div class="site-header__bar"><a class="site-header__home" href="${home}"><span class="logo-mark t-display">${site.logo}</span><span class="u-sr-only">, ${ctx.t(labels.home)}</span></a><a class="site-header__back t-label" href="${home}">${arrow('←')} ${ctx.t(labels.back)}</a>${siteNav(ctx, current)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
 ${phoneMenu(ctx, current)}
 </header>`;
 }

@@ -23,6 +23,8 @@ export default {
   id: 'not-found',
   file: '404.html',
   sitemap: false,
+  // Never a target of soft navigation: an unknown address must answer with status 404.
+  soft: false,
   styles: ['tokens.css', 'fonts.css', 'base.css', 'pages/not-found.css'],
   script: 'pages/not-found.js',
   render(ctx) {

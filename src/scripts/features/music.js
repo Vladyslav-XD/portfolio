@@ -1,6 +1,8 @@
 // Header music button. States: off, on, resume (the browser wants a tap before it plays).
-// The choice is kept in localStorage (vf-music) and the position in sessionStorage (vf-music-pos),
-// so the track carries on after a page change. Labels come from the button's data attributes.
+// The player (audio, state, the wave of the bars) is started once and outlives every page: soft navigation
+// swaps the buttons, never the audio, so the track plays on. On a real page load the choice is read from
+// localStorage (vf-music) and the position from sessionStorage (vf-music-pos), so the track carries on.
+// Labels come from the button's data attributes.
 
 const VOLUME = 0.4;
 const REST = 0.57;
@@ -18,6 +20,7 @@ let audio = null;
 let level = 0;
 let lastFrame = 0;
 let fadeFrame = 0;
+let playerStarted = false;
 
 function remember(value) {
   try { localStorage.setItem('vf-music', value); } catch (error) { /* storage is blocked */ }
@@ -122,17 +125,29 @@ function savePosition() {
   try { sessionStorage.setItem('vf-music-pos', String(audio.currentTime)); } catch (error) { /* storage is blocked */ }
 }
 
-export function init() {
-  buttons = [...document.querySelectorAll('[data-js="music-toggle"]')];
-  if (!buttons.length) return;
-  for (const button of buttons) button.addEventListener('click', () => (state === 'on' ? stop() : play()));
-  render(true);
+/** Once per real page load: the saved choice, the listeners that outlive a page, and the wave. */
+function startPlayer() {
+  playerStarted = true;
   let saved = 'off';
   try { saved = localStorage.getItem('vf-music') || 'off'; } catch (error) { /* storage is blocked */ }
   if (saved === 'on') play();
   narrow.addEventListener('change', () => render(true));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render(true));
+  // The label is measured again whenever fonts finish loading: a swapped-in page may bring another script's font.
+  if (document.fonts) {
+    document.fonts.ready.then(() => render(true));
+    document.fonts.addEventListener('loadingdone', () => render(true));
+  }
   addEventListener('pagehide', savePosition);
   lastFrame = performance.now();
   requestAnimationFrame(frame);
+}
+
+/** Binds the music buttons of the page that is in the document now. */
+export function init({ signal }) {
+  buttons = [...document.querySelectorAll('[data-js="music-toggle"]')];
+  signal.addEventListener('abort', () => { buttons = []; });
+  if (!buttons.length) return;
+  for (const button of buttons) button.addEventListener('click', () => (state === 'on' ? stop() : play()), { signal });
+  render(true);
+  if (!playerStarted) startPlayer();
 }

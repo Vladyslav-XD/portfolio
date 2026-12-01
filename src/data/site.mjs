@@ -5,6 +5,8 @@ export const site = {
   ogImage: '/assets/meta/og-image.png',
   icon: '/assets/meta/favicon.png',
   musicTrack: '/assets/audio/vf-theme.mp3',
+  // Vercel Web Analytics, served by Vercel from the site's own origin. Page views only.
+  analyticsScript: '/_vercel/insights/script.js',
   logo: 'VF',
   brand: 'VLAD FILON',
 };
@@ -25,8 +27,8 @@ export const navigation = [
 export const letsTalk = { label: { en: 'Let’s Talk', uk: 'Поговорімо' }, page: 'home', hash: '#cta' };
 
 export const labels = {
-  // Proposed copy, not on the redesign pages: see the questions in the step 1 report.
   skip: { en: 'Skip to content', uk: 'Перейти до вмісту' },
+  // Read after the visible logo: "VF, Vlad Filon, home".
   home: { en: 'Vlad Filon, home', uk: 'Влад Філон, на головну' },
   back: { en: 'Back', uk: 'Назад' },
   menu: { en: 'Menu', uk: 'Меню' },

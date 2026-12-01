@@ -60,6 +60,6 @@ ${siteFooter({ ctx })}
 ${paintingViewer({ ctx, paintings })}
 <div class="cursor-ring" aria-hidden="true" data-js="cursor-ring"></div>
 </div>`;
-    return layout({ ctx, title: ctx.t(art.title), description: ctx.t(art.description), share: true, robots: 'noimageindex', body });
+    return layout({ ctx, title: ctx.t(art.title), description: ctx.t(art.description), robots: 'noimageindex', body });
   },
 };

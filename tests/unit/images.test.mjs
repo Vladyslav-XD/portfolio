@@ -18,7 +18,7 @@ test('imageSize() reads a WebP', () => {
 });
 
 test('imageSize() reads a JPEG, and its size is the size of the WebP made from it', () => {
-  assert.deepEqual(imageSize(file('assets/images/art/art-scream.jpg')), imageSize(file('assets/images/art/art-scream.webp')));
+  assert.deepEqual(imageSize(readFileSync(path.join(ROOT, 'originals/paintings/art-scream.jpg'))), imageSize(file('assets/images/art/art-scream.webp')));
 });
 
 test('imageSize() reads the three kinds of WebP header', () => {
