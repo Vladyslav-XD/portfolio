@@ -411,6 +411,19 @@ for (const page of pages) {
   if (!existsSync(path.join(root, "assets/js/vendor/LICENSE-react.txt"))) fail(page, "React's MIT licence must sit next to the vendor files");
 }
 
+// favicon.ico in the site root, so pages without an icon link do not get a 404: one icon with 16, 32 and 48 px images.
+{
+  const page = "favicon.ico";
+  let ico = null;
+  try { ico = readFileSync(path.join(root, page)); } catch { ico = null; }
+  if (!ico || ico.readUInt16LE(0) !== 0 || ico.readUInt16LE(2) !== 1) fail(page, "favicon.ico must exist in the site root and be an icon file");
+  else {
+    const sizes = [];
+    for (let i = 0; i < ico.readUInt16LE(4); i++) sizes.push(ico[6 + 16 * i] || 256);
+    if (sizes.sort((a, b) => a - b).join(",") !== "16,32,48") fail(page, `favicon.ico must hold 16, 32 and 48 px images (has ${sizes.join(", ")})`);
+  }
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n${failures.length} problem(s) in the site pages.`);

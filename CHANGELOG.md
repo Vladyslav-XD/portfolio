@@ -26,6 +26,10 @@ Part B left English-only hidden names and image descriptions, long dashes in tit
 - Babel: `support.js` still names `https://unpkg.com/@babel/standalone@7.26.4/babel.min.js`, but loads it only for an `<x-import>` of a `.jsx` / `.tsx` file; no page has one, and no page requested it in the browser check. Left as it is.
 - `scripts/check-site-pages.mjs` checks that both addresses point to `assets/js/vendor/`, the files exist and match the SRI hashes, and the licence is there (3 problems on the old `support.js`).
 
+### favicon.ico
+- New `favicon.ico` in the site root, made from `assets/meta/favicon.png` (same picture; 16, 32 and 48 px PNG images inside one icon). 18 pages have no icon link, so browsers asked for `/favicon.ico` and got a 404 in the console; it now answers 200 (`image/x-icon`). No page changed.
+- `scripts/check-site-pages.mjs` checks that the file is there and holds the three sizes.
+
 ## Check before merging
 - Home in Ukrainian with VoiceOver: the album photos and videos, the portrait, the QR code and the Pause pill are read in Ukrainian; Pause is read as "Пауза" / "Далі", not as a toggle.
 - After deploy: open home, Paintings and one case page with the browser's network panel: React comes from vladfilon.com/assets/js/vendor/, nothing from unpkg.com.
