@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Static checks for the site pages (index.html, art.html, 404.html).
 // Run: node scripts/check-site-pages.mjs  (exits 1 on any failure)
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -384,6 +384,13 @@ for (const page of pages) {
   try { png = readFileSync(path.join(root, "assets/meta/og-image.png")); } catch { png = null; }
   const isPng = png && png.subarray(1, 4).toString("latin1") === "PNG" && png.subarray(12, 16).toString("latin1") === "IHDR";
   if (!isPng || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) fail(page, "assets/meta/og-image.png must be a 1200 × 630 PNG");
+
+  // Every page shares this card: no page points to the old og-cover.png, every og:image is og-image.png.
+  for (const f of readdirSync(root).filter((n) => n.endsWith(".html"))) {
+    const h = readFileSync(path.join(root, f), "utf8");
+    if (h.includes("og-cover.png")) fail(f, "still points to the old og-cover.png");
+    for (const m of h.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]*)">/g)) if (m[1] !== url) fail(f, `preview image is ${m[1]}, expected ${url}`);
+  }
 }
 
 if (failures.length) {

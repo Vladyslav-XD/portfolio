@@ -16,6 +16,10 @@ Part B left English-only hidden names and image descriptions, long dashes in tit
 - Confirmed as they are: ipwho.is and get.geojs.io (F6), «Дизайн-інженерія» (F7), 1C in row 13, the Privacy LOCATION row, "Dublin, Ireland" with a comma (already so on every page).
 - `scripts/check-site-pages.mjs` checks the titles, that no hidden name or image description has a long dash, that every one has its Ukrainian pair (apart from plain names and the script-set theme / language names), the album captions and the 404 texts (69 problems on the pages before this change).
 
+### Link preview image (answer 4)
+- The 16 pages that pointed to `assets/meta/og-cover.png` (Paintings, the case pages, the app privacy and support pages) now point `og:image` to `assets/meta/og-image.png`, the I4 card. Those pages had no `twitter:image`, size or alt tags; nothing else on them changed. `og-cover.png` stays in the repo.
+- `scripts/check-site-pages.mjs` checks every page in the site root: no `og-cover.png`, every `og:image` / `twitter:image` is `og-image.png` (32 problems before this change).
+
 ## Check before merging
 - Home in Ukrainian with VoiceOver: the album photos and videos, the portrait, the QR code and the Pause pill are read in Ukrainian; Pause is read as "Пауза" / "Далі", not as a toggle.
 
