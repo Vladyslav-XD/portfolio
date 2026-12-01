@@ -20,8 +20,15 @@ Part B left English-only hidden names and image descriptions, long dashes in tit
 - The 16 pages that pointed to `assets/meta/og-cover.png` (Paintings, the case pages, the app privacy and support pages) now point `og:image` to `assets/meta/og-image.png`, the I4 card. Those pages had no `twitter:image`, size or alt tags; nothing else on them changed. `og-cover.png` stays in the repo.
 - `scripts/check-site-pages.mjs` checks every page in the site root: no `og-cover.png`, every `og:image` / `twitter:image` is `og-image.png` (32 problems before this change).
 
+### React from the site, not unpkg.com (section D)
+- `assets/js/vendor/react.production.min.js` and `react-dom.production.min.js`: React 18.3.1 UMD builds, downloaded once from unpkg.com, byte for byte; their sha384 matches the SRI hashes `support.js` already carries. `assets/js/vendor/LICENSE-react.txt` is React's MIT licence (the same text ships with react and react-dom 18.3.1).
+- `assets/js/support.js`: only `REACT_URL` and `REACT_DOM_URL` changed, to `./assets/js/vendor/…` (relative, like the `./assets/js/support.js` tag on every page; all 17 pages that load it sit in the site root). SRI and `crossorigin` stay. **If `support.js` is ever regenerated, change these two addresses again.**
+- Babel: `support.js` still names `https://unpkg.com/@babel/standalone@7.26.4/babel.min.js`, but loads it only for an `<x-import>` of a `.jsx` / `.tsx` file; no page has one, and no page requested it in the browser check. Left as it is.
+- `scripts/check-site-pages.mjs` checks that both addresses point to `assets/js/vendor/`, the files exist and match the SRI hashes, and the licence is there (3 problems on the old `support.js`).
+
 ## Check before merging
 - Home in Ukrainian with VoiceOver: the album photos and videos, the portrait, the QR code and the Pause pill are read in Ukrainian; Pause is read as "Пауза" / "Далі", not as a toggle.
+- After deploy: open home, Paintings and one case page with the browser's network panel: React comes from vladfilon.com/assets/js/vendor/, nothing from unpkg.com.
 
 ---
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Static checks for the site pages (index.html, art.html, 404.html).
 // Run: node scripts/check-site-pages.mjs  (exits 1 on any failure)
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -391,6 +392,23 @@ for (const page of pages) {
     if (h.includes("og-cover.png")) fail(f, "still points to the old og-cover.png");
     for (const m of h.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]*)">/g)) if (m[1] !== url) fail(f, `preview image is ${m[1]}, expected ${url}`);
   }
+}
+
+// React comes from the site itself (section D): support.js points to assets/js/vendor/, the files match the SRI hashes it carries.
+{
+  const page = "assets/js/support.js";
+  const js = readFileSync(path.join(root, page), "utf8");
+  for (const [urlVar, sriVar] of [["REACT_URL", "REACT_SRI"], ["REACT_DOM_URL", "REACT_DOM_SRI"]]) {
+    const url = (js.match(new RegExp(`var ${urlVar} = "([^"]*)";`)) || [])[1] || "";
+    const sri = (js.match(new RegExp(`var ${sriVar} = "([^"]*)";`)) || [])[1] || "";
+    if (!url.startsWith("./assets/js/vendor/")) { fail(page, `${urlVar} must point to ./assets/js/vendor/ (is "${url}")`); continue; }
+    const file = path.join(root, url);
+    if (!existsSync(file)) { fail(page, `${url} is missing`); continue; }
+    const hash = "sha384-" + createHash("sha384").update(readFileSync(file)).digest("base64");
+    if (hash !== sri) fail(page, `${url} does not match ${sriVar}`);
+  }
+  if (/unpkg\.com\/react/.test(js)) fail(page, "React must not be loaded from unpkg.com");
+  if (!existsSync(path.join(root, "assets/js/vendor/LICENSE-react.txt"))) fail(page, "React's MIT licence must sit next to the vendor files");
 }
 
 if (failures.length) {
