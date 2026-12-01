@@ -369,6 +369,14 @@ for (const page of pages) {
   if (!index.includes("Заплив відбувся за розкладом.")) fail("index.html", "album caption must read «Заплив відбувся за розкладом.»");
   for (const kept of ["Естафета — це командна робота із секундоміром.", "Друге місце — першокласне озеро."]) if (!index.includes(kept)) fail("index.html", `album caption «${kept}» must keep its dash`);
   if (/Dublin · Ireland|Дублін · Ірландія/.test(index)) fail("index.html", "the city is written with a comma: Dublin, Ireland / Дублін, Ірландія");
+  // Marathons not run yet: the "—:—:—" stays on screen but is hidden from screen readers, which hear "not run yet" / «ще не пробіг».
+  const dashes = [...index.matchAll(/<span([^>]*)>—:—:—<\/span>(<span[^>]*>[^<]*<\/span>)?/g)];
+  if (dashes.length !== 4) fail("index.html", `expected 4 "—:—:—" placeholders (Tokyo, Boston, Berlin, New York), found ${dashes.length}`);
+  for (const m of dashes) {
+    if (!/aria-hidden="true"/.test(m[1])) fail("index.html", "a \"—:—:—\" placeholder is not aria-hidden");
+    const sr = m[2] || "";
+    if (!/data-en="not run yet" data-ua="ще не пробіг"/.test(sr) || !/position:absolute; width:1px; height:1px;[^"]*clip:rect\(0 0 0 0\)/.test(sr)) fail("index.html", "a \"—:—:—\" placeholder must be followed by visually hidden \"not run yet\" / «ще не пробіг»");
+  }
   const nf = readFileSync(path.join(root, "404.html"), "utf8");
   for (const s of ["'РІВНОВАГУ ВІДНОВЛЕНО'", "'Повертаю тебе до композиції…'"]) if (!nf.includes(s)) fail("404.html", `after-click text ${s} is missing`);
 }

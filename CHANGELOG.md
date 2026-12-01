@@ -30,9 +30,15 @@ Part B left English-only hidden names and image descriptions, long dashes in tit
 - New `favicon.ico` in the site root, made from `assets/meta/favicon.png` (same picture; 16, 32 and 48 px PNG images inside one icon). 18 pages have no icon link, so browsers asked for `/favicon.ico` and got a 404 in the console; it now answers 200 (`image/x-icon`). No page changed.
 - `scripts/check-site-pages.mjs` checks that the file is there and holds the three sizes.
 
+### Marathons not run yet, local server note
+- More about me: the "—:—:—" next to Tokyo, Boston, Berlin and New York stays on screen as it was but is `aria-hidden`; a visually hidden "not run yet" / «ще не пробіг» next to it switches with EN / УКР. Screen readers now hear "Tokyo, not run yet" / «Токіо, ще не пробіг» (checked in the accessibility tree at 390 and 1440, both languages); the cells keep their exact size and place.
+- README "Local preview": start the server from the repository root, and view pages through a server, not from disk (`file://` leaves them blank since React is loaded from the site). `assets/js/support.js` is unchanged.
+- `scripts/check-site-pages.mjs` checks the four placeholders and their hidden text (8 problems on the page before this change).
+
 ## Check before merging
 - Home in Ukrainian with VoiceOver: the album photos and videos, the portrait, the QR code and the Pause pill are read in Ukrainian; Pause is read as "Пауза" / "Далі", not as a toggle.
 - After deploy: open home, Paintings and one case page with the browser's network panel: React comes from vladfilon.com/assets/js/vendor/, nothing from unpkg.com.
+- More about me with VoiceOver: the Tokyo, Boston, Berlin and New York cells read "not run yet" / «ще не пробіг», not the dashes. vladfilon.com/favicon.ico shows the VF icon.
 
 ---
 
