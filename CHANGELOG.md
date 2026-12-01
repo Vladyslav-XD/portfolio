@@ -1,3 +1,52 @@
+# Rebuild step 1 of 4: foundation, Paintings and 404 (2026-12-01)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, from redesign (not merged, not pushed).
+
+## Why
+The design, texts and behaviour of the redesign are verified and stay as they are. The code under them was not acceptable: thousands of inline style attributes, one 929-line function, and the Claude Design runtime with React running in production. The site is rebuilt properly, page by page, with zero third-party code.
+
+## Changes
+### Foundation
+- `src/` (pages, components, data, styles, scripts), `public/` (static files), `build/` (the build), `tests/`, `docs/`. `node build/build.mjs` writes `dist/`; only `dist/` is deployed. No npm dependencies, no CDN, no framework: Node's standard library builds and tests, the browser gets plain HTML, CSS and ES modules. How it works: `docs/architecture.md`; what runs by itself: `docs/maintenance.md`.
+- Templates are plain functions that return strings through one escaping helper (`build/lib/html.mjs`). All copy lives in `src/data` as `{ en, uk }`; the build fails when a text lacks a language.
+- English pages keep their addresses; Ukrainian pages are the same file names under `/uk/`. Each page has the right `<html lang>`, a canonical link and hreflang alternates (en, uk, x-default). `sitemap.xml` and `robots.txt` are generated. The language switch is a real link.
+- CSS: design tokens (`src/styles/tokens.css`), then base, components, pages; BEM class names; no `style=""` in the output. JavaScript: one small ES module per feature, one entry per page, no globals, no inline scripts. CSS and JS files carry a content hash in their name.
+- `vercel.json`: build command (build, then unit, static and legacy tests: a failing check stops the deploy), output directory `dist`, Content-Security-Policy without `'unsafe-inline'` (legacy pages excluded until they are rebuilt), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, cache rules.
+- Legacy pass-through: the 20 pages that are not rebuilt yet, with `assets/` and `pace-tape/`, are copied into `dist/` unchanged (`build/legacy.json`). Every existing address keeps working.
+- `package.json` with two scripts (`build`, `test`), `engines` and `.nvmrc` on Node 26 (the LTS Vercel uses by default). `.github/workflows/ci.yml`: build and all tests on every push and pull request; monthly also on the newest Node.
+- Moved, same public addresses: site fonts, painting images, the music track, favicon and preview images now live in `public/`. `scripts/check-site-pages.mjs` and `scripts/validate-static-site.mjs` became `tests/legacy/check-home.mjs` and `check-references.mjs`; they now check `dist/` and only the pages that are still legacy. `robots.txt` and `sitemap.xml` in the root are gone (generated). README and `docs/deployment.md` describe the new flow.
+
+### Paintings (`/art.html`, `/uk/art.html`)
+- Rebuilt from data and components: header, navigation, phone menu, theme switch, language switch, music button, Let's Talk link, hero, wall, closing band, footer, viewer. Pixel-identical to the redesign page at 360, 390, 1280 and 1440 px, light and dark, both languages (closed page and open phone menu: 0 differing pixels).
+- The viewer is a native `<dialog>`: the page behind is inert, Escape closes, focus returns to the painting. Arrow keys, the two arrow buttons, a click outside the painting and the Tab loop work as before.
+- Works without JavaScript: all content is readable, the phone menu is shown open, the language switch is a link. Controls that need scripts (theme, music, menu button) are hidden then.
+- Images have `width` and `height` read from the files by the build; all but the hero load lazily.
+
+### 404 (`/404.html`, `/uk/404.html`)
+- Rebuilt. One file answers every unknown address and carries both languages: Ukrainian is shown when the address starts with `/uk/`, otherwise the browser's first language decides, as before. Decided before the first paint.
+- "Restore balance" is a link to the home page; with motion allowed the blocks first settle into the corner (now pure CSS), the message changes, then the link is followed. With reduced motion, or without JavaScript, it simply goes home.
+
+### Differences from the redesign pages (all deliberate; nothing visual on a closed page)
+- New, required by the brief: a skip link on Paintings ("Skip to content" / «Перейти до вмісту», proposed copy), visible only with keyboard focus.
+- Spoken names now contain the visible text of the control: the language switch is read "EN / УКР, Change language to Ukrainian"; the phone-menu controls "THEME, Switch to dark theme" and "LANGUAGE EN / УКР, Change language to Ukrainian"; the narrow-phone music button is called by its visible word when it shows one ("Play" / «Грати»).
+- The hero painting's button now has the painting's title and medium as its spoken name (it was only "VIEW").
+- "Restore balance" and the language switches are links, not buttons.
+- Music: a language or page change is a real page load now, so the track pauses and resumes from the same second where the browser allows it; where it does not, the button shows "Tap to play" as before.
+- 404: the blocks start settling from where they are (the old script first snapped them by a few pixels).
+- No analytics script on the two rebuilt pages (Microsoft Clarity and Vercel Analytics are third-party code): see the questions in the step 1 report.
+- A fix found by the new tests: the music fade could ask for a volume slightly below zero; the old code hid the error.
+- A bridge for the time both kinds of pages exist (`src/scripts/features/legacy-history.js`): the legacy pages' soft navigation leaves a history entry that made Back change the address but not the page after arriving on a rebuilt page. Rebuilt pages now load the address for real. It goes away with the last legacy page.
+
+### Tests
+- 203 tests, green: 45 unit, 69 static, 2 legacy, 87 browser (64 page checks across widths, languages, themes and motion settings; 21 behaviour tests with mouse, touch, keyboard and without JavaScript; 2 for the way between legacy and rebuilt pages).
+
+## Check before merging
+- The Vercel preview of this branch: the build passes; `/art.html`, `/uk/art.html`, an unknown address and `/uk/` + an unknown address look right; the response headers of `/art.html` include `Content-Security-Policy`; a legacy page (home, a case page) still works and has no such header.
+- Paintings on a real phone: open a painting by tap, step with the arrows, close; phone menu; theme; language link; music button (start it, open the home page, come back).
+- 404 on a phone set to Ukrainian.
+
+---
+
 # Redesign part B, answers: titles, names, preview image, local React (2026-12-01)
 
 Repo: Vladyslav-XD/portfolio · branch redesign (not merged, not pushed). Vlad's answers to the part B questions, plus two small tasks.

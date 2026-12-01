@@ -1,0 +1,76 @@
+/* Header music button: a pill with a label and three bars. The script sets the label width and the bar heights. */
+
+.music-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px 0 15px;
+  border: var(--rule-mid) solid var(--ink);
+  border-radius: 40px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-14);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .25s var(--ease-soft), color .25s var(--ease-soft);
+}
+.music-toggle--phone {
+  justify-content: center;
+  height: var(--target);
+  min-width: 56px;
+  padding: 0 17px;
+  border-radius: var(--radius-pill);
+}
+.music-toggle:hover { background: var(--paper); }
+.music-toggle:active {
+  background: var(--ink);
+  color: var(--paper);
+  transition: none;
+}
+.page .music-toggle:focus-visible {
+  outline: 3px solid #1E3FCF;
+  outline-offset: 2px;
+}
+
+.music-toggle__label {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width .35s var(--ease-soft);
+}
+.music-toggle__label[data-instant] { transition: none; }
+.music-toggle__text { display: inline-block; }
+.music-toggle__text:not(:empty) { padding-right: var(--space-10); }
+
+.music-toggle__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex: none;
+}
+.music-toggle__bar {
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: currentColor;
+  transform-origin: 50% 100%;
+  transform: scaleY(.57);
+  transition: background-color .3s var(--ease-soft);
+}
+.music-toggle[aria-pressed="true"] .music-toggle__bar:nth-child(1) { background: var(--red); }
+.music-toggle[aria-pressed="true"] .music-toggle__bar:nth-child(2) { background: var(--blue); }
+.music-toggle[aria-pressed="true"] .music-toggle__bar:nth-child(3) { background: var(--yellow); }
+
+@media (max-width: 639.98px) {
+  .music-toggle--phone .music-toggle__text:not(:empty) { padding-right: 8px; }
+  /* Narrow phones show the bars only; the script fills the label when the browser needs a tap to play. */
+  .music-toggle--phone:not([data-ready]) .music-toggle__label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle, .music-toggle * { transition-duration: 1ms !important; }
+}

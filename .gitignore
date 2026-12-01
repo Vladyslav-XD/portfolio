@@ -7,6 +7,9 @@
 .idea/
 *.swp
 
+# Build output
+dist/
+
 # Node / tooling
 node_modules/
 npm-debug.log*

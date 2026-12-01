@@ -1,0 +1,106 @@
+/* Design tokens. Components take every system value from here.
+   A size that exists once, for one composition, stays a literal in its component. */
+
+:root {
+  /* Colour, light theme */
+  --paper: #F4F1E8;
+  --surface: #F4F1E8;
+  --ink: #14110B;
+  --rule: #14110B;
+  --muted: #6f6a59;
+  --hair: #d3ccba;
+  --stone: #DEDCD6;
+  --header-muted: #656051;
+  --red: #D6231A;
+  --blue: #1E3FCF;
+  --yellow: #F2C200;
+  --red-text: #D6231A;
+  --blue-text: #1E3FCF;
+
+  /* Colour that does not follow the theme */
+  --cream: #F4F1E8;
+  --black: #14110B;
+  --cream-70: rgba(244, 241, 232, .7);
+  --cream-60: rgba(244, 241, 232, .6);
+  --cream-40: rgba(244, 241, 232, .4);
+  --veil: rgba(8, 6, 3, .92);
+  --veil-55: rgba(8, 6, 3, .55);
+  --veil-35: rgba(8, 6, 3, .35);
+
+  /* Type: families */
+  --font-display: Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif;
+  --font-body: 'Hanken Grotesk', 'Fixel Text', sans-serif;
+  --font-label: 'Space Mono', 'IBM Plex Mono', monospace;
+  --font-plain: Archivo, 'Fixel Text', 'Hanken Grotesk', sans-serif;
+
+  /* Type: sizes */
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-lead: clamp(16px, 1.5vw, 20px);
+  --text-button: clamp(15px, 1.6vw, 19px);
+  --text-caption: clamp(17px, 2vw, 24px);
+  --text-h2: clamp(24px, 3vw, 40px);
+  --text-h2-closing: clamp(26px, 3.6vw, 48px);
+  --text-h1: clamp(42px, 6.5vw, 108px);
+
+  /* Type: letter spacing of labels */
+  --track-label: .06em;
+  --track-wide: .1em;
+  --track-chip: .12em;
+  --track-kicker: .14em;
+
+  /* Spacing */
+  --space-5: 5px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --gutter: clamp(24px, 4vw, 60px);
+  --gutter-wall: clamp(16px, 4vw, 56px);
+  --gutter-footer: clamp(20px, 5vw, 64px);
+  --section: clamp(40px, 5vw, 72px);
+  --content-width: 1320px;
+
+  /* Rules and radii */
+  --rule-thick: 5px;
+  --rule-mid: 2px;
+  --rule-hair: 1.5px;
+  --radius-pill: 44px;
+  --radius-round: 50%;
+  --focus-ring: 3px solid var(--blue);
+  --focus-offset: 3px;
+
+  /* Targets */
+  --target: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-soft: cubic-bezier(.2, .8, .2, 1);
+  --ease-settle: cubic-bezier(.6, 0, .2, 1);
+  --time-theme: .4s;
+  --time-hover: .15s;
+
+  /* Layers */
+  --layer-menu: 39;
+  --layer-header: 40;
+  --layer-ring: 120;
+}
+
+:root[data-theme="dark"] {
+  --paper: #0c0b07;
+  --surface: #17150f;
+  --ink: #F4F1E8;
+  --rule: #6b6052;
+  --muted: #9a9282;
+  --hair: #322c23;
+  --stone: #211f19;
+  --header-muted: #9a9282;
+  --red-text: #FF6B5E;
+  --blue-text: #8FA2FF;
+}

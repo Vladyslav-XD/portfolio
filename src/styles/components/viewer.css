@@ -1,0 +1,123 @@
+/* Painting viewer: a native dialog that fills the screen.
+   Arrows sit at the screen edges on laptops and in one row under the painting on phones. */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 4vw, 56px);
+  overflow: hidden;
+  border: 0;
+  background: var(--veil);
+  color: var(--cream);
+}
+.viewer[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.viewer::backdrop { background: transparent; }
+/* The page behind does not scroll while the viewer is open. */
+html:has(.viewer[open]) { overflow: hidden; }
+
+.viewer__close {
+  position: absolute;
+  right: clamp(14px, 3vw, 34px);
+  top: clamp(14px, 3vw, 30px);
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  border: var(--rule-mid) solid var(--cream-40);
+  border-radius: var(--radius-round);
+  background: var(--veil-35);
+  color: var(--cream);
+  font-size: 17px;
+  cursor: pointer;
+}
+.viewer__figure {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+.viewer__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border: 3px solid var(--cream);
+}
+.viewer__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-22);
+}
+.viewer__step {
+  position: fixed;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: var(--rule-mid) solid var(--cream-40);
+  border-radius: var(--radius-round);
+  background: var(--veil-35);
+  color: var(--cream);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.viewer__step--previous { left: clamp(10px, 2vw, 28px); }
+.viewer__step--next { right: clamp(10px, 2vw, 28px); }
+.viewer__counter {
+  min-width: 64px;
+  font-size: var(--text-13);
+  letter-spacing: var(--track-wide);
+  text-align: center;
+  color: var(--cream);
+}
+.viewer__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  color: var(--cream);
+}
+.viewer__title {
+  font-weight: 800;
+  font-size: var(--text-caption);
+  letter-spacing: -0.01em;
+}
+.viewer__medium {
+  font-size: var(--text-12);
+  color: var(--cream-70);
+}
+
+@media (max-width: 900px) {
+  .viewer__step {
+    position: static;
+    border-color: var(--cream-60);
+    background: transparent;
+    font-size: 22px;
+    transform: none;
+  }
+  .viewer__image { max-height: min(78vh, calc(100svh - 240px)); }
+}

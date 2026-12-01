@@ -1,0 +1,46 @@
+// Site header: logo, back link, laptop navigation, phone music button, menu button and the phone menu.
+
+import { html, attrs } from '../../build/lib/html.mjs';
+import { site, navigation, letsTalk, labels } from '../data/site.mjs';
+import { arrow } from './arrow.mjs';
+import { musicToggle } from './music-toggle.mjs';
+import { themeToggle, themeControl } from './theme-toggle.mjs';
+import { langSwitch, langControl } from './lang-switch.mjs';
+
+function navLink(ctx, item, current) {
+  const label = ctx.t(item.label);
+  if (item.id === current) return html`<span class="site-nav__link site-nav__link--current" aria-current="page">${label}</span>`;
+  return html`<a class="site-nav__link" href="${ctx.href(item.page, item.hash)}">${label}</a>`;
+}
+
+function siteNav(ctx, current) {
+  return html`<nav class="site-nav" aria-label="${ctx.t(labels.menu)}">${navigation.map((item) => navLink(ctx, item, current))}<div class="site-nav__cell u-js-only">${musicToggle({ ctx })}</div>${themeToggle({ ctx })}${langSwitch({ ctx })}<a class="site-nav__talk" href="${ctx.href(letsTalk.page, letsTalk.hash)}">${ctx.t(letsTalk.label)}</a></nav>`;
+}
+
+function menuButton(ctx) {
+  const button = attrs({
+    type: 'button',
+    class: 'menu-button t-label u-js-only',
+    'data-js': 'menu-button',
+    'aria-expanded': 'false',
+    'aria-controls': 'phone-menu',
+    'aria-label': ctx.t(labels.menuOpenName),
+    'data-label-open': ctx.t(labels.menuOpenName),
+    'data-label-close': ctx.t(labels.menuCloseName),
+  });
+  return html`<button${button}><span data-js="menu-button-open">${ctx.t(labels.menuOpen)}</span><span class="menu-button__close" data-js="menu-button-close" hidden>${ctx.t(labels.menuClose)} ${arrow('✕')}</span></button>`;
+}
+
+function phoneMenu(ctx, current) {
+  const links = navigation.filter((item) => item.phone !== false).map((item) => html`<a class="phone-menu__link" href="${ctx.href(item.page, item.hash)}"${attrs({ 'aria-current': item.id === current ? 'page' : null })}>${ctx.t(item.label)}</a>`);
+  return html`<nav class="phone-menu" id="phone-menu" aria-label="${ctx.t(labels.menu)}" data-js="phone-menu">${links}<div class="phone-menu__controls">${themeControl({ ctx })}${langControl({ ctx })}</div><a class="phone-menu__talk" href="${ctx.href(letsTalk.page, letsTalk.hash)}">${ctx.t(letsTalk.label)} ${arrow('→')}</a></nav>`;
+}
+
+/** props: ctx, current (id of the navigation item of this page). */
+export function siteHeader({ ctx, current }) {
+  const home = ctx.href('home');
+  return html`<header class="site-header">
+<div class="site-header__bar"><a class="site-header__home" href="${home}" aria-label="${ctx.t(labels.home)}"><span class="logo-mark t-display" aria-hidden="true">${site.logo}</span></a><a class="site-header__back t-label" href="${home}">${arrow('←')} ${ctx.t(labels.back)}</a>${siteNav(ctx, current)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
+${phoneMenu(ctx, current)}
+</header>`;
+}

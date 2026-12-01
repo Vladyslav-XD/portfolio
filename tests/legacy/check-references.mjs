@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repoRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
+// Legacy check, run against the build output: every local reference in dist/ resolves to a file.
+const repoRoot = resolve(fileURLToPath(new URL("../../dist", import.meta.url)));
 const sourceExtensions = new Set([".html", ".css", ".js"]);
 const ignoredDirectories = new Set([".git", "node_modules", "_to_delete", "_handoff"]);
 // Generated builds copied in from other projects. Links to them are still checked;

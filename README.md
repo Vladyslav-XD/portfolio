@@ -16,39 +16,35 @@ Portfolio website for **Vlad Filon, UX / Product Designer & Design Engineer**. I
 
 ```text
 .
-├── index.html                 # Portfolio homepage
-├── *.html                    # Stable public case-study routes
-├── assets/
-│   ├── documents/            # Downloadable documents
-│   ├── images/               # Images grouped by page or case study
-│   ├── js/                   # Shared browser scripts
-│   ├── meta/                 # Favicon and social-sharing images
-│   └── video/                # Project videos grouped by case study
-├── docs/                     # Deployment and historical notes
-└── scripts/                  # Repository validation utilities
+├── src/                      # The site: pages, components, data (all copy, EN + UK), styles, scripts
+├── public/                   # Static files copied as they are: fonts, images, audio, favicon
+├── build/                    # The build script (Node standard library only) and the legacy list
+├── tests/                    # Unit, static, legacy and browser tests
+├── docs/                     # architecture.md, maintenance.md, deployment notes
+├── index.html, *.html        # Legacy pages not rebuilt yet (see build/legacy.json), with assets/
+└── dist/                     # Build output (git-ignored); the only thing that is deployed
 ```
 
-Case-study HTML files intentionally remain at the repository root so existing public URLs continue to work.
+The site is being rebuilt page by page. A rebuilt page lives in `src/`; a page that is not rebuilt yet stays in the repository root and is copied into `dist/` unchanged, so every public URL keeps working. English pages keep their addresses; Ukrainian pages are under `/uk/`. How it all fits together: [docs/architecture.md](docs/architecture.md).
+
+There are no dependencies: no npm packages, no CDN, no framework. Node and Google Chrome are all that is needed.
 
 ## Local preview
 
-The site is static and requires no build step. Start a local server from the repository root:
-
 ```bash
-python3 -m http.server 8000
+npm run build
+node build/serve.mjs
 ```
 
-Then open `http://localhost:8000`. Always view pages through a server (this one or Vercel): opened straight from disk (`file://`), the pages stay blank, because the browser blocks the local React files that `assets/js/support.js` loads.
+Then open `http://127.0.0.1:8000`. The preview server sends the same headers and the same 404 page as the deployment. Always view pages through a server, not straight from disk (`file://`).
 
-## Validation
-
-Check that local pages, scripts and media references resolve correctly:
+## Tests
 
 ```bash
-node scripts/validate-static-site.mjs
+npm test
 ```
 
-Responsive, language and theme checks cover desktop and mobile layouts, English and Ukrainian content, and light and dark themes.
+Builds the site and runs every test: build helpers, static checks on `dist/`, the legacy checks, and browser checks in headless Chrome at 360, 390, 1280 and 1440 px, in English and Ukrainian, light and dark, with and without reduced motion. What each group guards and what a red run means: [docs/maintenance.md](docs/maintenance.md).
 
 ## Deployment
 

@@ -1,0 +1,27 @@
+{
+  "about": "Pages that are not rebuilt yet. The build copies them, and the folders they need, into dist/ unchanged. `lastmod` puts a page into sitemap.xml. This list must be empty at the end of rebuild step 4. The same pages are excluded from the Content-Security-Policy rule in vercel.json (tests/unit/hosting.test.mjs keeps the two in step).",
+  "pages": [
+    { "file": "index.html", "lastmod": "2026-11-20" },
+    { "file": "bookworm-community.html", "lastmod": "2026-09-22" },
+    { "file": "charon.html", "lastmod": "2026-09-22" },
+    { "file": "coffee-audit.html", "lastmod": "2026-09-22" },
+    { "file": "drug-dozy.html", "lastmod": "2026-09-22" },
+    { "file": "language-course.html", "lastmod": "2026-09-22" },
+    { "file": "mocktail-finder.html", "lastmod": "2026-09-22" },
+    { "file": "mocktail-finder-privacy.html" },
+    { "file": "mocktail-finder-support.html" },
+    { "file": "my-eco-pharmacy.html", "lastmod": "2026-09-22" },
+    { "file": "pace-tape.html", "lastmod": "2026-11-20" },
+    { "file": "pace-tape-privacy.html" },
+    { "file": "pace-tape-support.html" },
+    { "file": "race-planner.html", "lastmod": "2026-09-22" },
+    { "file": "smart-school.html", "lastmod": "2026-10-14" },
+    { "file": "tverdokhlib.html", "lastmod": "2026-09-22" },
+    { "file": "My Eco Logo.dc.html" },
+    { "file": "pe-pricing.dc.html" },
+    { "file": "pe-reviews.dc.html" },
+    { "file": "pe-teachers.dc.html" }
+  ],
+  "paths": ["assets", "pace-tape"],
+  "robotsDisallow": ["/*.dc.html$"]
+}

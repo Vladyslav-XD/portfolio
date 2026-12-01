@@ -1,0 +1,82 @@
+// A static server for dist/ that behaves like the Vercel deployment:
+// headers from vercel.json and 404.html (status 404) for unknown addresses.
+// Used by build/serve.mjs and by the browser tests.
+
+import { createServer } from 'node:http';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
+  '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.wasm': 'application/wasm',
+};
+
+/** A vercel.json "source" as a regular expression (the subset this site uses: literals and (…) groups). */
+export function sourceToRegExp(source) {
+  return new RegExp(`^${source}$`);
+}
+
+/** Headers from vercel.json that apply to a path. Later rules win, as on Vercel. */
+export function headersFor(pathname, config) {
+  const out = {};
+  for (const rule of config.headers || []) {
+    if (!sourceToRegExp(rule.source).test(pathname)) continue;
+    for (const { key, value } of rule.headers) out[key] = value;
+  }
+  return out;
+}
+
+function resolveFile(root, pathname) {
+  const file = path.join(root, path.normalize(pathname));
+  if (!file.startsWith(root)) return null;
+  if (existsSync(file) && statSync(file).isDirectory()) {
+    const index = path.join(file, 'index.html');
+    return existsSync(index) ? index : null;
+  }
+  return existsSync(file) ? file : null;
+}
+
+function sendFile(req, res, file, status, extra) {
+  const body = readFileSync(file);
+  const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
+  const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+  if (range && status === 200) {
+    const start = Number(range[1]);
+    const end = range[2] ? Math.min(Number(range[2]), body.length - 1) : body.length - 1;
+    res.writeHead(206, { ...extra, 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${body.length}`, 'Content-Length': end - start + 1 });
+    res.end(req.method === 'HEAD' ? undefined : body.subarray(start, end + 1));
+    return;
+  }
+  res.writeHead(status, { ...extra, 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': body.length });
+  res.end(req.method === 'HEAD' ? undefined : body);
+}
+
+function handle(req, res, root, config) {
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { pathname = '/'; }
+  const extra = { 'Cache-Control': 'public, max-age=0, must-revalidate', ...headersFor(pathname, config) };
+  const file = resolveFile(root, pathname);
+  if (file) { sendFile(req, res, file, 200, extra); return; }
+  const notFound = path.join(root, '404.html');
+  if (existsSync(notFound)) { sendFile(req, res, notFound, 404, extra); return; }
+  res.writeHead(404, { 'Content-Type': 'text/plain' });
+  res.end('Not found');
+}
+
+/**
+ * Starts the server. port 0 picks a free port.
+ * Resolves to { url, port, close() }.
+ */
+export function serve({ root, config = {}, port = 0, host = '127.0.0.1' }) {
+  const base = path.resolve(root);
+  const server = createServer((req, res) => handle(req, res, base, config));
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, () => {
+      const actual = server.address().port;
+      resolve({ url: `http://${host}:${actual}`, port: actual, close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }) });
+    });
+  });
+}

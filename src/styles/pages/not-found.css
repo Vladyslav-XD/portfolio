@@ -1,0 +1,149 @@
+/* 404: four blocks out of balance around the message. "Restore balance" stacks them into a tidy corner. */
+
+/* This page uses Archivo at normal width (400–700). */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/assets/fonts/archivo/archivo-latin-normal-100-900.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html, body { min-height: 100%; }
+
+.balance {
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+
+/* Blocks are placed against the window. Sizes are the coloured area; the frame adds 5 px on each side. */
+.balance__block {
+  position: absolute;
+  box-sizing: content-box;
+  border: var(--rule-thick) solid var(--ink);
+  animation: balance-drift var(--drift-time) ease-in-out infinite;
+  transition:
+    left 1s var(--ease-settle), top 1s var(--ease-settle),
+    width 1s var(--ease-settle), height 1s var(--ease-settle),
+    transform 1s var(--ease-settle);
+}
+@keyframes balance-drift {
+  0%, 100% { margin: 0 0; }
+  50% { margin: var(--drift-y) var(--drift-x); }
+}
+.balance__block--red {
+  left: 9%;
+  top: 12%;
+  width: 120px;
+  height: 120px;
+  background: var(--red);
+  transform: rotate(-14deg);
+  --drift-x: 8px;
+  --drift-y: -10px;
+  --drift-time: 5s;
+}
+.balance__block--blue {
+  left: calc(88% - 98px);
+  top: 16%;
+  width: 88px;
+  height: 150px;
+  background: var(--blue);
+  transform: rotate(9deg);
+  --drift-x: -7px;
+  --drift-y: 8px;
+  --drift-time: 6.2s;
+}
+.balance__block--yellow {
+  left: 22%;
+  top: calc(86% - 90px);
+  width: 96px;
+  height: 80px;
+  background: var(--yellow);
+  transform: rotate(22deg);
+  --drift-x: 6px;
+  --drift-y: 6px;
+  --drift-time: 4.6s;
+}
+.balance__block--ink {
+  left: calc(91% - 74px);
+  top: calc(89% - 74px);
+  width: 64px;
+  height: 64px;
+  background: var(--ink);
+  transform: rotate(-7deg);
+  --drift-x: -8px;
+  --drift-y: -6px;
+  --drift-time: 5.6s;
+}
+
+/* Restored: a tidy stack in the top left corner. */
+.balance[data-state="restored"] .balance__block { animation: none; }
+.balance[data-state="restored"] .balance__block--red { left: 0; top: 0; width: 150px; height: 150px; transform: rotate(0deg); }
+.balance[data-state="restored"] .balance__block--blue { left: 155px; top: 0; width: 90px; height: 150px; transform: rotate(0deg); }
+.balance[data-state="restored"] .balance__block--yellow { left: 0; top: 155px; width: 150px; height: 90px; transform: rotate(0deg); }
+.balance[data-state="restored"] .balance__block--ink { left: 155px; top: 155px; width: 90px; height: 90px; transform: rotate(0deg); }
+
+.balance__center {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-14);
+  min-height: 100vh;
+  padding: var(--space-24);
+  text-align: center;
+}
+/* The copy in each language. The wrapper lays its lines out as if it were not there,
+   and only the one in the language of the page (<html lang>) is shown. */
+.balance__copy { display: contents; }
+html[lang="en"] .balance__copy[lang="uk"],
+html[lang="uk"] .balance__copy[lang="en"] { display: none; }
+.balance__code {
+  margin: 0;
+  font-family: Archivo, sans-serif;
+  font-weight: 800;
+  font-size: 84px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.balance__heading {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-14);
+  letter-spacing: var(--track-wide);
+}
+.balance__text {
+  max-width: 340px;
+  margin: 0;
+  font-family: var(--font-plain);
+  font-size: var(--text-15);
+  color: var(--muted);
+}
+.balance__restore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: .3em;
+  min-height: var(--target);
+  margin-top: 8px;
+  padding: var(--space-14) 28px;
+  border: var(--rule-thick) solid var(--ink);
+  background: var(--red);
+  color: var(--cream);
+  font-family: var(--font-plain);
+  font-weight: 700;
+  font-size: var(--text-15);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .balance__block {
+    animation: none !important;
+    transition: none !important;
+  }
+}

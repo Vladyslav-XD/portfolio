@@ -1,0 +1,28 @@
+/* Footer: name and place. */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  padding: 40px var(--gutter-footer);
+  background: var(--surface);
+  color: var(--ink);
+  border-top: var(--rule-thick) solid var(--rule);
+}
+.site-footer__home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-weight: 800;
+  font-size: var(--text-15);
+}
+.site-footer__place {
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .site-footer__home { min-height: var(--target); }
+}

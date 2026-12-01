@@ -1,0 +1,80 @@
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { cspSource } from '../../build/lib/hosting.mjs';
+import { headersFor, serve, sourceToRegExp } from '../../build/lib/server.mjs';
+import { hosting, legacy } from '../lib/site.mjs';
+
+const cspRule = hosting.headers.find((rule) => rule.headers.some((header) => header.key === 'Content-Security-Policy'));
+const csp = cspRule.headers.find((header) => header.key === 'Content-Security-Policy').value;
+
+test('vercel.json builds with the checks and deploys only dist/', () => {
+  assert.equal(hosting.outputDirectory, 'dist');
+  assert.match(hosting.buildCommand, /^node build\/build\.mjs && node --test /);
+  for (const group of ['unit', 'static', 'legacy']) assert.ok(hosting.buildCommand.includes(`tests/${group}/`), `the Vercel build must run tests/${group}`);
+  assert.ok(hosting.buildCommand.length <= 256, 'Vercel limits the build command to 256 characters');
+});
+
+test('the Content-Security-Policy rule leaves out exactly the legacy pages of build/legacy.json', () => {
+  assert.equal(cspRule.source, cspSource(legacy), 'update the CSP rule "source" in vercel.json to the value on the right');
+});
+
+test('the Content-Security-Policy has no unsafe sources and allows only this site', () => {
+  assert.ok(!/unsafe-inline|unsafe-eval|\*|https?:/.test(csp), csp);
+  for (const part of ["default-src 'self'", "script-src 'self'", "style-src 'self'", "object-src 'none'", "base-uri 'self'"]) assert.ok(csp.includes(part), `missing ${part}`);
+});
+
+test('rebuilt pages and unknown addresses get the policy; legacy pages do not', () => {
+  const has = (pathname) => 'Content-Security-Policy' in headersFor(pathname, hosting);
+  for (const pathname of ['/art.html', '/uk/art.html', '/404.html', '/uk/404.html', '/no-such-page', '/uk/nothing/here']) assert.ok(has(pathname), pathname);
+  for (const page of legacy.pages) assert.ok(!has(`/${page.file}`), page.file);
+  if (legacy.pages.some((page) => page.file === 'index.html')) assert.ok(!has('/'), 'the legacy home page');
+});
+
+test('every address gets the security headers; hashed files are cached for a year', () => {
+  const headers = headersFor('/uk/art.html', hosting);
+  assert.equal(headers['X-Content-Type-Options'], 'nosniff');
+  assert.equal(headers['Referrer-Policy'], 'strict-origin-when-cross-origin');
+  assert.match(headers['Permissions-Policy'], /accelerometer=\(self\).*gyroscope=\(self\)/);
+  assert.match(headers['Permissions-Policy'], /camera=\(\).*microphone=\(\).*geolocation=\(\)/);
+  assert.equal(headersFor('/assets/site/art.0123456789.css', hosting)['Cache-Control'], 'public, max-age=31536000, immutable');
+  assert.equal(headersFor('/art.html', hosting)['Cache-Control'], undefined);
+});
+
+test('every "source" in vercel.json is a valid pattern', () => {
+  for (const rule of hosting.headers) assert.doesNotThrow(() => sourceToRegExp(rule.source), rule.source);
+});
+
+test('cspSource() covers every address once the legacy list is empty', () => {
+  assert.equal(cspSource({ pages: [], paths: [] }), '/(.*)');
+  assert.equal(cspSource({ pages: [{ file: 'a b.html' }], paths: ['old'] }), '/((?!a.{1,3}b\\.html|old/).*)');
+  assert.equal(cspSource({ pages: [{ file: 'index.html' }], paths: [] }), '/((?!index\\.html).+)');
+});
+
+const site = mkdtempSync(path.join(tmpdir(), 'vf-serve-'));
+mkdirSync(path.join(site, 'uk'));
+writeFileSync(path.join(site, 'index.html'), 'home');
+writeFileSync(path.join(site, '404.html'), 'not found');
+writeFileSync(path.join(site, 'uk/art.html'), 'картини');
+after(() => rmSync(site, { recursive: true, force: true }));
+
+test('serve() answers like the deployment: files, folders, 404.html and headers', async () => {
+  const server = await serve({ root: site, config: { headers: [{ source: '/uk/(.*)', headers: [{ key: 'X-Test', value: 'yes' }] }] } });
+  try {
+    const home = await fetch(`${server.url}/`);
+    assert.equal(home.status, 200);
+    assert.equal(await home.text(), 'home');
+    const page = await fetch(`${server.url}/uk/art.html`);
+    assert.equal(page.headers.get('x-test'), 'yes');
+    assert.match(page.headers.get('content-type'), /text\/html/);
+    const missing = await fetch(`${server.url}/uk/nothing`);
+    assert.equal(missing.status, 404);
+    assert.equal(await missing.text(), 'not found');
+    assert.equal(missing.headers.get('x-test'), 'yes');
+    assert.equal((await fetch(`${server.url}/..%2f..%2fetc/passwd`)).status, 404);
+  } finally {
+    await server.close();
+  }
+});

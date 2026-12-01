@@ -1,0 +1,107 @@
+/* A painting on the wall: picture, VIEW chip on hover, caption. The hero variant fills its cell. */
+
+.painting-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.painting-card__frame {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+.painting-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .5s var(--ease-out);
+}
+.painting-card:hover .painting-card__image { transform: scale(1.035); }
+
+.painting-card__view {
+  position: absolute;
+  left: var(--space-14);
+  bottom: 64px;
+  z-index: 2;
+  padding: 6px 11px;
+  background: var(--veil-55);
+  color: var(--cream);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .25s, transform .25s;
+}
+.painting-card:hover .painting-card__view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.painting-card__badge {
+  position: absolute;
+  left: var(--space-12);
+  top: var(--space-12);
+  z-index: 2;
+  padding: 5px 9px;
+  background: var(--yellow);
+  color: var(--black);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+}
+
+.painting-card__caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-14) var(--space-16);
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.painting-card__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+}
+.painting-card__dot--red { background: var(--red); }
+.painting-card__dot--blue { background: var(--blue); }
+.painting-card__dot--yellow { background: var(--yellow); }
+.painting-card__dot--black { background: var(--black); }
+.painting-card__text { flex: 1; }
+.painting-card__title {
+  display: block;
+  font-weight: 800;
+  font-size: var(--text-16);
+  letter-spacing: -0.01em;
+}
+.painting-card__medium {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+
+/* Hero: the picture covers the whole card, no caption. */
+.painting-card--hero {
+  min-height: 540px;
+  border: none;
+  background: var(--ink);
+}
+.painting-card--hero .painting-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.painting-card--hero .painting-card__view {
+  left: 18px;
+  bottom: var(--space-16);
+  padding: 7px var(--space-12);
+}

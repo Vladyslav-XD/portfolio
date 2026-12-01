@@ -1,0 +1,45 @@
+// Every rebuilt page at 360, 390, 1280 and 1440 px, in both languages, light and dark, with and without motion:
+// no sideways scroll, no text under 12 px, 44 px targets on phones, contrast, keyboard order and visible focus,
+// nothing focusable inside closed panels, no console errors, no request to another host.
+
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { builtPages } from '../lib/site.mjs';
+import { WIDTHS, contrast, keyboardWalk, noSidewaysScroll, noSmallText, nothingFocusableWhenClosed, otherHosts, phoneTargets, problems, settle, startBrowser } from '../lib/browser.mjs';
+
+let browser;
+before(async () => { browser = await startBrowser(); });
+after(async () => { await browser.close(); });
+
+async function checkPage(page, width) {
+  await settle(page);
+  assert.deepEqual(await problems(page, noSidewaysScroll), [], 'sideways scroll');
+  assert.deepEqual(await problems(page, noSmallText), [], 'text under 12 px');
+  assert.deepEqual(await problems(page, contrast), [], 'contrast');
+  assert.deepEqual(await problems(page, nothingFocusableWhenClosed), [], 'focusable but hidden');
+  if (width < 900) assert.deepEqual(await problems(page, phoneTargets), [], 'targets under 44 px');
+  const walk = await keyboardWalk(page);
+  assert.ok(walk.stops > 0, 'the page has no keyboard stops');
+  assert.deepEqual(walk.problems, [], 'keyboard');
+  assert.deepEqual(page.errors, [], 'console errors');
+  assert.deepEqual(otherHosts(page, browser.url), [], 'requests to other hosts');
+}
+
+for (const built of builtPages) {
+  for (const width of WIDTHS) {
+    for (const theme of ['light', 'dark']) {
+      for (const reducedMotion of [false, true]) {
+        test(`${built.url} at ${width} px, ${theme}${reducedMotion ? ', reduced motion' : ''}`, { timeout: 90000 }, async () => {
+          const page = await browser.open(built.url, { width, theme, reducedMotion });
+          try {
+            assert.equal(await page.evaluate('document.documentElement.lang'), built.lang);
+            assert.equal(await page.evaluate(`document.documentElement.getAttribute('data-theme') || 'light'`), theme);
+            await checkPage(page, width);
+          } finally {
+            page.disconnect();
+          }
+        });
+      }
+    }
+  }
+}

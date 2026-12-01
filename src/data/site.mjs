@@ -1,0 +1,59 @@
+// Texts and facts shared by every page. All copy is { en, uk }.
+
+export const site = {
+  origin: 'https://www.vladfilon.com',
+  ogImage: '/assets/meta/og-image.png',
+  icon: '/assets/meta/favicon.png',
+  musicTrack: '/assets/audio/vf-theme.mp3',
+  logo: 'VF',
+  brand: 'VLAD FILON',
+};
+
+/** Pages that are not rebuilt yet: they have one address for both languages. */
+export const legacyRoutes = {
+  home: '/',
+};
+
+/** Header navigation. `phone: false` leaves an item out of the phone menu. */
+export const navigation = [
+  { id: 'work', label: { en: 'Work', uk: 'Роботи' }, page: 'home', hash: '#works' },
+  { id: 'about', label: { en: 'About', uk: 'Про мене' }, page: 'home', hash: '#about' },
+  { id: 'faq', label: { en: 'FAQ', uk: 'FAQ' }, page: 'home', hash: '#faq', phone: false },
+  { id: 'art', label: { en: 'Paintings', uk: 'Картини' }, page: 'art', hash: '' },
+];
+
+export const letsTalk = { label: { en: 'Let’s Talk', uk: 'Поговорімо' }, page: 'home', hash: '#cta' };
+
+export const labels = {
+  // Proposed copy, not on the redesign pages: see the questions in the step 1 report.
+  skip: { en: 'Skip to content', uk: 'Перейти до вмісту' },
+  home: { en: 'Vlad Filon, home', uk: 'Влад Філон, на головну' },
+  back: { en: 'Back', uk: 'Назад' },
+  menu: { en: 'Menu', uk: 'Меню' },
+  menuOpen: { en: 'MENU', uk: 'МЕНЮ' },
+  menuClose: { en: 'CLOSE', uk: 'ЗАКРИТИ' },
+  menuOpenName: { en: 'Open menu', uk: 'Відкрити меню' },
+  menuCloseName: { en: 'Close menu', uk: 'Закрити меню' },
+  theme: { en: 'THEME', uk: 'ТЕМА' },
+  themeToDark: { en: 'Switch to dark theme', uk: 'Увімкнути темну тему' },
+  themeToLight: { en: 'Switch to light theme', uk: 'Увімкнути світлу тему' },
+  language: { en: 'LANGUAGE', uk: 'МОВА' },
+  languageSwitch: { en: 'Change language to Ukrainian', uk: 'Змінити мову на англійську' },
+  place: { en: 'Dublin, Ireland · © 2026', uk: 'Дублін, Ірландія · © 2026' },
+};
+
+/** The two language names as the switch shows them, the same on every page. */
+export const languageNames = { en: 'EN', uk: 'УКР' };
+
+export const music = {
+  off: { en: 'Music', uk: 'Музика' },
+  on: { en: 'Music on', uk: 'Музика грає' },
+  resume: { en: 'Tap to play', uk: 'Натисни, щоб грала' },
+  play: { en: 'Play', uk: 'Грати' },
+};
+
+export const viewer = {
+  close: { en: 'Close', uk: 'Закрити' },
+  previous: { en: 'Previous painting', uk: 'Попередня картина' },
+  next: { en: 'Next painting', uk: 'Наступна картина' },
+};

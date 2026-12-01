@@ -1,0 +1,18 @@
+{
+  "dashes": {
+    "about": "The only places where a long dash (—) may appear on a rebuilt page: painting titles and Ukrainian sentences whose grammar needs it (design-fixes J8, J17).",
+    "allowed": [
+      "After Munch — The Scream",
+      "За Мунком — Крик",
+      "After Janiaczyk — Blue Shutters",
+      "За Жаніачиком — Блакитні віконниці",
+      "Open Water Swimmers — self-portrait",
+      "Плавці на відкритій воді — автопортрет",
+      "Дизайн — це робота."
+    ]
+  },
+  "latinOnUkrainianPages": {
+    "about": "Texts in Latin letters that may appear on a Ukrainian page: names, the language switch, and the page title and description, which have no Ukrainian text yet.",
+    "allowed": ["VF", "VLAD FILON", "FAQ", "EN", "404", "404 · Vlad Filon", "Not Art · Paintings · Vlad Filon", "Personal oil and acrylic paintings by Vlad Filon."]
+  }
+}
