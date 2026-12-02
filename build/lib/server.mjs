@@ -38,7 +38,8 @@ function resolveFile(root, pathname) {
   return existsSync(file) ? file : null;
 }
 
-function sendFile(req, res, file, status, extra) {
+/** Sends `file` with `status` and the headers in `extra`; a byte range when the request asks for one. */
+function sendFile(req, res, { file, status, extra }) {
   const body = readFileSync(file);
   const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
   const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
@@ -53,7 +54,8 @@ function sendFile(req, res, file, status, extra) {
   res.end(req.method === 'HEAD' ? undefined : body);
 }
 
-function handle(req, res, root, config, overrides) {
+/** Answers one request from `site`: { root, config, overrides }. */
+function handle(req, res, { root, config, overrides }) {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { pathname = '/'; }
   const extra = { 'Cache-Control': 'public, max-age=0, must-revalidate', ...headersFor(pathname, config) };
@@ -64,9 +66,9 @@ function handle(req, res, root, config, overrides) {
     return;
   }
   const file = resolveFile(root, pathname);
-  if (file) { sendFile(req, res, file, 200, extra); return; }
+  if (file) { sendFile(req, res, { file, status: 200, extra }); return; }
   const notFound = path.join(root, '404.html');
-  if (existsSync(notFound)) { sendFile(req, res, notFound, 404, extra); return; }
+  if (existsSync(notFound)) { sendFile(req, res, { file: notFound, status: 404, extra }); return; }
   res.writeHead(404, { 'Content-Type': 'text/plain' });
   res.end('Not found');
 }
@@ -77,8 +79,8 @@ function handle(req, res, root, config, overrides) {
  * Resolves to { url, port, close() }.
  */
 export function serve({ root, config = {}, port = 0, host = '127.0.0.1', overrides = new Map() }) {
-  const base = path.resolve(root);
-  const server = createServer((req, res) => handle(req, res, base, config, overrides));
+  const site = { root: path.resolve(root), config, overrides };
+  const server = createServer((req, res) => handle(req, res, site));
   return new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, host, () => {

@@ -53,7 +53,7 @@ test('viewer, keyboard: Enter opens it on the chosen painting, arrows step, Esca
 test('viewer, mouse: a click opens it, the arrow buttons step, a click outside the painting closes it', options, () => withPage('/uk/art.html', { width: 1440 }, async (page) => {
   await clickOn(page, '.art-wall__card:nth-of-type(5)');
   await page.sleep(200);
-  let state = await page.evaluate(viewerState);
+  const state = await page.evaluate(viewerState);
   assert.deepEqual([state.open, state.title, state.counter], [true, 'Плавці на відкритій воді — автопортрет', '06 / 10']);
   await clickOn(page, '[data-js="viewer-next"]');
   assert.equal((await page.evaluate(viewerState)).counter, '07 / 10');

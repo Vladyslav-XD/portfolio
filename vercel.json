@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node build/build.mjs && node --test \"tests/unit/*.test.mjs\" \"tests/static/*.test.mjs\" \"tests/legacy/*.test.mjs\"",
+  "buildCommand": "node build/build.mjs && node --test \"tests/quality/*.test.mjs\" \"tests/unit/*.test.mjs\" \"tests/static/*.test.mjs\" \"tests/legacy/*.test.mjs\"",
   "outputDirectory": "dist",
   "cleanUrls": false,
   "trailingSlash": false,

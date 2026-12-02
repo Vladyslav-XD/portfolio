@@ -142,6 +142,19 @@ function pageApi(send, listeners, disconnect) {
     language(tag) {
       return send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36', acceptLanguage: tag });
     },
+    ...inputApi(send),
+    /** A PNG of the window, or of `clip`: { x, y, width, height } in page coordinates. */
+    async screenshot(clip) {
+      const shot = await send('Page.captureScreenshot', { format: 'png', ...(clip ? { clip: { ...clip, scale: 1 } } : {}) });
+      return Buffer.from(shot.data, 'base64');
+    },
+    sleep,
+  };
+}
+
+/** Keys, mouse and touch, sent to the page as input events. */
+function inputApi(send) {
+  return {
     async press(key, { shift = false } = {}) {
       const modifiers = shift ? 8 : 0;
       await send('Input.dispatchKeyEvent', keyEvent('keyDown', key, modifiers));
@@ -159,11 +172,5 @@ function pageApi(send, listeners, disconnect) {
       await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await sleep(120);
     },
-    /** A PNG of the window, or of `clip`: { x, y, width, height } in page coordinates. */
-    async screenshot(clip) {
-      const shot = await send('Page.captureScreenshot', { format: 'png', ...(clip ? { clip: { ...clip, scale: 1 } } : {}) });
-      return Buffer.from(shot.data, 'base64');
-    },
-    sleep,
   };
 }

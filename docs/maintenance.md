@@ -6,9 +6,9 @@ What keeps the site correct without anyone remembering to do anything, and what 
 
 | When | Where | What |
 |---|---|---|
-| Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test` on the current Node LTS: build, then unit, static, legacy and browser tests |
+| Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test` on the current Node LTS: build, then quality, unit, static, legacy and browser tests |
 | Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and leaves a notice on the run, which stays green |
-| Every deploy | Vercel, `vercel.json` → `buildCommand` | build, then unit, static and legacy tests. If one fails, the deploy stops and the live site stays as it was |
+| Every deploy | Vercel, `vercel.json` → `buildCommand` | build, then quality, unit, static and legacy tests. If one fails, the deploy stops and the live site stays as it was |
 | 1st of every month | GitHub Actions, `.github/workflows/monthly.yml` | `npm test` on the current Node LTS and on the newest Node release; then the workflow switches itself on again |
 
 Nothing is posted when a run is green. When a run fails, GitHub emails the repository owner (GitHub's default for failed workflows) and the commit gets a red mark. A notice (`::notice::`) does not fail a run and sends no email; it shows in the run's summary under "Annotations".
@@ -38,6 +38,8 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 
 ## What each group of tests guards
 
+**Quality** (`tests/quality/`): the code itself, without the build. JavaScript in `src/`, `build/` and `tests/lib/`: file and function length, parameters, nesting, branch points, no `var`, `==`, `console.log` in site scripts, `eval`, to-do notes, unused imports or repeated blocks of lines. CSS in `src/styles/`: colours only through tokens, `!important` only where listed, no id selectors, no repeated rules. The rules, limits and their tokenizer: architecture, "Code quality checks".
+
 **Unit** (`tests/unit/`): the build helpers. The HTML escaping helper, the language check, image size reading, hashed file names and import rewriting, the HTML reader, sitemap and robots, `vercel.json` against `build/legacy.json`, and the job that keeps the monthly workflow switched on.
 
 **Static** (`tests/static/`): the files in `dist/`.
@@ -66,6 +68,19 @@ Open the failed run; the message of the first failing test says what is wrong an
 
 | Message | Meaning | What to do |
 |---|---|---|
+| `could not be read` (quality) | the tokenizer or the CSS reader met something it does not know: a string or a bracket never closed, a nested CSS rule | fix the code; if the code is right, teach the reader in `tests/lib/` and add the case to `tests/quality/rules.test.mjs` |
+| `has … lines, at most 300` | a file grew too long | split it by what its parts do |
+| `is … lines long, at most 50` | a function grew too long | move a part that has a name of its own into a function |
+| `takes … parameters, at most 4` | too many parameters | pass one object with named fields |
+| `has … branch points`, `a control statement nested … deep` | a function does too many things, or nests them | return early; move a condition or the inner part into a small function |
+| ``uses `var` ``, ``uses `==` ``, `runs code from a string`, `calls console.log` | a construction the code does not use | `const` or `let`; `===` or `!==`; no `eval` or `new Function`; no logging in site scripts |
+| `has a TODO note` / `has a FIXME note` | a note left in a comment | do it, or write it down in the CHANGELOG or an issue and delete the note |
+| `imports … and never uses it` | a leftover import | delete it |
+| `… are the same lines` | a block of 8 or more lines exists twice | move it into one function both places call |
+| `has the colour …; use a token from tokens.css` | a raw colour in a component or page style sheet | use a token; add one to `tokens.css` if the design has a new colour |
+| `uses !important; it is not on the list` | a new `!important` | win with a more specific selector instead; if it must stay, add it with its reason to `IMPORTANT` in `tests/lib/css-rules.mjs` |
+| `selects by id` | an id selector | select a class |
+| `… are the same rule` | a rule copied word for word | delete one |
 | `Texts without a language` (build) | a text in `src/data` lacks English or Ukrainian | add the missing text |
 | `exists both in public/ and as a legacy file` (build) | the same file is in two places | keep one |
 | `HTML / CSS / JS is … bytes, the budget is …` | a page grew past its budget | trim it, or raise the budget in `tests/static/budgets.test.mjs` and say why in the CHANGELOG |

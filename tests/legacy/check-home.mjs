@@ -57,7 +57,7 @@ for (const page of pages) {
     if (t.name !== "a" && t.name !== "button") continue;
     for (const key of ["data-en", "data-ua"]) {
       const v = t.attrs[key];
-      if (v == null) continue;
+      if (v === undefined || v === null) continue;
       const bare = v.replace(/&lt;span aria-hidden=&quot;true&quot;&gt;[^&]*&lt;\/span&gt;/g, "");
       if (/[→←↓↗]/.test(bare)) fail(page, `<${t.name}> ${key}="${v.slice(0, 50)}" has an arrow outside an aria-hidden span`);
     }
@@ -372,7 +372,7 @@ for (const page of pages) {
 // favicon.ico in the site root, so pages without an icon link do not get a 404: one icon with 16, 32 and 48 px images.
 {
   const page = "favicon.ico";
-  let ico = null;
+  let ico;
   try { ico = readFileSync(path.join(root, page)); } catch { ico = null; }
   if (!ico || ico.readUInt16LE(0) !== 0 || ico.readUInt16LE(2) !== 1) fail(page, "favicon.ico must exist in the site root and be an icon file");
   else {

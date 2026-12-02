@@ -13,7 +13,7 @@ const csp = cspRule.headers.find((header) => header.key === 'Content-Security-Po
 test('vercel.json builds with the checks and deploys only dist/', () => {
   assert.equal(hosting.outputDirectory, 'dist');
   assert.match(hosting.buildCommand, /^node build\/build\.mjs && node --test /);
-  for (const group of ['unit', 'static', 'legacy']) assert.ok(hosting.buildCommand.includes(`tests/${group}/`), `the Vercel build must run tests/${group}`);
+  for (const group of ['quality', 'unit', 'static', 'legacy']) assert.ok(hosting.buildCommand.includes(`tests/${group}/`), `the Vercel build must run tests/${group}`);
   assert.ok(hosting.buildCommand.length <= 256, 'Vercel limits the build command to 256 characters');
 });
 

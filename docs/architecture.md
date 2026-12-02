@@ -25,7 +25,7 @@ src/
   styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css
   scripts/        browser code: boot.js, app.js, analytics.js, pages/*.js (one entry per page), features/*.js, navigation/*.js
 public/           static files copied as they are (fonts, images, audio, favicon)
-tests/            unit/, static/, browser/, legacy/, lib/
+tests/            quality/, unit/, static/, browser/, legacy/, lib/
 docs/             this file and maintenance.md
 dist/             build output, git-ignored
 ```
@@ -88,7 +88,7 @@ Texts that scripts need (button states, spoken names) are printed into the HTML 
 
 Order: `tokens.css` → `fonts.css` → `base.css` → `components/*.css` → `pages/<page>.css`. A page lists exactly the files it uses.
 
-**Tokens** (`src/styles/tokens.css`): colours for light and dark, font stacks, type sizes, spacing steps, radii, rule widths, motion. Components use tokens for every value that belongs to the system. A size that exists once, for one composition, stays a literal in that component with nothing else depending on it.
+**Tokens** (`src/styles/tokens.css`): colours for light and dark, font stacks, type sizes, spacing steps, radii, rule widths, motion. Components use tokens for every value that belongs to the system. A size that exists once, for one composition, stays a literal in that component with nothing else depending on it. A colour is never a literal outside `tokens.css` (checked, see "Code quality checks").
 
 **Naming: BEM, plus three small prefixes.**
 
@@ -134,7 +134,7 @@ The rule: each edge of every ring reaches 3:1 against the pixels it is drawn ove
 - A feature adds every listener with `{ signal }` and stops its loops when `signal.aborted`. Stopping a page is one `abort()`: nothing is left behind, and nothing is added twice.
 - `src/scripts/app.js` is the life of a page: `mount()` starts the features of the page the browser loaded, and starts the parts that outlive a page once (analytics, soft navigation). `startPage()` and `stopPage()` are what soft navigation calls.
 - `src/scripts/analytics.js` is the one module that knows the analytics services (see "Analytics").
-- No globals, no inline scripts, no inline event handlers. Functions stay under about 50 lines.
+- No globals, no inline scripts, no inline event handlers. Size, nesting and the other limits of "Code quality checks" apply.
 - A feature that finds none of its elements does nothing.
 
 Page features in step 1: `theme` (switch + storage), `menu` (phone menu), `music` (header music button), `viewer` (painting viewer, native `<dialog>`), `cursor-ring` (mouse only), `protect` (no context menu or drag on images), `restore-balance` (404). Started once: `analytics`, `soft-navigation`.
@@ -200,7 +200,7 @@ Vercel serves `/404.html` for every unknown address. That file contains the copy
 
 ## Hosting
 
-`vercel.json` sets the build command (`build` then the unit, static and legacy checks: a failing check stops the deploy), the output directory `dist`, security headers and cache rules.
+`vercel.json` sets the build command (`build` then the quality, unit, static and legacy checks: a failing check stops the deploy), the output directory `dist`, security headers and cache rules.
 
 - **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity (below). Legacy pages are excluded from this header (they need inline code until they are rebuilt); the exclusion list in `vercel.json` must match `build/legacy.json`, and a unit test checks it.
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` that allows motion sensors and autoplay for this site only and switches camera, microphone, location and payment off.
@@ -218,6 +218,31 @@ Only Clarity's. The source is Microsoft's page "Content Security Policy" for Cla
 | `https://c.bing.com` | Microsoft lists it next to `clarity.ms` as required and gives no reason. |
 
 Microsoft puts both in `default-src`. This policy names every kind of request itself, so `default-src` would not reach them; the two hosts are in `script-src`, `img-src` and `connect-src` (the script, its images, the data it sends) and nowhere else. Microsoft's example also has `'unsafe-inline'`; this policy does not, and its page does not say Clarity needs it. Which host serves which kind of request is not documented, so both are in all three. If the browser console on the deployed site shows a "Refused to …" line that names Clarity, the policy is missing something: check Microsoft's page again before adding a host.
+
+## Code quality checks
+
+`tests/quality/` checks the code itself, with the standard library only: no ESLint, no Stylelint. It runs in `npm test`, in CI and in the Vercel build.
+
+**JavaScript** in `src/scripts`, `src/components`, `src/pages`, `src/data`, `build` and `tests/lib`. `tests/lib/js-tokens.mjs` is a small tokenizer: it tells code from strings, the text of template literals, regular expressions and comments (a `/` is a regular expression after an operator or a keyword such as `return`, a division after a value), and code inside `${…}` is code. What it cannot read (a string or a bracket never closed) fails the check "every file can be read" instead of being guessed. `tests/lib/js-functions.mjs` finds the functions (`function`, arrow functions, methods) and measures each one; `tests/lib/js-rules.mjs` holds the rules:
+
+| Rule | Limit |
+|---|---|
+| lines in a file | 300 |
+| lines in a function, first to last, nested functions included | 50 |
+| parameters (a destructured object or a rest parameter is one) | 4 |
+| control statements nested inside each other (`if`, `for`, `while`, `do`, `switch`, `try`; `else if` adds no level) | 4 |
+| branch points in a function (`if`, `for`, `while`, `case`, `catch`, `?`, `&&`, `\|\|`, `??` and their assignments) | 12 |
+| `var`, `==`, `!=`, `eval`, `new Function`, `TODO` or `FIXME` in a comment, an import never used | none |
+| `console.log` in `src/scripts` (the site's own scripts; build and test helpers may print) | none |
+| identical lines in two places (indentation and blank lines aside; a run that is mostly closing brackets does not count) | fewer than 8 |
+
+A nested function's branches and nesting are its own, not its parent's. A body without braces nests like one with braces.
+
+**CSS** in `src/styles`, read by `tests/lib/css-rules.mjs`: no raw colour (hex, `rgb()` and the other colour functions, named colours) outside `tokens.css`; `!important` only on the list in that file, each with its reason (the `hidden` attribute, `.u-js-only`, `data-theme-only`, and reduced motion in `base.css`, the music button and the 404 game); no id selector; no rule repeated word for word (same at-rules around it, selector and declarations). The reader does not read nested style rules: a file with one fails "every style sheet can be read".
+
+Where a rule could not be decided reliably it is narrower rather than noisy: an import used only as an object key counts as used; a colour word in a property whose value is a name (`font-family`, `animation`, `grid-area`, …) is not a colour; an `else` without braces inside a loop without braces may be counted one level too shallow. `tests/quality/rules.test.mjs` shows every rule finding what it should and staying quiet on near misses; `tests/quality/tokenizer.test.mjs` does the same for the tokenizer.
+
+`tests/legacy/` is not checked: it goes away with the last legacy page (step 4).
 
 ## Size budgets
 

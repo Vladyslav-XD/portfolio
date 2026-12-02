@@ -33,6 +33,14 @@ function leave(stopPage) {
   stopPage();
 }
 
+/** Fetches a page as soon as the pointer is over a link to it, so the click finds it ready. */
+function warmOnHover(pages, shownKey) {
+  document.addEventListener('pointerenter', (event) => {
+    const url = softAddress(linkOf(event), pages);
+    if (url && keyOf(url) !== shownKey()) warm(url).catch(() => {});
+  }, true);
+}
+
 /** startPage and stopPage come from app.js: they start and stop the features of the page in the document. */
 export function init({ startPage, stopPage }) {
   const pages = softPages();
@@ -72,10 +80,7 @@ export function init({ startPage, stopPage }) {
     else show(url, { push: true });
   });
 
-  document.addEventListener('pointerenter', (event) => {
-    const url = softAddress(linkOf(event), pages);
-    if (url && keyOf(url) !== shown) warm(url).catch(() => {});
-  }, true);
+  warmOnHover(pages, () => shown);
 
   addEventListener('popstate', () => {
     if (keyOf(location) === shown) return; // a #anchor on this page

@@ -55,8 +55,8 @@ function extractReferences(source) {
     .replaceAll("\\\\/", "/");
   const references = new Set();
   const patterns = [
-    /(?:src|href|poster)=['\"]([^'\"]+)['\"]/gi,
-    /srcset=['\"]([^'\"]+)['\"]/gi,
+    /(?:src|href|poster)=['"]([^'"]+)['"]/gi,
+    /srcset=['"]([^'"]+)['"]/gi,
     /url\(["']?([^)"']+)["']?\)/gi,
     /(?:fetch|load)\(["']([^'"]+)["']/gi,
   ];

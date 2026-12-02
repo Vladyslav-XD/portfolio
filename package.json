@@ -7,6 +7,6 @@
   },
   "scripts": {
     "build": "node build/build.mjs",
-    "test": "node build/build.mjs && node --test \"tests/unit/*.test.mjs\" \"tests/static/*.test.mjs\" \"tests/legacy/*.test.mjs\" && node --test --test-concurrency=2 \"tests/browser/*.test.mjs\""
+    "test": "node build/build.mjs && node --test \"tests/quality/*.test.mjs\" \"tests/unit/*.test.mjs\" \"tests/static/*.test.mjs\" \"tests/legacy/*.test.mjs\" && node --test --test-concurrency=2 \"tests/browser/*.test.mjs\""
   }
 }
