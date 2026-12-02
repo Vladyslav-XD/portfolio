@@ -23,7 +23,7 @@ src/
   components/     functions (props) → HTML string
   data/           all copy as { en, uk }, plus lists (paintings, navigation)
   styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css
-  scripts/        browser code: boot.js, app.js, pages/*.js (one entry per page), features/*.js, navigation/*.js
+  scripts/        browser code: boot.js, app.js, analytics.js, pages/*.js (one entry per page), features/*.js, navigation/*.js
 public/           static files copied as they are (fonts, images, audio, favicon)
 tests/            unit/, static/, browser/, legacy/, lib/
 docs/             this file and maintenance.md
@@ -51,7 +51,7 @@ Hashes are the first 10 hex characters of the SHA-256 of the file content, so a 
 
 `<html lang>`, charset, viewport, `<title>`, canonical link, `hreflang` alternates (`en`, `uk`, `x-default` = English), `<meta name="description">` and Open Graph tags with the same texts, the icon, one style sheet, `boot.js`, the page's entry module and its `modulepreload` links. A page that search engines may index must have a description in every language: the build fails without it. The 404 page is `noindex` and has none.
 
-Two more tags are settings for the scripts: `<meta name="vf-pages">` lists the addresses soft navigation may swap in (every rebuilt page except the 404), and `<meta name="vf-analytics">` holds the address of the analytics script.
+Three more tags are settings for the scripts: `<meta name="vf-pages">` lists the addresses soft navigation may swap in (every rebuilt page except the 404); `<meta name="vf-analytics">` and `<meta name="vf-clarity">` hold the addresses of the two analytics scripts.
 
 `boot.js` is the only classic (non-module) script. It must run before the first paint, and modules are always deferred. It does three things: adds the class `js` to `<html>`; applies the saved theme (`localStorage` key `vf-theme`), so a dark-theme visitor never sees a light flash; and on a page that carries a second language (only the 404 page) sets `<html lang>` to the language to show.
 
@@ -126,6 +126,7 @@ Everything else is CSS reacting to attributes.
 - `src/scripts/features/<feature>.js` is one feature with one `init({ signal })` export. Features do not know about each other.
 - A feature adds every listener with `{ signal }` and stops its loops when `signal.aborted`. Stopping a page is one `abort()`: nothing is left behind, and nothing is added twice.
 - `src/scripts/app.js` is the life of a page: `mount()` starts the features of the page the browser loaded, and starts the parts that outlive a page once (analytics, soft navigation). `startPage()` and `stopPage()` are what soft navigation calls.
+- `src/scripts/analytics.js` is the one module that knows the analytics services (see "Analytics").
 - No globals, no inline scripts, no inline event handlers. Functions stay under about 50 lines.
 - A feature that finds none of its elements does nothing.
 
@@ -146,7 +147,33 @@ Links are real links. With scripts running, a plain click on a link to a rebuilt
 
 ### Analytics
 
-Vercel Web Analytics, page views only, and nothing else. `features/analytics.js` adds one script tag for the address in `<meta name="vf-analytics">` (`/_vercel/insights/script.js`, served by Vercel from the site's own origin), so the Content-Security-Policy stays `script-src 'self'` and there is no inline code. It is not loaded on a local host, from a file, or inside a frame. Vercel's script counts a view when it loads, on every `history.pushState` that changes the path, and on Back / Forward: a swap is one `pushState`, so one view. No custom events are sent.
+The rebuilt pages measure what the legacy pages measure (`assets/js/vf-analytics.js`), with the same two services and the same custom events, so the reports continue across the rebuild. Both services are Vlad's decision and the only third-party code the site runs; they are loaded at run time and nothing of theirs is in the repository.
+
+- **Vercel Web Analytics**: `/_vercel/insights/script.js`, served by Vercel from the site's own origin. It counts a page view when it loads, on every `history.pushState` that changes the address and on Back / Forward. A swap is one `pushState`, so one view.
+- **Microsoft Clarity**: the tag of the site's project, `https://www.clarity.ms/tag/<project>`, loaded from Clarity's own host. Clarity watches the address as well: when it changes, Clarity stops and starts again as a new page a quarter of a second later, and calls made in between wait in its queue (this is in Clarity's source, `clarity-js`: `core/history.ts` and `queue.ts`; its documentation says nothing about pages that change without a reload and offers no call for it). So a swap needs no call of ours.
+
+`src/scripts/analytics.js` is the one module. The two script addresses come from `<meta name="vf-analytics">` and `<meta name="vf-clarity">` (values in `src/data/site.mjs`), so no script names another host and there is no inline code. The module sets up the queues the services document (`window.va` with `window.vaq`, `window.clarity` with `window.clarity.q`), adds the two script tags, and sends the events. Nothing is loaded and nothing is sent on a local host, from a file, or inside a frame.
+
+**Consent.** `mayStart(service)` in that module is the one place that decides whether a service may start. Today it answers yes for both, as on the live site. A consent choice, when the site gets one, is read there and nowhere else. There is no banner and no Google Analytics.
+
+`app.js` calls `start()` once and `pageView()` for the page the browser loaded and after every swap. `pageView()` names the page for the events, resets what is counted once per page view, and sets the three Clarity tags.
+
+| Sent | Data | When | Paintings | 404 |
+|---|---|---|---|---|
+| Clarity tag `page` | the address without the language folder and `.html` (`art`; on the 404 page the missing address) | every page view | yes | yes |
+| Clarity tags `theme`, `lang` | `light` / `dark`; `en` / `ua` (the reports keep `ua` for Ukrainian) | every page view; `theme` again when it is switched | yes | yes |
+| `art_open` | `painting`: the English title, in both languages (`data-title-en`) | click on a painting | yes | no paintings |
+| `theme_toggle` | `to`: `light` / `dark` | click on a theme switch | yes | no switch |
+| `lang_toggle` | `to`: `en` / `ua` | click on a language link | yes | no link |
+| `scroll_depth` | `percent`: 25, 50, 75; `page` | first time the scroll passes the mark, once per page view, on pages that scroll more than 200 px | yes | only if the window is short enough to scroll |
+| `read_complete` | `page` | the same, at 90 % | yes | the same |
+| `engaged_45s` | `page` | 45 seconds with the tab visible, once per visit | yes | yes |
+
+An event goes to Vercel as `va('event', { name, data })` and to Clarity as `clarity('event', name)`.
+
+Events of the legacy script that no rebuilt page can send yet, with what they wait for: `work_open`, `work_hover`, `work_show_all`, `hero_arrange`, `hero_restore`, `privacy_open`, `talk_open`, `talk_step2`, `talk_send` (the home page and its Let's Talk panel); `cv_download`, `contact_click`, `outbound_click` (links to a PDF, to mail, WhatsApp, LinkedIn, GitHub or another site: no rebuilt page has one). Add each to `onClick()` when the page that has its control is rebuilt.
+
+Three differences from the legacy script, all on purpose: a Ukrainian page reports the same `page` as the English one (the language is in `lang`, as before, when both languages shared one address); `lang_toggle` is sent on the click, before the other page arrives; the 404 page reports its real theme (the legacy one always said `light`).
 
 ### Without JavaScript
 
@@ -168,11 +195,22 @@ Vercel serves `/404.html` for every unknown address. That file contains the copy
 
 `vercel.json` sets the build command (`build` then the unit, static and legacy checks: a failing check stops the deploy), the output directory `dist`, security headers and cache rules.
 
-- **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself. Legacy pages are excluded from this header (they need inline code until they are rebuilt); the exclusion list in `vercel.json` must match `build/legacy.json`, and a unit test checks it.
+- **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity (below). Legacy pages are excluded from this header (they need inline code until they are rebuilt); the exclusion list in `vercel.json` must match `build/legacy.json`, and a unit test checks it.
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` that allows motion sensors and autoplay for this site only and switches camera, microphone, location and payment off.
 - `/assets/site/*` (hashed CSS and JS): cached for a year, immutable. Fonts: 30 days. HTML: always revalidated.
 
 `build/serve.mjs` and the tests use the same `vercel.json`, so headers and the 404 behave locally as they do on Vercel.
+
+### Other hosts in the policy
+
+Only Clarity's. The source is Microsoft's page "Content Security Policy" for Clarity (learn.microsoft.com/clarity, setup-and-installation/clarity-csp, read on 2 Dec 2026). It asks for `https://*.clarity.ms` and `https://c.bing.com`.
+
+| Host | Reason |
+|---|---|
+| `https://*.clarity.ms` | The tag comes from `www.clarity.ms`. Microsoft: "Clarity load balance between multiple environments in production", so the other names change (it lists `a.clarity.ms` … `z.clarity.ms`) and it recommends the wildcard. |
+| `https://c.bing.com` | Microsoft lists it next to `clarity.ms` as required and gives no reason. |
+
+Microsoft puts both in `default-src`. This policy names every kind of request itself, so `default-src` would not reach them; the two hosts are in `script-src`, `img-src` and `connect-src` (the script, its images, the data it sends) and nowhere else. Microsoft's example also has `'unsafe-inline'`; this policy does not, and its page does not say Clarity needs it. Which host serves which kind of request is not documented, so both are in all three. If the browser console on the deployed site shows a "Refused to …" line that names Clarity, the policy is missing something: check Microsoft's page again before adding a host.
 
 ## Size budgets
 

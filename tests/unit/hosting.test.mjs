@@ -21,9 +21,18 @@ test('the Content-Security-Policy rule leaves out exactly the legacy pages of bu
   assert.equal(cspRule.source, cspSource(legacy), 'update the CSP rule "source" in vercel.json to the value on the right');
 });
 
-test('the Content-Security-Policy has no unsafe sources and allows only this site', () => {
-  assert.ok(!/unsafe-inline|unsafe-eval|\*|https?:/.test(csp), csp);
-  for (const part of ["default-src 'self'", "script-src 'self'", "style-src 'self'", "object-src 'none'", "base-uri 'self'"]) assert.ok(csp.includes(part), `missing ${part}`);
+// Microsoft documents these two for Clarity (learn.microsoft.com/clarity, "Content Security Policy"); see docs/architecture.md.
+const CLARITY_HOSTS = ['https://*.clarity.ms', 'https://c.bing.com'];
+
+test('the Content-Security-Policy allows this site and the documented Clarity hosts, nothing else', () => {
+  const policy = Object.fromEntries(csp.split('; ').map((directive) => { const [name, ...sources] = directive.split(' '); return [name, sources]; }));
+  const expected = {
+    'default-src': ["'self'"], 'script-src': ["'self'", ...CLARITY_HOSTS], 'style-src': ["'self'"], 'img-src': ["'self'", ...CLARITY_HOSTS],
+    'font-src': ["'self'"], 'media-src': ["'self'"], 'connect-src': ["'self'", ...CLARITY_HOSTS], 'object-src': ["'none'"],
+    'base-uri': ["'self'"], 'form-action': ["'self'"], 'frame-ancestors': ["'self'"],
+  };
+  assert.deepEqual(policy, expected);
+  assert.ok(!/unsafe-inline|unsafe-eval|data:|blob:/.test(csp), csp);
 });
 
 test('rebuilt pages and unknown addresses get the policy; legacy pages do not', () => {

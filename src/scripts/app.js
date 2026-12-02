@@ -2,16 +2,17 @@
 // A feature is init({ signal }): it adds its listeners with that signal, so stopping a page removes them all.
 // Parts that outlive a page (the music player, analytics, soft navigation) are started once.
 
-import { init as analytics } from './features/analytics.js';
+import { pageView, start as startAnalytics } from './analytics.js';
 import { init as softNavigation } from './features/soft-navigation.js';
 
 let mounted = false;
 let page = null;
 
-/** Starts the features of the page that is in the document now. */
+/** Starts the features of the page that is in the document now, and tells analytics which page it is. */
 export function startPage(features) {
   page = new AbortController();
   for (const init of features) init({ signal: page.signal });
+  pageView();
 }
 
 /** Stops them: every listener and loop registered with the page's signal goes away. */
@@ -27,7 +28,7 @@ export function stopPage() {
 export function mount(features) {
   if (mounted) return;
   mounted = true;
+  startAnalytics();
   startPage(features);
-  analytics();
   softNavigation({ startPage, stopPage });
 }

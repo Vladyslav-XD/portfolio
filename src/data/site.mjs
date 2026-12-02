@@ -5,8 +5,11 @@ export const site = {
   ogImage: '/assets/meta/og-image.png',
   icon: '/assets/meta/favicon.png',
   musicTrack: '/assets/audio/vf-theme.mp3',
-  // Vercel Web Analytics, served by Vercel from the site's own origin. Page views only.
+  // Vercel Web Analytics, served by Vercel from the site's own origin.
   analyticsScript: '/_vercel/insights/script.js',
+  // Microsoft Clarity: the tag of the site's project, loaded from Clarity's own host at run time.
+  // The project is the one of the legacy pages (CLARITY_ID in assets/js/vf-analytics.js).
+  clarityTag: 'https://www.clarity.ms/tag/y1t5p0bp2z',
   logo: 'VF',
   brand: 'VLAD FILON',
 };

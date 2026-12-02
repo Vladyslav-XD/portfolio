@@ -54,7 +54,7 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 - `pages`: every rebuilt page at 360, 390, 1280 and 1440 px, both languages, light and dark, with and without reduced motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast 4.5:1 (3:1 large), keyboard order and visible focus, nothing focusable inside closed panels, no console errors, no request to another host.
 - `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript; the focus ring (3:1 against the surface around every control, both themes, viewer open and closed); the skip link (44 px); the cursor ring (mouse only).
 - `soft-navigation`: a swap keeps the same audio playing, sets address, language, title, canonical and description, moves focus to the `h1`, restores scroll on Back; ten swaps leave no duplicate listeners; a page of another kind brings its style sheet and features; a failed fetch is a normal load.
-- `analytics`: no analytics on a local address; Vercel Web Analytics from the site's own origin on a public address; no request to clarity.ms from any page, rebuilt or legacy.
+- `analytics`: nothing loaded or sent on a local address or inside a frame; on a public address only the site's own origin and the Clarity hosts of the policy; every custom event once, with the name and data of the legacy page (both services are stubbed); one page view per swap; the policy refuses every other host.
 - `legacy-bridge`: the way between legacy and rebuilt pages, Back included.
 
 ## When a run is red

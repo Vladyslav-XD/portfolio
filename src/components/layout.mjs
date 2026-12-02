@@ -19,10 +19,11 @@ function openGraph(ctx, { title, description }) {
 `;
 }
 
-/** For the scripts: the pages soft navigation may swap in, and where the analytics script lives. */
+/** For the scripts: the pages soft navigation may swap in, and where the two analytics scripts live. */
 function scriptSettings(ctx) {
   return html`<meta name="vf-pages" content="${ctx.softPages.join(' ')}">
 <meta name="vf-analytics" content="${site.analyticsScript}">
+<meta name="vf-clarity" content="${site.clarityTag}">
 `;
 }
 

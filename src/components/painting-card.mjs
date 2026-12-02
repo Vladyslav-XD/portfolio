@@ -1,4 +1,5 @@
-// A painting as a button that opens the viewer. The viewer reads what it shows from the data attributes.
+// A painting as a button that opens the viewer. The viewer reads what it shows from the data attributes;
+// data-title-en is the name analytics reports, the same in both languages.
 
 import { html, attrs } from '../../build/lib/html.mjs';
 import { paintingsFolder } from '../data/paintings.mjs';
@@ -13,6 +14,7 @@ function cardAttrs(ctx, painting, image, extraClass) {
     'data-width': image.width,
     'data-height': image.height,
     'data-title': ctx.t(painting.viewerTitle || painting.title),
+    'data-title-en': (painting.viewerTitle || painting.title).en,
     'data-medium': ctx.t(painting.medium),
   });
 }

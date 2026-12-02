@@ -1,4 +1,4 @@
-// Language switch: a link to the same page in the other language.
+// Language switch: a link to the same page in the other language. data-js marks it for analytics.
 
 import { html } from '../../build/lib/html.mjs';
 import { LANGS } from '../../build/lib/i18n.mjs';
@@ -11,10 +11,10 @@ function options(ctx) {
 
 /** "EN / УКР" in the laptop header. */
 export function langSwitch({ ctx }) {
-  return html`<a class="lang-switch t-label" href="${ctx.otherLanguage.path}" hreflang="${ctx.otherLanguage.lang}">${options(ctx)} <span class="u-sr-only">${ctx.t(labels.languageSwitch)}</span></a>`;
+  return html`<a class="lang-switch t-label" href="${ctx.otherLanguage.path}" hreflang="${ctx.otherLanguage.lang}" data-js="language-switch">${options(ctx)} <span class="u-sr-only">${ctx.t(labels.languageSwitch)}</span></a>`;
 }
 
 /** "LANGUAGE  EN / УКР" in the phone menu. */
 export function langControl({ ctx }) {
-  return html`<a class="phone-menu__control t-label" href="${ctx.otherLanguage.path}" hreflang="${ctx.otherLanguage.lang}"><span>${ctx.t(labels.language)}</span> <span class="phone-menu__values">${options(ctx)}</span> <span class="u-sr-only">${ctx.t(labels.languageSwitch)}</span></a>`;
+  return html`<a class="phone-menu__control t-label" href="${ctx.otherLanguage.path}" hreflang="${ctx.otherLanguage.lang}" data-js="language-switch"><span>${ctx.t(labels.language)}</span> <span class="phone-menu__values">${options(ctx)}</span> <span class="u-sr-only">${ctx.t(labels.languageSwitch)}</span></a>`;
 }
