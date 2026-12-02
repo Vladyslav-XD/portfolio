@@ -1,0 +1,79 @@
+// The GitHub Actions workflows: the job that keeps the monthly check switched on is run here with a stand-in for
+// GitHub's `gh` command, so its behaviour is tested without GitHub.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+const workflow = (name) => readFileSync(new URL(`../../.github/workflows/${name}`, import.meta.url), 'utf8');
+
+/** The shell script of a step, found by its name: the lines of its `run: |` block, without their indentation. */
+function stepScript(text, stepName) {
+  const lines = text.split('\n');
+  const start = lines.findIndex((line) => line.trim() === `- name: ${stepName}`);
+  assert.ok(start >= 0, `no step "${stepName}"`);
+  const run = lines.findIndex((line, i) => i > start && line.trim() === 'run: |');
+  const depth = lines[run].search(/\S/);
+  const body = [];
+  for (const line of lines.slice(run + 1)) {
+    if (line.trim() && line.search(/\S/) <= depth) break;
+    body.push(line);
+  }
+  const indent = Math.min(...body.filter((line) => line.trim()).map((line) => line.search(/\S/)));
+  return body.map((line) => line.slice(indent)).join('\n');
+}
+
+// Stands in for `gh`: `gh api …` prints the state in FAKE_STATE (or fails when it is empty); `gh workflow enable`
+// writes what it was asked to a log and fails when FAKE_ENABLE is "fail".
+const FAKE_GH = `#!/bin/sh
+if [ "$1" = api ]; then [ -n "$FAKE_STATE" ] && echo "$FAKE_STATE" && exit 0; exit 1; fi
+if [ "$1" = workflow ]; then echo "$*" >> "$FAKE_LOG"; [ "$FAKE_ENABLE" = fail ] && exit 1; exit 0; fi
+exit 2
+`;
+
+/** Runs the check step as GitHub does (bash -e). Resolves to { status, output, enabled }. */
+function runCheck({ state, enable = 'ok' }) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'vf-gh-'));
+  try {
+    writeFileSync(path.join(dir, 'gh'), FAKE_GH);
+    chmodSync(path.join(dir, 'gh'), 0o755);
+    const log = path.join(dir, 'log');
+    writeFileSync(log, '');
+    const env = { ...process.env, PATH: `${dir}${path.delimiter}${process.env.PATH}`, GH_REPO: 'owner/repo', FAKE_STATE: state, FAKE_ENABLE: enable, FAKE_LOG: log };
+    const result = spawnSync('bash', ['-e', '-c', stepScript(workflow('ci.yml'), 'Check the state of monthly.yml')], { env, encoding: 'utf8' });
+    return { status: result.status, output: result.stdout + result.stderr, enabled: readFileSync(log, 'utf8').trim() };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('ci.yml: the monthly check is on, nothing to do, the run is green', () => {
+  const run = runCheck({ state: 'active' });
+  assert.deepEqual([run.status, run.enabled], [0, '']);
+  assert.doesNotMatch(run.output, /::(notice|warning|error)::/);
+});
+
+test('ci.yml: GitHub switched the monthly check off: switched on again, a notice, and the run stays green', () => {
+  const run = runCheck({ state: 'disabled_inactivity' });
+  assert.deepEqual([run.status, run.enabled], [0, 'workflow enable monthly.yml']);
+  assert.match(run.output, /::notice::GitHub had switched the monthly check off \(disabled_inactivity\)\. It is switched on again\./);
+  assert.doesNotMatch(run.output, /::error::/);
+});
+
+test('ci.yml: the monthly workflow is not on the default branch yet: a notice, nothing switched, green', () => {
+  const run = runCheck({ state: '' });
+  assert.deepEqual([run.status, run.enabled], [0, '']);
+  assert.match(run.output, /::notice::monthly\.yml is not on the default branch yet/);
+});
+
+test('ci.yml: switching it on fails: the run is red', () => {
+  const run = runCheck({ state: 'disabled_manually', enable: 'fail' });
+  assert.notEqual(run.status, 0);
+});
+
+test('monthly.yml switches itself on again after every run', () => {
+  assert.match(workflow('monthly.yml'), /run: gh workflow enable monthly\.yml/);
+});

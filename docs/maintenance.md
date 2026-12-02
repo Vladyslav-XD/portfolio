@@ -7,11 +7,11 @@ What keeps the site correct without anyone remembering to do anything, and what 
 | When | Where | What |
 |---|---|---|
 | Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test` on the current Node LTS: build, then unit, static, legacy and browser tests |
-| Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and fails once |
+| Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and leaves a notice on the run, which stays green |
 | Every deploy | Vercel, `vercel.json` → `buildCommand` | build, then unit, static and legacy tests. If one fails, the deploy stops and the live site stays as it was |
 | 1st of every month | GitHub Actions, `.github/workflows/monthly.yml` | `npm test` on the current Node LTS and on the newest Node release; then the workflow switches itself on again |
 
-Nothing is posted when a run is green. When a run fails, GitHub emails the repository owner (GitHub's default for failed workflows) and the commit gets a red mark.
+Nothing is posted when a run is green. When a run fails, GitHub emails the repository owner (GitHub's default for failed workflows) and the commit gets a red mark. A notice (`::notice::`) does not fail a run and sends no email; it shows in the run's summary under "Annotations".
 
 Locally the same thing is one command:
 
@@ -30,13 +30,15 @@ It needs Node (the current LTS or newer) and Google Chrome. If Chrome is somewhe
 The repository is public, and GitHub switches scheduled workflows off in a public repository after 60 days without repository activity. Its documentation does not define "activity" and does not say that switching a workflow on again resets the 60 days, so this cannot be promised. Two things are in place:
 
 1. Every monthly run ends with `gh workflow enable monthly.yml` (the job has `actions: write`, nothing else has).
-2. Every push runs the job "Monthly check is switched on". If the monthly workflow is not active, it switches it on and fails that run once, with the reason in the log, so a gap is never silent.
+2. Every push runs the job "Monthly check is switched on". If the monthly workflow is not active, it switches it on and leaves a notice on the run: "GitHub had switched the monthly check off (…). It is switched on again." The run stays green and nobody gets an email. Only if switching it on fails is the run red.
+
+`tests/unit/workflows.test.mjs` runs that job's script with a stand-in for GitHub's `gh` command: on, off, not on the default branch yet, and switching on failing.
 
 The monthly workflow is a file of its own, so even if GitHub switches it off, the CI on pushes keeps running.
 
 ## What each group of tests guards
 
-**Unit** (`tests/unit/`): the build helpers. The HTML escaping helper, the language check, image size reading, hashed file names and import rewriting, the HTML reader, sitemap and robots, and `vercel.json` against `build/legacy.json`.
+**Unit** (`tests/unit/`): the build helpers. The HTML escaping helper, the language check, image size reading, hashed file names and import rewriting, the HTML reader, sitemap and robots, `vercel.json` against `build/legacy.json`, and the job that keeps the monthly workflow switched on.
 
 **Static** (`tests/static/`): the files in `dist/`.
 - `pages`: document basics, canonical and hreflang, no inline styles or scripts, unique ids, images with alt, width and height, complete buttons and links, spoken names that contain the visible text, landmarks, one h1, heading order, skip link, language link, dialogs.
@@ -76,7 +78,7 @@ Open the failed run; the message of the first failing test says what is wrong an
 | `the … edge of the focus ring has … px at 3:1, a 2 px line along it needs …` | one edge of a ring lies on something too close to its colour (the message names the ring colour and the colour under it) | set `--focus-colour` for that surface, or draw the ring inside the control (see architecture, "Focus ring") |
 | `the … edge of the focus ring is not painted (… lies on top of it)` | another element covers an edge of the ring | draw the ring inside the control, or keep the neighbour off it |
 | `every focus stop was measured` | the Tab walk of the ring test stopped early or found a stop the page does not list | look for a control that takes focus but is hidden, or a focus trap |
-| `GitHub had switched the monthly check off` | the monthly workflow was disabled for inactivity | nothing: the job has switched it on again; the next run is green |
+| job "Monthly check is switched on" is red | the monthly workflow was off and the job could not switch it on (the log shows GitHub's answer) | switch it on by hand: Actions → Monthly check → Enable workflow |
 | `update the CSP rule "source" in vercel.json` | `build/legacy.json` changed | copy the expected value from the message into `vercel.json` |
 | `console errors` with `Content Security Policy` | a page tried to use inline code or another host | move the code to a file in `src/`, or the asset to `public/` |
 | `requests to other hosts` | a page asked another site for something | host the file in `public/` |
