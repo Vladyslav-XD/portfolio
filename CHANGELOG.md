@@ -1,3 +1,20 @@
+# Rebuild step 1: answers to six questions (2026-12-02)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 858b5a8. Vlad's answers to the six questions of the second follow-up; Cowork's check of 858b5a8 (322 tests green on Linux without a mouse, 88 Paintings screens equal to `redesign`, no ring side below a 2 px line at 3:1) stands.
+
+## Decisions
+- Focus rings: the rule stays "a 2 px line at 3:1 on every side" (the method of WCAG 2.4.13).
+- File length limit: 300 lines.
+- Node on the Mac: 26.14.0 (Homebrew). `npm test` is green on it with no change to the code.
+
+## Changes
+- Phone menu: it closes when focus leaves it (Tab past its last item, Shift+Tab before its first) and on a click or tap outside it. Focus moves on to the next control; if that control lies under the sticky header, the page scrolls just enough to show it. Escape closes the menu and returns focus to the menu button (before, Escape did nothing). New browser tests in `tests/browser/phone-menu.test.mjs`: both directions, both languages, both themes, from the top and further down; the newly focused control is in view and not covered (WCAG 2.4.11).
+- The code quality checks now cover the tests too (`tests/unit`, `tests/static`, `tests/browser`, `tests/quality`, `tests/lib`), with the same rules and limits; `tests/legacy` stays out until step 4.
+- `tests/browser/analytics.test.mjs` (334 lines) is split by topic into `analytics-loading.test.mjs` and `analytics-events.test.mjs`, with the shared stand-ins in `tests/lib/analytics.mjs`.
+
+## Tests
+- 331 tests, green on Node 26.14.0: 49 quality, 54 unit, 80 static, 2 legacy, 146 browser (9 new for the phone menu).
+
 # Rebuild step 1, second follow-up: analytics, focus rings measured on screen, code quality checks (2026-12-02)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 3e38694 (not merged, not pushed). Vlad's decisions after the first follow-up and the findings of the Cowork check.
