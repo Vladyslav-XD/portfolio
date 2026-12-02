@@ -34,9 +34,13 @@ function mentionedPaths(dist, files) {
   const seen = new Set();
   for (const file of files.filter((name) => TEXT.has(path.extname(name).toLowerCase()))) {
     for (const [raw] of readFileSync(path.join(dist, file), 'utf8').matchAll(pathLike)) {
-      let clean = raw.replace(/^(\.\.?\/)+/, '');
-      try { clean = decodeURIComponent(clean); } catch { /* keep as written */ }
-      for (const ending of endings(clean)) seen.add(ending);
+      // A link that starts with ./ or ../ also counts from where it is written (a script's import of a sibling).
+      const found = [raw.replace(/^(\.\.?\/)+/, '')];
+      if (/^\.\.?\//.test(raw)) found.push(path.posix.join(path.posix.dirname(file), raw));
+      for (let clean of found) {
+        try { clean = decodeURIComponent(clean); } catch { /* keep as written */ }
+        for (const ending of endings(clean)) seen.add(ending);
+      }
     }
   }
   return seen;

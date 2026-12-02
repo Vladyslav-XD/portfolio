@@ -48,21 +48,30 @@ export function bundleCss(files, read = (file) => readFileSync(file, 'utf8')) {
 }
 
 // import … from './x.js'   |   import './x.js'   |   export … from './x.js'   (one per line)
-const IMPORT = /^(\s*(?:import|export)\b[^'"\n]*?)(['"])(\.\.?\/[^'"\n]+)\2/gm;
+const IMPORT = /^(\s*(?:import(?!\s*\()|export)\b[^'"\n]*?)(['"])(\.\.?\/[^'"\n]+)\2/gm;
+// import('./x.js'): a module loaded only when it is needed.
+const LAZY_IMPORT = /(\bimport\(\s*)(['"])(\.\.?\/[^'"\n]+)\2/g;
 
-/** Relative module paths imported by a piece of code. */
+/** Relative module paths imported by a piece of code (static imports only). */
 export function importsOf(code) {
   return [...code.matchAll(IMPORT)].map((match) => match[3]);
 }
 
-/** Replaces each relative import path through the given function. */
+/** Relative module paths a piece of code loads with import(). */
+export function lazyImportsOf(code) {
+  return [...code.matchAll(LAZY_IMPORT)].map((match) => match[3]);
+}
+
+/** Replaces each relative import path, static or lazy, through the given function. */
 export function rewriteImports(code, rename) {
-  return code.replace(IMPORT, (_, head, quote, spec) => `${head}${quote}${rename(spec)}${quote}`);
+  const swap = (_, head, quote, spec) => `${head}${quote}${rename(spec)}${quote}`;
+  return code.replace(IMPORT, swap).replace(LAZY_IMPORT, swap);
 }
 
 /**
- * Follows the imports of an entry module.
- * Returns the modules in dependency order (a module comes after everything it imports).
+ * Follows the imports of an entry module, lazy ones (import()) included.
+ * Returns the modules in dependency order (a module comes after everything it imports, lazily or not: its file
+ * name is a hash of its code, which holds their names). `deps` are its static imports, `lazy` its import()s.
  */
 export function moduleGraph(entry, read = (file) => squeezeJs(readFileSync(file, 'utf8'))) {
   const order = [];
@@ -72,26 +81,43 @@ export function moduleGraph(entry, read = (file) => squeezeJs(readFileSync(file,
     if (seen.has(file)) return;
     seen.add(file);
     const code = read(file);
-    const deps = importsOf(code).map((spec) => path.resolve(path.dirname(file), spec));
-    deps.forEach((dep) => visit(dep, [...trail, file]));
-    order.push({ file, code, deps });
+    const resolve = (spec) => path.resolve(path.dirname(file), spec);
+    const deps = importsOf(code).map(resolve);
+    const lazy = lazyImportsOf(code).map(resolve);
+    [...deps, ...lazy].forEach((dep) => visit(dep, [...trail, file]));
+    order.push({ file, code, deps, lazy });
   };
   visit(path.resolve(entry), []);
   return order;
 }
 
+/** The modules an entry needs before it runs: its static imports, and theirs. Lazy ones are left out. */
+export function staticClosure(graph, entry) {
+  const byFile = new Map(graph.map((mod) => [mod.file, mod]));
+  const needed = new Set();
+  const visit = (file) => {
+    if (needed.has(file)) return;
+    needed.add(file);
+    byFile.get(file).deps.forEach(visit);
+  };
+  visit(path.resolve(entry));
+  return needed;
+}
+
 /**
  * Gives every module of a graph its hashed name and rewrites its imports to the hashed names.
- * All modules are written to one folder, so base names must be unique.
+ * All modules are written to one folder, so base names must be unique. A shared .mjs module (a component or
+ * data that the browser renders too) is published as .js.
  * Returns [{ file, name, code }] in dependency order.
  */
 export function publishModules(graph, known = new Map()) {
+  const baseOf = (file) => path.basename(file).replace(/\.mjs$/, '.js');
   return graph.map((mod) => {
     if (known.has(mod.file)) return known.get(mod.file);
-    const twin = [...known.keys()].find((file) => path.basename(file) === path.basename(mod.file));
-    if (twin) throw new Error(`Two modules are both called ${path.basename(mod.file)}: ${twin} and ${mod.file}`);
+    const twin = [...known.keys()].find((file) => baseOf(file) === baseOf(mod.file));
+    if (twin) throw new Error(`Two modules are both called ${baseOf(mod.file)}: ${twin} and ${mod.file}`);
     const code = rewriteImports(mod.code, (spec) => `./${known.get(path.resolve(path.dirname(mod.file), spec)).name}`);
-    const published = { file: mod.file, name: hashedName(mod.file, code), code };
+    const published = { file: mod.file, name: hashedName(baseOf(mod.file), code), code };
     known.set(mod.file, published);
     return published;
   });

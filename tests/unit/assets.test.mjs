@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { bundleCss, fingerprint, hashedName, importsOf, moduleGraph, publishModules, rewriteImports, squeezeCss, squeezeJs } from '../../build/lib/assets.mjs';
+import { bundleCss, fingerprint, hashedName, importsOf, lazyImportsOf, moduleGraph, publishModules, rewriteImports, squeezeCss, squeezeJs, staticClosure } from '../../build/lib/assets.mjs';
 
 test('fingerprint() is 10 hex characters and follows the content', () => {
   assert.match(fingerprint('a'), /^[0-9a-f]{10}$/);
@@ -80,4 +80,38 @@ test('a change in a shared module changes the names of everything that imports i
 test('publishModules() refuses two modules with the same file name', () => {
   const twins = { '/p.js': "import './a/x.js';\nimport './b/x.js';", '/a/x.js': '1', '/b/x.js': '2' };
   assert.throws(() => publishModules(moduleGraph('/p.js', (file) => twins[file.split(path.sep).join('/')])), /both called x\.js/);
+});
+
+const lazily = {
+  '/s/entry.js': "import { a } from './a.js';\nimport('./later.js').then((later) => later.run(a));\n",
+  '/s/a.js': 'export const a = 1;\n',
+  '/s/later.js': "import { a } from './a.js';\nexport const run = () => a;\n",
+};
+const readLazily = (file) => lazily[file.split(path.sep).join('/')];
+
+test('lazyImportsOf() finds import() calls, which importsOf() leaves out', () => {
+  const code = "import { a } from './a.js';\nimport('./b.js').then(run);\nconst c = () => import(\"../c.js\");\n";
+  assert.deepEqual(importsOf(code), ['./a.js']);
+  assert.deepEqual(lazyImportsOf(code), ['./b.js', '../c.js']);
+  assert.equal(rewriteImports(code, (spec) => spec.replace('.js', '.0123456789.js')), "import { a } from './a.0123456789.js';\nimport('./b.0123456789.js').then(run);\nconst c = () => import(\"../c.0123456789.js\");\n");
+});
+
+test('moduleGraph() follows lazy imports; staticClosure() is what must load before the entry runs', () => {
+  const graph = moduleGraph('/s/entry.js', readLazily);
+  assert.deepEqual(graph.map((mod) => path.basename(mod.file)), ['a.js', 'later.js', 'entry.js']);
+  assert.deepEqual([...staticClosure(graph, '/s/entry.js')].map((file) => path.basename(file)).sort(), ['a.js', 'entry.js']);
+  const published = Object.fromEntries(publishModules(graph).map((mod) => [path.basename(mod.file), mod]));
+  assert.ok(published['entry.js'].code.includes(`import('./${published['later.js'].name}')`));
+});
+
+test('moduleGraph() reports an import cycle through a lazy import', () => {
+  const loop = { '/x.js': "import('./y.js');", '/y.js': "import './x.js';" };
+  assert.throws(() => moduleGraph('/x.js', (file) => loop[file.split(path.sep).join('/')]), /Import cycle/);
+});
+
+test('publishModules() publishes a shared .mjs module (a component, data) as .js', () => {
+  const shared = { '/s/page.js': "import { panel } from '../components/panel.mjs';\n", '/components/panel.mjs': 'export const panel = 1;\n' };
+  const published = publishModules(moduleGraph('/s/page.js', (file) => shared[file.split(path.sep).join('/')]));
+  assert.match(published[0].name, /^panel\.[0-9a-f]{10}\.js$/);
+  assert.ok(published[1].code.includes(`from './${published[0].name}'`));
 });
