@@ -1,6 +1,6 @@
 // 404: /404.html (served by Vercel for every unknown address) and /uk/404.html.
-// The English file also carries the Ukrainian copy: boot.js switches <html lang> when the address starts
-// with /uk/ or the browser's first language is Ukrainian, and CSS shows the copy in that language.
+// The English file also carries the Ukrainian copy and title: boot.js switches <html lang> and the title when the
+// address starts with /uk/ or the browser's first language is Ukrainian, and CSS shows the copy in that language.
 
 import { html, attrs } from '../../build/lib/html.mjs';
 import { DEFAULT_LANG, LANGS, pick } from '../../build/lib/i18n.mjs';
@@ -41,7 +41,7 @@ ${others.map((lang) => copy(ctx, lang, true))}
       robots: 'noindex',
       indexable: false,
       skipLink: false,
-      htmlAttrs: { 'data-alternate-lang': others.join(' ') || null },
+      htmlAttrs: { 'data-alternate-lang': others.join(' ') || null, ...Object.fromEntries(others.map((lang) => [`data-title-${lang}`, pick(notFound.title, lang)])) },
       bodyAttrs: { class: 'balance', 'data-js': 'balance' },
       body,
     });

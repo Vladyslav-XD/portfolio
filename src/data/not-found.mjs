@@ -1,8 +1,7 @@
 // Copy of the 404 page.
 
 export const notFound = {
-  // The same in both languages on the redesign page.
-  title: { en: '404 · Vlad Filon', uk: '404 · Vlad Filon' },
+  title: { en: '404 · Vlad Filon', uk: '404 · Влад Філон' },
   code: '404',
   heading: { en: 'THE COMPOSITION IS DISTURBED', uk: 'КОМПОЗИЦІЮ ПОРУШЕНО' },
   text: {

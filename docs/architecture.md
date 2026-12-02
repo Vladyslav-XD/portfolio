@@ -53,7 +53,7 @@ Hashes are the first 10 hex characters of the SHA-256 of the file content, so a 
 
 Three more tags are settings for the scripts: `<meta name="vf-pages">` lists the addresses soft navigation may swap in (every rebuilt page except the 404); `<meta name="vf-analytics">` and `<meta name="vf-clarity">` hold the addresses of the two analytics scripts.
 
-`boot.js` is the only classic (non-module) script. It must run before the first paint, and modules are always deferred. It does three things: adds the class `js` to `<html>`; applies the saved theme (`localStorage` key `vf-theme`), so a dark-theme visitor never sees a light flash; and on a page that carries a second language (only the 404 page) sets `<html lang>` to the language to show.
+`boot.js` is the only classic (non-module) script. It must run before the first paint, and modules are always deferred. It does three things: adds the class `js` to `<html>`; applies the saved theme (`localStorage` key `vf-theme`), so a dark-theme visitor never sees a light flash; and on a page that carries a second language (only the 404 page) sets `<html lang>` to the language to show, and the tab title to that language's title.
 
 ## Templates
 
@@ -196,7 +196,7 @@ Landmarks `header`, `nav`, `main`, `footer`; a skip link on pages with a header;
 
 ## 404
 
-Vercel serves `/404.html` for every unknown address. That file contains the copy in both languages, each in a block with its `lang`; CSS shows the block that matches `<html lang>`. English is the default. `boot.js` sets `<html lang="uk">` when the address starts with `/uk/` or the browser's first language is Ukrainian, before the first paint. `/uk/404.html` is the Ukrainian page itself. The 404 pages are `noindex` and have no canonical or hreflang links: the same file answers for any address.
+Vercel serves `/404.html` for every unknown address. That file contains the copy in both languages, each in a block with its `lang`; CSS shows the block that matches `<html lang>`. English is the default. `boot.js` sets `<html lang="uk">` when the address starts with `/uk/` or the browser's first language is Ukrainian, before the first paint, and sets the tab title to the Ukrainian one («404 · Влад Філон»), which the file carries in `<html data-title-uk>`; the English title is "404 · Vlad Filon". `/uk/404.html` is the Ukrainian page itself. The 404 pages are `noindex` and have no canonical or hreflang links: the same file answers for any address.
 
 ## Hosting
 

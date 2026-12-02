@@ -12,7 +12,7 @@
     ]
   },
   "latinOnUkrainianPages": {
-    "about": "Texts in Latin letters that may appear on a Ukrainian page: names and the language switch. The title of the 404 page is the same in both languages.",
-    "allowed": ["VF", "VLAD FILON", "FAQ", "EN", "404", "404 · Vlad Filon"]
+    "about": "Texts in Latin letters that may appear on a Ukrainian page: names and the language switch.",
+    "allowed": ["VF", "VLAD FILON", "FAQ", "EN", "404"]
   }
 }

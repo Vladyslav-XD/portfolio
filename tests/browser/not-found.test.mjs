@@ -12,9 +12,10 @@ const options = { timeout: 90000 };
 const copy = `(() => {
   const shown = [...document.querySelectorAll('.balance__copy')].filter((block) => getComputedStyle(block).display !== 'none');
   const lines = shown.flatMap((block) => [...block.children]).filter((el) => el.getClientRects().length).map((el) => el.innerText.replace(/\\s+/g, ' ').trim());
-  return { lang: document.documentElement.lang, code: document.querySelector('h1').textContent, blocks: shown.map((block) => block.lang), lines, state: document.body.getAttribute('data-state') };
+  return { lang: document.documentElement.lang, title: document.title, code: document.querySelector('h1').textContent, blocks: shown.map((block) => block.lang), lines, state: document.body.getAttribute('data-state') };
 })()`;
 
+const TITLE = { en: '404 · Vlad Filon', uk: '404 · Влад Філон' };
 const ENGLISH = ['THE COMPOSITION IS DISTURBED', 'This page fell off the grid. The balance can still be restored.', '← Restore balance'];
 const UKRAINIAN = ['КОМПОЗИЦІЮ ПОРУШЕНО', 'Ця сторінка випала з сітки. Рівновагу ще можна відновити.', '← Відновити рівновагу'];
 
@@ -40,21 +41,21 @@ test('an unknown address answers 404 with the 404 page, in English', options, as
   assert.equal(response.status, 404);
   assert.match(await response.text(), /<h1 class="balance__code">404<\/h1>/);
   await withPage('/no/such/page', { width: 1280 }, async (page) => {
-    assert.deepEqual(await page.evaluate(copy), { lang: 'en', code: '404', blocks: ['en'], lines: ENGLISH, state: null });
+    assert.deepEqual(await page.evaluate(copy), { lang: 'en', title: TITLE.en, code: '404', blocks: ['en'], lines: ENGLISH, state: null });
     assert.deepEqual(page.errors.filter((error) => !/404 \(Not Found\)/.test(error)), []);
   });
 });
 
 test('an unknown address under /uk/ shows the Ukrainian copy', options, () => withPage('/uk/nema/takoi', { width: 390 }, async (page) => {
-  assert.deepEqual(await page.evaluate(copy), { lang: 'uk', code: '404', blocks: ['uk'], lines: UKRAINIAN, state: null });
+  assert.deepEqual(await page.evaluate(copy), { lang: 'uk', title: TITLE.uk, code: '404', blocks: ['uk'], lines: UKRAINIAN, state: null });
 }));
 
 test('a browser set to Ukrainian gets the Ukrainian copy at any unknown address', options, () => withPage('/whatever', { width: 1280, language: 'uk-UA,uk,en' }, async (page) => {
-  assert.deepEqual(await page.evaluate(copy), { lang: 'uk', code: '404', blocks: ['uk'], lines: UKRAINIAN, state: null });
+  assert.deepEqual(await page.evaluate(copy), { lang: 'uk', title: TITLE.uk, code: '404', blocks: ['uk'], lines: UKRAINIAN, state: null });
 }));
 
 test('/uk/404.html is Ukrainian whatever the browser language', options, () => withPage('/uk/404.html', { width: 1280, language: 'en-IE,en' }, async (page) => {
-  assert.deepEqual(await page.evaluate(copy), { lang: 'uk', code: '404', blocks: ['uk'], lines: UKRAINIAN, state: null });
+  assert.deepEqual(await page.evaluate(copy), { lang: 'uk', title: TITLE.uk, code: '404', blocks: ['uk'], lines: UKRAINIAN, state: null });
 }));
 
 test('Restore balance, mouse: the blocks settle into the corner, the message changes, then the home page opens', options, () => withPage('/404.html', { width: 1280 }, async (page) => {
@@ -91,7 +92,7 @@ test('Restore balance with reduced motion: no animation, the home page opens at 
 
 test('without JavaScript: English copy, and Restore balance is a plain link home', options, () => withPage('/uk/anything', { width: 390, scripts: false }, async (page) => {
   const state = await page.evaluate(copy);
-  assert.deepEqual([state.lang, state.lines], ['en', ENGLISH]);
+  assert.deepEqual([state.lang, state.title, state.lines], ['en', TITLE.en, ENGLISH]);
   assert.equal(await page.evaluate(`document.querySelector('.balance__copy[lang="en"] [data-js="balance-restore"]').getAttribute('href')`), '/');
 }));
 
