@@ -60,6 +60,7 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 - `focus-rings`: every focus stop of both pages, both themes, phone menu and viewer open and closed: each edge of the ring at 3:1 against the pixels it is drawn over, measured on screenshots (how: architecture, "Focus ring").
 - `soft-navigation`: a swap keeps the same audio playing, sets address, language, title, canonical and description, moves focus to the `h1`, restores scroll on Back; ten swaps leave no duplicate listeners; a page of another kind brings its style sheet and features; a failed fetch is a normal load.
 - `analytics`: nothing loaded or sent on a local address or inside a frame; on a public address only the site's own origin and the Clarity hosts of the policy; every custom event once, with the name and data of the legacy page (both services are stubbed); one page view per swap; the policy refuses every other host.
+- `phone-menu`: the phone menu closes when focus leaves it (Tab past its last item, Shift+Tab before its first) and on a tap outside; the control that takes focus is in view, not under the header (WCAG 2.4.11); Escape closes it and returns focus to the menu button. Both languages and themes, from the top of the page and further down.
 - `legacy-bridge`: the way between legacy and rebuilt pages, Back included.
 
 ## When a run is red
