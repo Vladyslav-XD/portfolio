@@ -38,7 +38,7 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 
 ## What each group of tests guards
 
-**Quality** (`tests/quality/`): the code itself, without the build. JavaScript in `src/`, `build/` and `tests/lib/`: file and function length, parameters, nesting, branch points, no `var`, `==`, `console.log` in site scripts, `eval`, to-do notes, unused imports or repeated blocks of lines. CSS in `src/styles/`: colours only through tokens, `!important` only where listed, no id selectors, no repeated rules. The rules, limits and their tokenizer: architecture, "Code quality checks".
+**Quality** (`tests/quality/`): the code itself, without the build. JavaScript in `src/`, `build/` and `tests/` (all but `tests/legacy/`): file and function length, parameters, nesting, branch points, no `var`, `==`, `console.log` in site scripts, `eval`, to-do notes, unused imports or repeated blocks of lines. CSS in `src/styles/`: colours only through tokens, `!important` only where listed, no id selectors, no repeated rules. The rules, limits and their tokenizer: architecture, "Code quality checks".
 
 **Unit** (`tests/unit/`): the build helpers. The HTML escaping helper, the language check, image size reading, hashed file names and import rewriting, the HTML reader, sitemap and robots, `vercel.json` against `build/legacy.json`, and the job that keeps the monthly workflow switched on.
 
@@ -59,7 +59,8 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 - `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript; the skip link (44 px); the cursor ring (mouse only).
 - `focus-rings`: every focus stop of both pages, both themes, phone menu and viewer open and closed: each edge of the ring at 3:1 against the pixels it is drawn over, measured on screenshots (how: architecture, "Focus ring").
 - `soft-navigation`: a swap keeps the same audio playing, sets address, language, title, canonical and description, moves focus to the `h1`, restores scroll on Back; ten swaps leave no duplicate listeners; a page of another kind brings its style sheet and features; a failed fetch is a normal load.
-- `analytics`: nothing loaded or sent on a local address or inside a frame; on a public address only the site's own origin and the Clarity hosts of the policy; every custom event once, with the name and data of the legacy page (both services are stubbed); one page view per swap; the policy refuses every other host.
+- `analytics-loading`: nothing loaded or sent on a local address or inside a frame; on a public address only the site's own origin and the Clarity hosts of the policy, which refuses every other host; one page view per swap; legacy pages report to the same Clarity project.
+- `analytics-events`: every custom event once, with the name and data of the legacy page, and the page tags of Clarity (both services are stubbed; the stand-ins are in `tests/lib/analytics.mjs`).
 - `phone-menu`: the phone menu closes when focus leaves it (Tab past its last item, Shift+Tab before its first) and on a tap outside; the control that takes focus is in view, not under the header (WCAG 2.4.11); Escape closes it and returns focus to the menu button. Both languages and themes, from the top of the page and further down.
 - `legacy-bridge`: the way between legacy and rebuilt pages, Back included.
 

@@ -1,6 +1,7 @@
-// The code quality checks on the repository: the JavaScript of the site, the build and the test helpers, and the
-// style sheets. One test per rule, so a red run names the rule; its message lists every place, "file:line what".
-// The rules and their limits: tests/lib/js-rules.mjs and tests/lib/css-rules.mjs.
+// The code quality checks on the repository: the JavaScript of the site, the build and the tests, and the style
+// sheets (tests/legacy is left out: it goes away with the last legacy page, in step 4). One test per rule, so a red
+// run names the rule; its message lists every place, "file:line what". The rules and their limits:
+// tests/lib/js-rules.mjs and tests/lib/css-rules.mjs.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ import { LIMITS, readScript, RULES as JS_RULES, repeatedLines } from '../lib/js-
 import { readStyles, RULES as CSS_RULES, repeatedRules } from '../lib/css-rules.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const SCRIPT_FOLDERS = ['src/scripts', 'src/components', 'src/pages', 'src/data', 'build', 'tests/lib'];
+const SCRIPT_FOLDERS = ['src/scripts', 'src/components', 'src/pages', 'src/data', 'build', 'tests/lib', 'tests/unit', 'tests/static', 'tests/browser', 'tests/quality'];
 const STYLE_FOLDERS = ['src/styles'];
 
 /** The files under `folders` whose names match `pattern`, as paths from the repository root. */
