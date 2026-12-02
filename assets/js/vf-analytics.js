@@ -10,7 +10,7 @@
 */
 (function () {
   var CFG = {
-    CLARITY_ID: '',                                   // clarity.microsoft.com → Settings → Project ID (e.g. 'sb1x9k2abc')
+    CLARITY_ID: 'y1t5p0bp2z',                                   // clarity.microsoft.com → Settings → Project ID (e.g. 'sb1x9k2abc')
     GA4_ID: '',                                       // 'G-XXXXXXXXXX' — leave empty (GA4 needs a cookie banner in the EU)
     VERCEL: true                                      // opportunistic: loads only on *.vercel.app, or silently fails elsewhere
   };

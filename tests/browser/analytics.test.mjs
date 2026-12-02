@@ -1,4 +1,5 @@
-// Analytics: Vercel Web Analytics from the site's own origin on public hosts only, and Microsoft Clarity nowhere.
+// Analytics: Vercel Web Analytics from the site's own origin on public hosts only; Microsoft Clarity on the
+// legacy pages, as on the live site.
 // The second half opens the site through a host name that looks public (Chrome maps it to the test server),
 // because neither the rebuilt nor the legacy pages load any analytics on a local address.
 
@@ -8,6 +9,7 @@ import { startBrowser } from '../lib/browser.mjs';
 import { builtPages, legacy, readDist } from '../lib/site.mjs';
 
 const PUBLIC_HOST = 'vladfilon.test';
+const CLARITY_PROJECT = 'y1t5p0bp2z';
 let browser;
 before(async () => { browser = await startBrowser({ publicHost: PUBLIC_HOST }); });
 after(async () => { await browser.close(); });
@@ -38,17 +40,25 @@ test('on a public address a rebuilt page loads Vercel Web Analytics from its own
   }
 });
 
-test('no page, rebuilt or legacy, asks clarity.ms for anything', options, async () => {
-  const pages = [...builtPages.map((built) => built.url), ...legacy.pages.map((page) => `/${encodeURI(page.file)}`)];
-  for (const pathname of pages) {
+test('a rebuilt page asks clarity.ms for nothing yet; a legacy page asks it for the project tag only', options, async () => {
+  for (const built of builtPages) {
+    const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl });
+    await page.sleep(1200);
+    assert.deepEqual(mentionsClarity(page), [], built.url);
+    page.disconnect();
+  }
+  for (const legacyPage of legacy.pages.filter((item) => readDist(item.file).includes('vf-analytics.js'))) {
+    const pathname = `/${encodeURI(legacyPage.file)}`;
     const page = await browser.open(pathname, { width: 1280, origin: browser.publicUrl });
     await page.sleep(1200);
-    assert.deepEqual(mentionsClarity(page), [], pathname);
+    // The legacy runtime re-inserts the scripts of <head>, so its pages ask for the tag twice; Clarity ignores the second.
+    const asked = [...new Set(mentionsClarity(page))];
+    assert.deepEqual(asked, [`https://www.clarity.ms/tag/${CLARITY_PROJECT}`], pathname);
     page.disconnect();
   }
 });
 
-test('the legacy analytics script has no Clarity project', () => {
+test('the legacy analytics script carries the Clarity project of the live site', () => {
   if (!legacy.paths.includes('assets')) return;
-  assert.match(readDist('assets/js/vf-analytics.js'), /CLARITY_ID: '',/);
+  assert.ok(readDist('assets/js/vf-analytics.js').includes(`CLARITY_ID: '${CLARITY_PROJECT}',`));
 });
