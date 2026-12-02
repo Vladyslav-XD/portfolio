@@ -15,6 +15,12 @@ Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 858b5a8. Vlad's answer
 ## Tests
 - 331 tests, green on Node 26.14.0: 49 quality, 54 unit, 80 static, 2 legacy, 146 browser (9 new for the phone menu).
 
+## After the push of 074ce09
+- `rebuild` pushed to origin (Vlad approved this one push). Vercel preview build: green. GitHub Actions run 46878779294: "Build and test (Node LTS)" green, "Monthly check is switched on" red.
+- Cause: `monthly.yml` is not on `main` yet, so GitHub answers 404. On a failed request `gh api` prints GitHub's error body on stdout, so the state read as `{"message":"Not Found",…}unknown`, not `unknown`, and the job went on to switch on a workflow that GitHub does not know. Fix in `ci.yml`: only a successful answer is a state; any failure reads as `unknown` (a notice, green), as intended.
+- `tests/unit/workflows.test.mjs`: the stand-in for `gh` now answers a 404 the way the real `gh` does (body on stdout without a line end, exit code 1); with it the test is red on the old script and green on the fix.
+- `ci.yml` header comment names the quality tests too.
+
 # Rebuild step 1, second follow-up: analytics, focus rings measured on screen, code quality checks (2026-12-02)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 3e38694 (not merged, not pushed). Vlad's decisions after the first follow-up and the findings of the Cowork check.

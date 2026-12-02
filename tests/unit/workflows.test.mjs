@@ -26,10 +26,17 @@ function stepScript(text, stepName) {
   return body.map((line) => line.slice(indent)).join('\n');
 }
 
-// Stands in for `gh`: `gh api …` prints the state in FAKE_STATE (or fails when it is empty); `gh workflow enable`
-// writes what it was asked to a log and fails when FAKE_ENABLE is "fail".
+// Stands in for `gh`: `gh api …` prints the state in FAKE_STATE. When it is empty, it answers as the real `gh` does
+// for a workflow that is not on the default branch: GitHub's 404 body on stdout (without a line end), a short
+// message on stderr, exit code 1. `gh workflow enable` writes what it was asked to a log and fails when FAKE_ENABLE
+// is "fail".
 const FAKE_GH = `#!/bin/sh
-if [ "$1" = api ]; then [ -n "$FAKE_STATE" ] && echo "$FAKE_STATE" && exit 0; exit 1; fi
+if [ "$1" = api ]; then
+  [ -n "$FAKE_STATE" ] && echo "$FAKE_STATE" && exit 0
+  printf '%s' '{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/workflows#get-a-workflow","status":"404"}'
+  echo 'gh: Not Found (HTTP 404)' >&2
+  exit 1
+fi
 if [ "$1" = workflow ]; then echo "$*" >> "$FAKE_LOG"; [ "$FAKE_ENABLE" = fail ] && exit 1; exit 0; fi
 exit 2
 `;
@@ -66,6 +73,7 @@ test('ci.yml: GitHub switched the monthly check off: switched on again, a notice
 test('ci.yml: the monthly workflow is not on the default branch yet: a notice, nothing switched, green', () => {
   const run = runCheck({ state: '' });
   assert.deepEqual([run.status, run.enabled], [0, '']);
+  assert.match(run.output, /^monthly\.yml: unknown$/m);
   assert.match(run.output, /::notice::monthly\.yml is not on the default branch yet/);
 });
 
