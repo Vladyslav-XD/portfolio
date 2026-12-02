@@ -26,6 +26,8 @@
   --veil: rgba(8, 6, 3, .92);
   --veil-55: rgba(8, 6, 3, .55);
   --veil-35: rgba(8, 6, 3, .35);
+  /* Behind the Privacy panel: the veil of the legacy home page's dialogs. */
+  --veil-70: rgba(10, 8, 5, .7);
 
   /* Type: families */
   --font-display: Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif;

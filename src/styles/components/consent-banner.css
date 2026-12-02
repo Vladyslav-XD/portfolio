@@ -1,0 +1,136 @@
+/* Consent banner: a bar at the bottom of the window, over a dimmed page that does not scroll.
+   Look: the canvas, 2 December 2026. Phones: the text, the Privacy link, then the two answers side by side.
+   Laptops: three columns, the text and link, then the two answers as full-height cells. */
+
+.consent,
+.consent * { box-sizing: border-box; }
+
+.consent {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-top: var(--rule-thick) solid var(--rule);
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.consent[open] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: 'text text' 'more more' 'denied granted';
+  animation: consent-rise .4s var(--ease-soft);
+}
+.consent::backdrop { background: var(--veil-55); }
+.consent[open]::backdrop { animation: consent-fade .4s var(--ease-soft); }
+/* The page behind does not scroll while the banner is open. */
+html:has(.consent[open]) { overflow: hidden; }
+
+.consent__text {
+  grid-area: text;
+  padding: 16px 20px 0;
+}
+.consent__label {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  font-weight: 700;
+  letter-spacing: var(--track-kicker);
+  line-height: 1.2;
+}
+.consent__heading {
+  margin: 8px 0;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+/* It takes focus from the script, so the question is read first; it is not a control. */
+.consent__heading:focus { outline: none; }
+.consent__body {
+  margin: 0;
+  font-size: var(--text-14);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.consent__more {
+  grid-area: more;
+  padding: 0 20px;
+}
+.consent__privacy {
+  display: inline-flex;
+  align-items: center;
+  column-gap: .3em;
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-13);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.consent__answer {
+  min-height: 56px;
+  padding: 0 var(--space-16);
+  border: 0;
+  border-top: var(--rule-mid) solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: var(--text-13);
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--time-hover);
+  /* As in the header cells: the ring is drawn inside the cell. */
+  --focus-offset: var(--focus-offset-inside);
+}
+.consent__answer:hover { color: var(--red-text); }
+.consent__answer--denied { grid-area: denied; }
+.consent__answer--granted {
+  grid-area: granted;
+  border-left: var(--rule-mid) solid var(--rule);
+}
+.consent button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset);
+}
+
+@media (min-width: 900px) {
+  .consent[open] {
+    grid-template-columns: 1fr 200px 200px;
+    grid-template-areas: 'text denied granted' 'more denied granted';
+  }
+  .consent__text { padding: 18px 32px 0; }
+  .consent__text > * { max-width: 720px; }
+  .consent__heading { font-size: 20px; }
+  .consent__more { padding: 0 32px; }
+  .consent__answer {
+    min-height: 0;
+    border-top: 0;
+    border-left: var(--rule-mid) solid var(--rule);
+  }
+}
+
+@keyframes consent-rise { from { transform: translateY(100%); } }
+@keyframes consent-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .consent[open],
+  .consent[open]::backdrop { animation: none; }
+}

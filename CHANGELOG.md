@@ -1,3 +1,68 @@
+# Rebuild step 1: consent for analytics (2026-12-02)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 085193e. Vlad decided everything on 2 Dec on the canvas (Decisions page, board "Consent · decided 2 Dec"); the banner and Privacy texts are his, used verbatim. Cowork's check of 085193e on the Vercel preview (CSP header, no console messages, Vercel view 200, Clarity tag and collect 204, one Vercel view and one Clarity collect per soft navigation) is kept: the same code paths run after "Allow".
+
+## Changes
+### What consent controls (A)
+- Vercel Web Analytics runs for everyone, as before (no cookies). Microsoft Clarity and Google Analytics 4 (`G-JBVL0WE7ST`) run only after "Allow". Before an answer and after "Don't allow" the page asks their hosts for nothing and sets none of their cookies.
+- One place decides: `mayStart(service)` in `src/scripts/analytics.js`. The answer is kept in localStorage `vf-consent` as `{"choice":"granted"|"denied","at":"<ISO time>"}` for 183 days (`src/scripts/consent/choice.js`); then the banner asks again. Blocked storage is no answer: Clarity and Google never load.
+- Clarity after "Allow": `clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' })` before its tag.
+- Google Analytics after "Allow": gtag.js with `allow_google_signals: false` and `allow_ad_personalization_signals: false`. It gets the same custom events as Clarity, with the same names and the data Vercel gets. Page views: Google's enhanced measurement "Page changes based on browser history events" (Google's recommendation for pages that change without a reload); the site sends no `page_view` of its own, so a soft navigation is one view. Soft navigation now sets the new title before `pushState`, so the view carries the new title.
+- Withdrawal ("Don't allow" after "Allow", in Privacy): `clarity('consent', false)`, `window['ga-disable-G-JBVL0WE7ST'] = true`, and `_clck`, `_clsk`, `_ga`, `_ga_*` deleted for this host and every parent domain. No reload; events go to Vercel only from then on. "Allow" again resumes both.
+- Content-Security-Policy: the hosts of Google's guide, section "Google Analytics without any Ads features": `https://www.googletagmanager.com` (script, img, connect), `https://*.google-analytics.com` (img, connect), `https://*.google.com` (connect). Still no `'unsafe-inline'`. Each host and its reason: `docs/architecture.md`, "Other hosts in the policy".
+
+### The banner (B)
+- A modal `<dialog>` at the bottom of the window, as drawn on the canvas (bar, label, heading, text, link line, two equal answers; phone and laptop layouts; motion .4s `cubic-bezier(.2,.8,.2,1)`, none with reduced motion). Not on the first screen: it opens on the first scroll of a page, or at once on the first change to another page (soft navigation or a new load), on rebuilt and legacy pages, while there is no valid answer.
+- While it is open the page is dimmed (`--veil-55`), inert and does not scroll; Escape does nothing; focus starts on the heading; Tab goes round the link and the two answers. Named by its heading, described by its text.
+- Its link opens Privacy on top, at "Your choice"; closing Privacy returns focus to the link; an answer in Privacy closes the banner too.
+- The home page's composition hint is hidden while the banner is open and shows after the answer if not seen yet.
+- The banner, the Privacy panel, their components, data and style sheet load only when first needed (`import()`; the build now follows lazy imports, see "Sizes").
+
+### Privacy on every page (C)
+- A Privacy control in every footer ("Privacy" / «Приватність»): a button that looks like the home page's link, shown only with JavaScript. Rebuilt pages: before the place line, 16 px apart, on the same line, 44 px high on phones. Legacy case, privacy and support pages: at the start of their place line; on laptops their footer keeps its height.
+- The Privacy panel is a shared component (`src/components/privacy-panel.mjs`, texts in `src/data/privacy.mjs`), equal to the home page's panel. `tests/static/privacy.test.mjs` checks the two say the same until step 2.
+- New row "Your choice" / «Твій вибір» after ANALYTICS, in the shared panel and the home page's panel: two equal pills, the current answer filled with `aria-pressed="true"`, neither before an answer; a press applies at once.
+- ANALYTICS text: the given sentences replaced, on the home page (every copy) and in `src/data`. "Last updated" is December 2026 / «Оновлено: грудень 2026».
+
+### Legacy pages
+- They get the banner, the control, the panel and the gating from the same modules: `assets/js/vf-analytics.js` is now written by the build (`build/lib/legacy-kit.mjs`) and imports `src/scripts/pages/legacy.js`. The old file is deleted from the repository; the legacy pages load it at the same address as before.
+- Their custom events are ported to `src/scripts/legacy/events.js` with the same names and data; they now also go to Google Analytics after "Allow".
+- Their style sheet `legacy-kit.<hash>.css` holds the tokens scoped to `.vf-kit`, so nothing of the rebuilt site changes a legacy page's own look.
+- Fix: on case pages the theme was read from the legacy runtime's `#dc-root`, which has none, so the dark theme was reported as `light` (in the old script too) and the dialogs would have been light. The theme now comes from the root that has a `data-theme`.
+
+### Build
+- `build/lib/assets.mjs` follows `import('./x.js')`: lazy modules are hashed like the others, are not preloaded and are not in the budgets. A shared `.mjs` (component, data) is published as `.js`. No module may import another, even lazily, that imports it back (file names are content hashes); `consent/answer.js` exists for that reason.
+- Soft navigation keeps the consent style sheet and the dialogs (`data-persist`).
+- New token `--veil-70` (the Privacy panel's veil, as on the home page).
+- `tests/lib/references.mjs` counts a `./sibling.js` import from where it is written, so lazy modules are not "unused".
+
+### Sizes
+- JavaScript budgets raised: Paintings 24 → 30 KB, 404 14 → 20 KB. Reason: the consent gate every page needs before anything can load (the kept answer and its 183 days, `mayStart`, Google Analytics set-up, withdrawal and cookie removal, the watcher that opens the banner): +4.8 KB of shared code, cached once for the site. The banner and the Privacy panel (about 16 KB of modules and 6 KB of CSS) load only when needed and are not counted. Actual sizes: Paintings 28.5 KB JS, 404 18.6 KB JS; HTML and CSS within their budgets (Paintings 17.2 / 25.4 KB, 404 3.2 / 13.2 KB).
+
+## Visible changes against `redesign`
+- Every footer: the Privacy control. On phones (360–899 px) the place line no longer fits on the row of the name and moves under it: footers are 55–56 px taller, on rebuilt and legacy pages alike. On laptops only the control is added. **Open question 1.**
+- The home page's Privacy panel: the new row, the ANALYTICS sentences, the date.
+- The banner and the shared Privacy panel are new; they show only after the first scroll or page change. First screens are unchanged.
+
+## Decisions made without asking
+- Google Analytics page views come from enhanced measurement history events, not from our code (one view per change). Vlad confirms the setting in Google Analytics (`docs/maintenance.md`, "What still needs a person").
+- The banner asks only where the analytics run (a public address, not a frame), and never when storage is blocked: an answer there could not be kept, so the question would come back on every page.
+- An answer dated more than a day in the future is not valid (a wrong clock).
+- The banner's link is a `<button>` (it opens a dialog, it goes nowhere); it looks like the link on the canvas.
+- The banner's label is ink, like its heading (the canvas gives no colour).
+- "Your choice" is kept as written and shown in capitals by CSS, like the other labels.
+- `privacy_open` is still sent for the home page's own Privacy button only, as before; the new controls send no event (none was asked for).
+- No Google consent-mode call: Google loads only after "Allow", so there is nothing to tell it before.
+- The 404 page has no footer, so it has no Privacy control; the banner reaches it on the next page change.
+- The four `*.dc.html` fragments embedded in case pages are not pages and get nothing.
+
+## Open questions
+1. Footers on phones: with the Privacy control the place line wraps under the name (+55 px). Keep it, or another place for the control on phones? Screenshots in the report.
+2. Google Analytics: is "Page changes based on browser history events" on in the data stream's enhanced measurement?
+
+## Tests
+- 365 tests, green on Node 26.14.0 (`npm test`): 49 quality, 65 unit, 82 static, 2 legacy, 167 browser. New: `consent-banner` (9), `consent-choice` (11), `tests/unit/consent.test.mjs`, `tests/static/privacy.test.mjs`, lazy imports in `assets.test.mjs`; the analytics tests now cover consent and Google Analytics.
+
 # Rebuild step 1: answers to six questions (2026-12-02)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 858b5a8. Vlad's answers to the six questions of the second follow-up; Cowork's check of 858b5a8 (322 tests green on Linux without a mouse, 88 Paintings screens equal to `redesign`, no ring side below a 2 px line at 3:1) stands.

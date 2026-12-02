@@ -1,31 +1,47 @@
-// Analytics of the rebuilt pages: the two services and the custom events of the legacy pages
-// (assets/js/vf-analytics.js), so the reports continue across the rebuild.
+// Analytics of every page: the rebuilt ones (app.js) and the legacy ones (pages/legacy.js). Three services, and the
+// custom events the legacy pages always sent, so the reports continue across the rebuild.
 //
-// - Vercel Web Analytics. Its script is served by Vercel from the site's own origin. It counts a page view on
-//   load, on every history.pushState with a new address and on Back / Forward: what soft navigation does.
-// - Microsoft Clarity. Its tag is loaded from Clarity's own host at run time. Clarity watches the address as
-//   well and starts a new page when it changes; calls made while it restarts wait in its queue.
+// - Vercel Web Analytics runs for everyone: it sets no cookies. Its script is served by Vercel from the site's own
+//   origin.
+// - Microsoft Clarity and Google Analytics 4 run only after "Allow" (consent/). Clarity is told that analytics
+//   storage is granted and ad storage denied (its Consent API v2); Google Analytics runs without Google signals and
+//   ad personalisation.
+// - All three count a page view on load and on every change of address in the history (pushState, Back, Forward):
+//   what soft navigation does. Nothing here sends a page view of its own, so each page change is counted once.
+//   (Google Analytics does this through enhanced measurement, "page changes based on browser history events".)
+// - "Don't allow" after "Allow" stops both at once, as their documentation says (Clarity: consent withdrawn, which
+//   erases its cookies; Google Analytics: the ga-disable flag of the measurement ID), and deletes their first-party
+//   cookies on this site. No reload.
 //
-// Both script addresses come from the page's <meta> tags. Nothing of either service is in this repository.
-// Nothing is loaded and nothing is sent on a local host, from a file, or inside a frame.
+// mayStart() is the one place that decides whether a service may start. The script addresses come from the page's
+// <meta> tags; nothing of any service is in this repository. Nothing runs on a local host, from a file, in a frame.
+
+import { readChoice, saveChoice } from './consent/choice.js';
 
 // Service → the <meta> that holds the address of its script.
-const SERVICES = { vercel: 'vf-analytics', clarity: 'vf-clarity' };
+const SERVICES = { vercel: 'vf-analytics', clarity: 'vf-clarity', google: 'vf-google' };
+const ASK_FIRST = ['clarity', 'google'];
+const CLARITY_GRANTED = { ad_Storage: 'denied', analytics_Storage: 'granted' };
+const GOOGLE_SETTINGS = { allow_google_signals: false, allow_ad_personalization_signals: false };
+const THEIR_COOKIES = /^_(clck|clsk|ga|ga_\w+)$/;
 const DEPTH_MARKS = [25, 50, 75, 90];
 const ENGAGED_SECONDS = 45;
 const TICK_SECONDS = 5;
 
 let live = false;
+let allowed = false;
 let page = '';
 let reached = new Set();
+const started = new Set();
 
-/**
- * The one place that decides whether a service may start. Today both may, as on the live site.
- * When the site gets a consent choice, it is read here and nowhere else.
- */
-function mayStart(service) {
-  return service === 'vercel' || service === 'clarity';
+/** The one place that decides whether a service may start: Vercel always, the others only after "Allow". */
+export function mayStart(service) {
+  if (service === 'vercel') return true;
+  return ASK_FIRST.includes(service) && readChoice() === 'granted';
 }
+
+/** Whether the analytics run here: a public address, not a file, not inside a frame. Known after start(). */
+export const isLive = () => live;
 
 function isPublicSite() {
   const host = location.hostname;
@@ -34,23 +50,35 @@ function isPublicSite() {
   try { return window.top === window.self; } catch (error) { return false; }
 }
 
-// The queues each service documents: calls made before its script arrives are kept for it.
-const QUEUES = {
+const addressOf = (service) => (document.querySelector(`meta[name="${SERVICES[service]}"]`) || {}).content || '';
+const googleSwitch = () => `ga-disable-${(addressOf('google').match(/[?&]id=([\w-]+)/) || [])[1]}`;
+
+// What each service needs before its script arrives: the queue it documents, and our settings in that queue.
+const PREPARE = {
   vercel() {
     window.va = window.va || function va() { (window.vaq = window.vaq || []).push(arguments); };
   },
   clarity() {
     window.clarity = window.clarity || function clarity() { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', CLARITY_GRANTED);
+  },
+  google() {
+    window[googleSwitch()] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', googleSwitch().slice('ga-disable-'.length), GOOGLE_SETTINGS);
   },
 };
 
 function startService(service) {
-  const address = document.querySelector(`meta[name="${SERVICES[service]}"]`);
-  if (!address || !mayStart(service)) return;
-  QUEUES[service]();
+  const src = addressOf(service);
+  if (started.has(service) || !src || !mayStart(service)) return;
+  started.add(service);
+  PREPARE[service]();
   const script = document.createElement('script');
   script.async = true;
-  script.src = address.content;
+  script.src = src;
   // Without Vercel's script (another host, a blocker) its queue would only grow.
   if (service === 'vercel') script.addEventListener('error', () => { window.va = null; });
   document.head.append(script);
@@ -62,18 +90,63 @@ function send(service, ...call) {
   } catch (error) { /* a failing analytics script must never break the page */ }
 }
 
-/** One custom event, to both services. Clarity takes the name only. */
-function track(name, data) {
-  send('va', 'event', { name, data });
-  send('clarity', 'event', name);
+/** Deletes Clarity's and Google Analytics' cookies, wherever on this site's domains they were set. */
+function eraseCookies() {
+  const names = document.cookie.split(';').map((pair) => pair.split('=')[0].trim()).filter((name) => THEIR_COOKIES.test(name));
+  const labels = location.hostname.split('.');
+  const domains = ['', ...labels.slice(0, -1).map((label, i) => `; domain=.${labels.slice(i).join('.')}`)];
+  for (const name of names) {
+    for (const domain of domains) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+  }
 }
 
 /** A Clarity tag: recordings can be filtered by it. */
-const tag = (key, value) => send('clarity', 'set', key, String(value));
+export function tag(key, value) {
+  if (allowed) send('clarity', 'set', key, String(value));
+}
 
-const theme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+/** The page as the events name it (see pageName()). */
+export const currentPage = () => page;
+
+/** A legacy page keeps its theme on its own root (#vf-root, #pt-root …), not on the runtime's #dc-root, which has none. */
+export const themeRoot = () => document.querySelector('[id$="-root"][data-theme]');
+/** The theme on screen: a legacy page's root, or <html> on a rebuilt page. */
+export const theme = () => ((themeRoot() || document.documentElement).getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 // Ukrainian pages declare lang="uk"; the reports keep the "ua" label they always had.
-const reported = (lang) => (lang === 'uk' ? 'ua' : lang || 'en');
+export const reported = (lang) => (lang === 'uk' ? 'ua' : lang || 'en');
+
+function tagPage() {
+  tag('page', page);
+  tag('theme', theme());
+  tag('lang', reported(document.documentElement.lang));
+}
+
+/** The answer from the banner or the Privacy panel: kept, then applied at once. */
+export function choose(choice) {
+  saveChoice(choice);
+  allowed = mayStart('clarity');
+  if (!live) return;
+  if (!allowed) {
+    if (started.has('clarity')) send('clarity', 'consent', false);
+    if (started.has('google')) window[googleSwitch()] = true;
+    eraseCookies();
+    return;
+  }
+  for (const service of ASK_FIRST) {
+    if (!started.has(service)) startService(service);
+    else if (service === 'clarity') send('clarity', 'consentv2', CLARITY_GRANTED);
+    else window[googleSwitch()] = false;
+  }
+  tagPage();
+}
+
+/** One custom event, to every service that runs. Clarity takes the name only. */
+export function track(name, data) {
+  send('va', 'event', { name, data });
+  if (!allowed) return;
+  send('clarity', 'event', name);
+  send('gtag', 'event', name, data);
+}
 
 /** The page as the reports name it: the address without its language folder and ".html". */
 function pageName() {
@@ -118,10 +191,11 @@ function watchEngagement() {
   }, TICK_SECONDS * 1000);
 }
 
-/** Called once, by app.js, before the first page starts. */
+/** Called once, before the first page starts. */
 export function start() {
   live = isPublicSite();
   if (!live) return;
+  allowed = mayStart('clarity');
   for (const service of Object.keys(SERVICES)) startService(service);
   // In the capture phase, so an event is counted even when a handler stops it.
   document.addEventListener('click', onClick, true);
@@ -132,14 +206,12 @@ export function start() {
 }
 
 /**
- * Called for the page the browser loaded and again after every soft navigation. The page view itself is
- * counted by the services (see the top of this file); this names the page for the events and tags it in Clarity.
+ * Called for the page the browser loaded and again after every soft navigation. The page view itself is counted
+ * by the services (see the top of this file); this names the page for the events and tags it in Clarity.
  */
 export function pageView() {
   if (!live) return;
   page = pageName();
   reached = new Set();
-  tag('page', page);
-  tag('theme', theme());
-  tag('lang', reported(document.documentElement.lang));
+  tagPage();
 }

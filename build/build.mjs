@@ -5,7 +5,8 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync,
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DEFAULT_LANG, LANGS, missingLanguages, pagePath, pick } from './lib/i18n.mjs';
-import { bundleCss, hashedName, moduleGraph, publishModules, squeezeJs } from './lib/assets.mjs';
+import { bundleCss, hashedName, moduleGraph, publishModules, squeezeJs, staticClosure } from './lib/assets.mjs';
+import { legacyLoader, scopeTokens } from './lib/legacy-kit.mjs';
 import { imageSize } from './lib/images.mjs';
 import { robotsTxt, sitemapXml } from './lib/sitemap.mjs';
 
@@ -55,23 +56,50 @@ async function checkData() {
   if (problems.length) throw new Error(`Texts without a language:\n  ${problems.join('\n  ')}`);
 }
 
-/** One style sheet per page: its files joined in order, written under a hashed name. */
-function publishStyles(page) {
-  const css = bundleCss(page.styles.map((file) => path.join(SRC, 'styles', file)));
-  const name = hashedName(`${page.id}.css`, css);
+// The style sheet of the consent banner and the Privacy panel, loaded with them, only when one of them opens.
+const CONSENT_STYLES = ['components/privacy-panel.css', 'components/consent-banner.css'];
+
+/** Style sheet files joined in order (after `transform` of the first), written under a hashed name. */
+function publishSheet(id, files, transform = (css) => css) {
+  const [first, ...rest] = files.map((file) => readFileSync(path.join(SRC, 'styles', file), 'utf8'));
+  const css = bundleCss([transform(first), ...rest], (text) => text);
+  const name = hashedName(`${id}.css`, css);
   write(`${SITE}/${name}`, css);
   return `/${SITE}/${name}`;
 }
 
-/** boot.js and the modules of a page, each under a hashed name with its imports rewritten. */
+/** One style sheet per page: its files joined in order, written under a hashed name. */
+const publishStyles = (page) => publishSheet(page.id, page.styles);
+
+/** The modules of an entry, each under a hashed name with its imports rewritten. Lazy ones are not preloaded. */
+function publishEntry(script, known) {
+  const entry = path.join(SRC, 'scripts', script);
+  const graph = moduleGraph(entry);
+  const needed = staticClosure(graph, entry);
+  const modules = publishModules(graph, known);
+  for (const module of modules) write(`${SITE}/js/${module.name}`, module.code);
+  const href = (module) => `/${SITE}/js/${module.name}`;
+  const own = modules.find((module) => module.file === path.resolve(entry));
+  return { entry: href(own), preload: modules.filter((module) => module !== own && needed.has(module.file)).map(href) };
+}
+
+/** boot.js and the modules of a page. */
 function publishScripts(page, known) {
   const bootCode = squeezeJs(readFileSync(path.join(SRC, 'scripts/boot.js'), 'utf8'));
   const bootName = hashedName('boot.js', bootCode);
   write(`${SITE}/${bootName}`, bootCode);
-  const modules = publishModules(moduleGraph(path.join(SRC, 'scripts', page.script)), known);
-  for (const module of modules) write(`${SITE}/js/${module.name}`, module.code);
-  const hrefs = modules.map((module) => `/${SITE}/js/${module.name}`);
-  return { boot: `/${SITE}/${bootName}`, entry: hrefs[hrefs.length - 1], preload: hrefs.slice(0, -1) };
+  return { boot: `/${SITE}/${bootName}`, ...publishEntry(page.script, known) };
+}
+
+/**
+ * The legacy pages' share of the rebuilt site (build/lib/legacy-kit.mjs): their entry module, a style sheet with
+ * the tokens scoped to the kit, and assets/js/vf-analytics.js, which loads them.
+ */
+function publishLegacyKit({ site, known }) {
+  const css = publishSheet('legacy-kit', ['tokens.css', 'components/privacy-open.css', ...CONSENT_STYLES], scopeTokens);
+  const { entry } = publishEntry('pages/legacy.js', known);
+  const settings = { 'vf-analytics': site.analyticsScript, 'vf-clarity': site.clarityTag, 'vf-google': site.googleTag, 'vf-consent-css': css };
+  write('assets/js/vf-analytics.js', legacyLoader({ settings, entry }));
 }
 
 function imageReader() {
@@ -136,14 +164,16 @@ export async function build({ log = console.log } = {}) {
 
   const image = imageReader();
   const known = new Map();
+  const consentCss = publishSheet('consent', CONSENT_STYLES);
   for (const page of pages) {
-    const assets = { css: publishStyles(page), ...publishScripts(page, known) };
+    const assets = { css: publishStyles(page), consentCss, ...publishScripts(page, known) };
     for (const { code } of LANGS) {
       const ctx = context({ page, lang: code, pages, site, legacyRoutes, assets, image });
       write(pagePath(page.file, code).slice(1), String(page.render(ctx)));
     }
   }
 
+  if (legacy.pages.length) publishLegacyKit({ site, known });
   write('sitemap.xml', sitemapXml(sitemapEntries({ pages, legacy, site })));
   write('robots.txt', robotsTxt({ origin: site.origin, disallow: legacy.robotsDisallow }));
   log(`Built ${pages.length * LANGS.length} pages, copied ${legacy.pages.length} legacy pages, in ${Date.now() - started} ms → dist/`);

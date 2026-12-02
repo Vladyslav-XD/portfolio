@@ -22,12 +22,13 @@ export async function startBrowser({ overrides, publicHost } = {}) {
     /**
      * Opens a page. options: width, theme ('light' | 'dark'), reducedMotion, language (browser language tag),
      * scripts (false switches JavaScript off), inject (a script that runs before the page's own, on every load),
-     * origin (another address of the server, see publicHost). The result has `errors` and `requests` filled in
-     * as the page runs.
+     * origin (another address of the server, see publicHost), consent (the analytics answer: none by default,
+     * 'granted' or 'denied' given now, or a stored { choice, at } as it is). The result has `errors` and `requests`
+     * filled in as the page runs.
      */
     async open(pathname, options = {}) {
       const page = await chrome.openPage();
-      const { width = 1280, theme = 'light', reducedMotion = false, language = 'en-IE,en', scripts = true, inject, origin = server.url } = options;
+      const { width = 1280, theme = 'light', reducedMotion = false, language = 'en-IE,en', scripts = true, inject, origin = server.url, consent } = options;
       page.errors = [];
       page.requests = [];
       page.on((message) => record(message, page));
@@ -35,9 +36,9 @@ export async function startBrowser({ overrides, publicHost } = {}) {
       await page.viewport(width, heightFor(width));
       await page.language(language);
       await page.media({ 'prefers-reduced-motion': reducedMotion ? 'reduce' : 'no-preference' });
-      // The theme and the music choice live in localStorage: set them on a blank page of the site first.
+      // The theme, the music choice and the analytics answer live in localStorage: set them on a blank page of the site first.
       await page.goto(`${origin}/robots.txt`, 0);
-      await page.evaluate(`localStorage.setItem('vf-theme', ${JSON.stringify(theme)}); localStorage.setItem('vf-music', 'off'); sessionStorage.clear()`);
+      await page.evaluate(`localStorage.setItem('vf-theme', ${JSON.stringify(theme)}); localStorage.setItem('vf-music', 'off'); sessionStorage.clear(); ${storedConsent(consent)}`);
       page.errors.length = 0;
       page.requests.length = 0;
       if (!scripts) await page.send('Emulation.setScriptExecutionDisabled', { value: true });
@@ -50,6 +51,13 @@ export async function startBrowser({ overrides, publicHost } = {}) {
       await server.close();
     },
   };
+}
+
+/** The script that leaves the analytics answer of src/scripts/consent/choice.js in localStorage, or none. */
+function storedConsent(consent) {
+  if (!consent) return "localStorage.removeItem('vf-consent')";
+  const value = typeof consent === 'string' ? { choice: consent, at: new Date().toISOString() } : consent;
+  return `localStorage.setItem('vf-consent', ${JSON.stringify(JSON.stringify(value))})`;
 }
 
 function record(message, page) {

@@ -44,7 +44,7 @@ export default {
   styles: [
     'tokens.css', 'fonts.css', 'base.css',
     'components/site-header.css', 'components/music-toggle.css', 'components/painting-card.css',
-    'components/viewer.css', 'components/cursor-ring.css', 'components/site-footer.css',
+    'components/viewer.css', 'components/cursor-ring.css', 'components/site-footer.css', 'components/privacy-open.css',
     'pages/art.css',
   ],
   script: 'pages/art.js',

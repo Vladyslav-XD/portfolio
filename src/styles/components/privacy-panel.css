@@ -1,0 +1,163 @@
+/* Privacy panel: a centred dialog on laptops, a full-screen sheet with a sticky top bar on phones.
+   Its look is the legacy home page's panel (index.html, #vf-privacy), plus the "Your choice" row (canvas,
+   2 December 2026): two equal pills, the current answer filled. */
+
+.privacy,
+.privacy * { box-sizing: border-box; }
+
+.privacy {
+  width: min(660px, calc(100% - 48px));
+  max-width: none;
+  max-height: 90vh;
+  margin: auto;
+  padding: 36px 38px 32px;
+  overflow: auto;
+  border: 3px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.privacy::backdrop { background: var(--veil-70); }
+/* The page behind does not scroll while the panel is open. */
+html:has(.privacy[open]) { overflow: hidden; }
+
+.privacy__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+.privacy__title {
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+  color: var(--blue-text);
+}
+.privacy__close {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: var(--rule-mid) solid var(--rule);
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-16);
+  cursor: pointer;
+}
+
+.privacy__heading {
+  margin: 12px 38px 8px 0;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: .98;
+  letter-spacing: -.02em;
+}
+.privacy__intro {
+  max-width: 54ch;
+  margin: 0 0 6px;
+  font-size: var(--text-15);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.privacy__rows {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 18px;
+  padding: 18px 0 4px;
+}
+.privacy__label,
+.privacy__text,
+.privacy__choice {
+  padding-top: var(--space-16);
+  border-top: var(--rule-hair) solid var(--hair);
+}
+.privacy__label {
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink);
+  /* Below the sticky bar of the phone sheet when the panel opens at this row. */
+  scroll-margin-top: 80px;
+}
+/* The "Your choice" label takes focus from the script when the banner opens the panel; it is not a control. */
+.privacy__label:focus { outline: none; }
+.privacy__text {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.55;
+}
+
+.privacy__choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+}
+.privacy__pill {
+  min-height: var(--target);
+  padding: 0 var(--space-16);
+  border: var(--rule-mid) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-14);
+  font-weight: 600;
+  cursor: pointer;
+}
+.privacy__pill[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.privacy__updated {
+  margin: 22px 0 0;
+  padding-top: var(--space-16);
+  border-top: var(--rule-hair) solid var(--hair);
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+
+.privacy button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 899.98px) {
+  .privacy {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .privacy__bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 10px 16px 10px 20px;
+    background: var(--surface);
+    border-bottom: var(--rule-mid) solid var(--rule);
+  }
+  .privacy__close {
+    position: static;
+    width: var(--target);
+    height: var(--target);
+  }
+  .privacy__body { padding: 24px 20px 32px; }
+  .privacy__heading { margin: 4px 0 12px; }
+  .privacy__rows { grid-template-columns: 1fr; }
+}

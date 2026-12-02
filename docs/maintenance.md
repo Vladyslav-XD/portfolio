@@ -40,7 +40,7 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 
 **Quality** (`tests/quality/`): the code itself, without the build. JavaScript in `src/`, `build/` and `tests/` (all but `tests/legacy/`): file and function length, parameters, nesting, branch points, no `var`, `==`, `console.log` in site scripts, `eval`, to-do notes, unused imports or repeated blocks of lines. CSS in `src/styles/`: colours only through tokens, `!important` only where listed, no id selectors, no repeated rules. The rules, limits and their tokenizer: architecture, "Code quality checks".
 
-**Unit** (`tests/unit/`): the build helpers. The HTML escaping helper, the language check, image size reading, hashed file names and import rewriting, the HTML reader, sitemap and robots, `vercel.json` against `build/legacy.json`, and the job that keeps the monthly workflow switched on.
+**Unit** (`tests/unit/`): the build helpers. The HTML escaping helper, the language check, image size reading, hashed file names and import rewriting (lazy `import()` included), the HTML reader, the kept consent answer (183 days, blocked storage) and what the build writes for the legacy pages, sitemap and robots, `vercel.json` against `build/legacy.json`, and the job that keeps the monthly workflow switched on.
 
 **Static** (`tests/static/`): the files in `dist/`.
 - `pages`: document basics, canonical and hreflang, no inline styles or scripts, unique ids, images with alt, width and height, complete buttons and links, spoken names that contain the visible text, landmarks, one h1, heading order, skip link, language link, dialogs.
@@ -51,6 +51,7 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 - `scripts`: every published script parses; no script or style sheet names another host.
 - `unused`: every file in `dist/` is used by something, or is on the generated list of unreferenced legacy files.
 - `sitemap`: `sitemap.xml` and `robots.txt`.
+- `privacy`: the legacy home page's Privacy panel says the same as `src/data/privacy.mjs` (until step 2).
 
 **Legacy** (`tests/legacy/`): the checks written during the redesign for the pages that are not rebuilt yet (the home page and local references). They go away as `build/legacy.json` empties.
 
@@ -59,8 +60,10 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 - `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript; the skip link (44 px); the cursor ring (mouse only).
 - `focus-rings`: every focus stop of both pages, both themes, phone menu and viewer open and closed: each edge of the ring at 3:1 against the pixels it is drawn over, measured on screenshots (how: architecture, "Focus ring").
 - `soft-navigation`: a swap keeps the same audio playing, sets address, language, title, canonical and description, moves focus to the `h1`, restores scroll on Back; ten swaps leave no duplicate listeners; a page of another kind brings its style sheet and features; a failed fetch is a normal load.
-- `analytics-loading`: nothing loaded or sent on a local address or inside a frame; on a public address only the site's own origin and the Clarity hosts of the policy, which refuses every other host; one page view per swap; legacy pages report to the same Clarity project.
-- `analytics-events`: every custom event once, with the name and data of the legacy page, and the page tags of Clarity (both services are stubbed; the stand-ins are in `tests/lib/analytics.mjs`).
+- `analytics-loading`: nothing loaded or sent on a local address or inside a frame; on a public address Vercel always, Clarity and Google Analytics only after "Allow", from the hosts of the policy, which refuses every other host and each host where Microsoft and Google do not list it; Clarity's consent call and Google's settings (signals and ad personalisation off); one page view per swap and no `page_view` of our own; legacy pages ask Clarity and Google for nothing before "Allow" and report to the same projects.
+- `analytics-events`: every custom event once, with the name and data of the legacy page, to Vercel, Google Analytics and Clarity, and the page tags of Clarity (the services are stubbed; the stand-ins are in `tests/lib/analytics.mjs`).
+- `consent-banner`: no banner on the first screen; it opens on the first scroll and at once on the first page change; texts, look, focus, contrast and targets in both languages and themes, on a phone and a laptop, with reduced motion on and off; while it is open the page cannot be used or scrolled, Escape does nothing and Tab stays in it; no banner on a local address or with storage blocked; the home page's composition hint waits for the answer.
+- `consent-choice`: "Don't allow" and "Allow" (what loads, what is kept, a reload), 183 days with a stored time in the past, the "Your choice" row, withdrawal in Privacy (both stop, their cookies go, no reload), the banner's link to the row and focus back to it, the legacy pages (Privacy control, banner, nothing before "Allow", their theme and language).
 - `phone-menu`: the phone menu closes when focus leaves it (Tab past its last item, Shift+Tab before its first) and on a tap outside; the control that takes focus is in view, not under the header (WCAG 2.4.11); Escape closes it and returns focus to the menu button. Both languages and themes, from the top of the page and further down.
 - `legacy-bridge`: the way between legacy and rebuilt pages, Back included.
 
@@ -108,6 +111,11 @@ Open the failed run; the message of the first failing test says what is wrong an
 
 - **Texts and design.** Nothing checks that a sentence is good or that a page is beautiful.
 - **The Vercel preview.** Headers (`vercel.json`) are tested locally through `build/serve.mjs`, which reads the same file; the first deploy after a change to `vercel.json` is worth one look at the preview.
+- **The analytics accounts.** The tests stub Clarity and Google Analytics; their own settings live in their dashboards:
+  - Google Analytics → Admin → Data streams → the web stream → Enhanced measurement: **Page views** on, and under its advanced settings **Page changes based on browser history events** on. The site sends no page view of its own: with this off, a soft navigation is not counted; with a manual one added, it would be counted twice.
+  - Google Analytics → Admin → Data collection: Google signals off (the tag also says so).
+  - Clarity → Settings: the site tells Clarity the visitor's answer (Consent API v2); nothing to switch for it.
+- **Cookies on the deployed site.** Which cookies Clarity and Google set, and when, is their code, not ours: after a change to consent, list the cookies of the preview in the five states (first load, banner open, "Don't allow", "Allow" after 10 s, back to "Don't allow") with Chrome's `Network.getAllCookies`.
 
 ## Local preview
 

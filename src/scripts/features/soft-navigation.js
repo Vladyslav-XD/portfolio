@@ -58,7 +58,8 @@ export function init({ startPage, stopPage }) {
       const ready = await prepare(next);
       if (ticket !== latest) { discard(ready); return; }
       leave(stopPage);
-      if (push) { scroll.push(url); pushed = true; }
+      // The new title first: the analytics read it when the address changes.
+      if (push) { document.title = next.title; scroll.push(url); pushed = true; }
       swap(next, ready);
       shown = keyOf(url);
       startPage(ready.features);

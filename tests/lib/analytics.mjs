@@ -1,13 +1,19 @@
 // Shared by the analytics browser tests (analytics-loading, analytics-events). The tests reach the site through a
 // host name that looks public (Chrome maps it to the test server), because nothing is loaded or sent on a local
-// address. Both services are stubbed: Chrome is told to refuse every https address, Vercel's script is replaced by
-// a counter of page views, and window.va and window.clarity record what the site hands them.
+// address. The services are stubbed: Chrome is told to refuse every https address, Vercel's script is replaced by
+// a counter of page views, and window.va, window.clarity and window.gtag record what the site hands them.
 
 import assert from 'node:assert/strict';
 import { startBrowser } from './browser.mjs';
 import { site } from '../../src/data/site.mjs';
 
 export const CLARITY_TAG = site.clarityTag;
+export const GOOGLE_TAG = site.googleTag;
+export const GOOGLE_ID = new URL(GOOGLE_TAG).searchParams.get('id');
+// The hosts of the Content-Security-Policy for Clarity (https://*.clarity.ms, https://c.bing.com) and Google
+// Analytics (https://www.googletagmanager.com, https://*.google-analytics.com, https://*.google.com).
+export const isClarityHost = (host) => host.endsWith('.clarity.ms') || host === 'c.bing.com';
+export const isGoogleHost = (host) => host === 'www.googletagmanager.com' || host.endsWith('.google-analytics.com') || host.endsWith('.google.com');
 const PUBLIC_HOST = 'vladfilon.test';
 
 // Counts page views the way Vercel's script documents: on load, on history.pushState and on Back / Forward.
@@ -25,11 +31,11 @@ const overrides = new Map([
   ['/framed.html', '<!doctype html><title>Frame</title><iframe src="/art.html" width="900" height="700"></iframe>'],
 ]);
 
-// Runs before the page's own scripts. window.va and window.clarity record every call with the address it was
-// made on; the 5-second clock of the engaged visit is turned by hand with __tick().
+// Runs before the page's own scripts. window.va, window.clarity and window.gtag record every call with the address
+// it was made on; the 5-second clock of the engaged visit is turned by hand with __tick().
 export const STUBS = `(() => {
   window.__sent = [];
-  for (const service of ['va', 'clarity']) window[service] = (...call) => { window.__sent.push({ service, call, at: location.pathname }); };
+  for (const service of ['va', 'clarity', 'gtag']) window[service] = (...call) => { window.__sent.push({ service, call, at: location.pathname }); };
   const clocks = [];
   const setInterval = window.setInterval;
   const clearInterval = window.clearInterval;
@@ -50,21 +56,27 @@ export const hostsOf = (page) => [...new Set(page.requests.map((url) => new URL(
 export const count = (page, wanted) => page.requests.filter((url) => url === wanted || new URL(url).pathname === wanted).length;
 export const scrollToShare = (share) => `(() => { const root = document.documentElement; scrollTo(0, Math.ceil((root.scrollHeight - innerHeight) * ${share})); })()`;
 
-/** What the site sent since the last call: { events: { name: [data, …] }, clarity: { name: times }, tags: { key: value } }. */
+/**
+ * What the site sent since the last call: { events: { name: [data, …] } (Vercel), google: { name: [data, …] },
+ * clarity: { name: times }, tags: { key: value }, calls }.
+ */
 export async function sent(page) {
   const calls = await page.evaluate('window.__sent.splice(0)');
-  const out = { events: {}, clarity: {}, tags: {}, calls };
+  const out = { events: {}, google: {}, clarity: {}, tags: {}, calls };
   for (const { service, call } of calls) {
     if (service === 'va' && call[0] === 'event') (out.events[call[1].name] ||= []).push(call[1].data);
+    if (service === 'gtag' && call[0] === 'event') (out.google[call[1]] ||= []).push(call[2]);
     if (service === 'clarity' && call[0] === 'event') out.clarity[call[1]] = (out.clarity[call[1]] || 0) + 1;
     if (service === 'clarity' && call[0] === 'set') out.tags[call[1]] = call[2];
   }
   return out;
 }
 
-/** Exactly these events went out, each once to Vercel (with its data) and once to Clarity (by name). */
+/** Exactly these events went out, each once to Vercel and Google Analytics (with its data) and once to Clarity (by name). */
 export function assertEvents(actual, expected, message) {
-  assert.deepEqual(actual.events, Object.fromEntries(Object.entries(expected).map(([name, data]) => [name, [data]])), message);
+  const once = Object.fromEntries(Object.entries(expected).map(([name, data]) => [name, [data]]));
+  assert.deepEqual(actual.events, once, message);
+  assert.deepEqual(actual.google, once, message);
   assert.deepEqual(actual.clarity, Object.fromEntries(Object.keys(expected).map((name) => [name, 1])), message);
 }
 

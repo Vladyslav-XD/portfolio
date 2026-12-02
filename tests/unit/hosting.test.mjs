@@ -23,12 +23,19 @@ test('the Content-Security-Policy rule leaves out exactly the legacy pages of bu
 
 // Microsoft documents these two for Clarity (learn.microsoft.com/clarity, "Content Security Policy"); see docs/architecture.md.
 const CLARITY_HOSTS = ['https://*.clarity.ms', 'https://c.bing.com'];
+// Google's CSP guide, "Google Analytics without any Ads features" (developers.google.com/tag-platform/security/guides/csp).
+const GOOGLE_HOSTS = {
+  script: ['https://www.googletagmanager.com'],
+  img: ['https://www.googletagmanager.com', 'https://*.google-analytics.com'],
+  connect: ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.google.com'],
+};
 
-test('the Content-Security-Policy allows this site and the documented Clarity hosts, nothing else', () => {
+test('the Content-Security-Policy allows this site and the documented Clarity and Google Analytics hosts, nothing else', () => {
   const policy = Object.fromEntries(csp.split('; ').map((directive) => { const [name, ...sources] = directive.split(' '); return [name, sources]; }));
   const expected = {
-    'default-src': ["'self'"], 'script-src': ["'self'", ...CLARITY_HOSTS], 'style-src': ["'self'"], 'img-src': ["'self'", ...CLARITY_HOSTS],
-    'font-src': ["'self'"], 'media-src': ["'self'"], 'connect-src': ["'self'", ...CLARITY_HOSTS], 'object-src': ["'none'"],
+    'default-src': ["'self'"], 'script-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.script], 'style-src': ["'self'"],
+    'img-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.img], 'font-src': ["'self'"], 'media-src': ["'self'"],
+    'connect-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.connect], 'object-src': ["'none'"],
     'base-uri': ["'self'"], 'form-action': ["'self'"], 'frame-ancestors': ["'self'"],
   };
   assert.deepEqual(policy, expected);

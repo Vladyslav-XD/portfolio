@@ -10,6 +10,8 @@ export const site = {
   // Microsoft Clarity: the tag of the site's project, loaded from Clarity's own host at run time.
   // The project is the one of the legacy pages (CLARITY_ID in assets/js/vf-analytics.js).
   clarityTag: 'https://www.clarity.ms/tag/y1t5p0bp2z',
+  // Google Analytics 4: gtag.js for the site's measurement ID, loaded from Google's host at run time, after "Allow".
+  googleTag: 'https://www.googletagmanager.com/gtag/js?id=G-JBVL0WE7ST',
   logo: 'VF',
   brand: 'VLAD FILON',
 };

@@ -1,18 +1,22 @@
 // Analytics of the rebuilt pages, what loads where: nothing on a local address or inside a frame; on a public
-// address only the site's own origin and Clarity's documented hosts, which the Content-Security-Policy lets through
-// and nothing else; one page view per soft navigation; legacy pages report to the same Clarity project.
-// The stand-ins and helpers: tests/lib/analytics.mjs.
+// address Vercel always, Clarity and Google Analytics only after "Allow", each from the hosts the
+// Content-Security-Policy lets through and nothing else; one page view per soft navigation; legacy pages report to
+// the same Clarity and Google Analytics projects. The stand-ins and helpers: tests/lib/analytics.mjs.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn } from '../lib/browser.mjs';
 import { builtPages, legacy, readDist } from '../lib/site.mjs';
-import { CLARITY_TAG, STUBS, count, hostsOf, scrollToShare, startAnalyticsBrowser, until } from '../lib/analytics.mjs';
+import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, count, hostsOf, isClarityHost, isGoogleHost, scrollToShare, startAnalyticsBrowser, until } from '../lib/analytics.mjs';
 import { site } from '../../src/data/site.mjs';
 
-const CLARITY_PROJECT = CLARITY_TAG.split('/').pop();
-// The hosts of the Content-Security-Policy: https://*.clarity.ms and https://c.bing.com.
-const isClarityHost = (host) => host.endsWith('.clarity.ms') || host === 'c.bing.com';
+// What the site queues for Clarity and Google Analytics before their scripts arrive (src/scripts/analytics.js).
+const QUEUES = `({
+  clarity: [...((window.clarity && window.clarity.q) || [])].map((call) => [...call]),
+  google: [...(window.dataLayer || [])].map((call) => [...call].map((part) => (part instanceof Date ? 'date' : part))),
+})`;
+const CLARITY_GRANTED = ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }];
+const GOOGLE_START = [['js', 'date'], ['config', GOOGLE_ID, { allow_google_signals: false, allow_ad_personalization_signals: false }]];
 
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
@@ -20,9 +24,9 @@ after(async () => { await browser.close(); });
 
 const options = { timeout: 120000 };
 
-test('on a local address a rebuilt page loads no analytics and sends nothing', options, async () => {
+test('on a local address a rebuilt page loads no analytics and sends nothing, even after "Allow"', options, async () => {
   for (const built of builtPages) {
-    const page = await browser.open(built.url, { width: 1280, inject: STUBS });
+    const page = await browser.open(built.url, { width: 1280, inject: STUBS, consent: 'granted' });
     if (built.id === 'art') {
       await clickOn(page, '[data-js="painting"]');
       await page.press('Escape');
@@ -39,33 +43,55 @@ test('on a local address a rebuilt page loads no analytics and sends nothing', o
   }
 });
 
-test('on a public address a rebuilt page contacts its own origin and the documented Clarity hosts only', options, async () => {
+test('on a public address, after "Allow", a rebuilt page contacts its own origin and the documented Clarity and Google hosts only', options, async () => {
   for (const built of builtPages) {
-    const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl });
+    const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl, consent: 'granted' });
     await page.sleep(600);
     const own = new URL(browser.publicUrl).host;
-    assert.deepEqual(hostsOf(page).filter((host) => host !== own && !isClarityHost(host)), [], built.url);
+    assert.deepEqual(hostsOf(page).filter((host) => host !== own && !isClarityHost(host) && !isGoogleHost(host)), [], built.url);
     assert.equal(count(page, site.analyticsScript), 1, `${built.url}: Vercel's script, once`);
     assert.equal(count(page, CLARITY_TAG), 1, `${built.url}: the Clarity tag, once`);
-    // Both queues were set up by the module, and Clarity's holds the tags of the page.
-    assert.equal(await page.evaluate('typeof window.va + " " + typeof window.clarity'), 'function function', built.url);
-    assert.deepEqual(await page.evaluate('[...window.clarity.q].map((call) => [...call].slice(0, 2).join(" "))'), ['set page', 'set theme', 'set lang'], built.url);
-    assert.deepEqual(page.errors.filter((error) => !error.includes('clarity.ms')), [], built.url);
+    assert.equal(count(page, GOOGLE_TAG), 1, `${built.url}: Google's tag, once`);
+    // The queues were set up by the module: Clarity's starts with the consent (analytics granted, ads denied), then
+    // the tags of the page; Google's with the configuration, Google signals and ad personalisation off.
+    assert.equal(await page.evaluate('typeof window.va + " " + typeof window.clarity + " " + typeof window.gtag'), 'function function function', built.url);
+    const queues = await page.evaluate(QUEUES);
+    assert.deepEqual(queues.clarity[0], CLARITY_GRANTED, built.url);
+    assert.deepEqual(queues.clarity.slice(1).map((call) => call.slice(0, 2).join(' ')), ['set page', 'set theme', 'set lang'], built.url);
+    assert.deepEqual(queues.google, GOOGLE_START, built.url);
+    assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), false, built.url);
+    assert.deepEqual(page.errors.filter((error) => !error.includes('clarity.ms') && !error.includes('googletagmanager.com')), [], built.url);
     page.disconnect();
   }
 });
 
+test('on a public address, before an answer and after "Don’t allow", a rebuilt page loads only Vercel', options, async () => {
+  for (const built of builtPages) {
+    for (const consent of [undefined, 'denied']) {
+      const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl, consent });
+      await page.sleep(600);
+      const where = `${built.url}, ${consent || 'no answer'}`;
+      assert.deepEqual(hostsOf(page), [new URL(browser.publicUrl).host], `${where}: only the site's own origin`);
+      assert.equal(count(page, site.analyticsScript), 1, where);
+      assert.equal(await page.evaluate('typeof window.clarity + " " + typeof window.gtag + " " + typeof window.dataLayer'), 'undefined undefined undefined', where);
+      assert.equal(await page.evaluate('document.cookie'), '', `${where}: no cookies`);
+      page.disconnect();
+    }
+  }
+});
+
 test('inside a frame a rebuilt page loads no analytics', options, async () => {
-  const page = await browser.open('/framed.html', { width: 1280, origin: browser.publicUrl });
+  const page = await browser.open('/framed.html', { width: 1280, origin: browser.publicUrl, consent: 'granted' });
   await page.sleep(600);
   assert.ok(page.requests.some((url) => new URL(url).pathname === '/art.html'), 'the framed page loaded');
   assert.equal(count(page, site.analyticsScript), 0);
   assert.equal(count(page, CLARITY_TAG), 0);
+  assert.equal(count(page, GOOGLE_TAG), 0);
   page.disconnect();
 });
 
 test('soft navigation: each swap is one page view for Vercel and one set of page tags for Clarity; the scripts load once', options, async () => {
-  const page = await browser.open('/art.html', { width: 1280, origin: browser.publicUrl });
+  const page = await browser.open('/art.html', { width: 1280, origin: browser.publicUrl, consent: 'granted' });
   await page.sleep(300);
   const views = () => page.evaluate('window.__views');
   const tagged = () => page.evaluate('[...window.clarity.q].filter((call) => call[0] === "set" && call[1] === "lang").map((call) => call[2])');
@@ -79,10 +105,29 @@ test('soft navigation: each swap is one page view for Vercel and one set of page
   assert.deepEqual(await tagged(), ['en', 'ua', 'en']);
   assert.equal(count(page, site.analyticsScript), 1, "Vercel's script is not loaded again");
   assert.equal(count(page, CLARITY_TAG), 1, 'the Clarity tag is not loaded again');
+  assert.equal(count(page, GOOGLE_TAG), 1, "Google's tag is not loaded again");
+  // Google Analytics counts the history changes itself (enhanced measurement): the site adds no page_view of its own,
+  // so each change is one page view there too.
+  const google = (await page.evaluate(QUEUES)).google;
+  assert.deepEqual(google.slice(0, 2), GOOGLE_START);
+  assert.deepEqual(google.slice(2).map((call) => call.slice(0, 2).join(' ')), ['event lang_toggle'], 'no page_view and no second config');
   page.disconnect();
 });
 
-test('the Content-Security-Policy lets the Clarity hosts through and blocks every other host', options, async () => {
+// Host → what the policy lets it serve: c = connections (fetch, beacons), i = images, s = scripts. Google's guide
+// for Google Analytics without Ads features: the tag from www.googletagmanager.com, hits to *.google-analytics.com,
+// and connections to *.google.com.
+const ALLOWED = {
+  'https://www.clarity.ms': 'cis', 'https://k.clarity.ms': 'cis', 'https://c.bing.com': 'cis',
+  'https://www.googletagmanager.com': 'cis', 'https://region1.google-analytics.com': 'ci', 'https://www.google.com': 'c',
+};
+const OTHERS = [
+  'https://example.com', 'https://clarity.ms.example.com', 'https://www.bing.com', 'https://clarity.ms',
+  'https://googletagmanager.com', 'https://google-analytics.com', 'https://google.com', 'https://www.google.com.example.com',
+];
+const PROBES = { c: ['connect-src', '/probe'], i: ['img-src', '/probe.gif'], s: ['script-src-elem', '/probe.js'] };
+
+test('the Content-Security-Policy lets the Clarity and Google hosts through where documented and blocks every other host', options, async () => {
   const page = await browser.open('/art.html', { width: 1280, origin: browser.publicUrl });
   // From here Chrome hands every https request to this test instead of refusing it outright, so the policy
   // decides first. A request that arrives here has passed the policy; it is failed and never leaves the machine.
@@ -94,33 +139,32 @@ test('the Content-Security-Policy lets the Clarity hosts through and blocks ever
   });
   await page.send('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }] });
   await page.send('Network.setBlockedURLs', { urls: [] });
-  const allowed = ['https://www.clarity.ms', 'https://k.clarity.ms', 'https://c.bing.com'];
-  const others = ['https://example.com', 'https://clarity.ms.example.com', 'https://www.bing.com', 'https://clarity.ms'];
+  const hosts = { ...ALLOWED, ...Object.fromEntries(OTHERS.map((host) => [host, ''])) };
   const result = await page.evaluate(`(async () => {
     const refused = [];
     document.addEventListener('securitypolicyviolation', (event) => refused.push(event.effectiveDirective + ' ' + event.blockedURI));
-    for (const host of ${JSON.stringify([...allowed, ...others])}) {
+    for (const host of ${JSON.stringify(Object.keys(hosts))}) {
       const script = document.createElement('script');
       script.src = host + '/probe.js';
       document.head.append(script);
       new Image().src = host + '/probe.gif';
       fetch(host + '/probe').catch(() => {});
     }
-    // Clarity's hosts are allowed for scripts, images and connections only: not for style sheets, and never inline.
+    // The hosts are allowed for scripts, images and connections only: not for style sheets, and never inline.
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'https://www.clarity.ms/probe.css';
+    sheet.href = 'https://www.googletagmanager.com/probe.css';
     const inline = document.createElement('script');
     inline.textContent = 'window.__inline = true';
     document.head.append(sheet, inline);
     await new Promise((resolve) => setTimeout(resolve, 600));
     return { refused: refused.sort(), inline: window.__inline === true };
   })()`);
-  const probes = (host) => [`${host}/probe`, `${host}/probe.gif`, `${host}/probe.js`];
-  assert.deepEqual(passed.sort(), allowed.flatMap(probes).sort(), 'what the policy let through');
+  const probes = Object.entries(hosts).flatMap(([host, kinds]) => Object.entries(PROBES).map(([kind, [directive, file]]) => ({ ok: kinds.includes(kind), url: host + file, directive })));
+  assert.deepEqual(passed.sort(), probes.filter((probe) => probe.ok).map((probe) => probe.url).sort(), 'what the policy let through');
   const expected = [
-    ...others.flatMap((host) => [`connect-src ${host}/probe`, `img-src ${host}/probe.gif`, `script-src-elem ${host}/probe.js`]),
-    'style-src-elem https://www.clarity.ms/probe.css',
+    ...probes.filter((probe) => !probe.ok).map((probe) => `${probe.directive} ${probe.url}`),
+    'style-src-elem https://www.googletagmanager.com/probe.css',
     'script-src-elem inline',
   ].sort();
   assert.deepEqual(result.refused, expected, 'what the policy refused');
@@ -128,19 +172,28 @@ test('the Content-Security-Policy lets the Clarity hosts through and blocks ever
   page.disconnect();
 });
 
-test('a legacy page asks Clarity for the project tag and nothing else', options, async () => {
-  for (const legacyPage of legacy.pages.filter((item) => readDist(item.file).includes('vf-analytics.js'))) {
-    const pathname = `/${encodeURI(legacyPage.file)}`;
-    const page = await browser.open(pathname, { width: 1280, origin: browser.publicUrl });
-    await page.sleep(1200);
-    // The legacy runtime re-inserts the scripts of <head>, so its pages ask for the tag twice; Clarity ignores the second.
-    const asked = [...new Set(page.requests.filter((url) => /clarity/i.test(url)))];
-    assert.deepEqual(asked, [CLARITY_TAG], pathname);
-    page.disconnect();
-  }
+const legacyWithAnalytics = legacy.pages.filter((item) => readDist(item.file).includes('vf-analytics.js'));
+/** The Clarity and Google addresses a legacy page asked for, once each, sorted. */
+async function askedByLegacyPage(legacyPage, consent) {
+  const pathname = `/${encodeURI(legacyPage.file)}`;
+  const page = await browser.open(pathname, { width: 1280, origin: browser.publicUrl, consent });
+  await page.sleep(1200);
+  // The legacy runtime re-inserts the scripts of <head>; the loader runs once (assets/js/vf-analytics.js).
+  const asked = [...new Set(page.requests.filter((url) => isClarityHost(new URL(url).host) || isGoogleHost(new URL(url).host)))].sort();
+  page.disconnect();
+  return asked;
+}
+
+test('a legacy page asks Clarity and Google for nothing before "Allow"', options, async () => {
+  for (const legacyPage of legacyWithAnalytics) assert.deepEqual(await askedByLegacyPage(legacyPage), [], legacyPage.file);
 });
 
-test('legacy and rebuilt pages report to the same Clarity project', () => {
+test('after "Allow" a legacy page asks Clarity and Google for the project tags and nothing else', options, async () => {
+  for (const legacyPage of legacyWithAnalytics) assert.deepEqual(await askedByLegacyPage(legacyPage, 'granted'), [CLARITY_TAG, GOOGLE_TAG].sort(), legacyPage.file);
+});
+
+test('legacy and rebuilt pages report to the same Clarity and Google Analytics projects', () => {
   if (!legacy.paths.includes('assets')) return;
-  assert.ok(readDist('assets/js/vf-analytics.js').includes(`CLARITY_ID: '${CLARITY_PROJECT}',`));
+  const loader = readDist('assets/js/vf-analytics.js');
+  for (const address of [site.analyticsScript, CLARITY_TAG, GOOGLE_TAG]) assert.ok(loader.includes(JSON.stringify(address)), address);
 });

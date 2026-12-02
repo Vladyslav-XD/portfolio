@@ -1,5 +1,6 @@
 // Analytics of the rebuilt pages, the custom events: each event of the legacy pages, with its name, data and
-// trigger, once to Vercel and once to Clarity, and the page tags Clarity gets. The stand-ins and helpers:
+// trigger, once to Vercel, Google Analytics and Clarity, and the page tags Clarity gets. The visitor has said
+// "Allow" (without it only Vercel gets the events: tests/browser/consent.test.mjs). The stand-ins and helpers:
 // tests/lib/analytics.mjs.
 
 import { test, before, after } from 'node:test';
@@ -16,7 +17,7 @@ const options = { timeout: 120000 };
 
 /** Opens a page on the public address with the stubs and hands it to `run`. */
 async function watched(pathname, pageOptions, run) {
-  const page = await browser.open(pathname, { width: 1280, inject: STUBS, origin: browser.publicUrl, ...pageOptions });
+  const page = await browser.open(pathname, { width: 1280, inject: STUBS, origin: browser.publicUrl, consent: 'granted', ...pageOptions });
   try { await page.sleep(150); await run(page); } finally { page.disconnect(); }
 }
 
@@ -48,7 +49,7 @@ test('Paintings: page tags, art_open, theme_toggle and lang_toggle, each once an
   got = await sent(page);
   assertEvents(got, { lang_toggle: { to: 'ua' } });
   // The event belongs to the page that was left; the tags were sent on the new address, for Clarity's new page.
-  assert.deepEqual(got.calls.filter(({ call }) => call[0] === 'event').map(({ at }) => at), ['/art.html', '/art.html']);
+  assert.deepEqual(got.calls.filter(({ call }) => call[0] === 'event').map(({ at }) => at), ['/art.html', '/art.html', '/art.html']);
   assert.deepEqual(got.calls.filter(({ call }) => call[0] === 'set').map(({ call, at }) => `${at} ${call[1]}=${call[2]}`), ['/uk/art.html page=art', '/uk/art.html theme=dark', '/uk/art.html lang=ua']);
 
   // On the Ukrainian page a painting is still reported by its English name.
@@ -75,6 +76,7 @@ test('Paintings: scroll_depth at 25, 50, 75 and read_complete at 90, once per pa
   await page.sleep(150);
   let got = await sent(page);
   assert.deepEqual(got.events, { scroll_depth: [{ percent: 50, page: 'art' }, { percent: 75, page: 'art' }], read_complete: [{ page: 'art' }] });
+  assert.deepEqual(got.google, got.events);
   assert.deepEqual(got.clarity, { scroll_depth: 2, read_complete: 1 });
 
   await page.evaluate(scrollToShare(0));

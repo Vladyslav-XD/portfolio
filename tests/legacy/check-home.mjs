@@ -240,14 +240,14 @@ for (const page of pages) {
   const all = tags(html);
   const byId = (id) => all.find((t) => t.attrs.id === id);
 
-  // Privacy: named by its visible label, LOCATION row, November 2026, no FONTS row; phones get a full-screen sheet.
+  // Privacy: named by its visible label, LOCATION row, December 2026, no FONTS row; phones get a full-screen sheet.
   const pv = byId("vf-privacy");
   if (!pv || pv.attrs["aria-labelledby"] !== "vf-privacy-title" || "aria-label" in pv.attrs) fail(page, "#vf-privacy must be named by #vf-privacy-title (PRIVACY / ПРИВАТНІСТЬ)");
   const pvt = byId("vf-privacy-title");
   if (!pvt || pvt.attrs["data-en"] !== "PRIVACY" || pvt.attrs["data-ua"] !== "ПРИВАТНІСТЬ") fail(page, "#vf-privacy-title must read PRIVACY / ПРИВАТНІСТЬ");
   if (!all.some((t) => t.attrs["data-en"] === "LOCATION" && t.attrs["data-ua"] === "МІСЦЕ")) fail(page, "Privacy LOCATION / МІСЦЕ row is missing");
   if (!html.includes("for an approximate location based on your IP address. The site only uses it to work out the distance and does not store it.")) fail(page, "Privacy LOCATION text differs from the board");
-  if (!html.includes('data-en="Based in Dublin, Ireland · Last updated November 2026" data-ua="Дублін, Ірландія · Оновлено: листопад 2026"')) fail(page, "Privacy must say Last updated November 2026 / листопад 2026");
+  if (!html.includes('data-en="Based in Dublin, Ireland · Last updated December 2026" data-ua="Дублін, Ірландія · Оновлено: грудень 2026"')) fail(page, "Privacy must say Last updated December 2026 / грудень 2026");
   if (/Google Fonts/.test(html.slice(html.indexOf('id="vf-privacy"')))) fail(page, "Privacy must not have the FONTS row (K4)");
   if (byId("vf-privacy-close")?.attrs.type !== "button") fail(page, "#vf-privacy-close must be a button");
   for (const re of [/#vf-privacy \[data-pv-panel\]\{ width:100% !important; height:100% !important;/, /#vf-privacy \[data-pv-bar\]\{ position:sticky;/, /#vf-privacy #vf-privacy-close\{[^}]*width:44px !important; height:44px !important;/]) if (!re.test(html)) fail(page, `Privacy phone sheet rule ${re} is missing`);

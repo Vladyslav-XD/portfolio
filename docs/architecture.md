@@ -17,13 +17,14 @@ build/            the build script and its helpers (Node, standard library only)
   build.mjs       entry point: node build/build.mjs  →  dist/
   serve.mjs       local preview of dist/ with the same headers and 404 as Vercel
   legacy.json     pages and folders still copied unchanged (empty at the end of step 4)
-  lib/            html tag, i18n, image sizes, fingerprints, sitemap, HTML reader, static server
+  lib/            html tag, i18n, image sizes, fingerprints, sitemap, HTML reader, static server, legacy kit
 src/
   pages/          one module per page: metadata + a render function
-  components/     functions (props) → HTML string
+  components/     functions (props) → HTML string (the banner, Privacy panel and Privacy control render in the browser too)
   data/           all copy as { en, uk }, plus lists (paintings, navigation)
   styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css
-  scripts/        browser code: boot.js, app.js, analytics.js, pages/*.js (one entry per page), features/*.js, navigation/*.js
+  scripts/        browser code: boot.js, app.js, analytics.js, pages/*.js (one entry per page), features/*.js, navigation/*.js,
+                  consent/*.js (answer, banner, Privacy panel), legacy/*.js (the legacy pages' share, until step 4)
 public/           static files copied as they are (fonts, images, audio, favicon)
 tests/            quality/, unit/, static/, browser/, legacy/, lib/
 docs/             this file and maintenance.md
@@ -41,9 +42,10 @@ Legacy pages (not rebuilt yet) still sit in the repository root with their own `
 3. Copies every page and path in `build/legacy.json` into `dist/`. A path that exists in both `public/` and a legacy folder stops the build.
 4. Checks `src/data`: every `{ en, uk }` value has both languages, non-empty.
 5. Bundles CSS: each page lists its style sheets; they are joined in that order, comments and blank lines are dropped, the result is written as `/assets/site/<name>.<hash>.css`.
-6. Publishes JavaScript: each page has one entry module in `src/scripts/pages/`. The build follows its `import` statements, drops whole-line comments, indentation and empty lines, writes every module as `/assets/site/js/<name>.<hash>.js` and rewrites the import paths to the hashed names. Nothing is transpiled or merged: the browser loads real ES modules, with `modulepreload` links so they arrive in parallel. (The comment stripper never touches a line of code; a static test parses every published script.)
+6. Publishes JavaScript: each page has one entry module in `src/scripts/pages/`. The build follows its `import` statements and `import()` calls, drops whole-line comments, indentation and empty lines, writes every module as `/assets/site/js/<name>.<hash>.js` and rewrites the import paths to the hashed names. A shared `.mjs` module (a component or data the browser renders too) is published as `.js`. Nothing is transpiled or merged: the browser loads real ES modules, with `modulepreload` links for the static imports so they arrive in parallel; a module loaded with `import()` is fetched when it is needed. (The comment stripper never touches a line of code; a static test parses every published script.)
 7. Renders every page in every language and writes `dist/<file>` (English) and `dist/uk/<file>` (Ukrainian).
 8. Writes `sitemap.xml` (with `hreflang` alternates) and `robots.txt`.
+9. For the legacy pages: writes `assets/js/vf-analytics.js` and `legacy-kit.<hash>.css` (see "Consent").
 
 Hashes are the first 10 hex characters of the SHA-256 of the file content, so a file name changes only when its content does and can be cached for a year.
 
@@ -51,7 +53,7 @@ Hashes are the first 10 hex characters of the SHA-256 of the file content, so a 
 
 `<html lang>`, charset, viewport, `<title>`, canonical link, `hreflang` alternates (`en`, `uk`, `x-default` = English), `<meta name="description">` and Open Graph tags with the same texts, the icon, one style sheet, `boot.js`, the page's entry module and its `modulepreload` links. A page that search engines may index must have a description in every language: the build fails without it. The 404 page is `noindex` and has none.
 
-Three more tags are settings for the scripts: `<meta name="vf-pages">` lists the addresses soft navigation may swap in (every rebuilt page except the 404); `<meta name="vf-analytics">` and `<meta name="vf-clarity">` hold the addresses of the two analytics scripts.
+Five more tags are settings for the scripts: `<meta name="vf-pages">` lists the addresses soft navigation may swap in (every rebuilt page except the 404); `<meta name="vf-analytics">`, `<meta name="vf-clarity">` and `<meta name="vf-google">` hold the addresses of the three analytics scripts; `<meta name="vf-consent-css">` the style sheet of the banner and the Privacy panel, loaded when one of them is first needed.
 
 `boot.js` is the only classic (non-module) script. It must run before the first paint, and modules are always deferred. It does three things: adds the class `js` to `<html>`; applies the saved theme (`localStorage` key `vf-theme`), so a dark-theme visitor never sees a light flash; and on a page that carries a second language (only the 404 page) sets `<html lang>` to the language to show, and the tab title to that language's title.
 
@@ -133,15 +135,15 @@ The rule: each edge of every ring reaches 3:1 against the pixels it is drawn ove
 - `src/scripts/features/<feature>.js` is one feature with one `init({ signal })` export. Features do not know about each other.
 - A feature adds every listener with `{ signal }` and stops its loops when `signal.aborted`. Stopping a page is one `abort()`: nothing is left behind, and nothing is added twice.
 - `src/scripts/app.js` is the life of a page: `mount()` starts the features of the page the browser loaded, and starts the parts that outlive a page once (analytics, soft navigation). `startPage()` and `stopPage()` are what soft navigation calls.
-- `src/scripts/analytics.js` is the one module that knows the analytics services (see "Analytics").
+- `src/scripts/analytics.js` is the one module that knows the analytics services (see "Analytics"); `src/scripts/consent/` asks for the answer and shows it (see "Consent").
 - No globals, no inline scripts, no inline event handlers. Size, nesting and the other limits of "Code quality checks" apply.
 - A feature that finds none of its elements does nothing.
 
-Page features in step 1: `theme` (switch + storage), `menu` (phone menu), `music` (header music button), `viewer` (painting viewer, native `<dialog>`), `cursor-ring` (mouse only), `protect` (no context menu or drag on images), `restore-balance` (404). Started once: `analytics`, `soft-navigation`.
+Page features in step 1: `theme` (switch + storage), `menu` (phone menu), `music` (header music button), `viewer` (painting viewer, native `<dialog>`), `cursor-ring` (mouse only), `protect` (no context menu or drag on images), `restore-balance` (404). Started once: `analytics`, the consent watcher, `soft-navigation`.
 
 **Phone menu.** The menu button opens and closes it. It also closes when focus leaves it (Tab past its last item, Shift+Tab before its first), on a click or tap outside it, on a click of one of its links, and when the window grows to laptop width. Escape closes it and returns focus to the menu button. Leaving it moves focus nowhere special; if the control that took focus lies under the header or below the window, the page scrolls just enough to show it with its focus ring. A mouse press or a tap may move focus before its click arrives; then the click decides, so a tap on the menu button still toggles the menu.
 
-Storage keys, shared with the legacy pages: `vf-theme` and `vf-music` in `localStorage`, `vf-music-pos` (position of the track, so it carries on after a real page load) and `vf-scroll` (scroll positions of history entries) in `sessionStorage`.
+Storage keys, shared with the legacy pages: `vf-theme`, `vf-music` and `vf-consent` (the analytics answer) in `localStorage`, `vf-consent-first-page` (the first page of the tab, for the banner), `vf-music-pos` (position of the track, so it carries on after a real page load) and `vf-scroll` (scroll positions of history entries) in `sessionStorage`.
 
 ### Soft navigation
 
@@ -150,20 +152,19 @@ Links are real links. With scripts running, a plain click on a link to a rebuilt
 - **What it handles:** same-origin links whose path is in `<meta name="vf-pages">`, and Back / Forward between such pages. **What it leaves to the browser:** legacy pages, downloads, `target="_blank"`, clicks with a modifier key or another mouse button, `#anchors` on the current page, and any page that fails to load or swap (then it is a normal page load).
 - **A swap:** fetch the page (it is fetched as soon as the pointer reaches the link); load its style sheet without applying it and import its entry module; close open dialogs and stop the features of the old page; `history.pushState`; update `<html lang>` and the other attributes of `<html>`, the title, description, canonical, hreflang, Open Graph and robots tags; switch the style sheet in the same step as the content; replace the content of `<body>`; start the features of the new page.
 - **The music** is an `Audio` object held by `features/music.js`, not an element in the page, so it is outside everything that is swapped. A swap only gives it new buttons to follow.
-- **Accessibility:** after a swap, focus moves to the page's `h1` and the new title is put into a polite live region (the only element that stays in `<body>`, marked `data-persist`). A new page starts at the top; Back and Forward return to where the page was scrolled. Nothing is animated: the entrance animation of a page plays on a real load only (`<html data-navigation="soft">` switches it off).
+- **Accessibility:** after a swap, focus moves to the page's `h1` and the new title is put into a polite live region (it stays in `<body>`, marked `data-persist`, as do the consent banner and the Privacy panel; a swap closes the panel, and the banner opens again until it has an answer). A new page starts at the top; Back and Forward return to where the page was scrolled. Nothing is animated: the entrance animation of a page plays on a real load only (`<html data-navigation="soft">` switches it off).
 - **Back to a legacy page:** the legacy pages' own soft navigation can leave a history entry that the browser treats as part of the current document. When Back or Forward lands on an address that is not on the list, the page is loaded for real.
 - **A page of another kind** (other style sheet, other entry module) is handled by the same steps; that is what the home page, stories and case pages will use in step 2.
 
 ### Analytics
 
-The rebuilt pages measure what the legacy pages measure (`assets/js/vf-analytics.js`), with the same two services and the same custom events, so the reports continue across the rebuild. Both services are Vlad's decision and the only third-party code the site runs; they are loaded at run time and nothing of theirs is in the repository.
+Every page measures with three services, the rebuilt pages and the legacy pages through the same modules, with the custom events the legacy pages always sent, so the reports continue across the rebuild. The services are Vlad's decision and the only third-party code the site runs; they are loaded at run time and nothing of theirs is in the repository.
 
-- **Vercel Web Analytics**: `/_vercel/insights/script.js`, served by Vercel from the site's own origin. It counts a page view when it loads, on every `history.pushState` that changes the address and on Back / Forward. A swap is one `pushState`, so one view.
-- **Microsoft Clarity**: the tag of the site's project, `https://www.clarity.ms/tag/<project>`, loaded from Clarity's own host. Clarity watches the address as well: when it changes, Clarity stops and starts again as a new page a quarter of a second later, and calls made in between wait in its queue (this is in Clarity's source, `clarity-js`: `core/history.ts` and `queue.ts`; its documentation says nothing about pages that change without a reload and offers no call for it). So a swap needs no call of ours.
+- **Vercel Web Analytics** runs for everyone: it sets no cookies. `/_vercel/insights/script.js`, served by Vercel from the site's own origin. It counts a page view when it loads, on every `history.pushState` that changes the address and on Back / Forward. A swap is one `pushState`, so one view.
+- **Microsoft Clarity** runs only after "Allow" (below). The tag of the site's project, `https://www.clarity.ms/tag/<project>`, from Clarity's own host. Before the tag arrives the module queues `clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' })`, Clarity's Consent API v2: analytics storage granted, ad storage denied (the site shows no ads). Clarity watches the address as well: when it changes, Clarity stops and starts again as a new page a quarter of a second later, and calls made in between wait in its queue (this is in Clarity's source, `clarity-js`: `core/history.ts` and `queue.ts`; its documentation says nothing about pages that change without a reload and offers no call for it). So a swap needs no call of ours.
+- **Google Analytics 4** runs only after "Allow". gtag.js from `https://www.googletagmanager.com/gtag/js?id=G-JBVL0WE7ST`, configured with `gtag('config', 'G-JBVL0WE7ST', { allow_google_signals: false, allow_ad_personalization_signals: false })`: Google signals and ad personalisation off, with the parameter names of Google's gtag.js documentation. Page views come from Google's enhanced measurement, "Page changes based on browser history events", which counts a `pushState`, Back and Forward as a page view: Google's own recommendation for a site that changes pages without a reload. The module sends no `page_view` of its own, so a swap is one page view; `send_page_view: false` would not stop the history views, so it is not used. This needs the setting on in Google Analytics (see docs/maintenance.md). Soft navigation sets the new title before `pushState`, so the view carries it.
 
-`src/scripts/analytics.js` is the one module. The two script addresses come from `<meta name="vf-analytics">` and `<meta name="vf-clarity">` (values in `src/data/site.mjs`), so no script names another host and there is no inline code. The module sets up the queues the services document (`window.va` with `window.vaq`, `window.clarity` with `window.clarity.q`), adds the two script tags, and sends the events. Nothing is loaded and nothing is sent on a local host, from a file, or inside a frame.
-
-**Consent.** `mayStart(service)` in that module is the one place that decides whether a service may start. Today it answers yes for both, as on the live site. A consent choice, when the site gets one, is read there and nowhere else. There is no banner and no Google Analytics.
+`src/scripts/analytics.js` is the one module. The script addresses come from `<meta name="vf-analytics">`, `<meta name="vf-clarity">` and `<meta name="vf-google">` (values in `src/data/site.mjs`), so no script names another host and there is no inline code. The module sets up the queues the services document (`window.va` with `window.vaq`, `window.clarity` with `window.clarity.q`, `window.gtag` with `window.dataLayer`), adds the script tags, and sends the events. Nothing is loaded and nothing is sent on a local host, from a file, or inside a frame.
 
 `app.js` calls `start()` once and `pageView()` for the page the browser loaded and after every swap. `pageView()` names the page for the events, resets what is counted once per page view, and sets the three Clarity tags.
 
@@ -178,11 +179,25 @@ The rebuilt pages measure what the legacy pages measure (`assets/js/vf-analytics
 | `read_complete` | `page` | the same, at 90 % | yes | the same |
 | `engaged_45s` | `page` | 45 seconds with the tab visible, once per visit | yes | yes |
 
-An event goes to Vercel as `va('event', { name, data })` and to Clarity as `clarity('event', name)`.
+An event goes to Vercel as `va('event', { name, data })`, to Clarity as `clarity('event', name)` and to Google Analytics as `gtag('event', name, data)`, the same names and data; the last two only after "Allow".
 
-Events of the legacy script that no rebuilt page can send yet, with what they wait for: `work_open`, `work_hover`, `work_show_all`, `hero_arrange`, `hero_restore`, `privacy_open`, `talk_open`, `talk_step2`, `talk_send` (the home page and its Let's Talk panel); `cv_download`, `contact_click`, `outbound_click` (links to a PDF, to mail, WhatsApp, LinkedIn, GitHub or another site: no rebuilt page has one). Add each to `onClick()` when the page that has its control is rebuilt.
+The legacy pages send their own events through `src/scripts/legacy/events.js`, a port of the old script with the same names and data: `work_open`, `work_hover`, `work_show_all`, `hero_arrange`, `hero_restore`, `privacy_open` (the home page's own Privacy button), `talk_open`, `talk_step2`, `talk_send`, `art_open`, `theme_toggle`, `lang_toggle`, `cv_download`, `contact_click`, `outbound_click`. When the page that has a control is rebuilt, add its event to `onClick()` in analytics.js.
 
-Three differences from the legacy script, all on purpose: a Ukrainian page reports the same `page` as the English one (the language is in `lang`, as before, when both languages shared one address); `lang_toggle` is sent on the click, before the other page arrives; the 404 page reports its real theme (the legacy one always said `light`).
+Three differences from the legacy script, all on purpose: a Ukrainian page reports the same `page` as the English one (the language is in `lang`, as before, when both languages shared one address); `lang_toggle` is sent on the click, before the other page arrives; the 404 page reports its real theme (the legacy one always said `light`). A fourth, a fix: a legacy page keeps its theme on its own root (`#vf-root`, `#pt-root` …); the legacy runtime's `#dc-root` comes first in the page and has no theme, so the old script reported `light` on dark case pages. `themeRoot()` takes the root that has a `data-theme`.
+
+### Consent
+
+Decided by Vlad on 2 Dec 2026 (canvas, Decisions page, board "Consent · decided 2 Dec"); the texts are his, in `src/data/privacy.mjs`.
+
+- **One place decides.** `mayStart(service)` in `analytics.js`: Vercel always; Clarity and Google Analytics only when the kept answer is "Allow". Nothing else loads them.
+- **The answer** is kept in localStorage under `vf-consent` as `{"choice":"granted"|"denied","at":"<ISO time>"}` (`src/scripts/consent/choice.js`). It is valid for 183 days; after that, or when it cannot be read (a bad value, a time more than a day ahead), there is no answer and the banner asks again. When storage is blocked there is never an answer: Clarity and Google Analytics never load, and the banner does not ask a question whose answer could not be kept.
+- **Applying it** (`choose()`), at once and without a reload. "Allow" starts both, or resumes them (Clarity gets `consentv2` with analytics granted again; Google's `ga-disable-G-JBVL0WE7ST` flag goes back to `false`). "Don't allow" after "Allow" stops both as their documentation says: `clarity('consent', false)` (Clarity stops and clears its cookies) and `window['ga-disable-G-JBVL0WE7ST'] = true` (Google's opt-out for one measurement ID); then it deletes `_clck`, `_clsk`, `_ga` and `_ga_*` for this host and every parent domain (Google sets its cookies on the highest one). Custom events then go to Vercel only. The site cannot delete the cookies Clarity sets on Microsoft's own domains (MUID and others); the Privacy text says so.
+- **The banner** (`src/scripts/consent/banner.js`, look in `src/styles/components/consent-banner.css`) is not on the first screen. It opens on the first scroll of a page (counted from after the load, so a restored scroll position is not one) or at once on the first change to another page: a soft navigation, or a new load of another page in the same tab (sessionStorage `vf-consent-first-page` holds the first page). A page that cannot scroll asks on the first page change. It asks only where the analytics run. It is a modal `<dialog>` (`showModal()`): the page behind is dimmed with `--veil-55`, inert, and does not scroll (`html:has(.consent[open]) { overflow: hidden }`); `cancel` is prevented, so Escape does nothing; focus starts on its heading (`tabindex="-1"`), and Tab goes round the Privacy link and the two answers only. Anything else that closes it (a soft navigation closes every dialog) opens it again. Its link opens the Privacy panel on top of it, scrolled to "Your choice"; closing the panel returns focus to the link; an answer there closes the banner too. On the legacy home page the composition hint is hidden while the banner is open and comes back after the answer if it has not been seen.
+- **Only when needed.** `consent/consent.js` (1.6 KB) is on every page and only watches. The banner, the Privacy panel, their components, data and style sheet load with `import()` and a `<link>` when one of them is first needed (about 16 KB of modules and 6 KB of CSS); the budgets do not count them.
+- **The Privacy panel** is a shared component (`src/components/privacy-panel.mjs`, texts in `src/data/privacy.mjs`), rendered in the browser when it is first opened (`consent/privacy-dialog.js`). Its "Your choice" row has two pills with `aria-pressed`; the current answer is filled, and before an answer neither is. A press applies at once. Every footer has a Privacy control (`src/components/privacy-open.mjs`), a button that looks like the home page's Privacy link, shown only with JavaScript. The legacy home page keeps its own panel (`#vf-privacy`) with the same texts and the same row until step 2 rebuilds it; `tests/static/privacy.test.mjs` checks that it and `src/data/privacy.mjs` say the same.
+- **Legacy pages** get all of it from the same modules. They load `assets/js/vf-analytics.js` as they always did; the build writes that file now (`build/lib/legacy-kit.mjs`): a classic script that adds the `<meta>` settings of a rebuilt page and imports the hashed entry `src/scripts/pages/legacy.js`. That entry starts the analytics with the legacy events, watches for consent, and puts a Privacy control at the start of each footer's place line (`src/scripts/legacy/footer.js`; the home page has its own). Its style sheet, `legacy-kit.<hash>.css`, holds the tokens scoped to `.vf-kit` (the control and the two dialogs), so nothing of the rebuilt site touches a legacy page's own look; the dialogs take the legacy page's theme. The four `*.dc.html` fragments that case pages embed are not pages and load nothing.
+
+**Modules loaded later.** The build follows `import('./x.js')` as well as static imports (`build/lib/assets.mjs`): a lazy module gets its content hash like any other, is not preloaded, and is not counted in the budgets. Because a file name is the hash of its code, which holds the names it imports, no module may import another (even lazily) that imports it back: `consent/answer.js` holds what the banner and the panel both need for that reason.
 
 ### Without JavaScript
 
@@ -204,7 +219,7 @@ Vercel serves `/404.html` for every unknown address. That file contains the copy
 
 `vercel.json` sets the build command (`build` then the quality, unit, static and legacy checks: a failing check stops the deploy), the output directory `dist`, security headers and cache rules.
 
-- **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity (below). Legacy pages are excluded from this header (they need inline code until they are rebuilt); the exclusion list in `vercel.json` must match `build/legacy.json`, and a unit test checks it.
+- **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity and the three Google documents for Google Analytics (below). Legacy pages are excluded from this header (they need inline code until they are rebuilt); the exclusion list in `vercel.json` must match `build/legacy.json`, and a unit test checks it.
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` that allows motion sensors and autoplay for this site only and switches camera, microphone, location and payment off.
 - `/assets/site/*` (hashed CSS and JS): cached for a year, immutable. Fonts: 30 days. HTML: always revalidated.
 
@@ -212,14 +227,28 @@ Vercel serves `/404.html` for every unknown address. That file contains the copy
 
 ### Other hosts in the policy
 
-Only Clarity's. The source is Microsoft's page "Content Security Policy" for Clarity (learn.microsoft.com/clarity, setup-and-installation/clarity-csp, read on 2 Dec 2026). It asks for `https://*.clarity.ms` and `https://c.bing.com`.
+Clarity's and Google Analytics', each where its own documentation puts it, and nothing else.
 
-| Host | Reason |
-|---|---|
-| `https://*.clarity.ms` | The tag comes from `www.clarity.ms`. Microsoft: "Clarity load balance between multiple environments in production", so the other names change (it lists `a.clarity.ms` … `z.clarity.ms`) and it recommends the wildcard. |
-| `https://c.bing.com` | Microsoft lists it next to `clarity.ms` as required and gives no reason. |
+**Clarity.** The source is Microsoft's page "Content Security Policy" for Clarity (learn.microsoft.com/clarity, setup-and-installation/clarity-csp, read on 2 Dec 2026). It asks for `https://*.clarity.ms` and `https://c.bing.com`.
 
-Microsoft puts both in `default-src`. This policy names every kind of request itself, so `default-src` would not reach them; the two hosts are in `script-src`, `img-src` and `connect-src` (the script, its images, the data it sends) and nowhere else. Microsoft's example also has `'unsafe-inline'`; this policy does not, and its page does not say Clarity needs it. Which host serves which kind of request is not documented, so both are in all three. If the browser console on the deployed site shows a "Refused to …" line that names Clarity, the policy is missing something: check Microsoft's page again before adding a host.
+| Host | Directives | Reason |
+|---|---|---|
+| `https://*.clarity.ms` | script, img, connect | The tag comes from `www.clarity.ms`. Microsoft: "Clarity load balance between multiple environments in production", so the other names change (it lists `a.clarity.ms` … `z.clarity.ms`) and it recommends the wildcard. |
+| `https://c.bing.com` | script, img, connect | Microsoft lists it next to `clarity.ms` as required and gives no reason. |
+
+Microsoft puts both in `default-src`. This policy names every kind of request itself, so `default-src` would not reach them; the two hosts are in `script-src`, `img-src` and `connect-src` (the script, its images, the data it sends) and nowhere else. Microsoft's example also has `'unsafe-inline'`; this policy does not, and its page does not say Clarity needs it. Which host serves which kind of request is not documented, so both are in all three.
+
+**Google Analytics.** The source is Google's "Using Content Security Policy" guide for Google tags (developers.google.com/tag-platform/security/guides/csp, read on 2 Dec 2026), section "Google Analytics without any Ads features": the site uses no Ads features, and Google signals and ad personalisation are off.
+
+| Host | Directives | Reason |
+|---|---|---|
+| `https://www.googletagmanager.com` | script, img, connect | gtag.js itself comes from it; Google lists it for images and connections as well. |
+| `https://*.google-analytics.com` | img, connect | Where the tag sends its measurements (for example `region1.google-analytics.com/g/collect`), as a beacon, a fetch or an image. |
+| `https://*.google.com` | connect | Listed by Google for connections in this variant. |
+
+Google's guide uses `script-src-elem`; this policy's `script-src` covers it. The hosts of Google's full variant (`*.g.doubleclick.net`, `pagead2.googlesyndication.com`, `*.google.<TLD>`, `frame-src`) are for Ads features and are left out. gtag.js is loaded from a file with no inline snippet, so no nonce and no `'unsafe-inline'`.
+
+If the browser console on the deployed site shows a "Refused to …" line that names Clarity or Google, the policy is missing something: check the two guides again before adding a host.
 
 ## Code quality checks
 
@@ -252,10 +281,10 @@ Uncompressed bytes, checked by `tests/static/budgets.test.mjs`. A budget is a ce
 
 | Page | HTML | CSS | JS (all modules + boot) |
 |---|---|---|---|
-| Paintings | 22 KB | 30 KB | 24 KB |
-| 404 | 4 KB | 16 KB | 14 KB |
+| Paintings | 22 KB | 30 KB | 30 KB |
+| 404 | 4 KB | 16 KB | 20 KB |
 
-After the second step 1 follow-up the pages weigh: Paintings 16.7 KB HTML (18.3 KB in Ukrainian), 24.6 KB CSS, 22.2 KB JS; 404 2.9 KB HTML, 13.2 KB CSS, 13.9 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 12 KB of the JS is the shared part every page loads (page life, soft navigation, analytics with the custom events); it is cached once for the whole site. The 404 page is 149 bytes under its JS budget: the next addition to the shared code needs a decision about that budget.
+After rebuild step 1 (consent) the pages weigh: Paintings 17.2 KB HTML (18.8 KB in Ukrainian), 25.4 KB CSS, 28.5 KB JS; 404 3.2 KB HTML (2.6 KB in Ukrainian), 13.2 KB CSS, 18.6 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 17 KB of the JS is the shared part every page loads (page life, soft navigation, analytics with the custom events and the consent gate); it is cached once for the whole site. The banner and the Privacy panel load only when needed and are not counted. The JS budgets rose by 6 KB with consent (see the CHANGELOG).
 
 ## How to…
 

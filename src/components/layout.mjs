@@ -19,11 +19,16 @@ function openGraph(ctx, { title, description }) {
 `;
 }
 
-/** For the scripts: the pages soft navigation may swap in, and where the two analytics scripts live. */
+/**
+ * For the scripts: the pages soft navigation may swap in, where the three analytics scripts live, and the style
+ * sheet of the consent banner and the Privacy panel (loaded when one of them opens).
+ */
 function scriptSettings(ctx) {
   return html`<meta name="vf-pages" content="${ctx.softPages.join(' ')}">
 <meta name="vf-analytics" content="${site.analyticsScript}">
 <meta name="vf-clarity" content="${site.clarityTag}">
+<meta name="vf-google" content="${site.googleTag}">
+<meta name="vf-consent-css" content="${ctx.assets.consentCss}">
 `;
 }
 

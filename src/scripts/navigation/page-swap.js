@@ -1,5 +1,6 @@
 // Puts a fetched page into the current document: <html> attributes, the head tags that describe the page,
-// the style sheet and the body. Elements marked data-persist (the route announcer) stay.
+// the style sheet and the body. Elements marked data-persist (the route announcer, the consent banner, the Privacy
+// panel and their style sheet) stay.
 
 const DESCRIBES_PAGE = 'title, meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][hreflang]';
 // Attributes of <html> that scripts own; a swap leaves them alone.
@@ -8,7 +9,7 @@ const KEPT_ON_ROOT = ['class', 'data-theme', 'data-navigation'];
 /** Loads the next page's style sheet without applying it yet. Resolves to the <link>, or null when it is the current one. */
 function loadSheet(next) {
   const href = next.querySelector('link[rel="stylesheet"]').getAttribute('href');
-  const current = document.querySelector('link[rel="stylesheet"]:not([data-pending])');
+  const current = document.querySelector('link[rel="stylesheet"]:not([data-pending]):not([data-persist])');
   if (current && current.getAttribute('href') === href) return Promise.resolve(null);
   return new Promise((resolve, reject) => {
     const link = document.createElement('link');
@@ -51,7 +52,7 @@ function syncHead(next) {
 
 function syncSheet(sheet) {
   if (!sheet) return;
-  for (const old of document.head.querySelectorAll('link[rel="stylesheet"]:not([data-pending])')) old.remove();
+  for (const old of document.head.querySelectorAll('link[rel="stylesheet"]:not([data-pending]):not([data-persist])')) old.remove();
   sheet.media = 'all';
   sheet.removeAttribute('data-pending');
 }
