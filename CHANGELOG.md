@@ -1,3 +1,46 @@
+# Rebuild step 1, second follow-up: analytics, focus rings measured on screen, code quality checks (2026-12-02)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 3e38694 (not merged, not pushed). Vlad's decisions after the first follow-up and the findings of the Cowork check.
+
+## Why
+Vlad decided to keep Microsoft Clarity, so the rebuilt pages must measure what the live site measures. The check found focus rings that pass on declared colours but not on screen, a 404 title in English on the Ukrainian page, browser tests that depend on the machine's mouse, a CI run that fails just to say it fixed something, and no checks on the code itself.
+
+## Changes
+### Analytics (A)
+- The removal of Clarity from the legacy pages is reverted: `CLARITY_ID` and the Privacy panel on the home page are as on `main`, in both languages.
+- Rebuilt pages load Vercel Web Analytics (from the site's own origin) and the Clarity tag through one module, `src/scripts/analytics.js`, and send the custom events of the legacy pages with the same names and data: `art_open`, `theme_toggle`, `lang_toggle`, `scroll_depth`, `read_complete`, `engaged_45s`, and the Clarity tags `page`, `theme`, `lang`. Nothing loads on a local host, from a file or inside a frame.
+- Content-Security-Policy: `https://*.clarity.ms` and `https://c.bing.com`, the two hosts Microsoft documents for Clarity, in `script-src`, `img-src` and `connect-src`. Still no `'unsafe-inline'`. `docs/architecture.md` names each host with its reason.
+
+### Focus rings (B)
+- Header cells and phone-menu rows draw the ring 3 px inside themselves, in the colour of their own background: blue on light, light blue on dark, cream on red (new token `--focus-on-red`, the existing cream; no new colour). The two thick header rules are shadows in the cells' margins instead of borders, so the ring lies on the cell; without focus the header is pixel for pixel the same.
+- The hero painting's ring is cream in the dark theme; the light theme, the music pill, the wall cards, the viewer, the skip link and the 404 page are unchanged.
+- `tests/browser/focus-rings.test.mjs` measures the rendered page: every focus stop, both themes, phone menu and viewer open and closed. Each edge of each ring must add up to a 2 px line at 3:1 against the pixels it is drawn over (three screenshots per ring: as it is, without it, in a marker colour). No exception list. The old test of declared colours is gone.
+
+### 404 title (C)
+- `/uk/404.html` and the Ukrainian view of `/404.html` are titled «404 · Влад Філон»; English stays "404 · Vlad Filon". The English file carries the Ukrainian title in `<html data-title-uk>` and `boot.js` switches it with the language.
+
+### Browser tests without a mouse (D)
+- Chrome is started with `--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4`, so laptop sizes see a hovering mouse on any machine; phone sizes still switch on touch emulation.
+
+### CI (E)
+- When the job "Monthly check is switched on" finds `monthly.yml` switched off, it switches it on and leaves a `::notice::`; the run stays green and nobody gets an email. Only a failure to switch it on is red. `monthly.yml` still switches itself on after every run. `tests/unit/workflows.test.mjs` runs the job's script with a stand-in for `gh`.
+
+### Code quality checks (F)
+- New group `tests/quality/` in `npm test`, CI and the Vercel build, standard library only: our own tokenizer (`tests/lib/js-tokens.mjs`), function measures and rules for JavaScript, and a small reader and rules for CSS. Limits: 300 lines per file, 50 per function, 4 parameters, nesting 4 deep, 12 branch points; no `var`, `==`, `!=`, `eval`, `new Function`, `console.log` in site scripts, `TODO`/`FIXME`, unused imports, or 8 equal lines in two places; colours only in `tokens.css`, `!important` only on a list with reasons, no id selectors, no repeated rules. The rules and their limits: `docs/architecture.md`, "Code quality checks".
+- Fixed what they found: `sendFile` and `handle` in `build/lib/server.mjs` take an object (5 parameters each), `pageApi` in `tests/lib/chrome.mjs` (61 lines) and `init` in `soft-navigation.js` (51 lines) are split, `boot.js` uses `const` and `let`, a `let` in `paintings.test.mjs` is `const`. The legacy scripts are not checked (they go away in step 4); the findings Cowork listed in them are fixed anyway.
+
+### Other (G)
+- `originals/` is deleted: the ten JPEGs were copies of the published WebP paintings at the same size.
+- `.claude/settings.json` switches off Claude attribution in commits and pull requests of this repository.
+
+### Tests and sizes
+- 322 tests, green: 49 quality, 54 unit, 80 static, 2 legacy, 137 browser.
+- Budgets unchanged and holding: Paintings 16.7 KB HTML (18.3 KB in Ukrainian), 24.6 KB CSS, 22.2 KB JS; 404 2.9 KB HTML, 13.2 KB CSS, 13.9 KB JS. The 404 page is 149 bytes under its JS budget of 14 KB.
+
+## Check before merging
+- On the Vercel preview, in the browser console of Paintings and the 404 page: no "Refused to …" line that names Clarity. In the Clarity dashboard, a day later: sessions from the preview's address.
+- Tab through the header and the phone menu in both themes: the ring sits inside each cell.
+
 # Rebuild step 1, follow-up: soft navigation, analytics, focus ring (2026-12-01)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 582be06 (not merged, not pushed). Vlad's answers to the nine questions of step 1 and the findings of the Cowork check.

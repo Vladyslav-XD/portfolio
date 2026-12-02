@@ -253,7 +253,7 @@ Uncompressed bytes, checked by `tests/static/budgets.test.mjs`. A budget is a ce
 | Paintings | 22 KB | 30 KB | 24 KB |
 | 404 | 4 KB | 16 KB | 14 KB |
 
-After the step 1 follow-up the pages weigh: Paintings 16.2 KB HTML (17.8 KB in Ukrainian), 24.0 KB CSS, 18.8 KB JS; 404 2.8 KB HTML, 13.1 KB CSS, 10.5 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 8 KB of the JS is the shared part every page loads (page life, soft navigation, analytics); it is cached once for the whole site.
+After the second step 1 follow-up the pages weigh: Paintings 16.7 KB HTML (18.3 KB in Ukrainian), 24.6 KB CSS, 22.2 KB JS; 404 2.9 KB HTML, 13.2 KB CSS, 13.9 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 12 KB of the JS is the shared part every page loads (page life, soft navigation, analytics with the custom events); it is cached once for the whole site. The 404 page is 149 bytes under its JS budget: the next addition to the shared code needs a decision about that budget.
 
 ## How to…
 
