@@ -25,7 +25,6 @@ src/
   styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css
   scripts/        browser code: boot.js, app.js, pages/*.js (one entry per page), features/*.js, navigation/*.js
 public/           static files copied as they are (fonts, images, audio, favicon)
-originals/        source files that are not part of the site (painting photographs); never copied
 tests/            unit/, static/, browser/, legacy/, lib/
 docs/             this file and maintenance.md
 dist/             build output, git-ignored

@@ -18,7 +18,6 @@ Portfolio website for **Vlad Filon, UX / Product Designer & Design Engineer**. I
 .
 ├── src/                      # The site: pages, components, data (all copy, EN + UK), styles, scripts
 ├── public/                   # Static files copied as they are: fonts, images, audio, favicon
-├── originals/                # Source files that are not part of the site; never deployed
 ├── build/                    # The build script (Node standard library only) and the legacy list
 ├── tests/                    # Unit, static, legacy and browser tests
 ├── docs/                     # architecture.md, maintenance.md, deployment notes

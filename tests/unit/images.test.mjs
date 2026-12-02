@@ -17,8 +17,12 @@ test('imageSize() reads a WebP', () => {
   assert.deepEqual(imageSize(file('assets/images/art/art-river.webp')), { width: 1600, height: 1553 });
 });
 
-test('imageSize() reads a JPEG, and its size is the size of the WebP made from it', () => {
-  assert.deepEqual(imageSize(readFileSync(path.join(ROOT, 'originals/paintings/art-scream.jpg'))), imageSize(file('assets/images/art/art-scream.webp')));
+test('imageSize() reads a JPEG: it skips the segments before the frame header', () => {
+  const segment = (marker, body) => { const head = Buffer.from([0xff, marker, 0, 0]); head.writeUInt16BE(body.length + 2, 2); return Buffer.concat([head, body]); };
+  const frame = Buffer.alloc(15); frame[0] = 8; frame.writeUInt16BE(1600, 1); frame.writeUInt16BE(1174, 3);
+  const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8]), segment(0xe0, Buffer.alloc(14)), segment(0xdb, Buffer.alloc(65)), segment(0xc2, frame)]);
+  assert.deepEqual(imageSize(jpeg), { width: 1174, height: 1600 });
+  assert.throws(() => imageSize(Buffer.concat([Buffer.from([0xff, 0xd8]), segment(0xe0, Buffer.alloc(14))])), /no size in JPEG/);
 });
 
 test('imageSize() reads the three kinds of WebP header', () => {
