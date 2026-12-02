@@ -52,7 +52,7 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 
 **Legacy** (`tests/legacy/`): the checks written during the redesign for the pages that are not rebuilt yet (the home page and local references). They go away as `build/legacy.json` empties.
 
-**Browser** (`tests/browser/`): headless Chrome, driven by `tests/lib/chrome.mjs`, against `dist/` served with the headers of `vercel.json`.
+**Browser** (`tests/browser/`): headless Chrome, driven by `tests/lib/chrome.mjs`, against `dist/` served with the headers of `vercel.json`. Chrome is told that a mouse that can hover is attached (`--blink-settings=…HoverType=2…PointerType=4`), so the results do not depend on what the machine has: laptop sizes see `(hover: hover)` and `(pointer: fine)`, phone sizes switch on touch emulation and see `(hover: none)` and `(pointer: coarse)`. Only the cursor ring and the "Click / Tap" hint on the wall read these; nothing in the site or the tests reads attached devices any other way.
 - `pages`: every rebuilt page at 360, 390, 1280 and 1440 px, both languages, light and dark, with and without reduced motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast 4.5:1 (3:1 large), keyboard order and visible focus, nothing focusable inside closed panels, no console errors, no request to another host.
 - `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript; the skip link (44 px); the cursor ring (mouse only).
 - `focus-rings`: every focus stop of both pages, both themes, phone menu and viewer open and closed: each edge of the ring at 3:1 against the pixels it is drawn over, measured on screenshots (how: architecture, "Focus ring").

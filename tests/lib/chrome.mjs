@@ -42,6 +42,9 @@ export async function launchChrome({ args = [] } = {}) {
   const flags = [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--lang=en-IE',
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio', '--disable-gpu',
+    // Pages see a mouse that can hover (hover: hover, pointer: fine), whatever is attached to the machine.
+    // Phone sizes switch on touch emulation, which reports a touch screen instead (hover: none, pointer: coarse).
+    '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4',
     ...(process.platform === 'linux' ? ['--no-sandbox'] : []),
     ...args,
     'about:blank',
