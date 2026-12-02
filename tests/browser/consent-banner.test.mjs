@@ -5,8 +5,9 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn, contrast, phoneTargets, problems } from '../lib/browser.mjs';
-import { STUBS, hostsOf, startAnalyticsBrowser, until } from '../lib/analytics.mjs';
+import { STUBS, analyticsStarted, hostsOf, startAnalyticsBrowser } from '../lib/analytics.mjs';
 import { BANNER, BANNER_OPEN, RING_INSIDE, focused, wheel } from '../lib/consent.mjs';
+import { QUIET_MS, still, until } from '../lib/wait.mjs';
 import { legacy } from '../lib/site.mjs';
 import { banner } from '../../src/data/privacy.mjs';
 
@@ -28,7 +29,7 @@ async function scrolledTo(pathname, pageOptions) {
   assert.ok(!page.requests.some((url) => BANNER_CODE.test(url)), `${pathname}: its code loads only when it is needed`);
   await wheel(page);
   await until(page, BANNER_OPEN);
-  await page.sleep(500); // past its motion
+  await until(page, still('dialog.consent')); // past its motion
   return page;
 }
 
@@ -77,7 +78,7 @@ for (const width of [390, 1280]) {
     await wheel(page, 800);
     assert.equal(await page.evaluate('scrollY'), scrolled, 'the wheel does not scroll the page');
     await page.click(30, 30); // the header's home link, behind the veil
-    await page.sleep(400);
+    await page.sleep(QUIET_MS);
     assert.equal(await page.evaluate('location.pathname'), '/art.html', 'a click behind the banner does nothing');
     await page.press('Escape');
     assert.equal(await page.evaluate(BANNER_OPEN), true, 'Escape does not close it');
@@ -120,8 +121,8 @@ test('no banner where the analytics do not run (a local address), nor when stora
 
   const blocked = `${STUBS}; Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });`;
   const page = await browser.open('/art.html', { width: 1280, inject: blocked, origin: browser.publicUrl });
+  await analyticsStarted(page, false, 'storage blocked');
   await wheel(page);
-  await page.sleep(400);
   assert.equal(await page.evaluate(BANNER_OPEN), false, 'storage blocked: no answer can be kept, so no question');
   assert.deepEqual(hostsOf(page), [new URL(browser.publicUrl).host], 'and neither Clarity nor Google is asked');
   assert.deepEqual(await page.evaluate('window.__sent.filter((item) => item.service !== "va")'), []);

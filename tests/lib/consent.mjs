@@ -2,16 +2,24 @@
 // tests read them, and a visitor's turn of the mouse wheel. The pages run on the public test address with the
 // analytics stand-ins of tests/lib/analytics.mjs, because the banner asks only where the analytics run.
 
+import { QUIET_MS } from './wait.mjs';
+
 export const BANNER_OPEN = 'document.querySelector("dialog.consent[open]") !== null';
 export const PANEL_OPEN = 'document.querySelector("dialog.privacy[open]") !== null';
 export const DAY = 24 * 60 * 60 * 1000;
+// How many Privacy controls a legacy page shows in its footer (the runtime's hidden templates aside). The kit adds
+// it after it has started the analytics and the banner: one means the kit has run.
+export const LEGACY_CONTROL = '[...document.querySelectorAll("footer [data-js=\\"privacy-open\\"], #vf-privacy-open")].filter((el) => !el.closest("x-dc") && el.getClientRects().length > 0).length';
 
-/** A turn of the mouse wheel near the left edge of the window, as a visitor scrolls (not over a case page's
- * embedded prototype in the middle, which scrolls itself). */
+/**
+ * A turn of the mouse wheel near the left edge of the window, as a visitor scrolls (not over a case page's
+ * embedded prototype in the middle, which scrolls itself). Then a quiet while: a check that the banner did not
+ * open, or the page did not move, can follow; one that it did waits for it with until().
+ */
 export async function wheel(page, deltaY = 400) {
   const [x, y] = await page.evaluate('[12, Math.round(innerHeight / 2)]');
   await page.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: 0, deltaY });
-  await page.sleep(400);
+  await page.sleep(QUIET_MS);
 }
 
 /** The answer kept in localStorage, or null. */

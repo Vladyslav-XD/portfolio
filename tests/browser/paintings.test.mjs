@@ -2,7 +2,8 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { WIDTHS, clickOn, contrast, noSidewaysScroll, noSmallText, phoneTargets, problems, settle, startBrowser, tapOn } from '../lib/browser.mjs';
+import { MENU_OPEN, WIDTHS, clickOn, contrast, noSidewaysScroll, noSmallText, phoneTargets, problems, settle, startBrowser, tapOn, viewerOpen } from '../lib/browser.mjs';
+import { QUIET_MS, still, until, untilEqual } from '../lib/wait.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -33,7 +34,7 @@ async function withPage(pathname, pageOptions, run) {
 test('viewer, keyboard: Enter opens it on the chosen painting, arrows step, Escape closes and focus returns', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
   await page.evaluate(`document.querySelectorAll('[data-js="painting"]')[1].focus()`);
   await page.press('Enter');
-  await page.sleep(150);
+  await until(page, viewerOpen());
   let state = await page.evaluate(viewerState);
   assert.deepEqual([state.open, state.title, state.medium, state.counter, state.focus], [true, 'After Janiaczyk — Blue Shutters', 'Oil on canvas', '02 / 10', 'viewer-close']);
   assert.deepEqual([state.alt, state.src, state.size], ['After Janiaczyk — Blue Shutters', '/assets/images/art/art-shutters.webp', '1328x1600']);
@@ -44,15 +45,14 @@ test('viewer, keyboard: Enter opens it on the chosen painting, arrows step, Esca
   assert.deepEqual([state.counter, state.title], ['10 / 10', 'Chicago, Looking Up'], 'the wall wraps around');
   for (let i = 0; i < 5; i++) { await page.press('Tab'); assert.ok((await page.evaluate(viewerState)).focusInside, 'Tab stays inside the viewer'); }
   await page.press('Escape');
-  await page.sleep(100);
-  assert.equal((await page.evaluate(viewerState)).open, false);
-  assert.equal(await page.evaluate(`[...document.querySelectorAll('[data-js="painting"]')].indexOf(document.activeElement)`), 1, 'focus is back on the painting');
+  await until(page, viewerOpen(false));
+  await untilEqual(page, `[...document.querySelectorAll('[data-js="painting"]')].indexOf(document.activeElement)`, 1, 'focus is back on the painting');
   assert.deepEqual(page.errors, []);
 }));
 
 test('viewer, mouse: a click opens it, the arrow buttons step, a click outside the painting closes it', options, () => withPage('/uk/art.html', { width: 1440 }, async (page) => {
   await clickOn(page, '.art-wall__card:nth-of-type(5)');
-  await page.sleep(200);
+  await until(page, viewerOpen());
   const state = await page.evaluate(viewerState);
   assert.deepEqual([state.open, state.title, state.counter], [true, 'Плавці на відкритій воді — автопортрет', '06 / 10']);
   await clickOn(page, '[data-js="viewer-next"]');
@@ -64,7 +64,7 @@ test('viewer, mouse: a click opens it, the arrow buttons step, a click outside t
   await page.click(8, 450);
   assert.equal((await page.evaluate(viewerState)).open, false, 'a click on the dark area closes it');
   await clickOn(page, '.painting-card--hero');
-  await page.sleep(200);
+  await until(page, viewerOpen());
   assert.equal((await page.evaluate(viewerState)).title, 'За Мунком — Крик');
   await clickOn(page, '[data-js="viewer-close"]');
   assert.equal((await page.evaluate(viewerState)).open, false);
@@ -74,7 +74,7 @@ test('viewer, mouse: a click opens it, the arrow buttons step, a click outside t
 test('viewer, touch on a phone: a tap opens it; the controls sit under the painting, are large enough and readable', options, () => withPage('/art.html', { width: 360 }, async (page) => {
   await settle(page);
   await tapOn(page, '.art-wall__card:nth-of-type(2)');
-  await page.sleep(400);
+  await until(page, viewerOpen());
   const state = await page.evaluate(viewerState);
   assert.deepEqual([state.open, state.title, state.counter], [true, 'Mountain River', '03 / 10']);
   const layout = await page.evaluate(`(() => { const box = (name) => document.querySelector('[data-js="viewer-' + name + '"]').getBoundingClientRect(); return { image: box('image').bottom, previous: box('previous').top, next: box('next').top, title: box('title').bottom, height: innerHeight, page: getComputedStyle(document.documentElement).overflow }; })()`);
@@ -110,8 +110,7 @@ test('phone menu: the button opens and closes it; label, name and aria-expanded 
   await page.press(' ');
   assert.equal((await page.evaluate(menuState)).expanded, 'true', 'Space opens it');
   await page.viewport(1280, 900);
-  await page.sleep(150);
-  assert.equal((await page.evaluate(menuState)).expanded, 'false', 'the menu closes when the window becomes a laptop');
+  await untilEqual(page, `${menuState}.expanded`, 'false', 'the menu closes when the window becomes a laptop');
   assert.deepEqual(page.errors, []);
 }));
 
@@ -120,8 +119,7 @@ const themeState = `({ theme: document.documentElement.getAttribute('data-theme'
 test('theme: the switch changes it, the choice is kept and applied before the first paint', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
   assert.deepEqual(await page.evaluate(themeState), { theme: 'light', stored: 'light', paper: 'rgb(244, 241, 232)', icons: '☾' });
   await clickOn(page, '.theme-toggle');
-  await page.sleep(600);
-  assert.deepEqual(await page.evaluate(themeState), { theme: 'dark', stored: 'dark', paper: 'rgb(12, 11, 7)', icons: '☀' });
+  await untilEqual(page, themeState, { theme: 'dark', stored: 'dark', paper: 'rgb(12, 11, 7)', icons: '☀' }); // past the colour transition
   await page.goto(`${browser.url}/uk/art.html`);
   assert.equal((await page.evaluate(themeState)).theme, 'dark', 'the next page starts dark');
   await page.evaluate(`document.querySelector('.theme-toggle').focus()`);
@@ -129,6 +127,7 @@ test('theme: the switch changes it, the choice is kept and applied before the fi
   assert.equal((await page.evaluate(themeState)).theme, 'light', 'Enter on the switch works');
   await page.viewport(390, 844);
   await tapOn(page, '[data-js="menu-button"]');
+  await until(page, MENU_OPEN);
   await tapOn(page, '.phone-menu [data-js="theme-toggle"]');
   assert.deepEqual([(await page.evaluate(themeState)).theme, (await page.evaluate(themeState)).stored], ['dark', 'dark'], 'the switch in the phone menu works');
   assert.deepEqual(page.errors, []);
@@ -136,13 +135,11 @@ test('theme: the switch changes it, the choice is kept and applied before the fi
 
 test('language: the switch is a link to the same page in the other language', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
   await clickOn(page, '.lang-switch');
-  await page.sleep(500);
-  assert.deepEqual(await page.evaluate(`[location.pathname, document.documentElement.lang, document.querySelector('h1').innerText.replace(/\\n/g, ' ')]`), ['/uk/art.html', 'uk', 'Картини, яких ніхто не просив']);
+  await untilEqual(page, `[location.pathname, document.documentElement.lang, document.querySelector('h1').innerText.replace(/\\n/g, ' ')]`, ['/uk/art.html', 'uk', 'Картини, яких ніхто не просив']);
   assert.equal(await page.evaluate(`document.querySelector('.lang-switch__option--current').textContent`), 'УКР');
   await page.evaluate(`document.querySelector('.lang-switch').focus()`);
   await page.press('Enter');
-  await page.sleep(500);
-  assert.deepEqual(await page.evaluate(`[location.pathname, document.documentElement.lang]`), ['/art.html', 'en']);
+  await untilEqual(page, `[location.pathname, document.documentElement.lang]`, ['/art.html', 'en']);
   assert.deepEqual(page.errors, []);
 }));
 
@@ -151,7 +148,8 @@ const musicState = `(() => { const b = [...document.querySelectorAll('[data-js="
 test('music button on a laptop: a click starts it, another click stops it; the label and the bars follow', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
   assert.deepEqual(await page.evaluate(musicState), { pressed: 'false', text: 'Music', name: null, stored: 'off', bar: 'rgb(20, 17, 11)', height: 34 });
   await clickOn(page, '.site-nav [data-js="music-toggle"]');
-  await page.sleep(900);
+  // On: the play() either starts (Music on) or is refused (Tap to play); the bar has taken its colour.
+  await until(page, `(({ pressed, text, bar }) => pressed === 'true' && text !== 'Music' && bar === 'rgb(214, 35, 26)')(${musicState})`);
   const on = await page.evaluate(musicState);
   assert.equal(on.pressed, 'true');
   assert.ok(['Music on', 'Tap to play'].includes(on.text), on.text);
@@ -159,8 +157,7 @@ test('music button on a laptop: a click starts it, another click stops it; the l
   await page.evaluate(`document.querySelector('.site-nav [data-js="music-toggle"]').focus()`);
   if (on.text === 'Music on') {
     await page.press('Enter');
-    await page.sleep(500);
-    assert.deepEqual([(await page.evaluate(musicState)).pressed, (await page.evaluate(musicState)).text, (await page.evaluate(musicState)).stored], ['false', 'Music', 'off']);
+    await untilEqual(page, `(({ pressed, text, stored }) => [pressed, text, stored])(${musicState})`, ['false', 'Music', 'off']);
   }
   assert.deepEqual(page.errors, []);
 }));
@@ -177,19 +174,17 @@ test('skip link: the first Tab shows it, Enter moves to the content', options, (
   assert.equal(link.text, 'Skip to content');
   assert.ok(link.top >= 0 && link.left >= 0, 'the skip link is on screen while it has focus');
   await page.press('Enter');
-  await page.sleep(150);
-  assert.equal(await page.evaluate('document.activeElement.id'), 'main');
+  await untilEqual(page, 'document.activeElement.id', 'main');
 }));
 
 test('cursor ring: hidden until the mouse moves, then it follows the mouse; images are protected', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
   const ring = `(() => { const el = document.querySelector('[data-js="cursor-ring"]'); const cs = getComputedStyle(el); return { state: el.getAttribute('data-state'), shown: cs.display !== 'none' && cs.opacity !== '0', moved: el.style.transform !== '' }; })()`;
   assert.deepEqual(await page.evaluate(ring), { state: null, shown: false, moved: false }, 'hidden before the first mouse move');
   await page.evaluate(`dispatchEvent(new PointerEvent('pointermove', { pointerType: 'touch', clientX: 300, clientY: 300, bubbles: true }))`);
-  await page.sleep(200);
+  await page.sleep(QUIET_MS);
   assert.equal((await page.evaluate(ring)).state, null, 'a touch move on a mouse device does not show it');
   await page.mouseMove(400, 300);
-  await page.sleep(500);
-  assert.deepEqual(await page.evaluate(ring), { state: 'on', shown: true, moved: true });
+  await untilEqual(page, ring, { state: 'on', shown: true, moved: true });
   const blocked = await page.evaluate(`['contextmenu', 'dragstart'].map((type) => !document.querySelector('.painting-card__image').dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true })))`);
   assert.deepEqual(blocked, [true, true], 'no context menu and no drag on a painting');
   assert.deepEqual(page.errors, []);
@@ -199,11 +194,10 @@ test('cursor ring: never after a tap on a phone', options, () => withPage('/art.
   const ring = `(() => { const el = document.querySelector('[data-js="cursor-ring"]'); return { state: el.getAttribute('data-state'), display: getComputedStyle(el).display, moved: el.style.transform !== '' }; })()`;
   await tapOn(page, '.art-wall__title');
   await tapOn(page, '.art-hero__lead');
-  await page.sleep(300);
+  await page.sleep(QUIET_MS);
   assert.deepEqual(await page.evaluate(ring), { state: null, display: 'none', moved: false });
   await tapOn(page, '.art-wall__card');
-  await page.sleep(300);
-  assert.equal(await page.evaluate(`document.querySelector('[data-js="viewer"]').open`), true, 'the tap itself works');
+  await until(page, viewerOpen()); // the tap itself works
   assert.deepEqual(await page.evaluate(ring), { state: null, display: 'none', moved: false }, 'also with the viewer open');
 }));
 
@@ -220,7 +214,7 @@ for (const [pathname, text] of [['/art.html', 'Skip to content'], ['/uk/art.html
 }
 
 test('without JavaScript: content is readable, the menu is open, the language link works', options, () => withPage('/art.html', { width: 390, scripts: false }, async (page) => {
-  await page.sleep(900);
+  await until(page, still('.art-hero')); // the heading and the lead have risen into place
   const state = await page.evaluate(`(() => {
     const shown = (selector) => [...document.querySelectorAll(selector)].filter((el) => el.getClientRects().length).length;
     return { heading: document.querySelector('h1').innerText.replace(/\\n/g, ' '), lead: getComputedStyle(document.querySelector('.art-hero__lead')).opacity, menuLinks: shown('.phone-menu a'), paintings: shown('.painting-card__image'), scriptOnly: shown('.u-js-only'), language: document.querySelector('.phone-menu [hreflang]').getAttribute('href') };

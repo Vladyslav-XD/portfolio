@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import { startBrowser } from './browser.mjs';
+import { QUIET_MS, until, waitFor } from './wait.mjs';
 import { site } from '../../src/data/site.mjs';
 
 export const CLARITY_TAG = site.clarityTag;
@@ -54,7 +55,43 @@ export const startAnalyticsBrowser = () => startBrowser({ overrides, publicHost:
 
 export const hostsOf = (page) => [...new Set(page.requests.map((url) => new URL(url).host))];
 export const count = (page, wanted) => page.requests.filter((url) => url === wanted || new URL(url).pathname === wanted).length;
-export const scrollToShare = (share) => `(() => { const root = document.documentElement; scrollTo(0, Math.ceil((root.scrollHeight - innerHeight) * ${share})); })()`;
+/** The Clarity and Google addresses the page asked for, once each, sorted. */
+export const asked = (page) => [...new Set(page.requests.filter((url) => isClarityHost(new URL(url).host) || isGoogleHost(new URL(url).host)))].sort();
+
+/**
+ * Waits until the analytics of a page have started: Vercel's script asked for and, after "Allow", Clarity's and
+ * Google's tags too. Then a quiet while, in which anything more they would ask for is asked for too.
+ */
+export async function analyticsStarted(page, allowed, where) {
+  const ready = () => count(page, site.analyticsScript) > 0 && (!allowed || asked(page).length >= 2);
+  await waitFor(ready, `${where}: the analytics started${allowed ? ' with Clarity and Google' : ''}`);
+  await page.sleep(QUIET_MS);
+}
+
+/** Waits until the page asked for Clarity's and Google's tags, then a quiet while, as analyticsStarted(). */
+export async function tagsAsked(page, where) {
+  await waitFor(() => asked(page).length >= 2, `${where}: Clarity's and Google's tags asked for`);
+  await page.sleep(QUIET_MS);
+}
+
+/**
+ * Scrolls to a share of the page (0 the top, 1 the end) and waits until the page has handled the scroll there: the
+ * site's own scroll listener was added before this one, so it has run too.
+ */
+export async function scrolledTo(page, share) {
+  await page.evaluate(`(() => {
+    const root = document.documentElement;
+    const target = Math.min(Math.ceil((root.scrollHeight - innerHeight) * ${share}), root.scrollHeight - innerHeight);
+    window.__scrolled = Math.abs(scrollY - target) < 2; // already there: no scroll, nothing to handle
+    const done = () => { if (Math.abs(scrollY - target) < 2) { window.__scrolled = true; removeEventListener('scroll', done); } };
+    addEventListener('scroll', done, { passive: true });
+    scrollTo(0, target);
+  })()`);
+  await until(page, 'window.__scrolled');
+}
+
+/** An expression: the site has sent this event (to Vercel's stand-in of STUBS). */
+export const sentEvent = (name) => `window.__sent.some(({ service, call }) => service === 'va' && call[0] === 'event' && call[1].name === ${JSON.stringify(name)})`;
 
 /**
  * What the site sent since the last call: { events: { name: [data, …] } (Vercel), google: { name: [data, …] },
@@ -78,14 +115,4 @@ export function assertEvents(actual, expected, message) {
   assert.deepEqual(actual.events, once, message);
   assert.deepEqual(actual.google, once, message);
   assert.deepEqual(actual.clarity, Object.fromEntries(Object.keys(expected).map((name) => [name, 1])), message);
-}
-
-/** Waits until `expression` is true in the page, across a soft navigation. */
-export async function until(page, expression, timeout = 8000) {
-  const end = Date.now() + timeout;
-  while (Date.now() < end) {
-    try { if (await page.evaluate(expression)) return; } catch { /* between two documents */ }
-    await page.sleep(50);
-  }
-  throw new Error(`Timed out waiting for: ${expression}`);
 }

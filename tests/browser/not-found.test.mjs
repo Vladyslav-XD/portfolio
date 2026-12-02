@@ -3,6 +3,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn, startBrowser, tapOn } from '../lib/browser.mjs';
+import { untilEqual } from '../lib/wait.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -62,9 +63,9 @@ test('Restore balance, mouse: the blocks settle into the corner, the message cha
   await clickOn(page, '.balance__copy[lang="en"] [data-js="balance-restore"]');
   const after = await page.evaluate(copy);
   assert.deepEqual([after.state, after.lines], ['restored', ['BALANCE RESTORED', 'Taking you back to the composition…', '← Restore balance']]);
-  await page.sleep(1150);
-  const blocks = await page.evaluate(`[...document.querySelectorAll('.balance__block')].map((block) => { const r = block.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(' '); })`);
-  assert.deepEqual(blocks, ['0 0 160 160', '155 0 100 160', '0 155 160 100', '155 155 100 100'], 'left, top, width and height of the four blocks with their frames');
+  // The blocks move into the corner (about a second), before the home page opens.
+  const blocks = `[...document.querySelectorAll('.balance__block')].map((block) => { const r = block.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(' '); })`;
+  await untilEqual(page, blocks, ['0 0 160 160', '155 0 100 160', '0 155 160 100', '155 155 100 100'], 'left, top, width and height of the four blocks with their frames');
   assert.equal(await pathAfter(page, '/', 3000), '/');
 }));
 

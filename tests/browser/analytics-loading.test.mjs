@@ -7,7 +7,9 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn } from '../lib/browser.mjs';
 import { builtPages, legacy, readDist } from '../lib/site.mjs';
-import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, count, hostsOf, isClarityHost, isGoogleHost, scrollToShare, startAnalyticsBrowser, until } from '../lib/analytics.mjs';
+import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, analyticsStarted, asked, count, hostsOf, isClarityHost, isGoogleHost, scrolledTo, startAnalyticsBrowser, tagsAsked } from '../lib/analytics.mjs';
+import { LEGACY_CONTROL } from '../lib/consent.mjs';
+import { QUIET_MS, until } from '../lib/wait.mjs';
 import { site } from '../../src/data/site.mjs';
 
 // What the site queues for Clarity and Google Analytics before their scripts arrive (src/scripts/analytics.js).
@@ -32,9 +34,9 @@ test('on a local address a rebuilt page loads no analytics and sends nothing, ev
       await page.press('Escape');
       await clickOn(page, '.theme-toggle');
     }
-    await page.evaluate(scrollToShare(1));
+    await scrolledTo(page, 1);
     await page.evaluate('window.__tick(12)');
-    await page.sleep(300);
+    await page.sleep(QUIET_MS); // the clicks, the scroll and the clock have been handled: watch for anything sent late
     assert.deepEqual(await page.evaluate('window.__sent'), [], built.url);
     assert.deepEqual(hostsOf(page), [new URL(browser.url).host], `${built.url}: only the test server`);
     assert.equal(count(page, site.analyticsScript), 0, built.url);
@@ -46,7 +48,7 @@ test('on a local address a rebuilt page loads no analytics and sends nothing, ev
 test('on a public address, after "Allow", a rebuilt page contacts its own origin and the documented Clarity and Google hosts only', options, async () => {
   for (const built of builtPages) {
     const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl, consent: 'granted' });
-    await page.sleep(600);
+    await analyticsStarted(page, true, built.url);
     const own = new URL(browser.publicUrl).host;
     assert.deepEqual(hostsOf(page).filter((host) => host !== own && !isClarityHost(host) && !isGoogleHost(host)), [], built.url);
     assert.equal(count(page, site.analyticsScript), 1, `${built.url}: Vercel's script, once`);
@@ -69,8 +71,8 @@ test('on a public address, before an answer and after "Don’t allow", a rebuilt
   for (const built of builtPages) {
     for (const consent of [undefined, 'denied']) {
       const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl, consent });
-      await page.sleep(600);
       const where = `${built.url}, ${consent || 'no answer'}`;
+      await analyticsStarted(page, false, where);
       assert.deepEqual(hostsOf(page), [new URL(browser.publicUrl).host], `${where}: only the site's own origin`);
       assert.equal(count(page, site.analyticsScript), 1, where);
       assert.equal(await page.evaluate('typeof window.clarity + " " + typeof window.gtag + " " + typeof window.dataLayer'), 'undefined undefined undefined', where);
@@ -82,7 +84,9 @@ test('on a public address, before an answer and after "Don’t allow", a rebuilt
 
 test('inside a frame a rebuilt page loads no analytics', options, async () => {
   const page = await browser.open('/framed.html', { width: 1280, origin: browser.publicUrl, consent: 'granted' });
-  await page.sleep(600);
+  // Loaded: its module scripts have run, so had they started anything, it would be asked for in the quiet while.
+  await until(page, 'document.querySelector("iframe").contentDocument?.readyState === "complete"');
+  await page.sleep(QUIET_MS);
   assert.ok(page.requests.some((url) => new URL(url).pathname === '/art.html'), 'the framed page loaded');
   assert.equal(count(page, site.analyticsScript), 0);
   assert.equal(count(page, CLARITY_TAG), 0);
@@ -92,7 +96,7 @@ test('inside a frame a rebuilt page loads no analytics', options, async () => {
 
 test('soft navigation: each swap is one page view for Vercel and one set of page tags for Clarity; the scripts load once', options, async () => {
   const page = await browser.open('/art.html', { width: 1280, origin: browser.publicUrl, consent: 'granted' });
-  await page.sleep(300);
+  await until(page, 'Array.isArray(window.__views)'); // Vercel's stand-in has run
   const views = () => page.evaluate('window.__views');
   const tagged = () => page.evaluate('[...window.clarity.q].filter((call) => call[0] === "set" && call[1] === "lang").map((call) => call[2])');
   assert.deepEqual(await views(), ['/art.html']);
@@ -173,15 +177,23 @@ test('the Content-Security-Policy lets the Clarity and Google hosts through wher
 });
 
 const legacyWithAnalytics = legacy.pages.filter((item) => readDist(item.file).includes('vf-analytics.js'));
-/** The Clarity and Google addresses a legacy page asked for, once each, sorted. */
+/**
+ * The Clarity and Google addresses a legacy page asked for, once each, sorted. After "Allow" it waits for both tags;
+ * before, for the kit's Privacy control in the footer. Then a quiet while, in which anything more would be asked for.
+ */
 async function askedByLegacyPage(legacyPage, consent) {
   const pathname = `/${encodeURI(legacyPage.file)}`;
   const page = await browser.open(pathname, { width: 1280, origin: browser.publicUrl, consent });
-  await page.sleep(1200);
+  if (consent === 'granted') {
+    await tagsAsked(page, legacyPage.file);
+  } else {
+    await until(page, `${LEGACY_CONTROL} === 1`);
+    await page.sleep(QUIET_MS);
+  }
   // The legacy runtime re-inserts the scripts of <head>; the loader runs once (assets/js/vf-analytics.js).
-  const asked = [...new Set(page.requests.filter((url) => isClarityHost(new URL(url).host) || isGoogleHost(new URL(url).host)))].sort();
+  const result = asked(page);
   page.disconnect();
-  return asked;
+  return result;
 }
 
 test('a legacy page asks Clarity and Google for nothing before "Allow"', options, async () => {

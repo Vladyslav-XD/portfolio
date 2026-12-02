@@ -4,7 +4,8 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { clickOn, settle, startBrowser, tapOn } from '../lib/browser.mjs';
+import { MENU_OPEN, clickOn, settle, startBrowser, tapOn, viewerOpen } from '../lib/browser.mjs';
+import { until } from '../lib/wait.mjs';
 import { focusStopCount, hiddenEdges, ringProblems, walkRings } from '../lib/rings.mjs';
 
 let browser;
@@ -15,11 +16,12 @@ const options = { timeout: 120000 };
 
 async function openMenu(page) {
   await tapOn(page, '[data-js="menu-button"]');
+  await until(page, MENU_OPEN);
 }
 
 async function openViewer(page, width) {
   if (width < 900) await tapOn(page, '.art-wall__card'); else await clickOn(page, '.art-wall__card');
-  await page.sleep(300);
+  await until(page, viewerOpen());
 }
 
 const STATES = [

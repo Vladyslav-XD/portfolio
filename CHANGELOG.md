@@ -1,3 +1,18 @@
+# Rebuild step 1: browser tests wait for what they check (2026-12-02)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 3b1db36. Cowork's check of 3b1db36: the site works as designed, 198 fast tests pass, 165 of 167 browser tests on a slower Linux machine, every screen equal to `redesign` except the new Privacy control in the footer.
+
+## Decisions
+- Open question 1 of the consent step (phone footers): Vlad keeps the footer as it is; it is the approved design.
+
+## Changes
+- Two browser tests waited a fixed time and failed on a slower machine: a legacy page after "Allow" (`analytics-loading` looked after 1.2 s; on Cowork's machine the page asked Clarity and Google between 1.2 and 2 s after it opened) and the legacy case page's Privacy control (`consent-choice`). Both now wait for the real condition: after "Allow" until both tags are asked for (at most 8 s), then 500 ms more to see that nothing else is; before an answer until the kit's Privacy control is in the footer, then the same quiet 500 ms. The second test also scrolled before the kit had started on a fresh page, so the banner never opened on a 4× slower CPU; it now waits for the kit first.
+- Every other fixed wait in the browser tests that a result depended on is replaced the same way (`analytics-loading`, `analytics-events`, `consent-banner`, `consent-choice`, `paintings`, `soft-navigation`, `phone-menu`, `focus-rings`, `not-found`). The waits live in the new `tests/lib/wait.mjs`; a check that nothing happens waits for a sign first, then `QUIET_MS`. Only polling loops still sleep.
+- `SLOW_CPU=4` runs every page of the browser tests on a CPU four times slower (`Emulation.setCPUThrottlingRate`). How to run it: `docs/maintenance.md`.
+
+## Tests
+- 365 tests, green on Node 26.14.0 (`npm test`): 198 fast (quality, unit, static, legacy) and 167 browser. The browser tests also pass three times in a row with `SLOW_CPU=4`.
+
 # Rebuild step 1: consent for analytics (2026-12-02)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 085193e. Vlad decided everything on 2 Dec on the canvas (Decisions page, board "Consent · decided 2 Dec"); the banner and Privacy texts are his, used verbatim. Cowork's check of 085193e on the Vercel preview (CSP header, no console messages, Vercel view 200, Clarity tag and collect 204, one Vercel view and one Clarity collect per soft navigation) is kept: the same code paths run after "Allow".

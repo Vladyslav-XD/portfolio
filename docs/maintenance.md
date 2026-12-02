@@ -21,6 +21,12 @@ npm test
 
 It needs Node (the current LTS or newer) and Google Chrome. If Chrome is somewhere unusual, set `CHROME_BIN` to its path.
 
+A browser test never waits a fixed time for a result. It waits for the condition it checks (`tests/lib/wait.mjs`: `until`, `untilEqual`, `waitFor`). A check that something does not happen first waits for a sign that the code which would make it happen has run (Vercel's script asked for, the kit's Privacy control in a legacy footer), then watches for `QUIET_MS` (500 ms). To find a test that only passes on a fast machine, run the browser tests with Chrome's CPU throttling, every page four times slower:
+
+```bash
+npm run build && SLOW_CPU=4 node --test --test-concurrency=2 "tests/browser/*.test.mjs"
+```
+
 ### Node versions take care of themselves
 
 `engines.node` in `package.json` is `>=26`, a lower bound only, and `.nvmrc` is `lts/*`. Vercel therefore builds with each new LTS from the first deploy after it appears, and CI runs on the current LTS. Nobody bumps a version. If a new Node breaks something, the build or the tests in Vercel's build command fail and nothing is deployed; the monthly run on the newest Node release shows it months earlier.

@@ -5,9 +5,10 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { clickOn, tapOn } from '../lib/browser.mjs';
+import { MENU_OPEN, clickOn, tapOn } from '../lib/browser.mjs';
 import { readDist } from '../lib/site.mjs';
-import { STUBS, assertEvents, scrollToShare, sent, startAnalyticsBrowser, until } from '../lib/analytics.mjs';
+import { STUBS, assertEvents, scrolledTo, sent, sentEvent, startAnalyticsBrowser } from '../lib/analytics.mjs';
+import { QUIET_MS, until } from '../lib/wait.mjs';
 
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
@@ -15,16 +16,18 @@ after(async () => { await browser.close(); });
 
 const options = { timeout: 120000 };
 
-/** Opens a page on the public address with the stubs and hands it to `run`. */
+// The page view is set up: its tags went to Clarity, the last thing the site does for a page view.
+const TAGGED = `window.__sent.some(({ service, call }) => service === 'clarity' && call[0] === 'set' && call[1] === 'lang')`;
+
+/** Opens a page on the public address with the stubs and hands it to `run` once the page view is set up. */
 async function watched(pathname, pageOptions, run) {
   const page = await browser.open(pathname, { width: 1280, inject: STUBS, origin: browser.publicUrl, consent: 'granted', ...pageOptions });
-  try { await page.sleep(150); await run(page); } finally { page.disconnect(); }
+  try { await until(page, TAGGED); await run(page); } finally { page.disconnect(); }
 }
 
 /** Scrolls to the end, so the scroll marks of this page view are used up and a later click reports only itself. */
 async function useUpScrollMarks(page) {
-  await page.evaluate(scrollToShare(1));
-  await page.sleep(150);
+  await scrolledTo(page, 1);
   await sent(page);
 }
 
@@ -39,13 +42,13 @@ test('Paintings: page tags, art_open, theme_toggle and lang_toggle, each once an
   assertEvents(await sent(page), { art_open: { painting: 'Mountain River' } });
 
   await clickOn(page, '.theme-toggle');
-  await page.sleep(80);
+  await until(page, sentEvent('theme_toggle'));
   got = await sent(page);
   assertEvents(got, { theme_toggle: { to: 'dark' } });
   assert.deepEqual(got.tags, { theme: 'dark' });
 
   await clickOn(page, '.lang-switch');
-  await until(page, 'location.pathname === "/uk/art.html" && document.documentElement.lang === "uk"');
+  await until(page, `location.pathname === "/uk/art.html" && document.documentElement.lang === "uk" && ${TAGGED}`);
   got = await sent(page);
   assertEvents(got, { lang_toggle: { to: 'ua' } });
   // The event belongs to the page that was left; the tags were sent on the new address, for Clarity's new page.
@@ -68,32 +71,27 @@ test('Paintings: every painting carries the name the legacy page reported', () =
 
 test('Paintings: scroll_depth at 25, 50, 75 and read_complete at 90, once per page view', options, () => watched('/art.html', {}, async (page) => {
   await sent(page);
-  await page.evaluate(scrollToShare(0.3));
-  await page.sleep(150);
+  await scrolledTo(page, 0.3);
   assertEvents(await sent(page), { scroll_depth: { percent: 25, page: 'art' } });
 
-  await page.evaluate(scrollToShare(1));
-  await page.sleep(150);
+  await scrolledTo(page, 1);
   let got = await sent(page);
   assert.deepEqual(got.events, { scroll_depth: [{ percent: 50, page: 'art' }, { percent: 75, page: 'art' }], read_complete: [{ page: 'art' }] });
   assert.deepEqual(got.google, got.events);
   assert.deepEqual(got.clarity, { scroll_depth: 2, read_complete: 1 });
 
-  await page.evaluate(scrollToShare(0));
-  await page.sleep(100);
-  await page.evaluate(scrollToShare(1));
-  await page.sleep(150);
+  await scrolledTo(page, 0);
+  await scrolledTo(page, 1);
   assertEvents(await sent(page), {}, 'nothing twice on the same page view');
 
   // A soft navigation is a new page view: the marks count again, from the top.
-  await page.evaluate(scrollToShare(0));
+  await scrolledTo(page, 0);
   await clickOn(page, '.lang-switch');
-  await until(page, 'location.pathname === "/uk/art.html"');
-  await page.sleep(200);
+  await until(page, `location.pathname === "/uk/art.html" && ${TAGGED}`);
+  await page.sleep(QUIET_MS);
   got = await sent(page);
   assert.deepEqual(Object.keys(got.events), ['lang_toggle'], 'the swap itself reports no depth');
-  await page.evaluate(scrollToShare(0.55));
-  await page.sleep(150);
+  await scrolledTo(page, 0.55);
   got = await sent(page);
   assert.deepEqual(got.events, { scroll_depth: [{ percent: 25, page: 'art' }, { percent: 50, page: 'art' }] });
 }));
@@ -116,9 +114,9 @@ test('engaged_45s: after 45 seconds with the tab visible, once per visit', optio
 test('the phone menu: its theme and language controls report the same events', options, () => watched('/art.html', { width: 390 }, async (page) => {
   await sent(page);
   await tapOn(page, '[data-js="menu-button"]');
-  await page.sleep(250);
+  await until(page, MENU_OPEN);
   await tapOn(page, '.phone-menu [data-js="theme-toggle"]');
-  await page.sleep(80);
+  await until(page, sentEvent('theme_toggle'));
   assertEvents(await sent(page), { theme_toggle: { to: 'dark' } });
   await tapOn(page, '.phone-menu [data-js="language-switch"]');
   await until(page, 'location.pathname === "/uk/art.html"');

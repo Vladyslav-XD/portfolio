@@ -4,9 +4,18 @@
 import { serve } from '../../build/lib/server.mjs';
 import { launchChrome } from './chrome.mjs';
 import { DIST, hosting, requireDist } from './site.mjs';
+import { still } from './wait.mjs';
 
 export const WIDTHS = [360, 390, 1280, 1440];
 export const heightFor = (width) => (width < 900 ? 844 : 900);
+// SLOW_CPU=4 runs every page on a CPU four times slower (Chrome's throttling), to find tests that only pass on a
+// fast machine. A test waits for what it checks (tests/lib/wait.mjs), never for a fixed time.
+const CPU_RATE = Number(process.env.SLOW_CPU) || 1;
+
+// The phone menu is open and has finished its motion: its controls can be tapped where they will stay.
+export const MENU_OPEN = `document.querySelector('[data-js="menu-button"]').getAttribute('aria-expanded') === 'true' && ${still('[data-js="phone-menu"]')}`;
+/** An expression: the painting viewer is open (or closed) and has finished its motion. */
+export const viewerOpen = (open = true) => `document.querySelector('[data-js="viewer"]').open === ${open} && ${still('[data-js="viewer"]')}`;
 
 /**
  * options: overrides (a Map of path → content served instead of the file), publicHost (a host name that Chrome
@@ -32,6 +41,7 @@ export async function startBrowser({ overrides, publicHost } = {}) {
       page.errors = [];
       page.requests = [];
       page.on((message) => record(message, page));
+      if (CPU_RATE > 1) await page.send('Emulation.setCPUThrottlingRate', { rate: CPU_RATE });
       await page.send('Network.setBlockedURLs', { urls: ['https://*'] });
       await page.viewport(width, heightFor(width));
       await page.language(language);

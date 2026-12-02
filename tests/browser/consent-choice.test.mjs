@@ -5,8 +5,9 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn, contrast, phoneTargets, problems } from '../lib/browser.mjs';
-import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, isClarityHost, isGoogleHost, startAnalyticsBrowser, until } from '../lib/analytics.mjs';
-import { BANNER_OPEN, DAY, PANEL_OPEN, focused, stored, wheel } from '../lib/consent.mjs';
+import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, analyticsStarted, asked, startAnalyticsBrowser, tagsAsked } from '../lib/analytics.mjs';
+import { BANNER_OPEN, DAY, LEGACY_CONTROL, PANEL_OPEN, focused, stored, wheel } from '../lib/consent.mjs';
+import { QUIET_MS, until, untilEqual } from '../lib/wait.mjs';
 import { legacy, readDist } from '../lib/site.mjs';
 import { privacy } from '../../src/data/privacy.mjs';
 
@@ -22,50 +23,60 @@ const PILLS = `[...document.querySelectorAll('dialog.privacy [data-js="consent-c
 
 /** A page on the public address. */
 const visit = (pathname, pageOptions = {}) => browser.open(pathname, { width: 1280, inject: STUBS, origin: browser.publicUrl, ...pageOptions });
-/** The addresses of Clarity and Google the page asked for, once each, sorted. */
-const askedFor = (page) => [...new Set(page.requests.filter((url) => isClarityHost(new URL(url).host) || isGoogleHost(new URL(url).host)))].sort();
 /** What one stubbed service was handed. A Date (Google's 'js' call) reads as {}. */
 const calls = (page, service) => page.evaluate(`window.__sent.filter((item) => item.service === '${service}').map((item) => item.call)`);
+/** An expression: the choice buttons of the Privacy panel show this answer (marked after it was applied). */
+const shows = (choice) => `${PILLS}.join() === 'denied=${choice === 'denied'},granted=${choice === 'granted'}'`;
 
+/** Answers in the banner. The answer is applied before the banner closes. */
 async function answered(page, choice) {
+  await analyticsStarted(page, false, 'before the answer'); // the banner waits for the first scroll from here
   await wheel(page);
   await until(page, BANNER_OPEN);
   await clickOn(page, `[data-js="consent-answer"][data-choice="${choice}"]`);
   await until(page, GONE);
-  await page.sleep(400);
+}
+
+/** Loads Paintings again, with a fresh record of its requests, and waits until its analytics have started. */
+async function reload(page, allowed) {
+  page.requests.length = 0;
+  await page.goto(`${browser.publicUrl}/art.html`);
+  await analyticsStarted(page, allowed, 'the reload');
 }
 
 test('"Don’t allow": the banner closes, the answer is kept with its time, Clarity and Google are never asked; a reload asks no more', options, async () => {
   const page = await visit('/art.html');
   const from = Date.now();
   await answered(page, 'denied');
+  await page.sleep(QUIET_MS);
   const kept = await stored(page);
   assert.equal(kept.choice, 'denied');
   assert.equal(new Date(kept.at).toISOString(), kept.at, 'an ISO time');
   assert.ok(Date.parse(kept.at) >= from - 1000 && Date.parse(kept.at) <= Date.now() + 1000, kept.at);
-  assert.deepEqual(askedFor(page), []);
+  assert.deepEqual(asked(page), []);
   assert.deepEqual([...await calls(page, 'clarity'), ...await calls(page, 'gtag')], []);
-  await page.goto(`${browser.publicUrl}/art.html`);
+  await reload(page, false);
   await wheel(page);
   assert.equal(await page.evaluate(BANNER_OPEN), false);
-  assert.deepEqual(askedFor(page), []);
+  assert.deepEqual(asked(page), []);
   page.disconnect();
 });
 
 test('"Allow": Clarity starts with analytics granted and ads denied, Google without signals and ad personalisation; a reload asks no more', options, async () => {
   const page = await visit('/art.html');
   await answered(page, 'granted');
+  await tagsAsked(page, '"Allow"');
   assert.equal((await stored(page)).choice, 'granted');
-  assert.deepEqual(askedFor(page), [CLARITY_TAG, GOOGLE_TAG].sort());
+  assert.deepEqual(asked(page), [CLARITY_TAG, GOOGLE_TAG].sort());
   const clarity = await calls(page, 'clarity');
   assert.deepEqual(clarity[0], CLARITY_GRANTED);
   assert.deepEqual(clarity.slice(1).map((call) => call.slice(0, 2).join(' ')), ['set page', 'set theme', 'set lang']);
   assert.deepEqual((await calls(page, 'gtag')).map((call) => call.slice(0, 1).concat(call.slice(1).filter((part) => typeof part !== 'object' || Object.keys(part).length))), [['js'], ['config', GOOGLE_ID, GOOGLE_SETTINGS]]);
   assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), false);
-  await page.goto(`${browser.publicUrl}/art.html`);
+  await reload(page, true);
   await wheel(page);
   assert.equal(await page.evaluate(BANNER_OPEN), false);
-  assert.deepEqual(askedFor(page), [CLARITY_TAG, GOOGLE_TAG].sort(), 'both start on load');
+  assert.deepEqual(asked(page), [CLARITY_TAG, GOOGLE_TAG].sort(), 'both start on load');
   page.disconnect();
 });
 
@@ -78,10 +89,10 @@ test('an answer is kept for 183 days: after that, or when it cannot be read, the
   ];
   for (const [consent, asks] of cases) {
     const page = await visit('/art.html', { consent });
-    await page.sleep(300);
-    assert.equal(askedFor(page).length === 0, asks, `${JSON.stringify(consent)}: ${asks ? 'nothing starts' : 'both start'}`);
+    await analyticsStarted(page, !asks, JSON.stringify(consent));
+    assert.equal(asked(page).length === 0, asks, `${JSON.stringify(consent)}: ${asks ? 'nothing starts' : 'both start'}`);
     await wheel(page);
-    await page.sleep(400);
+    if (asks) await until(page, BANNER_OPEN);
     assert.equal(await page.evaluate(BANNER_OPEN), asks, JSON.stringify(consent));
     page.disconnect();
   }
@@ -111,7 +122,7 @@ const THEIR_COOKIES = ['_ga=GA1.1.1.1', `_ga_${GOOGLE_ID.slice(2)}=GS1.1`, '_clc
 
 test('Privacy shows the current answer; "Don’t allow" there stops both at once and deletes their cookies, without a reload', options, async () => {
   const page = await visit('/art.html', { consent: 'granted' });
-  await page.sleep(300);
+  await tagsAsked(page, '"Allow" kept');
   await page.evaluate(`window.__sameDocument = true;
     for (const cookie of ${JSON.stringify([...THEIR_COOKIES, 'vf-test=kept'])}) document.cookie = cookie + '; path=/';
     document.cookie = '_ga=GA1.1.2.2; path=/; domain=.' + location.hostname;`);
@@ -120,7 +131,7 @@ test('Privacy shows the current answer; "Don’t allow" there stops both at once
   assert.deepEqual(await page.evaluate(PILLS), ['denied=false', 'granted=true']);
   await page.evaluate('window.__sent.splice(0)');
   await clickOn(page, 'dialog.privacy [data-choice="denied"]');
-  await page.sleep(200);
+  await until(page, shows('denied'));
   assert.deepEqual(await calls(page, 'clarity'), [['consent', false]], 'Clarity: consent withdrawn');
   assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), true, 'Google Analytics: switched off');
   assert.equal(await page.evaluate('document.cookie'), 'vf-test=kept', 'their cookies are gone, ours stay');
@@ -130,12 +141,14 @@ test('Privacy shows the current answer; "Don’t allow" there stops both at once
   await page.press('Escape');
   await page.evaluate('window.__sent.splice(0)');
   await clickOn(page, '.theme-toggle');
-  await page.sleep(100);
+  // The event goes to every service that runs in one call: once Vercel has it, the others would have it too.
+  await until(page, 'window.__sent.length > 0');
   assert.deepEqual(await page.evaluate('window.__sent.map((item) => item.service)'), ['va'], 'events go to Vercel only');
 
   await clickOn(page, '[data-js="privacy-open"]');
+  await until(page, PANEL_OPEN);
   await clickOn(page, 'dialog.privacy [data-choice="granted"]');
-  await page.sleep(200);
+  await until(page, shows('granted'));
   assert.deepEqual((await calls(page, 'clarity'))[0], CLARITY_GRANTED, '"Allow" again: Clarity resumes');
   assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), false, 'and Google Analytics');
   page.disconnect();
@@ -160,13 +173,13 @@ for (const width of [390, 1280]) {
     await clickOn(page, 'dialog.privacy [data-choice="granted"]');
     await until(page, GONE);
     assert.deepEqual(await page.evaluate(PILLS), ['denied=false', 'granted=true'], 'the panel stays, with the answer');
-    assert.deepEqual(askedFor(page), [CLARITY_TAG, GOOGLE_TAG].sort());
+    await tagsAsked(page, `${width} px, "Allow" in the panel`);
+    assert.deepEqual(asked(page), [CLARITY_TAG, GOOGLE_TAG].sort());
     page.disconnect();
   });
 }
 
 const legacyWithAnalytics = legacy.pages.filter((item) => readDist(item.file).includes('vf-analytics.js'));
-const LEGACY_CONTROL = '[...document.querySelectorAll("footer [data-js=\\"privacy-open\\"], #vf-privacy-open")].filter((el) => !el.closest("x-dc") && el.getClientRects().length > 0).length';
 
 test('legacy pages: a Privacy control in the footer, the banner on the first scroll, nothing from Clarity or Google before "Allow"', { timeout: 300000 }, async () => {
   for (const legacyPage of legacyWithAnalytics) {
@@ -174,7 +187,7 @@ test('legacy pages: a Privacy control in the footer, the banner on the first scr
     await until(page, `${LEGACY_CONTROL} === 1`);
     await wheel(page);
     await until(page, BANNER_OPEN);
-    assert.deepEqual(askedFor(page), [], legacyPage.file);
+    assert.deepEqual(asked(page), [], legacyPage.file);
     assert.deepEqual(page.errors, [], legacyPage.file);
     page.disconnect();
   }
@@ -184,19 +197,19 @@ test('a legacy case page: the control follows the language switch, opens the sha
   const page = await visit('/pace-tape.html', { consent: 'denied', theme: 'dark' });
   await until(page, `${LEGACY_CONTROL} === 1`);
   await clickOn(page, '[id$="-lang"]');
-  await page.sleep(300);
-  assert.equal(await page.evaluate('document.querySelector("footer [data-js=\\"privacy-open\\"]").textContent'), privacy.open.uk);
+  await untilEqual(page, 'document.querySelector("footer [data-js=\\"privacy-open\\"]").textContent', privacy.open.uk, 'the control follows the language');
   await clickOn(page, 'footer [data-js="privacy-open"]');
   await until(page, PANEL_OPEN);
   assert.equal(await page.evaluate('document.getElementById("privacy-title").textContent'), privacy.title.uk);
   // The legacy runtime's own #dc-root comes first and has no theme; the page's #pt-root has it.
   assert.equal(await page.evaluate('document.querySelector("dialog.privacy").dataset.theme'), 'dark', 'the panel takes the page\'s dark theme');
   await clickOn(page, 'dialog.privacy [data-choice="granted"]');
-  await page.sleep(400);
-  assert.deepEqual(askedFor(page), [CLARITY_TAG, GOOGLE_TAG].sort());
+  await tagsAsked(page, 'pace-tape.html, "Allow"');
+  assert.deepEqual(asked(page), [CLARITY_TAG, GOOGLE_TAG].sort());
   page.disconnect();
 
   const first = await visit('/pace-tape.html', { theme: 'dark' });
+  await until(first, `${LEGACY_CONTROL} === 1`); // the kit has run: the banner waits for the first scroll from here
   await wheel(first);
   await until(first, BANNER_OPEN);
   assert.equal(await first.evaluate('document.querySelector("dialog.consent").dataset.theme'), 'dark', 'the banner takes it too');

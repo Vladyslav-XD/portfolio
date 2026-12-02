@@ -4,6 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn, centreOf, settle, startBrowser, tapOn } from '../lib/browser.mjs';
 import { readDist } from '../lib/site.mjs';
+import { QUIET_MS, untilEqual } from '../lib/wait.mjs';
 
 // A second kind of page for the tests: the Ukrainian Paintings page with its own style sheet and entry module.
 // Until another page is rebuilt, this is how the switch of style sheet and features is exercised.
@@ -108,14 +109,11 @@ test('Back and Forward swap too, and return to where the page was scrolled', opt
   await page.evaluate('scrollTo(0, 300)');
   await page.evaluate('history.back()');
   assert.ok(await until(page, `${onPath('/art.html')} && document.documentElement.lang === 'en'`));
-  await page.sleep(200);
-  let now = await page.evaluate(state);
-  assert.deepEqual([now.mark, now.lang, now.title, now.heading, now.focus, now.scroll], [mark, 'en', 'Not Art · Paintings · Vlad Filon', 'Paintings nobody asked for', 'H1', left]);
+  // The swap is done when focus and the scroll position are back as they were.
+  await untilEqual(page, `((now) => [now.mark, now.lang, now.title, now.heading, now.focus, now.scroll])(${state})`, [mark, 'en', 'Not Art · Paintings · Vlad Filon', 'Paintings nobody asked for', 'H1', left]);
   await page.evaluate('history.forward()');
   assert.ok(await until(page, `${onPath('/uk/art.html')} && document.documentElement.lang === 'uk'`));
-  await page.sleep(200);
-  now = await page.evaluate(state);
-  assert.deepEqual([now.mark, now.lang, now.scroll], [mark, 'uk', 300]);
+  await untilEqual(page, `((now) => [now.mark, now.lang, now.scroll])(${state})`, [mark, 'uk', 300]);
   assert.equal((await page.evaluate('window.__pushed')).length, 1, 'Back and Forward push nothing');
   assert.deepEqual(page.errors, []);
 }));
@@ -126,7 +124,7 @@ test('with music on, the same audio element plays on through the swap', options,
   const before = await page.evaluate('({ time: window.__audio[0].currentTime, events: window.__audio[0].__events.join(","), mark: window.__mark })');
   await clickOn(page, '.lang-switch');
   assert.ok(await until(page, onPath('/uk/art.html')));
-  await page.sleep(500);
+  await page.sleep(QUIET_MS); // it plays on for a while after the swap
   const afterSwap = await page.evaluate(`({ count: window.__audio.length, paused: window.__audio[0].paused, time: window.__audio[0].currentTime, events: window.__audio[0].__events.join(','), mark: window.__mark, pressed: document.querySelector('.site-nav [data-js="music-toggle"]').getAttribute('aria-pressed'), label: document.querySelector('.site-nav [data-js="music-text"]').textContent })`);
   assert.equal(afterSwap.mark, before.mark, 'no page load');
   assert.equal(afterSwap.count, 1, 'still one audio element');
@@ -247,22 +245,20 @@ test('legacy pages, new tabs, modified clicks and anchors are left to the browse
   const mark = await page.evaluate('window.__mark');
   const [x, y] = await centreOf(page, '.lang-switch');
   await page.click(x, y, 8); // Shift + click: the browser opens a new window, this page stays
-  await page.sleep(400);
+  await page.sleep(QUIET_MS);
   assert.deepEqual(await page.evaluate('[location.pathname, window.__mark, window.__pushed.length]'), ['/art.html', mark, 0]);
   await page.evaluate(`document.querySelector('.lang-switch').setAttribute('target', '_blank')`);
   await clickOn(page, '.lang-switch');
-  await page.sleep(400);
+  await page.sleep(QUIET_MS);
   assert.deepEqual(await page.evaluate('[location.pathname, window.__pushed.length]'), ['/art.html', 0], 'a link with target="_blank" is not swapped');
   await page.evaluate(`document.querySelector('.skip-link').focus()`);
   await page.press('Enter');
-  await page.sleep(200);
-  assert.deepEqual(await page.evaluate('[location.pathname, location.hash, window.__mark, window.__pushed.length]'), ['/art.html', '#main', mark, 0], 'the skip link is an anchor on this page');
+  await untilEqual(page, '[location.pathname, location.hash, window.__mark, window.__pushed.length]', ['/art.html', '#main', mark, 0], 'the skip link is an anchor on this page');
   await clickOn(page, '.site-footer__home');
   assert.ok(await until(page, `location.pathname === '/' && window.__mark !== ${mark}`), 'a link to a legacy page is a normal load');
 }));
 
 test('without JavaScript the language link loads the other page', options, () => withPage('/art.html', { width: 1280, scripts: false, inject: '' }, async (page) => {
   await clickOn(page, '.lang-switch');
-  await page.sleep(800);
-  assert.deepEqual(await page.evaluate(`[location.pathname, document.documentElement.lang, document.querySelector('h1').innerText.replace(/\\n/g, ' ')]`), ['/uk/art.html', 'uk', 'Картини, яких ніхто не просив']);
+  await untilEqual(page, `[location.pathname, document.documentElement.lang, document.querySelector('h1').innerText.replace(/\\n/g, ' ')]`, ['/uk/art.html', 'uk', 'Картини, яких ніхто не просив']);
 }));

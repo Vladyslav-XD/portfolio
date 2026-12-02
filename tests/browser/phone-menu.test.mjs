@@ -5,7 +5,8 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { settle, startBrowser, tapOn } from '../lib/browser.mjs';
+import { MENU_OPEN, settle, startBrowser, tapOn } from '../lib/browser.mjs';
+import { until, untilEqual } from '../lib/wait.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -39,14 +40,12 @@ const STATE = `(() => {
 
 const ITEMS = `[...document.querySelectorAll('[data-js="phone-menu"] a[href], [data-js="phone-menu"] button')].filter((el) => el.getClientRects().length).length`;
 const CLOSED = { open: false, expanded: 'false', shown: false, inMenu: false, inView: true, covered: 0 };
-const without = (state, key) => Object.fromEntries(Object.entries(state).filter(([name]) => name !== key));
 
 /** Opens the menu with a tap and puts keyboard focus on the menu button, `scrollY` pixels down the page. */
 async function openMenu(page, scrollY) {
   await page.evaluate(`scrollTo({ top: ${scrollY}, behavior: 'instant' })`);
-  await page.sleep(100);
   await tapOn(page, '[data-js="menu-button"]');
-  await page.sleep(150);
+  await until(page, MENU_OPEN);
   await page.evaluate(`document.querySelector('[data-js="menu-button"]').focus()`);
 }
 
@@ -71,10 +70,8 @@ for (const lang of ['en', 'uk']) {
         const last = await page.evaluate(STATE);
         assert.deepEqual([last.open, last.inMenu, last.focus], [true, true, 'phone-menu__talk'], `from ${scrollY} px: Tab reaches the last item`);
         await page.press('Tab');
-        await page.sleep(100);
-        const after = await page.evaluate(STATE);
-        assert.deepEqual(without(after, 'focus'), CLOSED, `from ${scrollY} px: closed, and ${after.focus} is in view`);
-        assert.equal(after.focus, 'painting-card', `from ${scrollY} px: focus moves on to the first painting`);
+        // Closed, and focus moves on to the first painting, which is in view.
+        await untilEqual(page, STATE, { ...CLOSED, focus: 'painting-card' }, `from ${scrollY} px`);
       }
     }));
 
@@ -84,8 +81,7 @@ for (const lang of ['en', 'uk']) {
         await page.press('Tab');
         assert.deepEqual((await page.evaluate(STATE)).inMenu, true, `from ${scrollY} px: Tab enters the menu`);
         await page.press('Tab', { shift: true });
-        await page.sleep(100);
-        assert.deepEqual(await page.evaluate(STATE), { ...CLOSED, focus: 'menu-button' }, `from ${scrollY} px`);
+        await untilEqual(page, STATE, { ...CLOSED, focus: 'menu-button' }, `from ${scrollY} px`);
       }
     }));
   }
