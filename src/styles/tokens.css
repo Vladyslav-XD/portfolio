@@ -73,12 +73,15 @@
   --rule-hair: 1.5px;
   --radius-pill: 44px;
   --radius-round: 50%;
-  /* Focus ring: blue on light surfaces, light blue on dark ones (3:1 against what is around it). */
+  /* Focus ring: at least 3:1 against what it is drawn over. Blue on light surfaces, light blue on dark ones,
+     cream on red. Header cells and phone-menu rows draw it inside themselves. */
   --focus-on-light: #1E3FCF;
   --focus-on-dark: #8FA2FF;
+  --focus-on-red: var(--cream);
   --focus-colour: var(--focus-on-light);
   --focus-width: 3px;
   --focus-offset: 3px;
+  --focus-offset-inside: -3px;
 
   /* Targets */
   --target: 44px;

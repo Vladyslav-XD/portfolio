@@ -209,41 +209,6 @@ export const contrast = `() => { ${HELPERS}
   return out;
 }`;
 
-/**
- * Focus ring against its surroundings. For every control that can take keyboard focus (inside the open dialog
- * when there is one): the ring it shows, and the surface it lies on, which is the nearest background painted
- * behind the control. Returns [{ name, ring, surface, ratio }]; a control without a visible ring has ratio 0.
- * Call it after one Tab press, so that focus set by the check shows the ring as it does for a keyboard user.
- */
-export const focusRingContrast = `() => { ${HELPERS}
-  const rgba = (value) => { const m = value.match(/[\\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
-  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
-  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
-  const over = (top, bottom) => [0, 1, 2].map((i) => top[i] * top[3] + bottom[i] * (1 - top[3]));
-  const surfaceBehind = (el) => {
-    const layers = [];
-    for (let e = el.parentElement; e; e = e.parentElement) {
-      const colour = rgba(getComputedStyle(e).backgroundColor);
-      if (colour && colour[3] > 0) { layers.push(colour); if (colour[3] >= 1) break; }
-    }
-    return layers.reduceRight((below, layer) => over(layer, below), [255, 255, 255]);
-  };
-  const hex = (c) => '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
-  const scope = document.querySelector('dialog[open]') || document;
-  const out = [];
-  for (const el of scope.querySelectorAll('a[href], button')) {
-    if (el.tabIndex < 0 || !el.getClientRects().length || (scope === document && el.closest('dialog'))) continue;
-    el.focus({ preventScroll: true });
-    const cs = getComputedStyle(el);
-    const ring = rgba(cs.outlineColor);
-    const drawn = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 && ring && ring[3] > 0;
-    const surface = surfaceBehind(el);
-    out.push({ name: label(el), control: String(el.className).split(' ').pop(), ring: drawn ? hex(ring) : 'none', surface: hex(surface), ratio: drawn ? Math.round(ratio(ring, surface) * 100) / 100 : 0 });
-  }
-  if (document.activeElement) document.activeElement.blur();
-  return out;
-}`;
-
 /** Nothing that can take focus sits inside something that is closed or hidden. */
 export const nothingFocusableWhenClosed = `() => { ${HELPERS}
   const out = [];

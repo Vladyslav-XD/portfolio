@@ -156,8 +156,9 @@ function pageApi(send, listeners, disconnect) {
       await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await sleep(120);
     },
-    async screenshot() {
-      const shot = await send('Page.captureScreenshot', { format: 'png' });
+    /** A PNG of the window, or of `clip`: { x, y, width, height } in page coordinates. */
+    async screenshot(clip) {
+      const shot = await send('Page.captureScreenshot', { format: 'png', ...(clip ? { clip: { ...clip, scale: 1 } } : {}) });
       return Buffer.from(shot.data, 'base64');
     },
     sleep,

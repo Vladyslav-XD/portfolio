@@ -52,7 +52,8 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 
 **Browser** (`tests/browser/`): headless Chrome, driven by `tests/lib/chrome.mjs`, against `dist/` served with the headers of `vercel.json`.
 - `pages`: every rebuilt page at 360, 390, 1280 and 1440 px, both languages, light and dark, with and without reduced motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast 4.5:1 (3:1 large), keyboard order and visible focus, nothing focusable inside closed panels, no console errors, no request to another host.
-- `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript; the focus ring (3:1 against the surface around every control, both themes, viewer open and closed); the skip link (44 px); the cursor ring (mouse only).
+- `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript; the skip link (44 px); the cursor ring (mouse only).
+- `focus-rings`: every focus stop of both pages, both themes, phone menu and viewer open and closed: each edge of the ring at 3:1 against the pixels it is drawn over, measured on screenshots (how: architecture, "Focus ring").
 - `soft-navigation`: a swap keeps the same audio playing, sets address, language, title, canonical and description, moves focus to the `h1`, restores scroll on Back; ten swaps leave no duplicate listeners; a page of another kind brings its style sheet and features; a failed fetch is a normal load.
 - `analytics`: nothing loaded or sent on a local address or inside a frame; on a public address only the site's own origin and the Clarity hosts of the policy; every custom event once, with the name and data of the legacy page (both services are stubbed); one page view per swap; the policy refuses every other host.
 - `legacy-bridge`: the way between legacy and rebuilt pages, Back included.
@@ -72,7 +73,9 @@ Open the failed run; the message of the first failing test says what is wrong an
 | `points to a missing file` / `no element with id` | a broken link or anchor | fix the address |
 | `these files are deployed but nothing points to them` | a new file in `dist/` that no page, style sheet or script uses | use it, move it out of `public/`, or delete it. Only for a legacy file: `npm run build && node tests/lib/references.mjs --write` regenerates the list |
 | `has no description` (build) | a page that may be indexed lacks a description in a language | add it to the page's data |
-| `focus rings under 3:1` | a control's focus ring is too close to the surface around it | set `--focus-colour` for that surface (see architecture, "Focus ring") |
+| `the … edge of the focus ring has … px at 3:1, a 2 px line along it needs …` | one edge of a ring lies on something too close to its colour (the message names the ring colour and the colour under it) | set `--focus-colour` for that surface, or draw the ring inside the control (see architecture, "Focus ring") |
+| `the … edge of the focus ring is not painted (… lies on top of it)` | another element covers an edge of the ring | draw the ring inside the control, or keep the neighbour off it |
+| `every focus stop was measured` | the Tab walk of the ring test stopped early or found a stop the page does not list | look for a control that takes focus but is hidden, or a focus trap |
 | `GitHub had switched the monthly check off` | the monthly workflow was disabled for inactivity | nothing: the job has switched it on again; the next run is green |
 | `update the CSP rule "source" in vercel.json` | `build/legacy.json` changed | copy the expected value from the message into `vercel.json` |
 | `console errors` with `Content Security Policy` | a page tried to use inline code or another host | move the code to a file in `src/`, or the asset to `public/` |

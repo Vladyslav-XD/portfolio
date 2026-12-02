@@ -17,7 +17,10 @@
   display: flex;
   align-items: center;
   padding: var(--space-14) var(--space-22);
-  border-right: var(--rule-thick) solid var(--rule);
+  /* The thick rule after the logo cell lies outside the link (a shadow in its margin, not a border), so the
+     focus ring, drawn inside the cell, lies on the cell's own background. */
+  margin-right: var(--rule-thick);
+  box-shadow: var(--rule-thick) 0 0 var(--rule);
 }
 .site-header__back {
   display: flex;
@@ -79,7 +82,9 @@ a.site-nav__link:hover { color: var(--red-text); }
   display: flex;
   align-items: center;
   padding: 0 var(--space-24);
-  border-left: var(--rule-thick) solid var(--rule);
+  /* The thick rule before it lies outside the link, as after the logo cell. */
+  margin-left: var(--rule-thick);
+  box-shadow: calc(-1 * var(--rule-thick)) 0 0 var(--rule);
   background: var(--red);
   color: var(--cream);
   font-weight: 700;
@@ -190,6 +195,23 @@ a.site-nav__link:hover { color: var(--red-text); }
   color: var(--cream);
   font-weight: 700;
 }
+
+/* Focus: every link and button that fills a header cell or a phone-menu row draws its ring inside itself, in the
+   colour that suits its own background. The menu button is ink: dark in the light theme, cream in the dark one. */
+.site-header__home,
+.site-header__back,
+.site-nav__link,
+.theme-toggle,
+.lang-switch,
+.site-nav__talk,
+.menu-button,
+.phone-menu__link,
+.phone-menu__control,
+.phone-menu__talk { --focus-offset: var(--focus-offset-inside); }
+.site-nav__talk,
+.phone-menu__talk { --focus-colour: var(--focus-on-red); }
+.menu-button { --focus-colour: var(--focus-on-dark); }
+:root[data-theme="dark"] .menu-button { --focus-colour: var(--focus-on-light); }
 
 @media (max-width: 899.98px) {
   .site-nav { display: none; }

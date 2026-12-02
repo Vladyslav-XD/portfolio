@@ -2,7 +2,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { WIDTHS, clickOn, contrast, focusRingContrast, noSidewaysScroll, noSmallText, phoneTargets, problems, settle, startBrowser, tapOn } from '../lib/browser.mjs';
+import { WIDTHS, clickOn, contrast, noSidewaysScroll, noSmallText, phoneTargets, problems, settle, startBrowser, tapOn } from '../lib/browser.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -215,30 +215,6 @@ for (const [pathname, text] of [['/art.html', 'Skip to content'], ['/uk/art.html
       assert.equal(link.text, text);
       assert.ok(link.height >= 44, `the skip link is ${link.height} px high`);
       assert.ok(link.top >= 0 && link.right <= link.window, 'it is inside the window');
-    }));
-  }
-}
-
-// The hero painting lies on the rule colour. In the dark theme that is #6b6052, where the approved ring
-// #8FA2FF reaches 2.6:1, not 3:1. Open question for Vlad (step 1 follow-up report); delete this entry when it is settled.
-const RING_BELOW_3 = [{ control: 'painting-card--hero', theme: 'dark' }];
-
-for (const theme of ['light', 'dark']) {
-  for (const [name, width, prepare] of [
-    ['page', 1280, async () => {}],
-    ['phone menu open', 390, async (page) => { await tapOn(page, '[data-js="menu-button"]'); }],
-    ['viewer open', 1280, async (page) => { await clickOn(page, '.art-wall__card'); await page.sleep(300); }],
-    ['viewer open on a phone', 390, async (page) => { await tapOn(page, '.art-wall__card'); await page.sleep(300); }],
-  ]) {
-    test(`focus ring, ${theme} theme, ${name}: at least 3:1 against the surface around every control`, options, () => withPage('/art.html', { width, theme }, async (page) => {
-      await prepare(page);
-      await page.press('Tab');
-      const rings = await problems(page, focusRingContrast);
-      assert.ok(rings.length >= 3, 'controls were measured');
-      const known = (ring) => RING_BELOW_3.some((entry) => entry.control === ring.control && entry.theme === theme);
-      const low = rings.filter((ring) => ring.ratio < 3 && !known(ring));
-      assert.deepEqual(low, [], 'focus rings under 3:1');
-      for (const ring of rings.filter(known)) assert.ok(ring.ratio < 3, `${ring.control} now reaches ${ring.ratio}:1: delete it from RING_BELOW_3`);
     }));
   }
 }

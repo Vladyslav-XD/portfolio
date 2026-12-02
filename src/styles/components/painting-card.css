@@ -86,13 +86,15 @@
   color: var(--muted);
 }
 
-/* Hero: the picture covers the whole card, no caption. Its focus ring lies on the dark rules around it. */
+/* Hero: the picture covers the whole card, no caption. Its focus ring lies on the rules around it: light blue on
+   the ink rules of the light theme, cream on the grey-brown rules of the dark theme. */
 .painting-card--hero {
   min-height: 540px;
   border: none;
   background: var(--ink);
   --focus-colour: var(--focus-on-dark);
 }
+:root[data-theme="dark"] .painting-card--hero { --focus-colour: var(--cream); }
 .painting-card--hero .painting-card__image {
   position: absolute;
   inset: 0;
