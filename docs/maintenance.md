@@ -84,7 +84,7 @@ npm run build && node --test "tests/live/*.test.mjs"
 - `consent-choice`: "Don't allow" and "Allow" (what loads, what is kept, a reload), 183 days with a stored time in the past, the "Your choice" row, withdrawal in Privacy (both stop, their cookies and Clarity's tab id go, no reload; also when their scripts arrive after the answer), the banner's link to the row and focus back to it, the legacy pages (Privacy control, banner, nothing before "Allow", their theme and language).
 - `phone-menu`: the phone menu closes when focus leaves it (Tab past its last item, Shift+Tab before its first) and on a tap outside; the control that takes focus is in view, not under the header (WCAG 2.4.11); Escape closes it and returns focus to the menu button. Both languages and themes, from the top of the page and further down.
 - `legacy-bridge`: the way between legacy and rebuilt pages, Back included.
-- `hero-portrait`: the phone hero of the legacy home page. At seven visible phone sizes (360 × 560 to 430 × 740, and 402 × 874), in all nine tilt positions and on every frame of the way there, the photo is as wide as its tile and the whole head is inside it; also with reduced motion, after a resize and a rotation, in both languages and themes (rule: architecture, "The phone hero of the home page").
+- `hero-portrait`: the phone hero of the legacy home page. At seven visible phone sizes (360 × 560 to 430 × 740, and 402 × 874), in all nine tilt positions and on every frame of the way there, in both languages: the photo is as wide as its tile, the whole head is inside it, and no text of a service tile sticks out of its tile. Also with reduced motion, after a resize and a rotation, in both themes (rules: architecture, "The phone hero of the home page").
 
 ## When a run is red
 
@@ -109,6 +109,7 @@ Open the failed run; the message of the first failing test says what is wrong an
 | `exists both in public/ and as a legacy file` (build) | the same file is in two places | keep one |
 | `HTML / CSS / JS is … bytes, the budget is …` | a page grew past its budget | trim it, or raise the budget in `tests/static/budgets.test.mjs` and say why in the CHANGELOG |
 | `the photo leaves … px of its … px tile empty` (hero-portrait) | the portrait tile on the phone home page is wider than the photo fills | limit the column split in the tilt code (architecture, "The phone hero of the home page"); do not change the hero height or `object-fit` |
+| `"…" sticks … px out of its tile` (hero-portrait) | a service tile on the phone home page is lower or narrower than its text | the tilt code's limits for the rows and columns (same section); a new title must break only at its `<br>`; do not change the hero height or the type |
 | `has a long dash that is not on the list` | a "—" in new copy | reword, or add the phrase to `tests/static/allowed.json` if it is a title or Ukrainian grammar needs it |
 | `is in Latin letters on a Ukrainian page` | English text on a `/uk/` page | translate it in `src/data`, or add a name to `tests/static/allowed.json` |
 | `shows "…" but is called "…"` | a control's spoken name does not contain its visible text | fix the name in the component |

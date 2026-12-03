@@ -1,3 +1,14 @@
+# Rebuild step 1: no tile text in the phone hero is cut (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad: when the phone was tilted, a row of the phone hero could get lower than its texts need. Measured before the change: a tile's text needs 91.3 px and the rows went down to about 73 px, so the bottom of "Product Design" (tilted away) and of "Design Engineering" and "Marketing Design" (tilted towards you) was cut by up to 4.8 px on screens up to 402 × 660, in both languages. Found on the way, also cut sideways: "Маркетинговий" by up to 21 px when tilted right, at all seven sizes, and "Engineering" by 4.9 px at 360 × 560 when tilted left. At rest nothing was cut at any size.
+
+## Changes
+- `index.html`, the tilt code of `#vf-hero-m`: rows 2 and 4 never get lower than the texts of their tiles need (padding, number row, gap, title), and neither column gets narrower than the texts of its tiles need. Then the photo limit applies as before, and it wins. The limits come from the row and column fractions being set in that frame. What each text needs is measured again with the other sizes, and also when the language changes and when a font arrives. The hero height, the type and the photo are unchanged. If a screen were too low for the texts even at rest, the rows would keep their rest split; none of the seven sizes is.
+- `docs/architecture.md`: the text rule, in "The phone hero of the home page". `docs/maintenance.md`: the test and what its new message means.
+
+## Tests
+- `tests/browser/hero-portrait.test.mjs`: at each of the seven sizes the nine tilt positions now run in both languages, and on every frame no text of a service tile may stick out of its tile; the reduced-motion and resize tests check the texts too (the resize test now also goes to 360 × 560, tilted right and towards you, in Ukrainian). Against the page before this change, 7 of the 10 fail; 430 × 740 (nothing was cut there), reduced motion (nothing is cut at rest) and the laptop check pass.
+
 # Rebuild step 1: the phone portrait tile is never wider than the photo (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad: in the phone hero of the legacy home page the portrait tile could get wider than the photo fills, and the yellow tile colour showed on both sides of the shoulders. Measured before the change: at 402 × 660 the tile was 192 × 210 at rest with 14.5 px empty, and up to 85 px empty with tilt; at 402 × 874 nothing was empty.

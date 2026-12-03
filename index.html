@@ -1675,25 +1675,51 @@ class Component extends DCLogic {
         paintChip();
         try { new MutationObserver(paintChip).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (_) {}
         let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
-        // The photo tile (column 2, rows 2-3) is never wider than the photo can fill: the portrait files are
-        // 1000×1182 and drawn with object-fit: contain, so a wider tile shows the tile colour beside the shoulders.
-        // Only the column split is limited; the hero height and the photo stay as they are.
+        // Tilt moves the grid only as far as its content allows (docs/architecture.md, "The phone hero of the home page"):
+        // - the photo tile (column 2, rows 2-3) is never wider than the photo can fill: the portrait files are 1000×1182,
+        //   drawn with object-fit: contain, so a wider tile shows the tile colour beside the shoulders;
+        // - no service tile is lower or narrower than its text needs (padding, number row, title), so no text is cut.
+        // Only the row and column split are limited; the hero height and the photo stay as they are. The photo rule wins.
         const PHOTO = 1000 / 1182;
         const intro = comp.firstElementChild;
+        const tiles = [...comp.querySelectorAll('[data-mh-svc]')];
+        const px = (v) => parseFloat(v) || 0;
+        // what a tile's text needs; a title breaks only at its <br>, so this does not change with the tile's width
+        const textNeeds = (t) => {
+          const s = getComputedStyle(t), [top, title] = t.children, range = document.createRange();
+          range.selectNodeContents(title);
+          const line = Math.max(0, ...[...range.getClientRects()].map((q) => q.width));
+          const marks = [...top.children].reduce((sum, c) => sum + c.getBoundingClientRect().width, 0);
+          return {
+            row: +s.gridRowStart, col: +s.gridColumnStart,
+            w: px(s.paddingLeft) + px(s.paddingRight) + Math.max(line, marks),
+            h: px(s.paddingTop) + px(s.paddingBottom) + px(s.rowGap) + top.getBoundingClientRect().height + title.getBoundingClientRect().height,
+          };
+        };
         let box = null; // the parts of the grid that tilt does not change, measured when they change
         const measure = () => {
-          const s = getComputedStyle(comp), r = comp.getBoundingClientRect(), px = (v) => parseFloat(v) || 0;
+          const s = getComputedStyle(comp), r = comp.getBoundingClientRect();
           const cols = r.width - px(s.paddingLeft) - px(s.paddingRight) - px(s.columnGap);
           const rows = r.height - px(s.paddingTop) - px(s.paddingBottom) - intro.getBoundingClientRect().height - 3 * px(s.rowGap);
-          box = cols > 0 && rows > 0 ? { cols, rows, gap: px(s.rowGap) } : null;
+          box = cols > 0 && rows > 0 ? { cols, rows, gap: px(s.rowGap), high: {}, wide: {} } : null;
+          if (box) tiles.map(textNeeds).forEach((n) => { box.high[n.row] = Math.max(box.high[n.row] || 0, n.h); box.wide[n.col] = Math.max(box.wide[n.col] || 0, n.w); });
           apply();
         };
         const fr = (v) => Math.round(v * 1000) / 1000;
         const apply = () => {
-          const r2 = fr(1 - cy * 0.28), r4 = fr(1 + cy * 0.28);
+          let b = cy * 0.28; // rows 2 and 4 get (1 - b) and (1 + b) of 3 shares, row 3 keeps 1
+          if (box) {
+            // neither row 2 nor row 4 lower than its text; a grid already too low at rest keeps its rest split
+            const most = Math.max(0, 1 - 3 * (box.high[2] || 0) / box.rows), least = Math.min(0, 3 * (box.high[4] || 0) / box.rows - 1);
+            b = Math.trunc(Math.min(most, Math.max(least, b)) * 1000) / 1000;
+          }
+          const r2 = fr(1 - b), r4 = fr(1 + b);
           let c2 = 1 - cx * 0.24; // column 2's share of 2
-          // the tile height these rows give (computed, not measured: the grid may still be moving to them)
-          if (box) c2 = Math.min(c2, 2 * PHOTO * (box.rows * (r2 + 1) / (r2 + 1 + r4) + box.gap) / box.cols);
+          if (box) {
+            c2 = Math.min(Math.max(c2, 2 * (box.wide[2] || 0) / box.cols), 2 - 2 * (box.wide[1] || 0) / box.cols);
+            // the tile height these rows give (computed, not measured: the grid may still be moving to them)
+            c2 = Math.min(c2, 2 * PHOTO * (box.rows * (r2 + 1) / (r2 + 1 + r4) + box.gap) / box.cols);
+          }
           c2 = Math.floor(c2 * 1000 + 1e-6) / 1000;
           comp.style.gridTemplateColumns = 'minmax(0,' + (2 - c2).toFixed(3) + 'fr) minmax(0,' + c2.toFixed(3) + 'fr)';
           comp.style.gridTemplateRows = 'auto minmax(0,' + r2.toFixed(3) + 'fr) minmax(0,1fr) minmax(0,' + r4.toFixed(3) + 'fr)';
@@ -1701,6 +1727,8 @@ class Component extends DCLogic {
         // a resize, a rotation, the other language or a late font changes these sizes; at rest and with reduced motion too
         if (window.ResizeObserver) { const ro = new ResizeObserver(measure); ro.observe(comp); ro.observe(intro); }
         else { measure(); window.addEventListener('resize', measure, { passive: true }); }
+        try { new MutationObserver(measure).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (_) {}
+        try { document.fonts.addEventListener('loadingdone', measure); } catch (_) {}
         const loop = () => {
           cx += (tx - cx) * 0.08;
           cy += (ty - cy) * 0.08;
