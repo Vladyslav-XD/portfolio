@@ -4,8 +4,8 @@
 // Microsoft or Google. The other tests stub both services; only this one sees a change in their code. It fails when
 // - anything goes to Clarity or Google before "Allow", or a cookie of theirs or of another domain is there;
 // - after "Don't allow", Clarity gets anything but its one last upload (the stop sends what was recorded before the
-//   answer), also after a soft navigation and Back. Google's requests are not counted: its script may still send one
-//   batch of what was recorded before the answer (docs/architecture.md, "Consent");
+//   answer), or Google anything but one batch (one /g/collect, with what was recorded before the answer: see
+//   docs/architecture.md, "Consent") within 10 s, also after a soft navigation and Back;
 // - a cookie of theirs on the site's host, or Clarity's tab id, stays after "Don't allow";
 // - after "Allow", a cookie of another domain appears that is not one of Microsoft's own (below), or MUID on the
 //   site's host; or the page asks a host other than its own, Clarity's, Google's and the two the Privacy text names
@@ -34,8 +34,11 @@ import { until } from '../lib/wait.mjs';
 const SCRIPTS = /^https:\/\/(www\.clarity\.ms\/tag\/|scripts\.clarity\.ms\/|www\.googletagmanager\.com\/gtag\/js)/;
 // The hosts of the MUID sync pixel (`c.clarity.ms/c.gif` in Clarity's tag).
 const PIXEL_HOSTS = ['c.clarity.ms', 'c.bing.com'];
-// How long the page is watched for what must not happen, with a visitor moving the mouse and scrolling.
-const WATCH_S = { beforeAnswer: 3, afterWithdrawal: 10, afterNavigation: 5 };
+// How long the page is watched for what must not happen, with a visitor moving the mouse and scrolling. After
+// "Don't allow" longer than Google's batch may take (GOOGLE_BATCH_MS), so the time after it is watched too.
+const WATCH_S = { beforeAnswer: 3, afterWithdrawal: 15, afterNavigation: 5 };
+// After "Don't allow", the time in which Google may still send its one batch (Vlad, 3 Dec 2026).
+const GOOGLE_BATCH_MS = 10000;
 // Tries of a page whose Clarity tag Microsoft's server answers with 400 (see above).
 const TAG_TRIES = 3;
 // The IP location services the Privacy text names (its location row), asked by the legacy home page.
@@ -135,8 +138,12 @@ function track(page, notes) {
   const start = Date.now();
   const lines = [];
   const at = (text) => lines.push(`${String(Date.now() - start).padStart(6)} ms  ${text}`);
+  page.timed = []; // their requests with the time they were made, for the check of Google after "Don't allow"
   page.on(({ method, params }) => {
-    if (method === 'Network.requestWillBeSent' && isTheirs(params.request.url)) at(short(params.request.url));
+    if (method === 'Network.requestWillBeSent' && isTheirs(params.request.url)) {
+      page.timed.push({ at: Date.now(), url: params.request.url });
+      at(short(params.request.url));
+    }
     if (method === 'Network.responseReceived' && isTheirs(params.response.url) && params.response.status >= 400) at(`${short(params.response.url)} answered ${params.response.status}`);
   });
   page.mark = (what) => at(`-- ${what}`);
@@ -146,18 +153,21 @@ function track(page, notes) {
 /** The visible control, then a click on it. */
 const click = (page, selector) => page.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].find((el) => el.getClientRects().length > 0).click()`);
 
-/** "Allow" or "Don't allow" in the Privacy panel (the legacy home page has its own), which then closes. */
+/**
+ * "Allow" or "Don't allow" in the Privacy panel (the legacy home page has its own), which then closes. Returns
+ * where the page's requests stood (`from`) and the time (`at`) at the click.
+ */
 async function answerInPrivacy(page, choice) {
   await click(page, 'footer [data-js="privacy-open"], #vf-privacy-open');
   const button = `[data-js="consent-choice"][data-choice="${choice}"]`;
   await until(page, `[...document.querySelectorAll('${button}')].some((el) => el.getClientRects().length > 0)`);
   page.mark(`${choice === 'granted' ? '"Allow"' : '"Don\'t allow"'} in Privacy`);
-  const from = page.requests.length;
+  const clicked = { from: page.requests.length, at: Date.now() };
   await click(page, button);
   await until(page, `JSON.parse(localStorage.getItem('vf-consent')).choice === '${choice}'`);
   await page.evaluate("document.querySelector('dialog.privacy[open]')?.close(); document.querySelector('#vf-privacy-close')?.click()");
   await until(page, "![...document.querySelectorAll('dialog.privacy, #vf-privacy')].some((el) => el.getClientRects().length > 0)");
-  return from;
+  return clicked;
 }
 
 /**
@@ -210,22 +220,26 @@ async function allowed(pathname) {
 
 /**
  * "Don't allow" in Privacy, then a visitor (and `more`, a navigation): from the click on, Clarity gets at most its
- * last upload, and nothing of theirs is kept on the site's host (Microsoft's own cookies may stay: see above).
+ * last upload, Google at most one batch within GOOGLE_BATCH_MS and then nothing, and nothing of theirs is kept on
+ * the site's host (Microsoft's own cookies may stay: see above).
  */
 async function withdrawn(visit, where, more = async () => {}) {
   const { page, host } = visit;
-  const from = await answerInPrivacy(page, 'denied');
+  const { from, at } = await answerInPrivacy(page, 'denied');
   await visitor(page, WATCH_S.afterWithdrawal);
   await more();
   await noteMicrosoft(visit);
   const clarity = page.requests.slice(from).filter((url) => isClarityHost(hostOf(url)));
   assert.ok(clarity.length <= 1 && clarity.every(isRecording), `${where}: at most one Clarity request after "Don't allow", its last upload; got ${clarity.length}: ${clarity.map(short).join(', ') || 'none'}\n    ${page.story()}`);
+  const google = page.timed.filter((request) => request.at >= at && isGoogleHost(hostOf(request.url))).map((request) => ({ url: short(request.url), ms: request.at - at }));
+  const oneBatch = google.length === 0 || (google.length === 1 && google[0].url.endsWith('/g/collect') && google[0].ms <= GOOGLE_BATCH_MS);
+  assert.ok(oneBatch, `${where}: after "Don't allow", Google sends at most one batch (one /g/collect) within ${GOOGLE_BATCH_MS / 1000} s, then nothing; got ${google.map((request) => `${request.url} after ${request.ms} ms`).join(', ')}\n    ${page.story()}`);
   assert.deepEqual(await kept(page, host, true), { theirs: [], foreign: [] }, `${where}: nothing of theirs kept after "Don't allow"`);
 }
 
 /** "Allow" again in Privacy: Clarity records again. Then "Don't allow" once more: nothing kept. */
 async function allowedAgain(visit, where) {
-  const from = await answerInPrivacy(visit.page, 'granted');
+  const { from } = await answerInPrivacy(visit.page, 'granted');
   const again = await visitor(visit.page, 30, () => visit.page.requests.slice(from).some(isRecording));
   assert.ok(again, `${where}: Clarity records again after "Allow" in Privacy\n    ${visit.page.story()}`);
   await withdrawn(visit, `${where}, "Don't allow" once more`);

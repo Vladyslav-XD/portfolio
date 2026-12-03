@@ -1,3 +1,14 @@
+# Rebuild step 1: the monthly check watches Google after "Don't allow" (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad after the release of ed644be. Before, the check counted only Clarity's requests after "Don't allow"; Google's were not counted, because its script may still send one batch of what was recorded before the answer.
+
+## Changes
+- `tests/live/services.test.mjs`: from the click on "Don't allow", Google may send one batch (one `/g/collect`) within 10 s, then nothing, also across the soft navigation and Back on Paintings. The page is now watched 15 s after the answer (was 10 s), so the time after the batch is watched on the home page too. The message lists each Google request with its time after the answer.
+- `docs/maintenance.md`: the rule and a red-run row. `docs/architecture.md`: one sentence next to the batch it allows.
+
+## Tests
+- The real check passes here: Google's batch comes about 4 s after the answer. Planted on purpose on Paintings, each fails with its requests and times: a batch after 12 s, a second batch after 1 s, another Google request (`www.googletagmanager.com/a`) after 0.5 s, and a batch after 23 s, after the soft navigation and Back.
+
 # CI: only a 404 from the monthly state check stays green (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad for when `monthly.yml` is on `main` (it is since the release of ed644be). Before, any error reading the monthly workflow's state counted as "not on the default branch yet" and the run stayed green, so a real problem (a missing permission, GitHub down) could hide there.
