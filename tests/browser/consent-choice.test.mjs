@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { clickOn, contrast, phoneTargets, problems } from '../lib/browser.mjs';
 import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, analyticsStarted, asked, startAnalyticsBrowser, tagsAsked } from '../lib/analytics.mjs';
 import { BANNER_OPEN, DAY, LEGACY_CONTROL, PANEL_OPEN, focused, stored, wheel } from '../lib/consent.mjs';
-import { QUIET_MS, until, untilEqual } from '../lib/wait.mjs';
+import { QUIET_MS, until, untilEqual, waitFor } from '../lib/wait.mjs';
 import { legacy, readDist } from '../lib/site.mjs';
 import { privacy } from '../../src/data/privacy.mjs';
 
@@ -120,21 +120,27 @@ for (const width of [390, 1280]) {
 
 const THEIR_COOKIES = ['_ga=GA1.1.1.1', `_ga_${GOOGLE_ID.slice(2)}=GS1.1`, '_clck=a', '_clsk=b'];
 
-test('Privacy shows the current answer; "Don’t allow" there stops both at once and deletes their cookies, without a reload', options, async () => {
+/** Leaves cookies and a tab id of Clarity and Google Analytics, and one of ours, as if their scripts had run. */
+const KEEP_THEIRS = `for (const cookie of ${JSON.stringify([...THEIR_COOKIES, 'vf-test=kept'])}) document.cookie = cookie + '; path=/';
+  document.cookie = '_ga=GA1.1.2.2; path=/; domain=.' + location.hostname;
+  sessionStorage.setItem('_cltk', 'tab');`;
+/** What Clarity and Google Analytics kept here that is still there. */
+const KEPT = "[document.cookie, sessionStorage.getItem('_cltk')]";
+
+test('Privacy shows the current answer; "Don’t allow" there stops both at once and deletes what they kept, without a reload', options, async () => {
   const page = await visit('/art.html', { consent: 'granted' });
   await tagsAsked(page, '"Allow" kept');
-  await page.evaluate(`window.__sameDocument = true;
-    for (const cookie of ${JSON.stringify([...THEIR_COOKIES, 'vf-test=kept'])}) document.cookie = cookie + '; path=/';
-    document.cookie = '_ga=GA1.1.2.2; path=/; domain=.' + location.hostname;`);
+  await page.evaluate(`window.__sameDocument = true; ${KEEP_THEIRS}`);
   await clickOn(page, '[data-js="privacy-open"]');
   await until(page, PANEL_OPEN);
   assert.deepEqual(await page.evaluate(PILLS), ['denied=false', 'granted=true']);
   await page.evaluate('window.__sent.splice(0)');
   await clickOn(page, 'dialog.privacy [data-choice="denied"]');
   await until(page, shows('denied'));
-  assert.deepEqual(await calls(page, 'clarity'), [['consent', false]], 'Clarity: consent withdrawn');
+  // Not consent(false): Clarity would restart its recording without cookies.
+  assert.deepEqual(await calls(page, 'clarity'), [['stop']], 'Clarity: stopped');
   assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), true, 'Google Analytics: switched off');
-  assert.equal(await page.evaluate('document.cookie'), 'vf-test=kept', 'their cookies are gone, ours stay');
+  assert.deepEqual(await page.evaluate(KEPT), ['vf-test=kept', null], 'their cookies and Clarity\'s tab id are gone, ours stay');
   assert.equal((await stored(page)).choice, 'denied');
   assert.deepEqual(await page.evaluate(PILLS), ['denied=true', 'granted=false']);
   assert.equal(await page.evaluate('window.__sameDocument'), true, 'no reload');
@@ -149,8 +155,33 @@ test('Privacy shows the current answer; "Don’t allow" there stops both at once
   await until(page, PANEL_OPEN);
   await clickOn(page, 'dialog.privacy [data-choice="granted"]');
   await until(page, shows('granted'));
-  assert.deepEqual((await calls(page, 'clarity'))[0], CLARITY_GRANTED, '"Allow" again: Clarity resumes');
+  assert.deepEqual((await calls(page, 'clarity')).slice(0, 2), [['start', {}], CLARITY_GRANTED], '"Allow" again: Clarity starts with its own settings, then the consent');
   assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), false, 'and Google Analytics');
+  page.disconnect();
+});
+
+// Stands in for Clarity's and Google's scripts arriving late: Clarity starts as its script runs, sets its cookies and
+// tab id, then runs the stop that waited in its queue.
+const LATE = `${KEEP_THEIRS} window.__late = (window.__late || 0) + 1;`;
+
+test('"Don’t allow" before their scripts have arrived: what they keep when they run is deleted', options, async () => {
+  const page = await visit('/art.html');
+  // Chrome hands their requests to the test, which holds them until after the answer.
+  const held = [];
+  page.on((message) => { if (message.method === 'Fetch.requestPaused') held.push(message.params.requestId); });
+  await page.send('Network.setBlockedURLs', { urls: [] });
+  await page.send('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }] });
+  await answered(page, 'granted');
+  await waitFor(() => held.length === 2, "Clarity's and Google's tags held");
+  await clickOn(page, '[data-js="privacy-open"]');
+  await until(page, PANEL_OPEN);
+  await clickOn(page, 'dialog.privacy [data-choice="denied"]');
+  await until(page, shows('denied'));
+  assert.deepEqual((await calls(page, 'clarity')).at(-1), ['stop'], 'the stop waits in Clarity\'s queue, behind the start');
+  const body = Buffer.from(LATE).toString('base64');
+  for (const requestId of held) await page.send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'text/javascript' }], body });
+  await until(page, 'window.__late === 2');
+  assert.deepEqual(await page.evaluate(KEPT), ['vf-test=kept', null], 'deleted as soon as each script has run; ours stays');
   page.disconnect();
 });
 

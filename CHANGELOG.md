@@ -1,3 +1,20 @@
+# Rebuild step 1: "Don't allow" stops Clarity on the open page (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 1f365cb. Vlad asked for the fix after the cookie check of the preview.
+
+## What the cookie check of 1f365cb found
+- On the Vercel preview, home page (legacy) and Paintings, a fresh Chrome profile for each state: before an answer and after "Don't allow" no cookie of Clarity or Google and no request to their hosts; after "Allow" the first-party `_clck`, `_clsk`, `_ga`, `_ga_JBVL0WE7ST`; after "Don't allow" in Privacy and after a reload, none of them again. MUID never appeared, and nothing asked `c.bing.com` or `c.clarity.ms`. No Content-Security-Policy messages and no console errors (Paintings has the policy; the legacy home page has none, as planned). The only other cookie is `_vercel_jwt`, Vercel's cookie of the share link, which the public site does not have.
+- But after "Don't allow" in Privacy, Clarity kept sending its recording to `*.clarity.ms/collect` every few seconds (13 requests in 20 s), without cookies, and started again after a soft navigation. Reason, in Clarity's script: `consent(false)` erases its cookies, stops, and starts again 250 ms later in its "no-consent mode".
+
+## Changes
+- Withdrawal now calls `clarity('stop')` instead of `clarity('consent', false)`, and the site deletes Clarity's tab id `_cltk` in sessionStorage too. "Allow" again calls `clarity('start', {})`, then `consentv2` granted (the empty object keeps the settings of Clarity's tag; without it Clarity warns about a second tag in the console). Reasons and limits: `docs/architecture.md`, "Consent".
+- If "Don't allow" comes before Clarity's or Google's script has arrived, the stop waits in Clarity's queue; Clarity starts, sets its cookies and stops when its script runs. The site now deletes what they keep again whenever one of their scripts finishes loading after "Don't allow".
+- Checked against the real Clarity and Google scripts on `dist/` served locally, every data request answered locally (nothing reached Microsoft or Google): after "Don't allow" one last Clarity request with what was recorded before the answer, then none for 20 s, also after a soft navigation and Back; no cookies, no tab id; "Allow" again records again, with no console warning. The same on the legacy home page, where one Google Analytics event from before the answer (`privacy_open`, from the click that opens Privacy) leaves in Google's next batch, 3.5 s later.
+- `docs/maintenance.md`, "What still needs a person": how to check that Clarity really stops, since the tests stub it.
+
+## Tests
+- `consent-choice`: the withdrawal expects `stop`, the tab id gone and `start` with Clarity's own settings on "Allow" again. New: "Don't allow" before their scripts have arrived (the test holds the scripts until after the answer); it fails without the fix.
+
 # Rebuild step 1: browser tests wait for what they check (2026-12-02)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 3b1db36. Cowork's check of 3b1db36: the site works as designed, 198 fast tests pass, 165 of 167 browser tests on a slower Linux machine, every screen equal to `redesign` except the new Privacy control in the footer.
