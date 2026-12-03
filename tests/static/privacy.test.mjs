@@ -1,6 +1,6 @@
 // The Privacy panel says the same on every page: the shared panel of the rebuilt pages and the case pages
 // (src/data/privacy.mjs) and the legacy home page's own panel (index.html, #vf-privacy), in both languages.
-// Delete with the legacy home page (rebuild step 2), when the home page renders the shared panel too.
+// The two tests of the legacy home page go with it (rebuild step 2), when the home page renders the shared panel too.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,4 +29,14 @@ test('the legacy home page\'s Privacy panel and src/data/privacy.mjs say the sam
 test('the footer control is called Privacy, as the home page\'s link', { skip: !legacy.pages.some((page) => page.file === 'index.html') }, () => {
   const link = find(readTree('index.html'), (node) => node.attrs?.id === 'vf-privacy-open');
   assert.deepEqual([link.attrs['data-en'], link.attrs['data-ua']], pair(privacy.open));
+});
+
+// What the analytics row promises about advertising, and what the monthly check against the real scripts keeps true
+// (tests/live/services.test.mjs): with the site's settings Clarity sets no cookie of Microsoft's own (MUID), so the
+// text does not mention one.
+test('the analytics row: no ads, no ad networks, no data selling; no MUID', () => {
+  const { text } = privacy.rows.find((row) => row.id === 'analytics');
+  assert.ok(text.en.includes(' No ads on this site, no ad networks, no data selling. '), 'English');
+  assert.ok(text.uk.includes(' Жодної реклами на сайті, рекламних мереж і продажу даних. '), 'Ukrainian');
+  assert.deepEqual(pair(text).filter((words) => words.includes('MUID')), []);
 });

@@ -1,3 +1,17 @@
+# Rebuild step 1: Privacy text without the MUID sentence (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad.
+
+## Why
+With the site's settings Clarity sets no MUID: the cookie checks of the preview found no third-party cookie in any state, and in Cowork's check in Vlad's Chrome the page never asked `c.bing.com` or `c.clarity.ms`, the hosts that set it.
+
+## Changes
+- The analytics row of the Privacy panel loses one sentence in both languages, on the rebuilt pages (`src/data/privacy.mjs`) and on the legacy home page's own panel (`index.html`): "If you allow Clarity, Microsoft may set its own cookie (MUID), which Microsoft says it also uses for advertising." / «Якщо ти дозволиш Clarity, Microsoft може поставити власне кукі (MUID), яке, за словами Microsoft, використовується й для реклами.» The sentence before it stays: "No ads on this site, no ad networks, no data selling." / «Жодної реклами на сайті, рекламних мереж і продажу даних.» "Last updated December 2026" is still true.
+- `docs/architecture.md`, "Consent": no longer says the Privacy text names MUID; says what was checked instead.
+
+## Tests
+- `privacy` (static): the analytics row keeps the "no ads" sentence in both languages and mentions no MUID; it fails on the old text. The test that the legacy home page says the same as `src/data/privacy.mjs` covers `index.html`.
+
 # Rebuild step 1: a page open across a new deployment keeps working (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, on top of e4d24b7. Cowork found it during the check of e4d24b7: the push went live while a tab was open, and the tab threw "Failed to fetch dynamically imported module …/privacy-dialog.<hash>.js".
