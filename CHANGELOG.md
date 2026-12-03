@@ -1,3 +1,13 @@
+# Privacy text: "can’t" with the typographic apostrophe (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad after the release of ed644be: the sentence about Microsoft's cookies had a straight apostrophe ("can't"), the rest of the site uses ’.
+
+## Changes
+- `src/data/privacy.mjs` and the legacy home page's panel (`index.html`, `data-en` and the paragraph's own text): "This site can’t delete them". No other Privacy text had a straight apostrophe.
+
+## Tests
+- `tests/static/privacy.test.mjs`: the sentence test expects "can’t", and a new test finds no straight apostrophe in any Privacy text (it finds the one in the old text).
+
 # Rebuild step 1: Microsoft's own cookies and the MUID sync pixel are accepted after "Allow"; a refused tag is tried again (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad, passed on by Cowork. On d0ab07e the monthly job "Clarity and Google on the built site" showed two causes: on GitHub's runner in the USA Clarity asked `c.clarity.ms/c.gif` after "Allow" (its tag loads this MUID sync pixel when Clarity's consent says ad storage "granted", although the site queues "denied"), and on the home page Microsoft's tag server answered 400, so Clarity never started. Vlad chose to allow Microsoft's own cookies and the pixel after "Allow", with no change to the site or the Privacy text, and no pixel block.

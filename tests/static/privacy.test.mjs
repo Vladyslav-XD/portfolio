@@ -45,7 +45,7 @@ test('the analytics row: no ads, no ad networks, no data selling; no MUID', () =
 // on GitHub's runner in the USA), which the site cannot delete. The analytics row says so, in Vlad's words, right
 // after the sentence about masking; the first test above keeps the legacy home page's panel the same.
 const OUTSIDE = {
-  en: 'Clarity masks any text you type. If you choose “Allow”, Microsoft may also set its own cookies outside this site. This site can\'t delete them, but you can delete them in your browser settings. Your browser keeps your choice for 6 months.',
+  en: 'Clarity masks any text you type. If you choose “Allow”, Microsoft may also set its own cookies outside this site. This site can’t delete them, but you can delete them in your browser settings. Your browser keeps your choice for 6 months.',
   uk: 'Clarity маскує будь-який текст, який ти вводиш. Якщо ти обереш «Дозволити», Microsoft може поставити ще й власні кукі поза цим сайтом. Сайт не може їх видалити, але ти можеш видалити в налаштуваннях свого браузера. Браузер пам’ятає твій вибір 6 місяців.',
 };
 
@@ -53,4 +53,12 @@ test('the analytics row: after "Allow", Microsoft may set its own cookies outsid
   const { text } = privacy.rows.find((row) => row.id === 'analytics');
   assert.ok(text.en.includes(OUTSIDE.en), 'English');
   assert.ok(text.uk.includes(OUTSIDE.uk), 'Ukrainian');
+});
+
+// The site's copy uses the typographic apostrophe (’), so the panel does too (Vlad, 3 Dec 2026: "can’t").
+test('the Privacy texts use ’, never a straight apostrophe', () => {
+  const texts = [];
+  const walk = (value) => (typeof value === 'string' ? texts.push(value) : Object.values(value || {}).forEach(walk));
+  walk(privacy);
+  assert.deepEqual(texts.filter((words) => words.includes("'")), []);
 });
