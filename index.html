@@ -1675,11 +1675,32 @@ class Component extends DCLogic {
         paintChip();
         try { new MutationObserver(paintChip).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (_) {}
         let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
-        const apply = () => {
-          const a = cx * 0.24, b = cy * 0.28;
-          comp.style.gridTemplateColumns = 'minmax(0,' + (1 + a).toFixed(3) + 'fr) minmax(0,' + (1 - a).toFixed(3) + 'fr)';
-          comp.style.gridTemplateRows = 'auto minmax(0,' + (1 - b).toFixed(3) + 'fr) minmax(0,1fr) minmax(0,' + (1 + b).toFixed(3) + 'fr)';
+        // The photo tile (column 2, rows 2-3) is never wider than the photo can fill: the portrait files are
+        // 1000×1182 and drawn with object-fit: contain, so a wider tile shows the tile colour beside the shoulders.
+        // Only the column split is limited; the hero height and the photo stay as they are.
+        const PHOTO = 1000 / 1182;
+        const intro = comp.firstElementChild;
+        let box = null; // the parts of the grid that tilt does not change, measured when they change
+        const measure = () => {
+          const s = getComputedStyle(comp), r = comp.getBoundingClientRect(), px = (v) => parseFloat(v) || 0;
+          const cols = r.width - px(s.paddingLeft) - px(s.paddingRight) - px(s.columnGap);
+          const rows = r.height - px(s.paddingTop) - px(s.paddingBottom) - intro.getBoundingClientRect().height - 3 * px(s.rowGap);
+          box = cols > 0 && rows > 0 ? { cols, rows, gap: px(s.rowGap) } : null;
+          apply();
         };
+        const fr = (v) => Math.round(v * 1000) / 1000;
+        const apply = () => {
+          const r2 = fr(1 - cy * 0.28), r4 = fr(1 + cy * 0.28);
+          let c2 = 1 - cx * 0.24; // column 2's share of 2
+          // the tile height these rows give (computed, not measured: the grid may still be moving to them)
+          if (box) c2 = Math.min(c2, 2 * PHOTO * (box.rows * (r2 + 1) / (r2 + 1 + r4) + box.gap) / box.cols);
+          c2 = Math.floor(c2 * 1000 + 1e-6) / 1000;
+          comp.style.gridTemplateColumns = 'minmax(0,' + (2 - c2).toFixed(3) + 'fr) minmax(0,' + c2.toFixed(3) + 'fr)';
+          comp.style.gridTemplateRows = 'auto minmax(0,' + r2.toFixed(3) + 'fr) minmax(0,1fr) minmax(0,' + r4.toFixed(3) + 'fr)';
+        };
+        // a resize, a rotation, the other language or a late font changes these sizes; at rest and with reduced motion too
+        if (window.ResizeObserver) { const ro = new ResizeObserver(measure); ro.observe(comp); ro.observe(intro); }
+        else { measure(); window.addEventListener('resize', measure, { passive: true }); }
         const loop = () => {
           cx += (tx - cx) * 0.08;
           cy += (ty - cy) * 0.08;

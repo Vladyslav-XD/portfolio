@@ -1,11 +1,11 @@
-// Every rebuilt page at 360, 390, 1280 and 1440 px, in both languages, light and dark, with and without motion:
-// no sideways scroll, no text under 12 px, 44 px targets on phones, contrast, keyboard order and visible focus,
+// Every rebuilt page at 360, 390, 1280 and 1440 px, and on a short phone screen (390 × 664: the browser bars showing),
+// in both languages, light and dark, with and without motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast, keyboard order and visible focus,
 // nothing focusable inside closed panels, no console errors, no request to another host.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { builtPages } from '../lib/site.mjs';
-import { WIDTHS, contrast, keyboardWalk, noSidewaysScroll, noSmallText, nothingFocusableWhenClosed, otherHosts, phoneTargets, problems, settle, startBrowser } from '../lib/browser.mjs';
+import { WIDTHS, contrast, heightFor, keyboardWalk, noSidewaysScroll, noSmallText, nothingFocusableWhenClosed, otherHosts, phoneTargets, problems, settle, startBrowser } from '../lib/browser.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -25,12 +25,14 @@ async function checkPage(page, width) {
   assert.deepEqual(otherHosts(page, browser.url), [], 'requests to other hosts');
 }
 
+const SIZES = [...WIDTHS.map((width) => [width, heightFor(width)]), [390, 664]];
+
 for (const built of builtPages) {
-  for (const width of WIDTHS) {
+  for (const [width, height] of SIZES) {
     for (const theme of ['light', 'dark']) {
       for (const reducedMotion of [false, true]) {
-        test(`${built.url} at ${width} px, ${theme}${reducedMotion ? ', reduced motion' : ''}`, { timeout: 90000 }, async () => {
-          const page = await browser.open(built.url, { width, theme, reducedMotion });
+        test(`${built.url} at ${width}×${height} px, ${theme}${reducedMotion ? ', reduced motion' : ''}`, { timeout: 90000 }, async () => {
+          const page = await browser.open(built.url, { width, height, theme, reducedMotion });
           try {
             assert.equal(await page.evaluate('document.documentElement.lang'), built.lang);
             assert.equal(await page.evaluate(`document.documentElement.getAttribute('data-theme') || 'light'`), theme);

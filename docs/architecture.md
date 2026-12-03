@@ -219,6 +219,14 @@ Landmarks `header`, `nav`, `main`, `footer`; a skip link on pages with a header;
 
 `build/lib/images.mjs` reads the pixel size of WebP, PNG and JPEG files. Templates call `ctx.image(path)` and print `width` and `height`. Images below the first screen get `loading="lazy" decoding="async"`.
 
+## The phone hero of the home page
+
+On phones (up to 900 px wide) the home page opens with a grid of tiles that leans with the phone (legacy `index.html`, `#vf-hero-m`; the rebuilt home page keeps this rule). The portrait tile (column 2, rows 2 and 3) shows `portrait-*.png`, 1000 × 1182, with `object-fit: contain` at the bottom, so the whole head always shows.
+
+**Rule: the portrait tile is never wider than the photo fills: tile width ≤ tile height × 1000 / 1182.** A wider tile shows the tile colour beside the shoulders. It holds at rest, at every tilt, with reduced motion, after a resize or a rotation, in both languages and both themes. Only the column split is limited. The hero height (the screen under the header, less the 58 px bar under it, at least 560 px) and the photo stay as they are, and the tilt still moves the grid inside the limit.
+
+How: for each frame, the tilt code computes the tile height from the row fractions it is about to set (not from the tile, which may still be moving there) and caps column 2's share. The parts the tilt does not change (the grid's inner size, its gaps, the intro row) are measured by a `ResizeObserver`, which also sees a rotation, the other language and a late font. `tests/browser/hero-portrait.test.mjs` checks the rule at seven visible phone sizes, in all nine tilt positions and on every frame between them. The laptop portrait (`object-fit: cover`, its own block) is not affected.
+
 ## 404
 
 Vercel serves `/404.html` for every unknown address. That file contains the copy in both languages, each in a block with its `lang`; CSS shows the block that matches `<html lang>`. English is the default. `boot.js` sets `<html lang="uk">` when the address starts with `/uk/` or the browser's first language is Ukrainian, before the first paint, and sets the tab title to the Ukrainian one («404 · Влад Філон»), which the file carries in `<html data-title-uk>`; the English title is "404 · Vlad Filon". `/uk/404.html` is the Ukrainian page itself. The 404 pages are `noindex` and have no canonical or hreflang links: the same file answers for any address.

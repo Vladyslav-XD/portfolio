@@ -1,3 +1,20 @@
+# Rebuild step 1: the phone portrait tile is never wider than the photo (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad: in the phone hero of the legacy home page the portrait tile could get wider than the photo fills, and the yellow tile colour showed on both sides of the shoulders. Measured before the change: at 402 × 660 the tile was 192 × 210 at rest with 14.5 px empty, and up to 85 px empty with tilt; at 402 × 874 nothing was empty.
+
+## Changes
+- `index.html`, the tilt code of `#vf-hero-m`: column 2 gets at most the share that keeps tile width ≤ tile height × 1000 / 1182. The tile height comes from the row fractions being set in that frame, not from a measurement of the tile. A `ResizeObserver` on the grid and its intro row measures again after a resize, a rotation, the other language or a late font, and the limit applies at rest and with reduced motion too. The hero height, the photo and its `object-fit: contain` are unchanged; the laptop portrait is untouched.
+- Found on the way: the hero grid has no CSS transition (the `.45s` transition of `grid-template-rows` belongs to `#vf-about-panel`). The motion is the tilt code's own easing, and the limit is computed for every frame it sets.
+- `tests/lib/browser.mjs`: `open()` takes `height`.
+- `docs/architecture.md`: the rule, in the new section "The phone hero of the home page". `docs/maintenance.md` and `README.md`: the new test and size.
+
+## Tests
+- New `tests/browser/hero-portrait.test.mjs`: at 360 × 560, 375 × 553, 390 × 664, 393 × 659, 402 × 660, 430 × 740 and 402 × 874, in all nine tilt positions and on every frame of the way there, the drawn photo is as wide as its tile (±1 px) and the whole head is inside it; the hero height does not change; the grid still moves. Also: reduced motion at every size in both languages, a resize and a rotation while tilted, and the laptop portrait as it was. English and light, Ukrainian and dark take turns by size. On the old code 8 of the 10 fail; 402 × 874 (no gap there) and the laptop check pass.
+- `pages`: every rebuilt page also at 390 × 664 (16 more checks).
+
+## Observation (no change)
+- Tilted far away from you on a short screen (402 × 660, for example), the first service tile is short and the bottom of "Product Design" is cut off. The rows cause this, not this change: the row sizes are the same as before.
+
 # Rebuild step 1: the monthly workflow also runs when its checks change (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork: a schedule and a manual run (`workflow_dispatch`) work only once a workflow is on the default branch, so nobody could see yet whether the new "services" job passes on GitHub's Linux runner.

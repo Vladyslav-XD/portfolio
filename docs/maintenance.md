@@ -73,7 +73,7 @@ npm run build && node --test "tests/live/*.test.mjs"
 **Live** (`tests/live/`, monthly only): consent against the real Clarity and Google scripts, see "Clarity and Google, against their real scripts" above.
 
 **Browser** (`tests/browser/`): headless Chrome, driven by `tests/lib/chrome.mjs`, against `dist/` served with the headers of `vercel.json`. Chrome is told that a mouse that can hover is attached (`--blink-settings=…HoverType=2…PointerType=4`), so the results do not depend on what the machine has: laptop sizes see `(hover: hover)` and `(pointer: fine)`, phone sizes switch on touch emulation and see `(hover: none)` and `(pointer: coarse)`. Only the cursor ring and the "Click / Tap" hint on the wall read these; nothing in the site or the tests reads attached devices any other way.
-- `pages`: every rebuilt page at 360, 390, 1280 and 1440 px, both languages, light and dark, with and without reduced motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast 4.5:1 (3:1 large), keyboard order and visible focus, nothing focusable inside closed panels, no console errors, no request to another host.
+- `pages`: every rebuilt page at 360, 390, 1280 and 1440 px and on a short phone screen (390 × 664), both languages, light and dark, with and without reduced motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast 4.5:1 (3:1 large), keyboard order and visible focus, nothing focusable inside closed panels, no console errors, no request to another host.
 - `paintings`, `not-found`: behaviour with mouse, touch and keyboard, and without JavaScript; the skip link (44 px); the cursor ring (mouse only).
 - `focus-rings`: every focus stop of both pages, both themes, phone menu and viewer open and closed: each edge of the ring at 3:1 against the pixels it is drawn over, measured on screenshots (how: architecture, "Focus ring").
 - `soft-navigation`: a swap keeps the same audio playing, sets address, language, title, canonical and description, moves focus to the `h1`, restores scroll on Back; ten swaps leave no duplicate listeners; a page of another kind brings its style sheet and features; a failed fetch is a normal load.
@@ -84,6 +84,7 @@ npm run build && node --test "tests/live/*.test.mjs"
 - `consent-choice`: "Don't allow" and "Allow" (what loads, what is kept, a reload), 183 days with a stored time in the past, the "Your choice" row, withdrawal in Privacy (both stop, their cookies and Clarity's tab id go, no reload; also when their scripts arrive after the answer), the banner's link to the row and focus back to it, the legacy pages (Privacy control, banner, nothing before "Allow", their theme and language).
 - `phone-menu`: the phone menu closes when focus leaves it (Tab past its last item, Shift+Tab before its first) and on a tap outside; the control that takes focus is in view, not under the header (WCAG 2.4.11); Escape closes it and returns focus to the menu button. Both languages and themes, from the top of the page and further down.
 - `legacy-bridge`: the way between legacy and rebuilt pages, Back included.
+- `hero-portrait`: the phone hero of the legacy home page. At seven visible phone sizes (360 × 560 to 430 × 740, and 402 × 874), in all nine tilt positions and on every frame of the way there, the photo is as wide as its tile and the whole head is inside it; also with reduced motion, after a resize and a rotation, in both languages and themes (rule: architecture, "The phone hero of the home page").
 
 ## When a run is red
 
@@ -107,6 +108,7 @@ Open the failed run; the message of the first failing test says what is wrong an
 | `Texts without a language` (build) | a text in `src/data` lacks English or Ukrainian | add the missing text |
 | `exists both in public/ and as a legacy file` (build) | the same file is in two places | keep one |
 | `HTML / CSS / JS is … bytes, the budget is …` | a page grew past its budget | trim it, or raise the budget in `tests/static/budgets.test.mjs` and say why in the CHANGELOG |
+| `the photo leaves … px of its … px tile empty` (hero-portrait) | the portrait tile on the phone home page is wider than the photo fills | limit the column split in the tilt code (architecture, "The phone hero of the home page"); do not change the hero height or `object-fit` |
 | `has a long dash that is not on the list` | a "—" in new copy | reword, or add the phrase to `tests/static/allowed.json` if it is a title or Ukrainian grammar needs it |
 | `is in Latin letters on a Ukrainian page` | English text on a `/uk/` page | translate it in `src/data`, or add a name to `tests/static/allowed.json` |
 | `shows "…" but is called "…"` | a control's spoken name does not contain its visible text | fix the name in the component |

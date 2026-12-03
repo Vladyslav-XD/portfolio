@@ -31,7 +31,7 @@ export async function startBrowser({ overrides, publicHost } = {}) {
     /** Serves another build from now on (tests/lib/deployment.mjs), or dist/ again when `root` is left out. */
     deploy: (root = DIST) => server.deploy(root),
     /**
-     * Opens a page. options: width, theme ('light' | 'dark'), reducedMotion, language (browser language tag),
+     * Opens a page. options: width, height (by default heightFor(width)), theme ('light' | 'dark'), reducedMotion, language (browser language tag),
      * scripts (false switches JavaScript off), inject (a script that runs before the page's own, on every load),
      * origin (another address of the server, see publicHost), consent (the analytics answer: none by default,
      * 'granted' or 'denied' given now, or a stored { choice, at } as it is), network (how the page reaches other
@@ -40,13 +40,13 @@ export async function startBrowser({ overrides, publicHost } = {}) {
      */
     async open(pathname, options = {}) {
       const page = await chrome.openPage();
-      const { width = 1280, theme = 'light', reducedMotion = false, language = 'en-IE,en', scripts = true, inject, origin = server.url, consent, network = refuseOtherHosts } = options;
+      const { width = 1280, height = heightFor(width), theme = 'light', reducedMotion = false, language = 'en-IE,en', scripts = true, inject, origin = server.url, consent, network = refuseOtherHosts } = options;
       page.errors = [];
       page.requests = [];
       page.on((message) => record(message, page));
       if (CPU_RATE > 1) await page.send('Emulation.setCPUThrottlingRate', { rate: CPU_RATE });
       await network(page);
-      await page.viewport(width, heightFor(width));
+      await page.viewport(width, height);
       await page.language(language);
       await page.media({ 'prefers-reduced-motion': reducedMotion ? 'reduce' : 'no-preference' });
       // The theme, the music choice and the analytics answer live in localStorage: set them on a blank page of the site first.

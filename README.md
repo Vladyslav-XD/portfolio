@@ -44,7 +44,7 @@ Then open `http://127.0.0.1:8000`. The preview server sends the same headers and
 npm test
 ```
 
-Builds the site and runs every test: build helpers, static checks on `dist/`, the legacy checks, and browser checks in headless Chrome at 360, 390, 1280 and 1440 px, in English and Ukrainian, light and dark, with and without reduced motion. What each group guards and what a red run means: [docs/maintenance.md](docs/maintenance.md).
+Builds the site and runs every test: build helpers, static checks on `dist/`, the legacy checks, and browser checks in headless Chrome at 360, 390, 1280 and 1440 px (and 390 × 664, a short phone screen), in English and Ukrainian, light and dark, with and without reduced motion. What each group guards and what a red run means: [docs/maintenance.md](docs/maintenance.md).
 
 ## Deployment
 
