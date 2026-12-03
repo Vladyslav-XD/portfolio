@@ -10,7 +10,7 @@ import { focusStopCount, hiddenEdges, ringProblems, walkRings } from '../lib/rin
 
 let browser;
 before(async () => { browser = await startBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 const options = { timeout: 120000 };
 

@@ -13,7 +13,7 @@ import { privacy } from '../../src/data/privacy.mjs';
 
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 const options = { timeout: 180000 };
 const CLARITY_GRANTED = ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }];

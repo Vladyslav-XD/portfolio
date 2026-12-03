@@ -7,7 +7,7 @@ import { QUIET_MS, still, until, untilEqual } from '../lib/wait.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 const options = { timeout: 90000 };
 const viewerState = `(() => {

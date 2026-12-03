@@ -13,7 +13,7 @@ import { banner } from '../../src/data/privacy.mjs';
 
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 const options = { timeout: 180000 };
 const PAGES = { en: '/art.html', uk: '/uk/art.html' };

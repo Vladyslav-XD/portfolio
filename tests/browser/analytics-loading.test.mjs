@@ -22,7 +22,7 @@ const GOOGLE_START = [['js', 'date'], ['config', GOOGLE_ID, { allow_google_signa
 
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 const options = { timeout: 120000 };
 

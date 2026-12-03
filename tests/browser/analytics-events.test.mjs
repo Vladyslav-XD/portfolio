@@ -12,7 +12,7 @@ import { QUIET_MS, until } from '../lib/wait.mjs';
 
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 const options = { timeout: 120000 };
 

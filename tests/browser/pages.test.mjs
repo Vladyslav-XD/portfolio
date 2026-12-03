@@ -9,7 +9,7 @@ import { WIDTHS, contrast, heightFor, keyboardWalk, noSidewaysScroll, noSmallTex
 
 let browser;
 before(async () => { browser = await startBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 async function checkPage(page, width) {
   await settle(page);

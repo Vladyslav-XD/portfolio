@@ -18,7 +18,7 @@ const overrides = new Map([
 
 let browser;
 before(async () => { browser = await startBrowser({ overrides }); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 const options = { timeout: 120000 };
 

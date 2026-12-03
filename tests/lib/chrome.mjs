@@ -18,26 +18,47 @@ const CANDIDATES = [
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// How long one start of Chrome may take (a healthy start takes about a second). On GitHub's runners a start sometimes
+// never finishes: on 2026-12-03 two runs waited for it until their job's time limit. Such a start is stopped and tried
+// once more, with a fresh profile; only the start is tried again, never a test.
+const START_MS = 20000;
+const TRIES = 2;
+
 export function findChrome() {
   const found = CANDIDATES.find((file) => file && existsSync(file));
   if (!found) throw new Error('Chrome was not found. Install Google Chrome or set CHROME_BIN to its path.');
   return found;
 }
 
-async function debuggingPort(profile) {
+const running = (chrome) => chrome.exitCode === null && chrome.signalCode === null;
+
+/** The port Chrome listens on, or null when it has not said so within `limit` ms or has quit. */
+async function debuggingPort(chrome, profile, limit) {
   const file = path.join(profile, 'DevToolsActivePort');
-  for (let i = 0; i < 150; i++) {
+  for (const end = Date.now() + limit; Date.now() < end && running(chrome);) {
     if (existsSync(file)) {
       const port = Number(readFileSync(file, 'utf8').split('\n')[0]);
       if (port) return port;
     }
     await sleep(100);
   }
-  throw new Error('Chrome did not start within 15 seconds.');
+  return null;
 }
 
-/** Starts Chrome. `args` are extra command-line switches. Resolves to { openPage(), close() }. */
-export async function launchChrome({ args = [] } = {}) {
+/** Ends a Chrome process, waits until it is gone (at most 2 seconds) and deletes its profile. */
+async function stop(started) {
+  const { chrome, profile, kill } = started;
+  process.off('exit', kill);
+  if (running(chrome)) {
+    const gone = new Promise((resolve) => { chrome.once('exit', resolve); setTimeout(resolve, 2000); });
+    kill();
+    await gone;
+  }
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+}
+
+/** One start, with a fresh profile: { chrome, profile, kill, port }, or null after stopping a start that did not finish. */
+async function startOnce(command, args, limit) {
   const profile = mkdtempSync(path.join(tmpdir(), 'vf-chrome-'));
   const flags = [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--lang=en-IE',
@@ -49,23 +70,44 @@ export async function launchChrome({ args = [] } = {}) {
     ...args,
     'about:blank',
   ];
-  const chrome = spawn(findChrome(), flags, { stdio: 'ignore' });
-  const stop = () => { try { chrome.kill('SIGKILL'); } catch { /* already gone */ } };
-  process.once('exit', stop);
-  const port = await debuggingPort(profile);
+  const chrome = spawn(command[0], [...command.slice(1), ...flags], { stdio: 'ignore' });
+  chrome.on('error', () => { /* it could not start at all: seen as "did not start" below */ });
+  // Chrome never keeps the tests' process alive on its own; it is killed when that process ends.
+  chrome.unref();
+  const kill = () => { try { chrome.kill('SIGKILL'); } catch { /* already gone */ } };
+  process.once('exit', kill);
+  const started = { chrome, profile, kill, port: await debuggingPort(chrome, profile, limit) };
+  if (started.port) return started;
+  await stop(started);
+  return null;
+}
+
+/**
+ * Starts Chrome. `args` are extra command-line switches; `command` and `startMs` are for tests/unit/chrome-start.test.mjs
+ * (a stand-in for Chrome, a shorter limit). Resolves to { openPage(), close() }. Each start that does not finish within
+ * the limit writes one line to the log; after the second, the promise fails at once, with nothing left running.
+ */
+export async function launchChrome({ args = [], command = [findChrome()], startMs = START_MS } = {}) {
+  for (let attempt = 1; attempt <= TRIES; attempt++) {
+    const started = await startOnce(command, args, startMs);
+    if (started) return browserApi(started);
+    console.error(`Chrome did not start within ${startMs / 1000} seconds (try ${attempt} of ${TRIES}).`);
+  }
+  throw new Error(`Chrome did not start in ${TRIES} tries of ${startMs / 1000} seconds each. No test was run again. If it happens again, re-run the job; if it happens often, look at the Chrome of that machine.`);
+}
+
+function browserApi(started) {
   const pages = [];
   return {
     async openPage() {
-      const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+      const target = await (await fetch(`http://127.0.0.1:${started.port}/json/new?about:blank`, { method: 'PUT' })).json();
       const page = await connect(target.webSocketDebuggerUrl);
       pages.push(page);
       return page;
     },
     async close() {
       for (const page of pages) page.disconnect();
-      stop();
-      await sleep(150);
-      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      await stop(started);
     },
   };
 }

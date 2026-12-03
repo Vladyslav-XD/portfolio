@@ -16,7 +16,7 @@ let browser;
 const builds = [];
 before(async () => { browser = await startAnalyticsBrowser(); });
 after(async () => {
-  await browser.close();
+  await browser?.close();
   for (const build of builds) build.remove();
 });
 

@@ -7,7 +7,7 @@ import { legacy } from '../lib/site.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 const where = `location.pathname + (document.getElementById('vf-root') ? ' legacy home' : document.querySelector('.site-header') ? ' rebuilt' : ' loading')`;
 

@@ -25,7 +25,7 @@ const WATCH_S = { beforeAnswer: 3, afterWithdrawal: 10, afterNavigation: 5 };
 
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 /** Instead of refusing every https address (the other tests): their scripts pass, their data requests get a 204. */
 const answerServices = (origin) => async (page) => {

@@ -1,3 +1,19 @@
+# Rebuild step 1: a Chrome that does not start no longer hangs a run (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. Two runs on GitHub (CI on 99b2935, and the monthly job "Clarity and Google on the built site") waited until their time limit, 15 and 10 minutes. In both, the first test of a file failed after 15.06 and 15.09 s, the 15-second limit of Chrome's start, and then nothing more was written until the job was cancelled. Node writes a failure's message only in its summary at the end, so "Chrome did not start within 15 seconds." never reached the log. Why the run then hung, found by making the start fail on purpose: the Chrome that did not start was never stopped, and the test server started before it was never closed; either one keeps the test file running.
+
+## Changes
+- `tests/lib/chrome.mjs`: a start gets 20 seconds (a healthy one takes about a second). One that does not finish is stopped, its profile deleted, and Chrome is started once more with a fresh profile. Only the start is tried again, never a test. Each failed start writes one line to the log: `Chrome did not start within 20 seconds (try 1 of 2).` After the second, the start fails at once: `Chrome did not start in 2 tries of 20 seconds each. …`. Chrome never keeps the tests' process alive on its own (`unref`); it is killed when that process ends, as before.
+- `tests/lib/browser.mjs`: when Chrome does not start, the test server is closed before the error goes on. `startBrowser()` takes `start` (options for the Chrome start, for the unit test).
+- Every browser and live test file: `after` closes the browser only if it started (`browser?.close()`), so the summary shows the Chrome message, not a second error.
+- `.github/workflows/monthly.yml`: a push that changes `tests/lib/**` also runs the monthly workflow (Vlad agreed).
+- `docs/maintenance.md`: the start rule, the new unit test, the new push path, and what the two new messages mean.
+
+## Tests
+- New `tests/unit/chrome-start.test.mjs`, with a small Node script standing in for Chrome: a start that never finishes is tried twice, each with its own profile, both processes and profiles are gone, two lines are logged and the error says so, in about a second; when Chrome does not start, the test server is closed too; when the second start works, the first process is gone and one line is logged. Made to fail on purpose: with one try, with no stop after a failed start, and with the server left open (that one also hangs the test file, as on GitHub).
+- Tried with the real browser tests and a stand-in Chrome that never starts (`CHROME_BIN`): `legacy-bridge` ended after 43 s with exit code 1, the two lines and the message; before the server fix it hung.
+- `workflows` (unit): the monthly push paths are `tests/live/**`, `tests/lib/**` and the workflow itself.
+
 # Rebuild step 1: no tile text in the phone hero is cut (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad: when the phone was tilted, a row of the phone hero could get lower than its texts need. Measured before the change: a tile's text needs 91.3 px and the rows went down to about 73 px, so the bottom of "Product Design" (tilted away) and of "Design Engineering" and "Marketing Design" (tilted towards you) was cut by up to 4.8 px on screens up to 402 × 660, in both languages. Found on the way, also cut sideways: "Маркетинговий" by up to 21 px when tilted right, at all seven sizes, and "Engineering" by 4.9 px at 360 × 560 when tilted left. At rest nothing was cut at any size.

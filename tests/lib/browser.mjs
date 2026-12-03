@@ -19,12 +19,15 @@ export const viewerOpen = (open = true) => `document.querySelector('[data-js="vi
 
 /**
  * options: overrides (a Map of path → content served instead of the file), publicHost (a host name that Chrome
- * resolves to the test server, so the site sees itself on a public address).
+ * resolves to the test server, so the site sees itself on a public address), start (options for launchChrome, for
+ * tests/unit/chrome-start.test.mjs).
  */
-export async function startBrowser({ overrides, publicHost } = {}) {
+export async function startBrowser({ overrides, publicHost, start = {} } = {}) {
   requireDist();
   const server = await serve({ root: DIST, config: hosting, overrides });
-  const chrome = await launchChrome({ args: publicHost ? [`--host-resolver-rules=MAP ${publicHost} 127.0.0.1`] : [] });
+  // Without Chrome the server goes too: an open server would keep the test file running until the job's time limit.
+  const chrome = await launchChrome({ ...start, args: publicHost ? [`--host-resolver-rules=MAP ${publicHost} 127.0.0.1`] : [] })
+    .catch(async (error) => { await server.close(); throw error; });
   return {
     url: server.url,
     publicUrl: publicHost ? `http://${publicHost}:${server.port}` : null,

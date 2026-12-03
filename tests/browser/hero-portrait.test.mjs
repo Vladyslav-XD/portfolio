@@ -15,7 +15,7 @@ const skip = !legacy.pages.some((page) => page.file === 'index.html');
 
 let browser;
 before(async () => { browser = await startBrowser(); });
-after(async () => { await browser.close(); });
+after(async () => { await browser?.close(); });
 
 // Runs in the page. look() gives the photo tile, how much of its width the drawn photo leaves empty, whether the
 // whole head is inside the tile, how far any text of a service tile sticks out of its tile, and the hero height.
