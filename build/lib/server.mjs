@@ -76,7 +76,8 @@ function handle(req, res, { root, config, overrides }) {
 /**
  * Starts the server. port 0 picks a free port.
  * overrides: a Map of path → content that is served instead of the file (the tests use it to stage a page).
- * Resolves to { url, port, close() }.
+ * Resolves to { url, port, close(), deploy(root) }: deploy() serves another build from then on, as a new deployment
+ * does (the tests use it to switch builds under an open page).
  */
 export function serve({ root, config = {}, port = 0, host = '127.0.0.1', overrides = new Map() }) {
   const site = { root: path.resolve(root), config, overrides };
@@ -85,7 +86,12 @@ export function serve({ root, config = {}, port = 0, host = '127.0.0.1', overrid
     server.once('error', reject);
     server.listen(port, host, () => {
       const actual = server.address().port;
-      resolve({ url: `http://${host}:${actual}`, port: actual, close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }) });
+      resolve({
+        url: `http://${host}:${actual}`,
+        port: actual,
+        close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }),
+        deploy: (next) => { site.root = path.resolve(next); },
+      });
     });
   });
 }

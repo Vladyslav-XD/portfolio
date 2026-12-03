@@ -59,6 +59,14 @@ test('every address gets the security headers; hashed files are cached for a yea
   assert.equal(headersFor('/art.html', hosting)['Cache-Control'], undefined);
 });
 
+// A page names the hashed files of its own build, which a new deployment takes away. So no page, and not the file
+// that names the legacy pages' hashed module (assets/js/vf-analytics.js), may be cached: vercel.json sets nothing
+// for them, and Vercel's default ("public, max-age=0, must-revalidate") asks the server on every visit.
+test('pages and assets/js/vf-analytics.js are asked for again on every visit: no Cache-Control of their own', () => {
+  const pages = ['/', '/art.html', '/uk/art.html', '/404.html', ...legacy.pages.map((page) => `/${page.file}`)];
+  for (const pathname of [...pages, '/assets/js/vf-analytics.js']) assert.equal(headersFor(pathname, hosting)['Cache-Control'], undefined, pathname);
+});
+
 test('package.json has no dependencies and follows the Node LTS without manual bumps', () => {
   const manifest = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   for (const key of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) assert.ok(!(key in manifest), `package.json must not have ${key}`);
@@ -98,6 +106,9 @@ test('serve() answers like the deployment: files, folders, 404.html and headers'
     assert.equal(await missing.text(), 'not found');
     assert.equal(missing.headers.get('x-test'), 'yes');
     assert.equal((await fetch(`${server.url}/..%2f..%2fetc/passwd`)).status, 404);
+    server.deploy(path.join(site, 'uk'));
+    assert.equal(await (await fetch(`${server.url}/art.html`)).text(), 'картини', 'deploy(): the other build answers');
+    assert.equal((await fetch(`${server.url}/uk/art.html`)).status, 404, 'deploy(): the first build is gone');
   } finally {
     await server.close();
   }

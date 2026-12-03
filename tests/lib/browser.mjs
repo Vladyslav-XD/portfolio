@@ -28,6 +28,8 @@ export async function startBrowser({ overrides, publicHost } = {}) {
   return {
     url: server.url,
     publicUrl: publicHost ? `http://${publicHost}:${server.port}` : null,
+    /** Serves another build from now on (tests/lib/deployment.mjs), or dist/ again when `root` is left out. */
+    deploy: (root = DIST) => server.deploy(root),
     /**
      * Opens a page. options: width, theme ('light' | 'dark'), reducedMotion, language (browser language tag),
      * scripts (false switches JavaScript off), inject (a script that runs before the page's own, on every load),

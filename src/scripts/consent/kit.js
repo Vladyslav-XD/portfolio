@@ -7,10 +7,13 @@ import { theme, themeRoot } from '../analytics.js';
 // their components; on legacy pages it also holds the tokens, scoped to them (build/lib/legacy-kit.mjs).
 let styles = null;
 
-/** Adds the dialogs' style sheet once. Resolves when it applies, so a dialog never shows unstyled. */
+/**
+ * Adds the dialogs' style sheet once. Resolves when it applies, so a dialog never shows unstyled; rejects when it
+ * does not load (a page left open across a new deployment, see lazy.js), and the next call tries again.
+ */
 export function loadStyles() {
   if (!styles) {
-    styles = new Promise((resolve) => {
+    styles = new Promise((resolve, reject) => {
       const meta = document.querySelector('meta[name="vf-consent-css"]');
       if (!meta) { resolve(); return; }
       const link = document.createElement('link');
@@ -19,7 +22,11 @@ export function loadStyles() {
       // A soft navigation swaps the page's style sheet; this one stays.
       link.setAttribute('data-persist', '');
       link.addEventListener('load', resolve);
-      link.addEventListener('error', resolve);
+      link.addEventListener('error', () => {
+        link.remove();
+        styles = null;
+        reject(new Error(`Style sheet ${meta.content} did not load`));
+      });
       document.head.append(link);
     });
   }

@@ -16,7 +16,8 @@ legacyEvents();
 watchConsent();
 pageView();
 showChoice();
-loadStyles().then(addPrivacyControls);
+// The controls come with or without their style sheet (a failure to load it is reported when a dialog opens).
+loadStyles().catch(() => {}).then(addPrivacyControls);
 document.addEventListener('vf:navigate', () => {
   pageView();
   showChoice();

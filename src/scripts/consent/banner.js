@@ -6,8 +6,9 @@
 import { consentBanner } from '../../components/consent-banner.mjs';
 import { answer } from './answer.js';
 import { keepTabIn, loadStyles, matchTheme, render, textPicker } from './kit.js';
+import { lazy } from '../lazy.js';
 
-const openPrivacy = (opener, options) => import('./privacy-dialog.js').then((panel) => panel.open(opener, options));
+const openPrivacy = (opener, options) => lazy(() => import('./privacy-dialog.js').then((panel) => panel.open(opener, options)), 'privacy').catch(() => {}); // reported by lazy()
 
 export async function open() {
   await loadStyles();

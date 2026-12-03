@@ -12,8 +12,8 @@ requireDist();
 
 const KB = 1024;
 const BUDGETS = {
-  art: { html: 22 * KB, css: 30 * KB, js: 30 * KB },
-  'not-found': { html: 4 * KB, css: 16 * KB, js: 20 * KB },
+  art: { html: 22 * KB, css: 30 * KB, js: 32 * KB },
+  'not-found': { html: 4 * KB, css: 16 * KB, js: 22 * KB },
 };
 
 const size = (href) => statSync(path.join(DIST, href)).size;

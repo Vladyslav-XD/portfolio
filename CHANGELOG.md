@@ -1,3 +1,24 @@
+# Rebuild step 1: a page open across a new deployment keeps working (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, on top of e4d24b7. Cowork found it during the check of e4d24b7: the push went live while a tab was open, and the tab threw "Failed to fetch dynamically imported module …/privacy-dialog.<hash>.js".
+
+## What was wrong
+A deployment replaces every file, so the hashed names of the build before are gone. On a page that stayed open:
+- The language switch imported the next page's entry module, which has a new name: a second copy of the code started (two Vercel, Clarity and Google scripts, two sets of listeners), and the old copy threw the error above.
+- Privacy: `import('./privacy-dialog.js')` got a 404, and nothing opened.
+- The first scroll with no answer: `import('./banner.js')` got a 404, and the banner never opened on that page.
+- The same on the 20 legacy pages for the lazy parts of `legacy.<hash>.js` (their runtime never imports the kit twice, so there was no second copy there).
+
+## Changes
+- Every rebuilt page carries `<meta name="vf-build">`, a fingerprint of the names of all its modules. Soft navigation swaps in only a page of the build that runs; any other page is a normal load (`src/scripts/navigation/page-loader.js`).
+- New `src/scripts/lazy.js`: when a lazy part (banner, Privacy panel, answer, their style sheet) fails to load, the page is loaded again from the server, once, and then opens the banner or the Privacy panel, whichever the visitor asked for. A second failure within a minute, offline, or with storage blocked: no reload, a message in the console. sessionStorage `vf-reload` exists only after such a reload. The dialogs' style sheet now counts as a failure too (before, a dialog could show unstyled).
+- Confirmed on the preview: every page and `assets/js/vf-analytics.js` answer `public, max-age=0, must-revalidate` (Vercel's default; `vercel.json` sets nothing for them), only `/assets/site/` is `immutable`. A unit test now keeps it so.
+- Decision without asking: the JS budgets rise by 2 KB (Paintings 30 → 32 KB, 404 20 → 22 KB). The fix adds 1.6 KB to the code every page loads (`lazy.js` 0.9 KB, the rest in `consent.js`, `kit.js` and `page-loader.js`), and the pages had 1 KB of room left (29.0 and 19.1 KB); they now weigh 30.5 and 20.7 KB.
+
+## Tests
+- New `new-deployment` browser test: the test server switches to a second build under an open page (`tests/lib/deployment.mjs` makes it from `dist/` with every hashed name changed; `serve()` has `deploy(root)` for it). Language switch: a normal load, one copy of the code, one script each for Vercel, Clarity and Google, no errors. Privacy and the first scroll: one reload, then the panel or the banner is open, and the only errors are the 404s of the old files. A legacy page: the same for Privacy. When the fresh page cannot load the part either: no second reload, and the console says so. All five fail without the fix.
+- `hosting`: no page and not `assets/js/vf-analytics.js` gets a `Cache-Control` of its own; `serve().deploy()`.
+
 # Rebuild step 1: "Don't allow" stops Clarity on the open page (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, on top of 1f365cb. Vlad asked for the fix after the cookie check of the preview.

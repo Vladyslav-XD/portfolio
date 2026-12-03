@@ -2,12 +2,14 @@
 // on the first change to another page (a soft navigation, or a page loaded after another one in this tab), while
 // there is no valid answer. A page that cannot scroll asks on the first page change. It asks only where the
 // analytics run (not on a local host, a file or in a frame), and never when storage is blocked.
-// The banner and the Privacy panel are loaded only when they are needed (banner.js, privacy-dialog.js).
+// The banner and the Privacy panel are loaded only when they are needed (banner.js, privacy-dialog.js); a page that
+// cannot load them any more (after a new deployment) is loaded again, and the banner or the panel opens there (lazy.js).
 // Every Privacy control (data-js="privacy-open") opens the panel; every choice button (data-js="consent-choice",
 // in the panel or in the legacy home page's own panel) applies its answer at once.
 
 import { readChoice } from './choice.js';
 import { isLive } from '../analytics.js';
+import { lazy, takeWish } from '../lazy.js';
 
 // The first page this tab showed, so a later load of another page counts as a page change.
 const FIRST_PAGE = 'vf-consent-first-page';
@@ -22,15 +24,21 @@ const unanswered = () => isLive() && readChoice() === 'none';
 export function ask() {
   if (asking || !unanswered()) return;
   asking = true;
-  import('./banner.js').then((banner) => banner.open()).catch(() => { asking = false; });
+  lazy(() => import('./banner.js').then((banner) => banner.open()), 'banner').catch(() => { asking = false; });
+}
+
+/** Opens the Privacy panel; `control` takes focus back when it closes. */
+function openPrivacy(control) {
+  lazy(() => import('./privacy-dialog.js').then((panel) => panel.open(control)), 'privacy').catch(() => {}); // reported by lazy()
 }
 
 function onClick(event) {
   const control = event.target instanceof Element ? event.target.closest('[data-js="privacy-open"], [data-js="consent-choice"]') : null;
   if (!control) return;
-  // Both are loaded only when used; a panel with choice buttons has already loaded answer.js.
-  if (control.dataset.js === 'consent-choice') import('./answer.js').then((given) => given.answer(control.dataset.choice));
-  else import('./privacy-dialog.js').then((panel) => panel.open(control));
+  if (control.dataset.js === 'privacy-open') { openPrivacy(control); return; }
+  // A panel with choice buttons has already loaded answer.js (the legacy home page's own panel has not). Should it
+  // fail, the fresh page opens the Privacy panel, where the visitor answers again.
+  lazy(() => import('./answer.js').then((given) => given.answer(control.dataset.choice)), 'privacy').catch(() => {});
 }
 
 function cameFromAnotherPage() {
@@ -61,8 +69,10 @@ function askOnFirstScroll() {
 /** Called once, when the first page starts (after analytics). */
 export function watchConsent() {
   document.addEventListener('click', onClick);
+  const wish = takeWish();
+  if (wish === 'privacy') openPrivacy([...document.querySelectorAll('[data-js="privacy-open"]')].find((el) => el.getClientRects().length > 0));
   if (!unanswered()) return;
-  if (cameFromAnotherPage()) ask();
+  if (cameFromAnotherPage() || wish === 'banner') ask();
   else askOnFirstScroll();
 }
 

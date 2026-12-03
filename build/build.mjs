@@ -5,7 +5,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync,
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DEFAULT_LANG, LANGS, missingLanguages, pagePath, pick } from './lib/i18n.mjs';
-import { bundleCss, hashedName, moduleGraph, publishModules, squeezeJs, staticClosure } from './lib/assets.mjs';
+import { bundleCss, fingerprint, hashedName, moduleGraph, publishModules, squeezeJs, staticClosure } from './lib/assets.mjs';
 import { legacyLoader, scopeTokens } from './lib/legacy-kit.mjs';
 import { imageSize } from './lib/images.mjs';
 import { robotsTxt, sitemapXml } from './lib/sitemap.mjs';
@@ -165,10 +165,13 @@ export async function build({ log = console.log } = {}) {
   const image = imageReader();
   const known = new Map();
   const consentCss = publishSheet('consent', CONSENT_STYLES);
-  for (const page of pages) {
-    const assets = { css: publishStyles(page), consentCss, ...publishScripts(page, known) };
+  const published = pages.map((page) => ({ page, assets: { css: publishStyles(page), consentCss, ...publishScripts(page, known) } }));
+  // The build of the rebuilt pages: a fingerprint of the names of all their modules (names are content hashes).
+  // Soft navigation swaps in only a page of the build that runs (src/scripts/navigation/page-loader.js).
+  const build = fingerprint([...known.values()].map((module) => module.name).sort().join(' '));
+  for (const { page, assets } of published) {
     for (const { code } of LANGS) {
-      const ctx = context({ page, lang: code, pages, site, legacyRoutes, assets, image });
+      const ctx = context({ page, lang: code, pages, site, legacyRoutes, assets: { ...assets, build }, image });
       write(pagePath(page.file, code).slice(1), String(page.render(ctx)));
     }
   }

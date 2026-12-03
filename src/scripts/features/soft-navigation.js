@@ -1,7 +1,7 @@
 // Soft navigation between rebuilt pages: a link is still a real link, but a plain click swaps the page in
 // place, so the music keeps playing. The addresses it may handle are listed in <meta name="vf-pages">.
 // Everything else (legacy pages, downloads, new tabs, modified clicks, #anchors) is left to the browser,
-// and so is any page that fails to load or swap.
+// and so is any page that fails to load or swap, or comes from another build (a deployment since this page loaded).
 // Each swap calls history.pushState with the new address, which Vercel Web Analytics counts as a page view.
 
 import { loadPage, warm } from '../navigation/page-loader.js';
