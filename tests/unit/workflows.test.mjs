@@ -88,6 +88,12 @@ test('monthly.yml checks Clarity and Google with their real scripts; npm test, w
   assert.ok(!npmTest.includes('tests/live'), 'the live checks need the internet: keep them out of npm test');
 });
 
+test('monthly.yml also runs on a push that changes the live checks or itself; it switches itself on only when scheduled or run by hand', () => {
+  const text = workflow('monthly.yml');
+  assert.match(text, /\n  push:\n    paths:\n      - 'tests\/live\/\*\*'\n      - '\.github\/workflows\/monthly\.yml'\n/);
+  assert.match(text, /keep-enabled:\n(?:.*\n)*?    if: github\.event_name != 'push'\n/);
+});
+
 test('monthly.yml switches itself on again after every run', () => {
   assert.match(workflow('monthly.yml'), /run: gh workflow enable monthly\.yml/);
 });

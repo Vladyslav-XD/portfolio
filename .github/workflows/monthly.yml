@@ -1,6 +1,8 @@
 # Once a month, with no push needed: the same build and tests on the current Node LTS and on the newest Node
 # release, so a problem with the next Node major, or with a new Chrome on the runner, shows up early; and the
 # consent checks against the real Clarity and Google scripts (tests/live/), so a change in their code shows up too.
+# It also runs on a push that changes the live checks or this file, on any branch: a schedule and a manual run work
+# only once the workflow is on the default branch, and a change to them should be seen on GitHub's runner at once.
 # Nothing is posted when a run is green. GitHub emails the owner when a run fails.
 
 name: Monthly check
@@ -9,6 +11,10 @@ on:
   schedule:
     - cron: '17 5 1 * *' # 05:17 UTC on the 1st of every month
   workflow_dispatch:
+  push:
+    paths:
+      - 'tests/live/**'
+      - '.github/workflows/monthly.yml'
 
 permissions:
   contents: read
@@ -47,8 +53,10 @@ jobs:
   # GitHub switches scheduled workflows off in a public repository after 60 days without activity.
   # Each run switches this workflow on again with GitHub's own CLI. GitHub's documentation does not say
   # that this resets the 60 days, so ci.yml also checks the state on every push (job "monthly-is-on").
+  # Not on a push: that may be on a branch where GitHub does not know the workflow yet, and ci.yml covers pushes.
   keep-enabled:
     name: Keep this workflow switched on
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

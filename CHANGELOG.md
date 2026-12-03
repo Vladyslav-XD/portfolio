@@ -1,3 +1,14 @@
+# Rebuild step 1: the monthly workflow also runs when its checks change (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork: a schedule and a manual run (`workflow_dispatch`) work only once a workflow is on the default branch, so nobody could see yet whether the new "services" job passes on GitHub's Linux runner.
+
+## Changes
+- `.github/workflows/monthly.yml` also runs on a push that changes `tests/live/**` or the workflow itself, on any branch. All its jobs run then, except "Keep this workflow switched on" (`if: github.event_name != 'push'`): on a branch GitHub may not know the workflow yet, and `ci.yml` already checks the switch on every push.
+- `docs/maintenance.md`: the new row in "What runs by itself".
+
+## Tests
+- `workflows` (unit): the push trigger with exactly those two paths, and the switching-on job left out on a push.
+
 # Rebuild step 1: the monthly run checks Clarity and Google with their real scripts (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's rule: maintenance is automated, with no reminders. `docs/maintenance.md` had two checks for a person ("Cookies on the deployed site", "Clarity really stops"); they are now part of the monthly run, and the document no longer lists them.

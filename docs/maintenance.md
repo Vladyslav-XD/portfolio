@@ -10,6 +10,7 @@ What keeps the site correct without anyone remembering to do anything, and what 
 | Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and leaves a notice on the run, which stays green |
 | Every deploy | Vercel, `vercel.json` → `buildCommand` | build, then quality, unit, static and legacy tests. If one fails, the deploy stops and the live site stays as it was |
 | 1st of every month | GitHub Actions, `.github/workflows/monthly.yml` | `npm test` on the current Node LTS and on the newest Node release; consent against the real Clarity and Google scripts (job "Clarity and Google on the built site", `tests/live/`); then the workflow switches itself on again |
+| A push that changes `tests/live/` or `monthly.yml`, on any branch | same workflow | the same jobs, except switching itself on, so a change to the monthly checks is seen on GitHub's runner at once (a schedule and a manual run only work once the workflow is on the default branch) |
 
 Nothing is posted when a run is green. When a run fails, GitHub emails the repository owner (GitHub's default for failed workflows) and the commit gets a red mark. A notice (`::notice::`) does not fail a run and sends no email; it shows in the run's summary under "Annotations".
 
