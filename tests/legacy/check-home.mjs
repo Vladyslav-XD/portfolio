@@ -168,6 +168,10 @@ for (const page of pages) {
   const fund = all.filter((t) => t.name === "a" && /eventmaster\.ie|u24\.gov\.ua/.test(t.attrs.href || "") && /fundraising|UNITED24/.test(t.attrs["data-en"] || ""));
   if (fund.length !== 2) fail(page, `${fund.length} fundraising buttons, expected 2`);
   for (const a of fund) if (!/border-radius:44px/.test(a.attrs.style) || !/min-height:44px/.test(a.attrs.style)) fail(page, `fundraising button "${a.attrs["data-en"].slice(0, 20)}" must be a 44 px pill`);
+  // Vlad's current fundraising page (changed 2026-12-03); the old one is linked nowhere.
+  const FUNDRAISING = "https://eventmaster.ie/fundraising/pages/VF09077710";
+  if (!fund.some((a) => a.attrs.href === FUNDRAISING && a.attrs["data-en"].startsWith("My fundraising page "))) fail(page, `"My fundraising page →" must link to ${FUNDRAISING}`);
+  if (html.includes("VF02760421")) fail(page, "the old fundraising page VF02760421 is still linked");
 }
 
 // Let's Talk (points 6, 13, B9, E26, G1).

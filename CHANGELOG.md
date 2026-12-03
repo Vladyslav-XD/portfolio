@@ -1,3 +1,13 @@
+# Home page: the new fundraising page (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad.
+
+## Changes
+- `index.html`, "My fundraising page →" / «Моя сторінка збору»: the link goes to `https://eventmaster.ie/fundraising/pages/VF09077710` instead of `…/VF02760421`. The button text and the paragraph above it are unchanged. The old address was used nowhere else on the site (only in the local design reference `_handoff/`, which is not part of it).
+
+## Tests
+- `tests/legacy/check-home.mjs`: "My fundraising page →" links to the new address, and the old one is linked nowhere. Against the build before the change, both fail; the check of the two 44 px buttons passes as before.
+
 # Rebuild step 1: a red monthly check says what happened on the page (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. On 4a87a0b the CLID failure was gone, but "Clarity and Google on the built site" was still red on GitHub, in two steps that had never run there before: on Paintings, 2 Clarity requests followed the second "Don't allow" (at most 1 may); on the legacy home page, 30 s after "Allow" the test had not seen both a Clarity recording and a Google page view, and the message did not say which was missing. Neither happens here: with a copy of the test that logs every request, at normal speed and with Chrome's CPU slowed down 4 times, Clarity sent exactly one request 3–5 ms after each "Don't allow", and the home page recorded 0.25 s after "Allow". On GitHub the Paintings test took 52 s, here 42 s. So this step changes no rule; it makes the next red run readable.
