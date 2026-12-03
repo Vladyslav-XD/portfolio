@@ -31,8 +31,9 @@ test('the footer control is called Privacy, as the home page\'s link', { skip: !
   assert.deepEqual([link.attrs['data-en'], link.attrs['data-ua']], pair(privacy.open));
 });
 
-// What the analytics row promises about advertising, and what the monthly check against the real scripts keeps true
-// (tests/live/services.test.mjs): with the site's settings nothing sets MUID, so the text does not mention it.
+// What the analytics row promises about advertising. It names no single cookie of Microsoft's: after "Allow" Microsoft
+// may set its own (CLID, MUID and others, on its own domains), which the sentences tested below cover (Vlad, 3 Dec 2026;
+// tests/live/services.test.mjs).
 test('the analytics row: no ads, no ad networks, no data selling; no MUID', () => {
   const { text } = privacy.rows.find((row) => row.id === 'analytics');
   assert.ok(text.en.includes(' No ads on this site, no ad networks, no data selling. '), 'English');

@@ -1,3 +1,19 @@
+# Rebuild step 1: Microsoft's own cookies and the MUID sync pixel are accepted after "Allow"; a refused tag is tried again (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad, passed on by Cowork. On d0ab07e the monthly job "Clarity and Google on the built site" showed two causes: on GitHub's runner in the USA Clarity asked `c.clarity.ms/c.gif` after "Allow" (its tag loads this MUID sync pixel when Clarity's consent says ad storage "granted", although the site queues "denied"), and on the home page Microsoft's tag server answered 400, so Clarity never started. Vlad chose to allow Microsoft's own cookies and the pixel after "Allow", with no change to the site or the Privacy text, and no pixel block.
+
+## Changes
+- `tests/live/services.test.mjs`:
+  - After "Allow", requests to `c.clarity.ms` and `c.bing.com` and the cookies `CLID`, `MUID`, `ANONCHK`, `MR` and `SM` on `clarity.ms` or `bing.com` (Microsoft's cookie page lists them) are accepted. Before "Allow" any of them fails the test, as before. Any other cookie of another domain, MUID on the site's host, and now also any host other than the site's own, Clarity's, Google's and the two IP location services the Privacy text names for the legacy home page (`ipwho.is`, `get.geojs.io`), fail it. The first run of this host check here found those two; they are the site's own documented behaviour, so they are accepted by name.
+  - After "Don't allow", Clarity may get nothing but its one last upload, counted from the click on "Don't allow" (before, from the opening of Privacy, so a request just before the answer counted too). Microsoft's cookies may stay; the site cannot delete them.
+  - Two lines at the end replace the CLID line: `Microsoft's own cookies after "Allow": …` and `Requests to c.clarity.ms or c.bing.com after "Allow": …`.
+  - When Microsoft's tag server answers 400, the page is opened again from the start with no cookies, at most 3 tries in all, with one log line each time (`Clarity's tag answered 400 on /art.html (try 1 of 3): opening the page again.`); after the third, the test fails and says it is their server. A failed check of the site's own behaviour is never tried again.
+  - A failure message also lists their answers with an error status.
+- `docs/architecture.md`: the decision, and what was measured (Ireland: none of these; USA: `CLID` and the pixel request; not measured: whether the real pixel sets MUID). `docs/maintenance.md`: the rules, the log lines and the new red-run rows. `tests/static/privacy.test.mjs`: a comment that said nothing sets MUID.
+
+## Tests
+- Planted on purpose in a copy of the check, on Paintings: the five cookies and both pixels after "Allow" pass and are listed in the two lines; MUID before "Allow", the pixel before "Allow", another cookie (`XYZ` on `.clarity.ms`) and the pixel after "Don't allow" fail with their messages; a tag refused once is tried again and passes with one line; a tag refused every time fails after three lines with the message about their server.
+
 # Home page: the new fundraising page (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad.
