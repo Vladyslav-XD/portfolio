@@ -34,17 +34,18 @@ export async function startBrowser({ overrides, publicHost } = {}) {
      * Opens a page. options: width, theme ('light' | 'dark'), reducedMotion, language (browser language tag),
      * scripts (false switches JavaScript off), inject (a script that runs before the page's own, on every load),
      * origin (another address of the server, see publicHost), consent (the analytics answer: none by default,
-     * 'granted' or 'denied' given now, or a stored { choice, at } as it is). The result has `errors` and `requests`
-     * filled in as the page runs.
+     * 'granted' or 'denied' given now, or a stored { choice, at } as it is), network (how the page reaches other
+     * hosts: by default every https address is refused; tests/live passes its own). The result has `errors` and
+     * `requests` filled in as the page runs.
      */
     async open(pathname, options = {}) {
       const page = await chrome.openPage();
-      const { width = 1280, theme = 'light', reducedMotion = false, language = 'en-IE,en', scripts = true, inject, origin = server.url, consent } = options;
+      const { width = 1280, theme = 'light', reducedMotion = false, language = 'en-IE,en', scripts = true, inject, origin = server.url, consent, network = refuseOtherHosts } = options;
       page.errors = [];
       page.requests = [];
       page.on((message) => record(message, page));
       if (CPU_RATE > 1) await page.send('Emulation.setCPUThrottlingRate', { rate: CPU_RATE });
-      await page.send('Network.setBlockedURLs', { urls: ['https://*'] });
+      await network(page);
       await page.viewport(width, heightFor(width));
       await page.language(language);
       await page.media({ 'prefers-reduced-motion': reducedMotion ? 'reduce' : 'no-preference' });
@@ -64,6 +65,8 @@ export async function startBrowser({ overrides, publicHost } = {}) {
     },
   };
 }
+
+const refuseOtherHosts = (page) => page.send('Network.setBlockedURLs', { urls: ['https://*'] });
 
 /** The script that leaves the analytics answer of src/scripts/consent/choice.js in localStorage, or none. */
 function storedConsent(consent) {

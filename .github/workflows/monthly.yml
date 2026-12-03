@@ -1,5 +1,6 @@
 # Once a month, with no push needed: the same build and tests on the current Node LTS and on the newest Node
-# release, so a problem with the next Node major, or with a new Chrome on the runner, shows up early.
+# release, so a problem with the next Node major, or with a new Chrome on the runner, shows up early; and the
+# consent checks against the real Clarity and Google scripts (tests/live/), so a change in their code shows up too.
 # Nothing is posted when a run is green. GitHub emails the owner when a run fails.
 
 name: Monthly check
@@ -27,6 +28,21 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+
+  # The built site with the real scripts of Clarity and Google Analytics, fetched from their servers. Their data
+  # requests are answered by the test, so nothing is sent to Microsoft or Google. Needs the internet, so it is not
+  # part of npm test. What it checks: tests/live/services.test.mjs.
+  services:
+    name: Clarity and Google on the built site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 'lts/*'
+      - run: node build/build.mjs
+      - run: node --test "tests/live/*.test.mjs"
 
   # GitHub switches scheduled workflows off in a public repository after 60 days without activity.
   # Each run switches this workflow on again with GitHub's own CLI. GitHub's documentation does not say

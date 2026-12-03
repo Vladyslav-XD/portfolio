@@ -82,6 +82,12 @@ test('ci.yml: switching it on fails: the run is red', () => {
   assert.notEqual(run.status, 0);
 });
 
+test('monthly.yml checks Clarity and Google with their real scripts; npm test, which every push runs, does not', () => {
+  assert.match(workflow('monthly.yml'), /run: node --test "tests\/live\/\*\.test\.mjs"/);
+  const npmTest = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).scripts.test;
+  assert.ok(!npmTest.includes('tests/live'), 'the live checks need the internet: keep them out of npm test');
+});
+
 test('monthly.yml switches itself on again after every run', () => {
   assert.match(workflow('monthly.yml'), /run: gh workflow enable monthly\.yml/);
 });

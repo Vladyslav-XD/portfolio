@@ -1,3 +1,20 @@
+# Rebuild step 1: the monthly run checks Clarity and Google with their real scripts (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's rule: maintenance is automated, with no reminders. `docs/maintenance.md` had two checks for a person ("Cookies on the deployed site", "Clarity really stops"); they are now part of the monthly run, and the document no longer lists them.
+
+## Changes
+- New `tests/live/services.test.mjs`, run by a new job of `.github/workflows/monthly.yml` ("Clarity and Google on the built site"), not by `npm test` (it needs the internet). It builds the site, serves it under a public-looking name, and lets Chrome fetch the real scripts of Clarity and Google from their servers; every data request they make is answered by the test with an empty 204, so nothing reaches Microsoft or Google. On Paintings (with a soft navigation and Back) and on the legacy home page: "Allow" in the banner, "Don't allow" in Privacy, "Allow" again, "Don't allow" again, with a visitor moving the mouse and scrolling.
+- It fails when anything goes to Clarity or Google before "Allow"; more than one Clarity request follows "Don't allow"; a cookie of theirs or Clarity's tab id stays after "Don't allow" (any cookie of the site's host counts, since the site sets none); a cookie of another host or MUID appears, or the page asks `c.clarity.ms` or `c.bing.com`; the console shows a warning or an error. It also fails when their scripts do not record and count the page view after "Allow", so a run where they never started cannot pass.
+- `tests/lib/browser.mjs`: `open()` takes `network`, how the page reaches other hosts (default as before: every https address refused).
+- `docs/maintenance.md`: the monthly table, a section on the check, the "Live" test group, what to do for each of its messages. The two manual checks are gone.
+
+## Observation (no change)
+- Cowork saw that after "Allow" again `_ga_JBVL0WE7ST` came back but `_ga` did not. With the real script: Google keeps the visitor's id in memory and writes only its session cookie on its next hit; `_ga` comes back on the next page load with a new id, so Google counts a new user from there. That suits a withdrawal, which deleted the old id. A second `gtag('config', …, { send_page_view: false })` on "Allow" again did not change it, so there was no simple fix. Written down in `docs/architecture.md`, "Consent".
+
+## Tests
+- Locally: both live checks pass (42 s and 31 s). Made to fail on purpose in the built code: `clarity('consent', false)` instead of `stop` (13 Clarity requests after "Don't allow"), and no deletion of their cookies ("nothing of theirs kept" fails).
+- `workflows` (unit): the monthly workflow runs `tests/live`, and `npm test` does not.
+
 # Rebuild step 1: Privacy text without the MUID sentence (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad.

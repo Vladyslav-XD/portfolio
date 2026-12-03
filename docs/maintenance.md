@@ -9,7 +9,7 @@ What keeps the site correct without anyone remembering to do anything, and what 
 | Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test` on the current Node LTS: build, then quality, unit, static, legacy and browser tests |
 | Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and leaves a notice on the run, which stays green |
 | Every deploy | Vercel, `vercel.json` → `buildCommand` | build, then quality, unit, static and legacy tests. If one fails, the deploy stops and the live site stays as it was |
-| 1st of every month | GitHub Actions, `.github/workflows/monthly.yml` | `npm test` on the current Node LTS and on the newest Node release; then the workflow switches itself on again |
+| 1st of every month | GitHub Actions, `.github/workflows/monthly.yml` | `npm test` on the current Node LTS and on the newest Node release; consent against the real Clarity and Google scripts (job "Clarity and Google on the built site", `tests/live/`); then the workflow switches itself on again |
 
 Nothing is posted when a run is green. When a run fails, GitHub emails the repository owner (GitHub's default for failed workflows) and the commit gets a red mark. A notice (`::notice::`) does not fail a run and sends no email; it shows in the run's summary under "Annotations".
 
@@ -42,6 +42,14 @@ The repository is public, and GitHub switches scheduled workflows off in a publi
 
 The monthly workflow is a file of its own, so even if GitHub switches it off, the CI on pushes keeps running.
 
+### Clarity and Google, against their real scripts
+
+Every other test stubs Clarity and Google Analytics, so a change in their scripts would not show there. Once a month, `tests/live/services.test.mjs` builds the site, serves it under a public-looking name and lets Chrome fetch the real scripts from Microsoft's and Google's servers. Every data request the scripts make (Clarity's `/collect`, Google's `/g/collect`, anything else) is answered by the test with an empty 204, so nothing is sent to Microsoft or Google. On Paintings (with a soft navigation and Back) and on the legacy home page, a visitor answers "Allow" in the banner, "Don't allow" in Privacy, "Allow" again, "Don't allow" again. The run fails when anything goes to Clarity or Google before "Allow"; more than one Clarity request follows "Don't allow" (its stop sends once what was recorded before the answer); a cookie of theirs or Clarity's tab id stays after "Don't allow" (the site sets no cookies, so any cookie of the site's host counts); a cookie of another host or MUID appears, or the page asks `c.clarity.ms` or `c.bing.com`, the hosts that set MUID; the console shows a warning or an error. It also fails when their scripts do not record and count the page view after "Allow", so a run where they never started cannot pass. It needs the internet, so `npm test` leaves it out. Locally:
+
+```bash
+npm run build && node --test "tests/live/*.test.mjs"
+```
+
 ## What each group of tests guards
 
 **Quality** (`tests/quality/`): the code itself, without the build. JavaScript in `src/`, `build/` and `tests/` (all but `tests/legacy/`): file and function length, parameters, nesting, branch points, no `var`, `==`, `console.log` in site scripts, `eval`, to-do notes, unused imports or repeated blocks of lines. CSS in `src/styles/`: colours only through tokens, `!important` only where listed, no id selectors, no repeated rules. The rules, limits and their tokenizer: architecture, "Code quality checks".
@@ -60,6 +68,8 @@ The monthly workflow is a file of its own, so even if GitHub switches it off, th
 - `privacy`: the legacy home page's Privacy panel says the same as `src/data/privacy.mjs` (until step 2).
 
 **Legacy** (`tests/legacy/`): the checks written during the redesign for the pages that are not rebuilt yet (the home page and local references). They go away as `build/legacy.json` empties.
+
+**Live** (`tests/live/`, monthly only): consent against the real Clarity and Google scripts, see "Clarity and Google, against their real scripts" above.
 
 **Browser** (`tests/browser/`): headless Chrome, driven by `tests/lib/chrome.mjs`, against `dist/` served with the headers of `vercel.json`. Chrome is told that a mouse that can hover is attached (`--blink-settings=…HoverType=2…PointerType=4`), so the results do not depend on what the machine has: laptop sizes see `(hover: hover)` and `(pointer: fine)`, phone sizes switch on touch emulation and see `(hover: none)` and `(pointer: coarse)`. Only the cursor ring and the "Click / Tap" hint on the wall read these; nothing in the site or the tests reads attached devices any other way.
 - `pages`: every rebuilt page at 360, 390, 1280 and 1440 px, both languages, light and dark, with and without reduced motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast 4.5:1 (3:1 large), keyboard order and visible focus, nothing focusable inside closed panels, no console errors, no request to another host.
@@ -113,6 +123,12 @@ Open the failed run; the message of the first failing test says what is wrong an
 | `Tab order … is not the document order` | focus skips or reorders controls | fix the markup order or a stray `tabindex` |
 | `Chrome was not found` | no Chrome on the machine | install Chrome or set `CHROME_BIN` |
 | only the monthly "newest Node" job is red | the next Node release changes something the build or tests use | fix it before that release becomes the LTS; the site itself is not affected |
+| `nothing goes to Clarity or Google before "Allow"` (live) | the site loads or sends something before the answer | fix it first: it breaks the promise in the Privacy text |
+| `their scripts ran` / `Clarity records again` (live) | the real scripts did not start: their addresses changed (`SCRIPTS` in the test), or the site's way of starting them no longer works | open the preview in Chrome, answer "Allow", and look at the network and the console |
+| `at most one Clarity request after "Don't allow"` (live) | Clarity's script no longer stops on `clarity('stop')` | read `stop`, `start` and `consent` in microsoft/clarity (`packages/clarity-js/src/clarity.ts`) and adapt `src/scripts/analytics.js`; architecture, "Consent" |
+| `nothing of theirs kept after "Don't allow"` (live) | a cookie of theirs (the message names it) or Clarity's tab id survives withdrawal | add the name to what `src/scripts/analytics.js` deletes (`THEIR_COOKIES`, `CLARITY_TAB`) |
+| `nothing asks the hosts that set MUID`, or MUID / a cookie of another host (live) | Clarity or Google now sets a cookie on their own domain | tell Vlad before anything else: the Privacy text says nothing about such a cookie |
+| `no console warning or error` (live) | their script or the site complains (the message quotes it) | read it; a warning about a second Clarity tag means `clarity('start')` lost its `{}` |
 
 ## What still needs a person
 
@@ -122,8 +138,6 @@ Open the failed run; the message of the first failing test says what is wrong an
   - Google Analytics → Admin → Data streams → the web stream → Enhanced measurement: **Page views** on, and under its advanced settings **Page changes based on browser history events** on. The site sends no page view of its own: with this off, a soft navigation is not counted; with a manual one added, it would be counted twice.
   - Google Analytics → Admin → Data collection: Google signals off (the tag also says so).
   - Clarity → Settings: the site tells Clarity the visitor's answer (Consent API v2); nothing to switch for it.
-- **Cookies on the deployed site.** Which cookies Clarity and Google set, and when, is their code, not ours: after a change to consent, list the cookies of the preview in the five states (first load, banner open, "Don't allow", "Allow" after 10 s, back to "Don't allow") with Chrome's `Network.getAllCookies`.
-- **Clarity really stops.** The site stops Clarity with `clarity('stop')`, a command of Clarity's script that its documentation pages do not list (`docs/architecture.md`, "Consent"). The tests stub Clarity, so they cannot see a change in its script. After "Don't allow" in Privacy, the preview must send at most one request to `*.clarity.ms/collect` (what was recorded before the answer), then none, also after a soft navigation. If Clarity keeps sending, its script has changed: look again at `stop` and `start` in microsoft/clarity.
 
 ## Local preview
 
