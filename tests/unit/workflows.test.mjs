@@ -26,15 +26,15 @@ function stepScript(text, stepName) {
   return body.map((line) => line.slice(indent)).join('\n');
 }
 
-// Stands in for `gh`: `gh api …` prints the state in FAKE_STATE. When it is empty, it answers as the real `gh` does
-// for a workflow that is not on the default branch: GitHub's 404 body on stdout (without a line end), a short
-// message on stderr, exit code 1. `gh workflow enable` writes what it was asked to a log and fails when FAKE_ENABLE
-// is "fail".
+// Stands in for `gh`: `gh api …` prints the state in FAKE_STATE. When it is empty, it fails as the real `gh` does:
+// GitHub's error body on stdout (without a line end), a short message on stderr, exit code 1. The message is
+// FAKE_ERROR, or by default the one for a workflow GitHub does not know on the default branch (HTTP 404).
+// `gh workflow enable` writes what it was asked to a log and fails when FAKE_ENABLE is "fail".
 const FAKE_GH = `#!/bin/sh
 if [ "$1" = api ]; then
   [ -n "$FAKE_STATE" ] && echo "$FAKE_STATE" && exit 0
   printf '%s' '{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/workflows#get-a-workflow","status":"404"}'
-  echo 'gh: Not Found (HTTP 404)' >&2
+  echo "\${FAKE_ERROR:-gh: Not Found (HTTP 404)}" >&2
   exit 1
 fi
 if [ "$1" = workflow ]; then echo "$*" >> "$FAKE_LOG"; [ "$FAKE_ENABLE" = fail ] && exit 1; exit 0; fi
@@ -42,14 +42,14 @@ exit 2
 `;
 
 /** Runs the check step as GitHub does (bash -e). Resolves to { status, output, enabled }. */
-function runCheck({ state, enable = 'ok' }) {
+function runCheck({ state, enable = 'ok', error = '' }) {
   const dir = mkdtempSync(path.join(tmpdir(), 'vf-gh-'));
   try {
     writeFileSync(path.join(dir, 'gh'), FAKE_GH);
     chmodSync(path.join(dir, 'gh'), 0o755);
     const log = path.join(dir, 'log');
     writeFileSync(log, '');
-    const env = { ...process.env, PATH: `${dir}${path.delimiter}${process.env.PATH}`, GH_REPO: 'owner/repo', FAKE_STATE: state, FAKE_ENABLE: enable, FAKE_LOG: log };
+    const env = { ...process.env, PATH: `${dir}${path.delimiter}${process.env.PATH}`, GH_REPO: 'owner/repo', FAKE_STATE: state, FAKE_ENABLE: enable, FAKE_ERROR: error, FAKE_LOG: log };
     const result = spawnSync('bash', ['-e', '-c', stepScript(workflow('ci.yml'), 'Check the state of monthly.yml')], { env, encoding: 'utf8' });
     return { status: result.status, output: result.stdout + result.stderr, enabled: readFileSync(log, 'utf8').trim() };
   } finally {
@@ -70,11 +70,21 @@ test('ci.yml: GitHub switched the monthly check off: switched on again, a notice
   assert.doesNotMatch(run.output, /::error::/);
 });
 
-test('ci.yml: the monthly workflow is not on the default branch yet: a notice, nothing switched, green', () => {
+test('ci.yml: GitHub does not know the monthly workflow on the default branch (HTTP 404): a notice, nothing switched, green', () => {
   const run = runCheck({ state: '' });
   assert.deepEqual([run.status, run.enabled], [0, '']);
-  assert.match(run.output, /^monthly\.yml: unknown$/m);
-  assert.match(run.output, /::notice::monthly\.yml is not on the default branch yet/);
+  assert.match(run.output, /^monthly\.yml: not found \(HTTP 404\)$/m);
+  assert.match(run.output, /::notice::GitHub does not know monthly\.yml on the default branch \(HTTP 404\), nothing to check\./);
+});
+
+// Since the release of 3 Dec 2026 monthly.yml is on main, so only a 404 stays green (Vlad).
+test('ci.yml: any other error reading the state: the run is red, with the error, and nothing is switched', () => {
+  for (const error of ['gh: Server Error (HTTP 500)', 'gh: Resource not accessible by integration (HTTP 403)', 'error connecting to api.github.com']) {
+    const run = runCheck({ state: '', error });
+    assert.notEqual(run.status, 0, error);
+    assert.equal(run.enabled, '', error);
+    assert.ok(run.output.includes(`::error::Could not read the state of monthly.yml: ${error}`), `${error}: ${run.output}`);
+  }
 });
 
 test('ci.yml: switching it on fails: the run is red', () => {

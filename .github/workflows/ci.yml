@@ -29,8 +29,9 @@ jobs:
 
   # GitHub switches scheduled workflows off in a public repository after 60 days without activity.
   # Every push checks that the monthly workflow is still on. If it is not, this job switches it back on and
-  # says so in a notice on the run. The run stays green, so nobody gets an email for it. Only a failure to
-  # switch it on makes the run red.
+  # says so in a notice on the run. The run stays green, so nobody gets an email for it. A 404 (GitHub does
+  # not know monthly.yml on the default branch) leaves a notice and stays green too. Any other error reading
+  # the state, or a failure to switch it on, makes the run red (Vlad, 3 Dec 2026).
   monthly-is-on:
     name: Monthly check is switched on
     if: github.event_name == 'push'
@@ -44,12 +45,19 @@ jobs:
     steps:
       - name: Check the state of monthly.yml
         run: |
-          # When the request fails, gh prints GitHub's error body on stdout: only a successful answer is a state.
-          state=$(gh api "repos/$GH_REPO/actions/workflows/monthly.yml" --jq .state 2>/dev/null) || state=unknown
-          echo "monthly.yml: $state"
-          case "$state" in
-            active) exit 0 ;;
-            unknown) echo "::notice::monthly.yml is not on the default branch yet, nothing to check."; exit 0 ;;
-          esac
+          # When the request fails, gh prints GitHub's error body on stdout and the reason on stderr: only a
+          # successful answer is a state, and the reason tells a 404 from any other error.
+          error=$(mktemp)
+          if state=$(gh api "repos/$GH_REPO/actions/workflows/monthly.yml" --jq .state 2>"$error"); then
+            echo "monthly.yml: $state"
+          elif grep -q 'HTTP 404' "$error"; then
+            echo "monthly.yml: not found (HTTP 404)"
+            echo "::notice::GitHub does not know monthly.yml on the default branch (HTTP 404), nothing to check."
+            exit 0
+          else
+            echo "::error::Could not read the state of monthly.yml: $(tr '\n' ' ' < "$error" | sed 's/ *$//')"
+            exit 1
+          fi
+          [ "$state" = active ] && exit 0
           gh workflow enable monthly.yml
           echo "::notice::GitHub had switched the monthly check off ($state). It is switched on again."

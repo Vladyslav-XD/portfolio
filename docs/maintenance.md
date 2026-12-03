@@ -7,7 +7,7 @@ What keeps the site correct without anyone remembering to do anything, and what 
 | When | Where | What |
 |---|---|---|
 | Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test` on the current Node LTS: build, then quality, unit, static, legacy and browser tests |
-| Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and leaves a notice on the run, which stays green |
+| Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and leaves a notice on the run, which stays green; any error reading the state other than a 404 makes the run red |
 | Every deploy | Vercel, `vercel.json` → `buildCommand` | build, then quality, unit, static and legacy tests. If one fails, the deploy stops and the live site stays as it was |
 | 1st of every month | GitHub Actions, `.github/workflows/monthly.yml` | `npm test` on the current Node LTS and on the newest Node release; consent against the real Clarity and Google scripts (job "Clarity and Google on the built site", `tests/live/`); then the workflow switches itself on again |
 | A push that changes `tests/live/`, `tests/lib/` or `monthly.yml`, on any branch | same workflow | the same jobs, except switching itself on, so a change to the monthly checks is seen on GitHub's runner at once (a schedule and a manual run only work once the workflow is on the default branch) |
@@ -37,9 +37,9 @@ npm run build && SLOW_CPU=4 node --test --test-concurrency=2 "tests/browser/*.te
 The repository is public, and GitHub switches scheduled workflows off in a public repository after 60 days without repository activity. Its documentation does not define "activity" and does not say that switching a workflow on again resets the 60 days, so this cannot be promised. Two things are in place:
 
 1. Every monthly run ends with `gh workflow enable monthly.yml` (the job has `actions: write`, nothing else has).
-2. Every push runs the job "Monthly check is switched on". If the monthly workflow is not active, it switches it on and leaves a notice on the run: "GitHub had switched the monthly check off (…). It is switched on again." The run stays green and nobody gets an email. Only if switching it on fails is the run red.
+2. Every push runs the job "Monthly check is switched on". If the monthly workflow is not active, it switches it on and leaves a notice on the run: "GitHub had switched the monthly check off (…). It is switched on again." The run stays green and nobody gets an email. A 404 (GitHub does not know `monthly.yml` on the default branch) leaves a notice and stays green too. Since `monthly.yml` is on `main` (release of 3 Dec 2026), any other error reading the state (a 403, a 500, no connection) makes the run red, and so does a failure to switch it on (Vlad).
 
-`tests/unit/workflows.test.mjs` runs that job's script with a stand-in for GitHub's `gh` command: on, off, not on the default branch yet, and switching on failing.
+`tests/unit/workflows.test.mjs` runs that job's script with a stand-in for GitHub's `gh` command: on, off, not found (404), other errors (403, 500, no connection), and switching on failing.
 
 The monthly workflow is a file of its own, so even if GitHub switches it off, the CI on pushes keeps running.
 
@@ -120,6 +120,7 @@ Open the failed run; the message of the first failing test says what is wrong an
 | `the … edge of the focus ring is not painted (… lies on top of it)` | another element covers an edge of the ring | draw the ring inside the control, or keep the neighbour off it |
 | `every focus stop was measured` | the Tab walk of the ring test stopped early or found a stop the page does not list | look for a control that takes focus but is hidden, or a focus trap |
 | job "Monthly check is switched on" is red | the monthly workflow was off and the job could not switch it on (the log shows GitHub's answer) | switch it on by hand: Actions → Monthly check → Enable workflow |
+| `Could not read the state of monthly.yml: …` | GitHub answered the state request with an error other than 404 (the message quotes it), or could not be reached | re-run the job; if it stays red, read GitHub's status page and check the job's `actions: write` permission |
 | `update the CSP rule "source" in vercel.json` | `build/legacy.json` changed | copy the expected value from the message into `vercel.json` |
 | `console errors` with `Content Security Policy` | a page tried to use inline code or another host | move the code to a file in `src/`, or the asset to `public/` |
 | `requests to other hosts` | a page asked another site for something | host the file in `public/` |

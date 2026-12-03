@@ -1,3 +1,14 @@
+# CI: only a 404 from the monthly state check stays green (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad for when `monthly.yml` is on `main` (it is since the release of ed644be). Before, any error reading the monthly workflow's state counted as "not on the default branch yet" and the run stayed green, so a real problem (a missing permission, GitHub down) could hide there.
+
+## Changes
+- `.github/workflows/ci.yml`, job "Monthly check is switched on": a 404 still leaves a notice and stays green ("GitHub does not know monthly.yml on the default branch (HTTP 404), nothing to check."). Any other error makes the run red with `::error::Could not read the state of monthly.yml: <gh's message>`. On and off work as before.
+- `docs/maintenance.md`: the rule, the test cases and a red-run row.
+
+## Tests
+- `tests/unit/workflows.test.mjs`: the stand-in `gh` can fail with any message. A 404 stays green with the notice; a 500, a 403 and no connection each make the run red with the message, and nothing is switched. Against the old script, both of these fail.
+
 # Privacy text: "can’t" with the typographic apostrophe (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad after the release of ed644be: the sentence about Microsoft's cookies had a straight apostrophe ("can't"), the rest of the site uses ’.
