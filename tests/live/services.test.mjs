@@ -14,6 +14,9 @@
 // - the console shows a warning or an error.
 // So that a run where their scripts never started cannot pass, it also waits for a recording and a page view after
 // "Allow", and for a recording again after "Allow" in Privacy.
+// When a check about their requests fails, its message says what happened on the page: each request to Clarity or
+// Google (host and path) and each answer, in ms since the page was opened, then the console's warnings and errors.
+// The runs on GitHub's runner differ from the ones here, and this is how they can be read.
 
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -101,6 +104,23 @@ async function kept(page, host, allowed = false) {
 
 const hasClid = async (page) => (await page.send('Network.getAllCookies')).cookies.some(isClid);
 
+/**
+ * Keeps what happens on the page for a failure message (see above): `page.mark(what)` adds an answer or a step,
+ * `page.story()` gives it all. The latest 60 requests and steps are kept.
+ */
+function track(page, notes) {
+  const start = Date.now();
+  const lines = [];
+  const at = (text) => lines.push(`${String(Date.now() - start).padStart(6)} ms  ${text}`);
+  page.on(({ method, params }) => {
+    if (method !== 'Network.requestWillBeSent' || !isTheirs(params.request.url)) return;
+    const { host, pathname } = new URL(params.request.url);
+    at(`${host}${pathname}`);
+  });
+  page.mark = (what) => at(`-- ${what}`);
+  page.story = () => ['What happened on the page:', ...lines.slice(-60), ...(notes.length ? notes : ['(no console warning or error)'])].join('\n    ');
+}
+
 /** The visible control, then a click on it. */
 const click = (page, selector) => page.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].find((el) => el.getClientRects().length > 0).click()`);
 
@@ -109,6 +129,7 @@ async function answerInPrivacy(page, choice) {
   await click(page, 'footer [data-js="privacy-open"], #vf-privacy-open');
   const button = `[data-js="consent-choice"][data-choice="${choice}"]`;
   await until(page, `[...document.querySelectorAll('${button}')].some((el) => el.getClientRects().length > 0)`);
+  page.mark(`${choice === 'granted' ? '"Allow"' : '"Don\'t allow"'} in Privacy`);
   await click(page, button);
   await until(page, `JSON.parse(localStorage.getItem('vf-consent')).choice === '${choice}'`);
   await page.evaluate("document.querySelector('dialog.privacy[open]')?.close(); document.querySelector('#vf-privacy-close')?.click()");
@@ -120,17 +141,22 @@ async function allowed(pathname) {
   const host = new URL(browser.publicUrl).hostname;
   const page = await browser.open(pathname, { origin: browser.publicUrl, network: answerServices(browser.publicUrl) });
   const notes = watchConsole(page);
+  track(page, notes);
+  const name = pathname === '/' ? 'home' : 'Paintings';
   await analyticsStarted(page, false, pathname);
   await visitor(page, WATCH_S.beforeAnswer);
   await wheel(page);
   await until(page, BANNER_OPEN);
   await visitor(page, WATCH_S.beforeAnswer);
-  assert.deepEqual(page.requests.filter(isTheirs), [], `${pathname}: nothing goes to Clarity or Google before "Allow"`);
+  assert.deepEqual(page.requests.filter(isTheirs), [], `${pathname}: nothing goes to Clarity or Google before "Allow"\n    ${page.story()}`);
   assert.deepEqual(await kept(page, host), { theirs: [], foreign: [] }, `${pathname}: no cookie of theirs before "Allow"`);
+  page.mark('"Allow" in the banner');
   await click(page, 'dialog.consent [data-js="consent-answer"][data-choice="granted"]');
   const recorded = await visitor(page, 30, () => page.requests.some(isRecording) && page.requests.some(isPageView));
-  assert.ok(recorded, `${pathname}: after "Allow", Clarity records and Google counts the page view (their scripts ran)`);
-  return { page, notes, host, name: pathname === '/' ? 'home' : 'Paintings' };
+  clid[name] = await hasClid(page);
+  const seen = `Clarity recorded: ${page.requests.some(isRecording) ? 'yes' : 'no'}; Google counted the page view: ${page.requests.some(isPageView) ? 'yes' : 'no'}`;
+  assert.ok(recorded, `${pathname}: after "Allow", Clarity records and Google counts the page view (their scripts ran). ${seen}.\n    ${page.story()}`);
+  return { page, notes, host, name };
 }
 
 /** "Don't allow" in Privacy, then a visitor (and `more`, a navigation): at most Clarity's last request, nothing kept. */
@@ -140,7 +166,7 @@ async function withdrawn({ page, host }, where, more = async () => {}) {
   await visitor(page, WATCH_S.afterWithdrawal);
   await more();
   const after = page.requests.slice(from);
-  assert.ok(after.filter(isRecording).length <= 1, `${where}: at most one Clarity request after "Don't allow", not ${after.filter(isRecording).length}`);
+  assert.ok(after.filter(isRecording).length <= 1, `${where}: at most one Clarity request after "Don't allow", not ${after.filter(isRecording).length}\n    ${page.story()}`);
   assert.deepEqual(await kept(page, host, true), { theirs: [], foreign: [] }, `${where}: nothing of theirs kept after "Don't allow"`);
 }
 
@@ -149,13 +175,13 @@ async function allowedAgain(visit, where) {
   const from = visit.page.requests.length;
   await answerInPrivacy(visit.page, 'granted');
   const again = await visitor(visit.page, 30, () => visit.page.requests.slice(from).some(isRecording));
-  assert.ok(again, `${where}: Clarity records again after "Allow" in Privacy`);
+  assert.ok(again, `${where}: Clarity records again after "Allow" in Privacy\n    ${visit.page.story()}`);
   await withdrawn(visit, `${where}, "Don't allow" once more`);
 }
 
 /** Nothing asks a host that sets MUID, the console stayed clean; notes whether CLID appeared (it stays: see above). */
 async function nothingForeign(visit, where) {
-  clid[visit.name] = await hasClid(visit.page);
+  clid[visit.name] ||= await hasClid(visit.page);
   const muid = visit.page.requests.filter((url) => MUID_HOSTS.includes(hostOf(url)));
   assert.deepEqual(muid, [], `${where}: nothing asks the hosts that set MUID`);
   assert.deepEqual(visit.notes, [], `${where}: no console warning or error`);
@@ -164,9 +190,11 @@ async function nothingForeign(visit, where) {
 test('Paintings: Clarity and Google start after "Allow" only, and "Don\'t allow" stops them, also across a soft navigation and Back', { timeout: 240000 }, async () => {
   const visit = await allowed('/art.html');
   const navigate = async () => {
+    visit.page.mark('to /uk/art.html (soft navigation)');
     await click(visit.page, '.lang-switch');
     await until(visit.page, "location.pathname === '/uk/art.html'");
     await visitor(visit.page, WATCH_S.afterNavigation);
+    visit.page.mark('Back');
     await visit.page.evaluate('history.back()');
     await until(visit.page, "location.pathname === '/art.html' && document.documentElement.lang === 'en'");
     await visitor(visit.page, WATCH_S.afterNavigation);

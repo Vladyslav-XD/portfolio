@@ -1,3 +1,14 @@
+# Rebuild step 1: a red monthly check says what happened on the page (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. On 4a87a0b the CLID failure was gone, but "Clarity and Google on the built site" was still red on GitHub, in two steps that had never run there before: on Paintings, 2 Clarity requests followed the second "Don't allow" (at most 1 may); on the legacy home page, 30 s after "Allow" the test had not seen both a Clarity recording and a Google page view, and the message did not say which was missing. Neither happens here: with a copy of the test that logs every request, at normal speed and with Chrome's CPU slowed down 4 times, Clarity sent exactly one request 3–5 ms after each "Don't allow", and the home page recorded 0.25 s after "Allow". On GitHub the Paintings test took 52 s, here 42 s. So this step changes no rule; it makes the next red run readable.
+
+## Changes
+- `tests/live/services.test.mjs`: when a check about their requests fails, its message lists what happened on the page: each request to Clarity or Google (host and path, no query) and each answer and navigation, in ms since the page was opened, then the console's warnings and errors. The check after "Allow" also says which of the two was missing. The `CLID` line now also covers a test that stopped after "Allow".
+- `docs/maintenance.md`: the messages, and what to read first in the two red-run rows.
+
+## Tests
+- Made to fail on purpose in a copy (at most 0 requests after "Don't allow"; on the home page a wait that cannot end): both messages list the requests and answers as above, and the `CLID` line is written although both tests failed. The unchanged check passes here.
+
 # Rebuild step 1: the monthly check accepts Clarity's CLID after "Allow"; the Privacy text says so (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. The monthly job "Clarity and Google on the built site" was red on da38c89: on GitHub's runner in the USA, Clarity's tag request (`www.clarity.ms/tag/…`) set `CLID` on `www.clarity.ms` after "Allow", a cookie of Microsoft's own domain that the site cannot delete. In Ireland it was never set. The test also kept the cookies of one test for the next.
