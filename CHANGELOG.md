@@ -5,6 +5,7 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad after the releas
 ## Changes
 - `tests/live/services.test.mjs`: from the click on "Don't allow", Google may send one batch (one `/g/collect`) within 10 s, then nothing, also across the soft navigation and Back on Paintings. The page is now watched 15 s after the answer (was 10 s), so the time after the batch is watched on the home page too. The message lists each Google request with its time after the answer.
 - `docs/maintenance.md`: the rule and a red-run row. `docs/architecture.md`: one sentence next to the batch it allows.
+- After the release: on the live home page Google's tag also asked `www.googletagmanager.com/a` (once 0.5 s after "Don't allow"), which the check on its test host never sees. Vlad kept the rule strict; both docs say so.
 
 ## Tests
 - The real check passes here: Google's batch comes about 4 s after the answer. Planted on purpose on Paintings, each fails with its requests and times: a batch after 12 s, a second batch after 1 s, another Google request (`www.googletagmanager.com/a`) after 0.5 s, and a batch after 23 s, after the soft navigation and Back.
