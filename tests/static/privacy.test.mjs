@@ -32,11 +32,24 @@ test('the footer control is called Privacy, as the home page\'s link', { skip: !
 });
 
 // What the analytics row promises about advertising, and what the monthly check against the real scripts keeps true
-// (tests/live/services.test.mjs): with the site's settings Clarity sets no cookie of Microsoft's own (MUID), so the
-// text does not mention one.
+// (tests/live/services.test.mjs): with the site's settings nothing sets MUID, so the text does not mention it.
 test('the analytics row: no ads, no ad networks, no data selling; no MUID', () => {
   const { text } = privacy.rows.find((row) => row.id === 'analytics');
   assert.ok(text.en.includes(' No ads on this site, no ad networks, no data selling. '), 'English');
   assert.ok(text.uk.includes(' Жодної реклами на сайті, рекламних мереж і продажу даних. '), 'Ukrainian');
   assert.deepEqual(pair(text).filter((words) => words.includes('MUID')), []);
+});
+
+// After "Allow", Clarity's tag request can set Microsoft's own cookie CLID on www.clarity.ms (seen by the monthly check
+// on GitHub's runner in the USA), which the site cannot delete. The analytics row says so, in Vlad's words, right
+// after the sentence about masking; the first test above keeps the legacy home page's panel the same.
+const OUTSIDE = {
+  en: 'Clarity masks any text you type. If you choose “Allow”, Microsoft may also set its own cookies outside this site. This site can\'t delete them, but you can delete them in your browser settings. Your browser keeps your choice for 6 months.',
+  uk: 'Clarity маскує будь-який текст, який ти вводиш. Якщо ти обереш «Дозволити», Microsoft може поставити ще й власні кукі поза цим сайтом. Сайт не може їх видалити, але ти можеш видалити в налаштуваннях свого браузера. Браузер пам’ятає твій вибір 6 місяців.',
+};
+
+test('the analytics row: after "Allow", Microsoft may set its own cookies outside this site, which the visitor can delete', () => {
+  const { text } = privacy.rows.find((row) => row.id === 'analytics');
+  assert.ok(text.en.includes(OUTSIDE.en), 'English');
+  assert.ok(text.uk.includes(OUTSIDE.uk), 'Ukrainian');
 });

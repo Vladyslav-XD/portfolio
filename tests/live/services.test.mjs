@@ -6,12 +6,16 @@
 // - more than one Clarity request follows "Don't allow" (the stop sends what was recorded before the answer), also
 //   after a soft navigation and Back;
 // - a cookie of theirs, or Clarity's tab id, stays after "Don't allow";
-// - a third-party cookie or MUID appears, or the page asks a host that sets MUID (c.clarity.ms, c.bing.com);
+// - a cookie of another domain or MUID appears, or the page asks a host that sets MUID (c.clarity.ms, c.bing.com).
+//   One cookie of another domain is accepted, and only after "Allow": CLID on www.clarity.ms, set by Clarity's tag
+//   request on GitHub's runner in the USA (never in Ireland). The Privacy text says that Microsoft may set its own
+//   cookies outside this site after "Allow"; a new one means a person checks that the text is still true. A line in
+//   the log says whether CLID appeared, so the runs show where it is set;
 // - the console shows a warning or an error.
 // So that a run where their scripts never started cannot pass, it also waits for a recording and a page view after
 // "Allow", and for a recording again after "Allow" in Privacy.
 
-import { test, before, after } from 'node:test';
+import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { analyticsStarted, isClarityHost, isGoogleHost, startAnalyticsBrowser } from '../lib/analytics.mjs';
 import { BANNER_OPEN, wheel } from '../lib/consent.mjs';
@@ -23,9 +27,24 @@ const MUID_HOSTS = ['c.clarity.ms', 'c.bing.com'];
 // How long the page is watched for what must not happen, with a visitor moving the mouse and scrolling.
 const WATCH_S = { beforeAnswer: 3, afterWithdrawal: 10, afterNavigation: 5 };
 
+// Microsoft's own cookie from Clarity's tag request, accepted after "Allow" only (see above).
+const isClid = (cookie) => cookie.domain.replace(/^\./, '') === 'www.clarity.ms' && cookie.name === 'CLID';
+// Per test: whether CLID appeared after "Allow".
+const clid = {};
+
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
-after(async () => { await browser?.close(); });
+// Every test starts with no cookie at all, so one test's cookies never show up in the next one's "before Allow".
+beforeEach(async () => {
+  const page = await browser.open('/robots.txt', { origin: browser.publicUrl });
+  await page.send('Network.clearBrowserCookies');
+  page.disconnect();
+});
+after(async () => {
+  const seen = Object.entries(clid).map(([where, yes]) => `${where} ${yes ? 'yes' : 'no'}`);
+  if (seen.length) console.log(`CLID on www.clarity.ms after "Allow": ${seen.join(', ')}.`);
+  await browser?.close();
+});
 
 /** Instead of refusing every https address (the other tests): their scripts pass, their data requests get a 204. */
 const answerServices = (origin) => async (page) => {
@@ -68,16 +87,19 @@ const isPageView = (url) => /google-analytics\.com$/.test(hostOf(url)) && new UR
 
 /**
  * What the page keeps now. theirs: every cookie of the site's host (the site sets none of its own, so each one is
- * Clarity's or Google's, whatever its name) and Clarity's tab id; foreign: any cookie of another host, or MUID.
+ * Clarity's or Google's, whatever its name) and Clarity's tab id; foreign: any cookie of another host, or MUID,
+ * except CLID on www.clarity.ms once the visitor has said "Allow" (`allowed`).
  */
-async function kept(page, host) {
+async function kept(page, host, allowed = false) {
   const { cookies } = await page.send('Network.getAllCookies');
   const own = (cookie) => cookie.domain.replace(/^\./, '') === host;
   return {
     theirs: [...cookies.filter(own).map((cookie) => cookie.name), ...(await page.evaluate("sessionStorage.getItem('_cltk') ? ['_cltk'] : []"))].sort(),
-    foreign: cookies.filter((cookie) => !own(cookie) || cookie.name === 'MUID').map((cookie) => `${cookie.domain} ${cookie.name}`),
+    foreign: cookies.filter((cookie) => (!own(cookie) || cookie.name === 'MUID') && !(allowed && isClid(cookie))).map((cookie) => `${cookie.domain} ${cookie.name}`),
   };
 }
+
+const hasClid = async (page) => (await page.send('Network.getAllCookies')).cookies.some(isClid);
 
 /** The visible control, then a click on it. */
 const click = (page, selector) => page.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].find((el) => el.getClientRects().length > 0).click()`);
@@ -108,7 +130,7 @@ async function allowed(pathname) {
   await click(page, 'dialog.consent [data-js="consent-answer"][data-choice="granted"]');
   const recorded = await visitor(page, 30, () => page.requests.some(isRecording) && page.requests.some(isPageView));
   assert.ok(recorded, `${pathname}: after "Allow", Clarity records and Google counts the page view (their scripts ran)`);
-  return { page, notes, host };
+  return { page, notes, host, name: pathname === '/' ? 'home' : 'Paintings' };
 }
 
 /** "Don't allow" in Privacy, then a visitor (and `more`, a navigation): at most Clarity's last request, nothing kept. */
@@ -119,7 +141,7 @@ async function withdrawn({ page, host }, where, more = async () => {}) {
   await more();
   const after = page.requests.slice(from);
   assert.ok(after.filter(isRecording).length <= 1, `${where}: at most one Clarity request after "Don't allow", not ${after.filter(isRecording).length}`);
-  assert.deepEqual(await kept(page, host), { theirs: [], foreign: [] }, `${where}: nothing of theirs kept after "Don't allow"`);
+  assert.deepEqual(await kept(page, host, true), { theirs: [], foreign: [] }, `${where}: nothing of theirs kept after "Don't allow"`);
 }
 
 /** "Allow" again in Privacy: Clarity records again. Then "Don't allow" once more: nothing kept. */
@@ -131,7 +153,9 @@ async function allowedAgain(visit, where) {
   await withdrawn(visit, `${where}, "Don't allow" once more`);
 }
 
-function nothingForeign(visit, where) {
+/** Nothing asks a host that sets MUID, the console stayed clean; notes whether CLID appeared (it stays: see above). */
+async function nothingForeign(visit, where) {
+  clid[visit.name] = await hasClid(visit.page);
   const muid = visit.page.requests.filter((url) => MUID_HOSTS.includes(hostOf(url)));
   assert.deepEqual(muid, [], `${where}: nothing asks the hosts that set MUID`);
   assert.deepEqual(visit.notes, [], `${where}: no console warning or error`);
@@ -149,12 +173,12 @@ test('Paintings: Clarity and Google start after "Allow" only, and "Don\'t allow"
   };
   await withdrawn(visit, 'Paintings', navigate);
   await allowedAgain(visit, 'Paintings');
-  nothingForeign(visit, 'Paintings');
+  await nothingForeign(visit, 'Paintings');
 });
 
 test('the legacy home page: the same with its own Privacy panel', { timeout: 240000 }, async () => {
   const visit = await allowed('/');
   await withdrawn(visit, 'home');
   await allowedAgain(visit, 'home');
-  nothingForeign(visit, 'home');
+  await nothingForeign(visit, 'home');
 });

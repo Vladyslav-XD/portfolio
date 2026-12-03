@@ -1,3 +1,16 @@
+# Rebuild step 1: the monthly check accepts Clarity's CLID after "Allow"; the Privacy text says so (2026-12-03)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. The monthly job "Clarity and Google on the built site" was red on da38c89: on GitHub's runner in the USA, Clarity's tag request (`www.clarity.ms/tag/…`) set `CLID` on `www.clarity.ms` after "Allow", a cookie of Microsoft's own domain that the site cannot delete. In Ireland it was never set. The test also kept the cookies of one test for the next.
+
+## Changes
+- `tests/live/services.test.mjs`: every test starts with no cookies. `CLID` on `www.clarity.ms` is accepted only after "Allow"; before "Allow" it fails the test. Any other cookie of another domain, MUID included, still fails it. At the end the log has one line, for example `CLID on www.clarity.ms after "Allow": Paintings no, home no.`
+- `src/data/privacy.mjs` and the legacy home page's panel (`index.html`, `#vf-privacy`), in both languages, Vlad's text: after "Clarity masks any text you type." comes "If you choose “Allow”, Microsoft may also set its own cookies outside this site. This site can't delete them, but you can delete them in your browser settings." (UK: «Якщо ти обереш «Дозволити», Microsoft може поставити ще й власні кукі поза цим сайтом. Сайт не може їх видалити, але ти можеш видалити в налаштуваннях свого браузера.»). "No ads on this site, no ad networks, no data selling." is unchanged.
+- `docs/architecture.md`: "Clarity sets no cookie on Microsoft's own domains" is gone. In its place: what was measured (Ireland: none; GitHub in the USA: `CLID` after "Allow"), what was not (what Clarity's real data endpoints set outside the EU), and what Microsoft's cookie page says. `docs/maintenance.md`: the clean start, the `CLID` rule, the log line, and what to do when another cookie appears.
+
+## Tests
+- `tests/static/privacy.test.mjs`: the analytics row has the new sentences, in both languages, between the sentence about masking and the one about 6 months; the existing test keeps the legacy panel the same.
+- The live check, run here with a cookie planted on purpose (`Network.setCookie`): `CLID` before "Allow" fails ("no cookie of theirs before "Allow""); `CLID` after "Allow" passes and logs "Paintings yes"; MUID on `.clarity.ms` after "Allow" fails. Unchanged, it passes and logs "Paintings no, home no".
+
 # Rebuild step 1: a Chrome that does not start no longer hangs a run (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. Two runs on GitHub (CI on 99b2935, and the monthly job "Clarity and Google on the built site") waited until their time limit, 15 and 10 minutes. In both, the first test of a file failed after 15.06 and 15.09 s, the 15-second limit of Chrome's start, and then nothing more was written until the job was cancelled. Node writes a failure's message only in its summary at the end, so "Chrome did not start within 15 seconds." never reached the log. Why the run then hung, found by making the start fail on purpose: the Chrome that did not start was never stopped, and the test server started before it was never closed; either one keeps the test file running.
