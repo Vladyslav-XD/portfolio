@@ -146,6 +146,7 @@ for (const [width, height, lang] of [[1280, 800, 'en'], [390, 664, 'uk']]) {
     assert.equal(await page.evaluate(`document.querySelectorAll('[data-js="talk"] textarea').length`), 1, 'the helper field of the older way is gone again');
     await page.sleep(QUIET_MS);
     assert.deepEqual(await page.evaluate('window.__went'), [letter.mailto], 'nothing else was opened');
+    assert.deepEqual(await page.evaluate('window.__handedOver'), [letter.mailto], 'the test page held the address back: no letter opens in the mail app of this computer (tests/lib/chrome.mjs)');
   }));
 }
 

@@ -1,3 +1,16 @@
+# Tests never open the computer's mail app (2026-12-04)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Found by Vlad: after the test runs of rebuild step 2, Mail on his Mac had 73 new letters open ("New project enquiry: …"), each also saved as a draft. The Let's Talk tests press Send, the page goes to a `mailto:` address, and headless Chrome handed each one to the mail app.
+
+## Changes
+- `tests/lib/chrome.mjs`: every page a test opens gets a script before its own that cancels a navigation to anything but a web address and notes it in `window.__handedOver`. The page behaves the same; the address never leaves Chrome.
+- `docs/maintenance.md`: the rule, under the browser tests.
+- The 73 windows were closed without saving, with Vlad's yes; no letter was sent.
+
+## Tests
+- `tests/browser/home-talk.test.mjs`: after Send, `window.__handedOver` holds the letter's address.
+- Mail's windows were counted before and after the whole `npm test` (292 fast and 286 browser tests, green): no new window, no new draft.
+
 # Rebuild step 2: the home page (2026-12-04)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. The home page is now built from the new code, at `/` (English) and `/uk/` (Ukrainian), with the look, the texts and the behaviour of the legacy `index.html`. It loads no React and no Claude Design runtime.

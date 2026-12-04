@@ -82,6 +82,16 @@ async function startOnce(command, args, limit) {
   return null;
 }
 
+// A page under test never hands an address to another program. Chrome would pass a mailto: link to the mail app of
+// the computer the tests run on, which opens a letter there on every run. Every page gets this script before its
+// own: such a navigation is cancelled and noted in window.__handedOver, where a test can read it.
+const STAY_IN_BROWSER = `window.__handedOver = [];
+if (window.navigation) navigation.addEventListener('navigate', (event) => {
+  if (/^(https?|about|blob|data|file):/.test(event.destination.url)) return;
+  window.__handedOver.push(event.destination.url);
+  event.preventDefault();
+});`;
+
 /**
  * Starts Chrome. `args` are extra command-line switches; `command` and `startMs` are for tests/unit/chrome-start.test.mjs
  * (a stand-in for Chrome, a shorter limit). Resolves to { openPage(), close() }. Each start that does not finish within
@@ -143,6 +153,7 @@ async function connect(url) {
   const page = pageApi(send, listeners, () => socket.close());
   await send('Page.enable');
   await send('Runtime.enable');
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: STAY_IN_BROWSER });
   await send('Network.enable');
   await send('Log.enable');
   return page;
