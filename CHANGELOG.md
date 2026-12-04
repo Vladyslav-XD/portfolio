@@ -1,3 +1,28 @@
+# Rebuild step 2, follow-up: one phone menu, focus in comparisons (2026-12-04)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad, after Cowork's own check of step 2 (commit 2a6a560 on an exact copy: the build and all tests pass; the closed page is identical to the legacy page; one difference in the open states, the focus line in Let's Talk).
+
+## Vlad's answers to the open questions of step 2
+1. **Phone menu.** One menu on every rebuilt page, with FAQ: Work, About, FAQ, Paintings. Done here.
+2. **Keyboard arrangement of the hero.** Stays as it is: an arrangement that puts two blocks on one cell is not kept for the next visit.
+3. **Budgets.** Accepted as they are.
+
+## Changes
+- **Phone menu.** `src/data/site.mjs` is one navigation list again, without the per-page rule (`phone`); `src/components/site-header.mjs` shows it whole. The Paintings menu gets the FAQ row, which leads to the FAQ of the home page, as in the laptop header. Paintings HTML: 17.9 KB (19.6 KB in Ukrainian) of 22 KB.
+- **Let's Talk, kept on purpose.** The field in focus has a blue line under it (`.talk__input:focus-visible`). The legacy field had `outline:none` and showed its focus with the caret alone. Vlad keeps the blue line; it is now in "Kept on purpose" of the step 2 entry below.
+- **Why the comparison of step 2 missed it.** Cowork's guess was right. The two compared pages were opened in one headless Chrome and their dialogs were opened from script. Such a page has no keyboard focus (`document.hasFocus()` is false): the field is the active element, but `:focus` does not match and no focus style is drawn. Checked: line `rgb(20, 17, 11)` without focus, `rgb(30, 63, 207)` with it.
+- **Every test page has the keyboard focus now**, as a visitor's window has: `tests/lib/chrome.mjs` switches on `Emulation.setFocusEmulationEnabled` for each page it opens. The comparison tools open their pages through the same file, so in steps 3 and 4 both compared pages draw their focus styles. The rule is in `docs/maintenance.md`.
+
+## Looked at
+- The open Paintings menu at 360 × 560 and 390 × 664, English and Ukrainian, light and dark (8 screenshots): seven rows, nothing cut. Rows are 52 to 55 px high; the menu ends at 398 px (402 px in Ukrainian) of 560.
+
+## Tests
+- `tests/static/home.test.mjs`: the phone menu of the home page and of Paintings has the same four links.
+- `tests/browser/phone-menu.test.mjs`: 8 new tests, the Paintings menu at both sizes, both languages, both themes: the four links, seven rows, the whole menu inside the window, no text cut, no sideways scroll, every row at least 44 px.
+- `tests/browser/home-talk.test.mjs`: 2 new tests, the blue line under the field in focus in the light and the dark theme, with the dialog opened from script (so they also fail if a test page loses its focus).
+- `tests/browser/paintings.test.mjs`: the two counts of the menu's items follow the new row (7 with scripts, 6 links without).
+- `npm test` is green on Node 26.14.0: 292 fast tests and 296 browser tests (286 before, 10 new). Mail's windows and drafts were counted after the run: none.
+
 # Tests never open the computer's mail app (2026-12-04)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Found by Vlad: after the test runs of rebuild step 2, Mail on his Mac had 73 new letters open ("New project enquiry: …"), each also saved as a draft. The Let's Talk tests press Send, the page goes to a `mailto:` address, and headless Chrome handed each one to the mail app.
@@ -50,7 +75,7 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. The ho
 ## Comparison with the legacy page
 - Screen by screen with real scrolling, at 360×560, 390×664, 390×844, 402×660, 1280×800 and 1440×900, English and Ukrainian, light and dark. Both pages were opened in the same Chrome and every screen was compared pixel by pixel (a pixel counts as different when a colour channel is more than 48 of 255 apart). Closed page: 24 of 24 runs with no different pixel, and the same page height. Open states (phone menu, an open work row on phones, a row under the pointer on laptops, More about me, an FAQ answer, the Principles sheet, a service sheet, Privacy, Let's Talk step 1, its errors, step 2, its errors, the last step): 264 runs. 240 have no different pixel; 16 have under 0.03 % (edges of letters in a work row under the pointer and in the form); the 8 laptop runs with an open FAQ answer differ in one paragraph of the recommendation below it (under 1.1 % of that screen). Sizes and positions there are equal on both pages to 1/64 px; the paragraph starts on a half pixel and its letters are smoothed differently.
 - Fixed on the way: the open recommendation's panel was 1 px wider on laptops; the phone menu had lost its FAQ link; a tap on a work row on a phone sent `work_hover`; in the phone menu the Language control had a hairline at the edge of the screen, which moved "EN / УКР" 1 px to the left. That hairline was in the shared header since step 1, so the Paintings menu loses it too (the canvas board `site-menu` has none there). On a tall phone (390×844) the hero's tiles became shorter while the menu was open, because the menu counted as part of the header; now only the header's bar is measured.
-- Kept on purpose: the first focus stop is the "Skip to content" link, as on Paintings; the Privacy panel is the shared one (with the LOCATION row); on short phone screens "PRINCIPLES I WORK BY" touches the top of the hair.
+- Kept on purpose: the first focus stop is the "Skip to content" link, as on Paintings; the Privacy panel is the shared one (with the LOCATION row); on short phone screens "PRINCIPLES I WORK BY" touches the top of the hair. Added on 4 Dec after Cowork's check: in Let's Talk the field in focus has a blue line under it (`.talk__input:focus-visible`); the legacy field had `outline:none` and showed its focus with the caret alone. Vlad keeps the blue line. This comparison did not show it, see the entry above.
 - Known: a legacy case page keeps its language only in memory, so "index.html" from a case page read in Ukrainian opens the English home page (the same has been true for Paintings since step 1). It goes away when the case pages are rebuilt.
 
 ## Tests
