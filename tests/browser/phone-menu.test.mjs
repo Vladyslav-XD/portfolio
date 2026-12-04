@@ -114,3 +114,40 @@ for (const pathname of ['/', '/art.html']) {
     } finally { page.disconnect(); }
   });
 }
+
+// The menu of every page has the same rows: Work, About, FAQ, Paintings, the two controls, Let's Talk. On the two
+// smallest phones the whole menu fits under the header's bar, no text is cut and every row is a full touch target.
+const ROWS = `(() => {
+  const menu = document.querySelector('[data-js="phone-menu"]');
+  const rows = [...menu.querySelectorAll('.phone-menu__link, .phone-menu__control, .phone-menu__talk')];
+  const box = menu.getBoundingClientRect();
+  const cut = (el) => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight;
+  return {
+    links: rows.filter((row) => row.matches('.phone-menu__link')).map((row) => new URL(row.href).hash || new URL(row.href).pathname.replace('/uk/', '/')),
+    rows: rows.length,
+    lowest: Math.floor(Math.min(...rows.map((row) => row.getBoundingClientRect().height))),
+    cut: rows.filter(cut).map((row) => row.textContent.trim()),
+    outside: rows.filter((row) => { const r = row.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight; }).length,
+    fits: box.top >= 0 && box.bottom <= innerHeight,
+    sideways: document.documentElement.scrollWidth > innerWidth,
+  };
+})()`;
+
+for (const [width, height] of [[360, 560], [390, 664]]) {
+  for (const lang of ['en', 'uk']) {
+    for (const theme of ['light', 'dark']) {
+      test(`phone menu of Paintings at ${width} × ${height}, ${lang}, ${theme}: Work, About, FAQ, Paintings; nothing is cut, every row is at least 44 px`, options, async () => {
+        const page = await browser.open(PAGES[lang], { width, height, theme });
+        try {
+          await settle(page);
+          await tapOn(page, '[data-js="menu-button"]');
+          await until(page, MENU_OPEN);
+          const menu = await page.evaluate(ROWS);
+          assert.ok(menu.lowest >= 44, `the lowest row is ${menu.lowest} px`);
+          assert.deepEqual({ ...menu, lowest: 44 }, { links: ['#works', '#about', '#faq', '/art.html'], rows: 7, lowest: 44, cut: [], outside: 0, fits: true, sideways: false });
+          assert.deepEqual(page.errors, []);
+        } finally { page.disconnect(); }
+      });
+    }
+  }
+}

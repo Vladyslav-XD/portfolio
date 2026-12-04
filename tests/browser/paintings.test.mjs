@@ -101,7 +101,7 @@ const menuState = `(() => {
 test('phone menu: the button opens and closes it; label, name and aria-expanded follow', options, () => withPage('/uk/art.html', { width: 390 }, async (page) => {
   assert.deepEqual(await page.evaluate(menuState), { expanded: 'false', name: 'Відкрити меню', label: 'МЕНЮ', shown: false, links: 0 });
   await tapOn(page, '[data-js="menu-button"]');
-  assert.deepEqual(await page.evaluate(menuState), { expanded: 'true', name: 'Закрити меню', label: 'ЗАКРИТИ ✕', shown: true, links: 6 });
+  assert.deepEqual(await page.evaluate(menuState), { expanded: 'true', name: 'Закрити меню', label: 'ЗАКРИТИ ✕', shown: true, links: 7 });
   assert.deepEqual(await problems(page, phoneTargets), []);
   assert.deepEqual(await problems(page, contrast), []);
   await page.evaluate(`document.querySelector('[data-js="menu-button"]').focus()`);
@@ -219,6 +219,6 @@ test('without JavaScript: content is readable, the menu is open, the language li
     const shown = (selector) => [...document.querySelectorAll(selector)].filter((el) => el.getClientRects().length).length;
     return { heading: document.querySelector('h1').innerText.replace(/\\n/g, ' '), lead: getComputedStyle(document.querySelector('.art-hero__lead')).opacity, menuLinks: shown('.phone-menu a'), paintings: shown('.painting-card__image'), scriptOnly: shown('.u-js-only'), language: document.querySelector('.phone-menu [hreflang]').getAttribute('href') };
   })()`);
-  assert.deepEqual(state, { heading: 'Paintings nobody asked for', lead: '1', menuLinks: 5, paintings: 10, scriptOnly: 0, language: '/uk/art.html' });
+  assert.deepEqual(state, { heading: 'Paintings nobody asked for', lead: '1', menuLinks: 6, paintings: 10, scriptOnly: 0, language: '/uk/art.html' });
   assert.deepEqual(await problems(page, noSidewaysScroll), []);
 }));

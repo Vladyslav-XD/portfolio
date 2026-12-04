@@ -32,7 +32,7 @@ function menuButton(ctx) {
 }
 
 function phoneMenu(ctx, current) {
-  const links = navigation.filter((item) => !item.phone || item.phone.includes(ctx.page.id)).map((item) => html`<a class="phone-menu__link" href="${ctx.href(item.page, item.hash)}"${attrs({ 'aria-current': item.id === current ? 'page' : null })}>${ctx.t(item.label)}</a>`);
+  const links = navigation.map((item) => html`<a class="phone-menu__link" href="${ctx.href(item.page, item.hash)}"${attrs({ 'aria-current': item.id === current ? 'page' : null })}>${ctx.t(item.label)}</a>`);
   return html`<nav class="phone-menu" id="phone-menu" aria-label="${ctx.t(labels.menu)}" data-js="phone-menu">${links}<div class="phone-menu__controls">${themeControl({ ctx })}${langControl({ ctx })}</div><a class="phone-menu__talk" href="${ctx.href(letsTalk.page, letsTalk.hash)}">${ctx.t(letsTalk.label)} ${arrow('→')}</a></nav>`;
 }
 

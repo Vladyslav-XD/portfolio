@@ -81,7 +81,7 @@ A component takes one props object and returns `html\`…\``. A page module expo
 
 ## Content
 
-- `src/data/site.mjs`: origin, navigation, labels shared by all pages (menu, theme, language, music, viewer). A navigation item may name the pages whose phone menu has it (`phone`): FAQ is in the phone menu of the home page only, as it was on the legacy pages.
+- `src/data/site.mjs`: origin, navigation, labels shared by all pages (menu, theme, language, music, viewer). The navigation is one list: the laptop header and the phone menu of every page show the same items in the same order (Work, About, FAQ, Paintings).
 - `src/data/<page>.mjs`: the copy of one page.
 - `src/data/paintings.mjs`: the paintings list.
 - The home page: `home.mjs` (title, descriptions, the person for structured data), `hero.mjs`, `principles.mjs` (the 52 principles of the hero), `work.mjs` with `work-first.mjs` and `work-more.mjs` (the 14 rows), `about.mjs`, `album.mjs`, `faq.mjs`, `recommendations.mjs`, `talk.mjs` (call to action, footer, dialog), `contact.mjs` (links, CV) and `enquiry.mjs` (the address and the letter of the Let's Talk dialog; the one data file the dialog's script imports).
@@ -348,7 +348,7 @@ Uncompressed bytes, checked by `tests/static/budgets.test.mjs`. A budget is a ce
 | Paintings | 22 KB | 30 KB | 40 KB |
 | 404 | 4 KB | 16 KB | 30 KB |
 
-After rebuild step 2 the pages weigh: home 121.5 KB HTML (142.7 KB in Ukrainian), 76.5 KB CSS, 87.4 KB JS in 38 files; Paintings 17.8 KB HTML (19.5 KB in Ukrainian), 25.9 KB CSS, 36.5 KB JS; 404 3.5 KB HTML (2.9 KB in Ukrainian), 13.6 KB CSS, 26.6 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 23 KB of the JS is the shared part every page loads (page life, soft navigation with the language switch that keeps the place, analytics with the events of all pages and the consent gate); it is cached once for the whole site. The banner and the Privacy panel load only when needed and are not counted.
+After rebuild step 2 the pages weigh: home 121.5 KB HTML (142.7 KB in Ukrainian), 76.5 KB CSS, 87.4 KB JS in 38 files; Paintings 17.9 KB HTML (19.6 KB in Ukrainian), 25.9 KB CSS, 36.5 KB JS; 404 3.5 KB HTML (2.9 KB in Ukrainian), 13.6 KB CSS, 26.6 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 23 KB of the JS is the shared part every page loads (page life, soft navigation with the language switch that keeps the place, analytics with the events of all pages and the consent gate); it is cached once for the whole site. The banner and the Privacy panel load only when needed and are not counted.
 
 The home page's HTML is large because nothing is fetched later: every project with its details, More about me, ten answers and five recommendations are in the page, in one language (Ukrainian text takes two bytes a letter). The 52 principles of the hero are a data module (6.6 KB of the JS). For comparison, the legacy home page was one file of 575 KB (both languages, styles and scripts inline) and loaded React (139 KB) and the Claude Design runtime (57 KB) on top.
 

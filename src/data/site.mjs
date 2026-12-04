@@ -21,11 +21,11 @@ export const site = {
 const LEGACY_PAGES = ['pace-tape', 'mocktail-finder', 'charon', 'drug-dozy', 'coffee-audit', 'tverdokhlib', 'language-course', 'race-planner', 'bookworm-community', 'smart-school', 'my-eco-pharmacy'];
 export const legacyRoutes = Object.fromEntries(LEGACY_PAGES.map((id) => [id, `/${id}.html`]));
 
-/** Header navigation. `phone` lists the pages whose phone menu has the item; without it, every phone menu has it. */
+/** Header navigation: the same items, in this order, in the laptop header and in the phone menu of every page. */
 export const navigation = [
   { id: 'work', label: { en: 'Work', uk: 'Роботи' }, page: 'home', hash: '#works' },
   { id: 'about', label: { en: 'About', uk: 'Про мене' }, page: 'home', hash: '#about' },
-  { id: 'faq', label: { en: 'FAQ', uk: 'FAQ' }, page: 'home', hash: '#faq', phone: ['home'] },
+  { id: 'faq', label: { en: 'FAQ', uk: 'FAQ' }, page: 'home', hash: '#faq' },
   { id: 'art', label: { en: 'Paintings', uk: 'Картини' }, page: 'art', hash: '' },
 ];
 

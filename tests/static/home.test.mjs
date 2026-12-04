@@ -41,10 +41,11 @@ for (const { lang, file } of PAGES) {
     for (const link of findAll(body, js('language-switch'))) assert.match(textOf(link, { visibleOnly: true }), /EN \/ УКР/);
   });
 
-  test(`${name} the phone menu: Work, About, FAQ, Paintings, as on the legacy home page; the Paintings page has no FAQ there`, () => {
+  test(`${name} the phone menu: Work, About, FAQ, Paintings, the same on the home page and on Paintings`, () => {
     const links = (tree) => findAll(tree, (node) => hasClass(node, 'phone-menu__link')).map((node) => (node.attrs.href || '').replace('/uk/', '/'));
-    assert.deepEqual(links(body), ['/#works', '/#about', '/#faq', '/art.html']);
-    assert.deepEqual(links(readTree(file.replace('index.html', 'art.html'))), ['/#works', '/#about', '/art.html']);
+    const menu = ['/#works', '/#about', '/#faq', '/art.html'];
+    assert.deepEqual(links(body), menu);
+    assert.deepEqual(links(readTree(file.replace('index.html', 'art.html'))), menu);
   });
 
   test(`${name} arrows in links and buttons are hidden from screen readers; no long dash in a hidden name or an image description`, () => {
