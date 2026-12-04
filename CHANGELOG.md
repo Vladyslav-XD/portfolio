@@ -1,3 +1,51 @@
+# Rebuild step 2: the home page (2026-12-04)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad. The home page is now built from the new code, at `/` (English) and `/uk/` (Ukrainian), with the look, the texts and the behaviour of the legacy `index.html`. It loads no React and no Claude Design runtime.
+
+## Changes
+- **The page.** `src/pages/home.mjs` with the components in `src/components/home/`, the copy in `src/data` (`home`, `hero`, `principles`, `work`, `work-first`, `work-more`, `about`, `album`, `faq`, `recommendations`, `talk`, `contact`, `enquiry`), the style sheets in `src/styles/home/` and one feature per behaviour in `src/scripts/features/` (`hero-arrange`, `hero-hint`, `hero-portrait`, `hero-sheet`, `hero-tilt`, `work-list`, `about`, `habits`, `pronounce`, `cat`, `distance`, `album`, `faq`, `recommendations`, `talk`). The header, the phone menu, the footer's Privacy control and the Privacy panel are the shared ones. The phone menu of the home page keeps its FAQ link, as on the legacy home page (`phone: ['home']` in `src/data/site.mjs`); the Paintings menu is unchanged.
+- **HTML first.** Every text is in the HTML in both languages: the 14 work rows, More about me, the FAQ answers, all recommendations, the form. Without JavaScript the page can be read from top to bottom; what only works with scripts is hidden (`.u-js-only`). Headings are in order under one `h1`.
+- **Structured data.** Both home pages carry one JSON-LD block (`ProfilePage` with its `Person`, `WebSite`, `FAQPage`), built from `src/data`. It is the one inline block allowed in a page; the quality checks and the docs say so.
+- **Link previews.** Titles and descriptions as approved on 4 Dec, with the shorter texts for Open Graph and the X card. `meta author`, the X card tags and the size of the preview image are now on every page that may be indexed.
+- **Soft navigation.** Home and Paintings swap in place in both languages, the music plays on. A link with a `#section` arrives at that section. **The language switch keeps the reader's place** on every rebuilt page: the same block at the same height, what was open stays open, focus stays on the switch (`src/scripts/navigation/keep-place.js`, `data-keep`). Without JavaScript it is a normal page load.
+- **Events.** The click and pointer events of all rebuilt pages are in `src/scripts/page-events.js`, with the names and data the legacy page sent. `privacy_open` is now sent for the shared Privacy control on every page. `work_hover` is sent on laptops only, as before.
+- **Content-Security-Policy.** The home page comes under the policy. `https://ipwho.is` and `https://get.geojs.io` are added to `connect-src` only (the distance line in More about me); the reason is in the docs under "Other hosts in the policy". No other new host.
+- **Legacy pages.** `index.html` left `build/legacy.json` and the exclusion list in `vercel.json`. The case pages still link to `index.html`: a rebuilt page reached by a folder's file name shows the folder's address (`/index.html` becomes `/`, `src/scripts/app.js`). Fix in `assets/js/vf-nav.js` (the legacy pages' own soft navigation): it changes the address only when it can swap the page in, so a link to a section of the rebuilt home page (`index.html#about`, `#works`, `#cta`) is a normal page load that arrives at the section. Before, the address changed and the page did not.
+- **404.** "Restore balance" leads to the home page of the copy's language: `/` or `/uk/`.
+- **Deleted.** The legacy `index.html`, `assets/js/image-slot.js`, `tests/legacy/check-home.mjs` (every check has a successor, see Tests), and six PNG twins of home images that are served as WebP (`cat-smile`, `cat-vlad`, `end-chicago`, `end-london`, `end-orta-solo`, `end-orta`). The home images and videos moved to `public/assets/`.
+- **Budgets** (`tests/static/budgets.test.mjs`, table in `docs/architecture.md`). Home: 160 KB HTML, 88 KB CSS, 100 KB JS. The JS budgets of Paintings and the 404 page went up, 32 → 40 KB and 22 → 30 KB: the events of all pages are one shared module now, and the language switch learned to keep the place. Measured: home 121.5 KB HTML (142.7 KB in Ukrainian), 76.5 KB CSS, 87.4 KB JS in 38 files; Paintings 17.8 KB (19.5 KB), 25.9 KB, 36.5 KB; 404 3.5 KB (2.9 KB), 13.6 KB, 26.6 KB. The legacy home page was one 575 KB file, plus React (139 KB) and the runtime (57 KB).
+- `robots.txt` blocks no search engine and no AI crawler (new check). No `llms.txt` and no Markdown copies of pages.
+
+## Decisions made without asking
+- One set of elements serves the laptop and the phone layout of the hero, of Selected Work and of the habits (the legacy page had two copies of each).
+- The album crops, the cat (two stacked photos) and the hero's sizes are CSS; values a script computes are set through `element.style` and listed in `docs/architecture.md`.
+- Let's Talk and the Privacy panel are native `<dialog>` elements. A two-part FAQ answer is two paragraphs.
+- Without JavaScript all recommendations are open, one under another.
+- The distance from Dublin is asked once per tab. The IPA line of the pronunciation pill is hidden from screen readers; the pill has a spoken name.
+- A hero arrangement made with the keyboard that puts two blocks on one cell is dropped on the next visit, exactly as on the legacy page.
+- The quotations of "Principles I work by" stay in the language they were said in, in both languages of the page, as before.
+- "Copy the message" falls back to a selection where the browser does not let the page write to the clipboard.
+- The phone menu of the home page keeps FAQ and the Paintings menu stays without it, as each was on the legacy pages (the task said "as on Paintings"; the page was taken as the source).
+- `/index.html` shows `/` in the address bar (the case pages link to `index.html`).
+- Tests: every test page starts with empty storage; `untilEqual` without a message shows the two values.
+
+## Open questions
+1. Phone menu: FAQ is in the menu of the home page only. Should both menus be the same, and if so, with FAQ or without?
+2. A hero arrangement made with the keyboard that overlaps another block is not kept for the next visit (the legacy page did the same). Keep this, or keep every arrangement?
+3. The JS budgets of Paintings and the 404 page went up by 8 KB each. Accept, or split the shared events module per page?
+
+## Comparison with the legacy page
+- Screen by screen with real scrolling, at 360×560, 390×664, 390×844, 402×660, 1280×800 and 1440×900, English and Ukrainian, light and dark. Both pages were opened in the same Chrome and every screen was compared pixel by pixel (a pixel counts as different when a colour channel is more than 48 of 255 apart). Closed page: 24 of 24 runs with no different pixel, and the same page height. Open states (phone menu, an open work row on phones, a row under the pointer on laptops, More about me, an FAQ answer, the Principles sheet, a service sheet, Privacy, Let's Talk step 1, its errors, step 2, its errors, the last step): 264 runs. 240 have no different pixel; 16 have under 0.03 % (edges of letters in a work row under the pointer and in the form); the 8 laptop runs with an open FAQ answer differ in one paragraph of the recommendation below it (under 1.1 % of that screen). Sizes and positions there are equal on both pages to 1/64 px; the paragraph starts on a half pixel and its letters are smoothed differently.
+- Fixed on the way: the open recommendation's panel was 1 px wider on laptops; the phone menu had lost its FAQ link; a tap on a work row on a phone sent `work_hover`; in the phone menu the Language control had a hairline at the edge of the screen, which moved "EN / УКР" 1 px to the left. That hairline was in the shared header since step 1, so the Paintings menu loses it too (the canvas board `site-menu` has none there). On a tall phone (390×844) the hero's tiles became shorter while the menu was open, because the menu counted as part of the header; now only the header's bar is measured.
+- Kept on purpose: the first focus stop is the "Skip to content" link, as on Paintings; the Privacy panel is the shared one (with the LOCATION row); on short phone screens "PRINCIPLES I WORK BY" touches the top of the hair.
+- Known: a legacy case page keeps its language only in memory, so "index.html" from a case page read in Ukrainian opens the English home page (the same has been true for Paintings since step 1). It goes away when the case pages are rebuilt.
+
+## Tests
+- `npm test` is green on Node 26.14.0: 292 fast tests (quality, unit, static, legacy) and 286 browser tests. The new and changed browser tests (`home-*`, `hero-portrait`, `legacy-bridge`, `soft-navigation`, `not-found`, `phone-menu`: 88 tests) also passed once with `SLOW_CPU=4`.
+- `tests/legacy/check-home.mjs` is replaced by `tests/static/home.test.mjs`, `tests/static/structured-data.test.mjs`, `tests/static/site-files.test.mjs`, `tests/unit/home.test.mjs` and the browser tests `home-navigation`, `home-sections`, `home-talk`, `home-hero`, `home-events`; `hero-portrait` runs against the rebuilt page.
+- `tests/browser/legacy-bridge.test.mjs` now covers the case pages: home ⇄ case page with Back; the three section links; case page ⇄ Paintings; two case pages still swap in place.
+- `tests/live/services.test.mjs` (needs the internet, runs monthly): the home page is checked across a soft navigation to Paintings and Back. Run here once against the real Clarity and Google scripts: both tests pass (Microsoft's own cookies after "Allow": none; requests to c.clarity.ms or c.bing.com: none).
+
 # Rebuild step 1: the monthly check watches Google after "Don't allow" (2026-12-03)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Decided by Vlad after the release of ed644be. Before, the check counted only Clarity's requests after "Don't allow"; Google's were not counted, because its script may still send one batch of what was recorded before the answer.
