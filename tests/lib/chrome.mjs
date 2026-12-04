@@ -154,6 +154,9 @@ async function connect(url) {
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Page.addScriptToEvaluateOnNewDocument', { source: STAY_IN_BROWSER });
+  // The window has the keyboard focus, as a visitor's has. Without this a page that got no real click or key press
+  // has no focus: :focus styles are not drawn (a screenshot misses them) and focus events do not reach the page.
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true });
   await send('Network.enable');
   await send('Log.enable');
   return page;

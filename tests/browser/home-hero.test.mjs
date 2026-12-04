@@ -25,8 +25,6 @@ const block = (id) => `document.querySelector('[data-js="hero-block"][data-block
 
 async function withPage(pathname, pageOptions, run) {
   const page = await browser.open(pathname, pageOptions);
-  // The window has the keyboard focus, as a visitor's has: focus events reach the page.
-  await page.send('Emulation.setFocusEmulationEnabled', { enabled: true });
   try { await until(page, READY); await run(page); assert.deepEqual(page.errors, [], 'console errors'); } finally { page.disconnect(); }
 }
 /** Opens the page again, as a visitor who comes back: the storage of the first visit is still there. */

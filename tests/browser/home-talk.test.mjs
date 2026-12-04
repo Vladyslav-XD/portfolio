@@ -177,3 +177,18 @@ test('on laptops the dialog is a panel in the middle of the window, over a dark 
   const [left, right, top, bottom] = await page.evaluate(`(() => { const box = document.querySelector('[data-js="talk"]').getBoundingClientRect(); return [box.left, innerWidth - box.right, box.top, innerHeight - box.bottom]; })()`);
   assert.ok(left > 100 && Math.abs(left - right) <= 1 && top > 20 && Math.abs(top - bottom) <= 1, `margins ${left}, ${right}, ${top}, ${bottom}`);
 }));
+
+// Kept on purpose: the legacy field showed its focus with the caret alone. The line is the only sign, so the dialog
+// is opened from script here, with no real click or key press: a test page draws its focus styles as a visitor's does.
+for (const [theme, colour] of [['light', 'rgb(30, 63, 207)'], ['dark', 'rgb(143, 162, 255)']]) {
+  test(`the field in focus has a blue line under it, ${theme} theme; the other fields keep the dark one`, options, () => withPage('/', { width: 1280, theme }, async (page) => {
+    await page.evaluate(`document.querySelector('.cta [data-js="talk-open"]').click()`);
+    await until(page, OPEN);
+    const line = (name) => `getComputedStyle(${part(name)}).borderBottomColor`;
+    assert.equal(await page.evaluate('document.hasFocus()'), true, 'the test page has the keyboard focus');
+    assert.equal(await page.evaluate(line('name')), colour);
+    assert.notEqual(await page.evaluate(line('email')), colour);
+    await page.press('Tab');
+    assert.deepEqual(await page.evaluate(`[${line('name')} === ${line('company')}, ${line('email')}]`), [true, colour], 'the line follows the focus');
+  }));
+}
