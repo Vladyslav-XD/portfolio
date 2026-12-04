@@ -166,11 +166,14 @@
     })();
   }
 
-  function swap(html, url, y) {
-    var doc = new DOMParser().parseFromString(html, 'text/html');
+  // Only a page of the design-code runtime can be swapped in, and only into one.
+  function swappable(doc) {
+    var isDc = doc.querySelector('x-dc') && doc.querySelector('script[src*="support.js"]');
+    return !!isDc && typeof window.__dcBoot === 'function' && !!document.getElementById('dc-root');
+  }
+
+  function swap(doc, url, y) {
     var newDc = doc.querySelector('x-dc');
-    var isDc = newDc && doc.querySelector('script[src*="support.js"]');
-    if (!isDc || typeof window.__dcBoot !== 'function' || !document.getElementById('dc-root')) throw new Error('not a runtime page');
     var key = keyOf(url);
     rememberStyleTexts(key, doc);
 
@@ -191,14 +194,24 @@
     document.dispatchEvent(new CustomEvent('vf:navigate', { detail: { url: url } }));
   }
 
-  function go(url, y) {
+  // push: a click on a link (a new history entry); without it, Back or Forward (the address is already there).
+  function go(url, y, push) {
     var id = ++navId;
     fetchPage(url).then(function (html) {
       if (id !== navId) return;                                              // a newer navigation won
-      swap(html, url, y);
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      if (!swappable(doc)) throw new Error('not a runtime page');
+      // The address changes only now. A page that cannot be swapped in (a rebuilt page) is then still an ordinary
+      // navigation, also to a #section of it: the same address set twice would not load anything.
+      if (push) {
+        scrollPos[curId] = window.scrollY;
+        curId = uid();
+        history.pushState({ vf: 1, id: curId }, '', url);
+      }
+      swap(doc, url, y);
     }).catch(function () {
       if (id !== navId) return;
-      location.href = url;                                                   // fallback: ordinary navigation
+      if (url === location.href) location.reload(); else location.href = url;   // fallback: ordinary navigation
     });
   }
 
@@ -208,10 +221,7 @@
     var url = new URL(a.href, location.href);
     e.preventDefault();
     if (url.href === location.href) { restoreScroll(0); return; }
-    scrollPos[curId] = window.scrollY;
-    curId = uid();
-    try { history.pushState({ vf: 1, id: curId }, '', url.href); } catch (err) { location.href = url.href; return; }
-    go(url.href, 0);
+    go(url.href, 0, true);
   }, true);
 
   document.addEventListener('pointerenter', function (e) {                   // prefetch so the swap is instant
@@ -226,7 +236,7 @@
     if (keyOf(location.href) === page && (!st.vf || st.id === curId)) return;   // hash change on the same page
     scrollPos[curId] = window.scrollY;
     curId = st.id || uid();
-    go(location.href, scrollPos[curId] || 0);
+    go(location.href, scrollPos[curId] || 0, false);
   });
 
   try { history.scrollRestoration = 'manual'; } catch (e) {}

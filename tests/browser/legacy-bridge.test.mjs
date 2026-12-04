@@ -1,47 +1,87 @@
-// Between legacy pages and rebuilt pages. Delete this file with the last legacy page (rebuild step 4).
+// Between the case pages (legacy, not rebuilt yet) and the rebuilt pages: a normal page load each way, and Back
+// works. Delete this file with the last legacy page (rebuild step 4).
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn, startBrowser } from '../lib/browser.mjs';
+import { until } from '../lib/wait.mjs';
 import { legacy } from '../lib/site.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
 after(async () => { await browser?.close(); });
 
-const where = `location.pathname + (document.getElementById('vf-root') ? ' legacy home' : document.querySelector('.site-header') ? ' rebuilt' : ' loading')`;
+const options = { timeout: 90000, skip: !legacy.pages.some((page) => page.file === 'pace-tape.html') };
+// Runs before the page's own scripts: marks the document, so a real page load shows as a new mark.
+const PROBE = 'window.__mark = Math.random();';
+const HOME = `document.querySelector('[data-js="work"]') !== null && document.querySelector('.site-header') !== null`;
+const CASE = `location.pathname === '/pace-tape.html' && document.querySelector('[id$="-root"]') !== null`;
+const PAINTINGS = `location.pathname === '/art.html' && document.querySelector('.art-hero') !== null`;
 
-async function settledAt(page, wanted, timeout = 8000) {
-  const deadline = Date.now() + timeout;
-  let current = '';
-  while (Date.now() < deadline) {
-    try { current = await page.evaluate(where); } catch { /* between two documents */ }
-    if (current === wanted) break;
-    await page.sleep(200);
-  }
-  return current;
-}
-
-test('from the legacy home page to Paintings and Back again', { timeout: 90000, skip: !legacy.pages.some((page) => page.file === 'index.html') }, async () => {
-  const page = await browser.open('/', { width: 1280 });
+test('the home page and a case page: a normal page load each way, and Back works', options, async () => {
+  const page = await browser.open('/', { width: 1280, inject: PROBE });
   try {
-    assert.equal(await settledAt(page, '/ legacy home'), '/ legacy home');
-    await clickOn(page, 'a[href="art.html"]');
-    assert.equal(await settledAt(page, '/art.html rebuilt'), '/art.html rebuilt', 'the link opens the rebuilt page with a full load');
+    await until(page, HOME);
+    const mark = await page.evaluate('window.__mark');
+    await clickOn(page, '[data-js="work-read"][href="/pace-tape.html"]');
+    await until(page, CASE);
+    const caseMark = await page.evaluate('window.__mark');
+    assert.notEqual(caseMark, mark, 'the case page is a new document');
+    await page.evaluate(`document.querySelector('a[href="index.html"]').click()`);
+    // The case pages link to "index.html": the rebuilt page shows its own address, "/".
+    await until(page, `location.pathname === '/' && ${HOME}`);
+    assert.notEqual(await page.evaluate('window.__mark'), caseMark, 'the rebuilt home page is a new document');
+    assert.equal(await page.evaluate(`document.querySelectorAll('x-dc, #vf-root').length`), 0, 'no legacy runtime on the home page');
     await page.evaluate('history.back()');
-    assert.equal(await settledAt(page, '/ legacy home'), '/ legacy home', 'Back shows the home page, not just its address');
-  } finally {
-    page.disconnect();
-  }
+    await until(page, CASE);
+    await page.evaluate('history.back()');
+    await until(page, `location.pathname === '/' && ${HOME}`);
+  } finally { page.disconnect(); }
 });
 
-test('from Paintings to a section of the legacy home page', { timeout: 90000, skip: !legacy.pages.some((page) => page.file === 'index.html') }, async () => {
-  const page = await browser.open('/uk/art.html', { width: 1280 });
+test('a case page links to the sections of the rebuilt home page: Work, About and Let’s Talk arrive where they should', options, async () => {
+  const page = await browser.open('/pace-tape.html', { width: 1280, inject: PROBE });
   try {
-    await clickOn(page, '.site-nav__link');
-    assert.equal(await settledAt(page, '/ legacy home'), '/ legacy home');
-    assert.equal(await page.evaluate('location.hash'), '#works');
-  } finally {
-    page.disconnect();
-  }
+    await until(page, CASE);
+    await page.evaluate(`document.querySelector('a[href="index.html#about"]').click()`);
+    await until(page, `location.pathname === '/' && location.hash === '#about' && ${HOME} && document.querySelector('[data-js="about"]').hasAttribute('data-open')`);
+    await until(page, `Math.abs(document.getElementById('about').getBoundingClientRect().top - 64) <= 1`);
+    await page.evaluate('history.back()');
+    await until(page, CASE);
+    await page.evaluate(`document.querySelector('a[href="index.html#cta"]').click()`);
+    await until(page, `location.pathname === '/' && ${HOME} && document.querySelector('[data-js="talk"]').open`);
+    await page.evaluate('history.back()');
+    await until(page, CASE);
+    await page.evaluate(`document.querySelector('a[href="index.html#works"]').click()`);
+    await until(page, `location.hash === '#works' && ${HOME} && Math.abs(document.getElementById('works').getBoundingClientRect().top) <= 64`);
+  } finally { page.disconnect(); }
+});
+
+test('a case page and Paintings: a normal page load, and Back shows the case page again', options, async () => {
+  const page = await browser.open('/pace-tape.html', { width: 1280, inject: PROBE });
+  try {
+    await until(page, CASE);
+    const mark = await page.evaluate('window.__mark');
+    await page.evaluate(`document.querySelector('a[href="art.html"]').click()`);
+    await until(page, PAINTINGS);
+    assert.notEqual(await page.evaluate('window.__mark'), mark);
+    await page.evaluate('history.back()');
+    await until(page, CASE); // the case page itself, not just its address
+  } finally { page.disconnect(); }
+});
+
+test('two case pages still swap in place (the legacy soft navigation), and Back returns to where the first was scrolled', options, async () => {
+  const page = await browser.open('/pace-tape.html', { width: 1280, inject: PROBE });
+  const shown = (file, title) => `location.pathname === '/${file}' && document.title.startsWith('${title}') && document.querySelector('[id$="-root"]') !== null`;
+  try {
+    await until(page, CASE);
+    const mark = await page.evaluate('window.__mark');
+    await page.evaluate('scrollTo(0, 600)');
+    await page.evaluate(`[...document.querySelectorAll('a[href="mocktail-finder.html"]')].find((link) => link.getClientRects().length).click()`);
+    await until(page, shown('mocktail-finder.html', 'Mocktail Finder'));
+    assert.deepEqual(await page.evaluate('[window.__mark, Math.round(scrollY)]'), [mark, 0], 'the same document, the new page at its top');
+    await page.evaluate('history.back()');
+    await until(page, `${shown('pace-tape.html', 'Pace Tape')} && Math.round(scrollY) === 600`);
+    assert.equal(await page.evaluate('window.__mark'), mark);
+  } finally { page.disconnect(); }
 });

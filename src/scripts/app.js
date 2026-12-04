@@ -31,12 +31,23 @@ function startNextPage(features) {
 }
 
 /**
+ * A folder's page that was reached by its file name (/index.html: the legacy pages link to the home page so) gets
+ * the folder's address, the one every rebuilt page links to. The history entry and its state stay the same.
+ */
+function tidyAddress() {
+  const file = '/index.html';
+  if (!location.pathname.endsWith(file)) return;
+  history.replaceState(history.state, '', location.pathname.slice(0, 1 - file.length) + location.search + location.hash);
+}
+
+/**
  * Called by the entry module of the page the browser loaded. Later pages arrive through soft navigation,
  * which imports their entry module and starts its `features` itself, so only the first call does anything.
  */
 export function mount(features) {
   if (mounted) return;
   mounted = true;
+  tidyAddress();
   startAnalytics();
   watchConsent();
   startPage(features);
