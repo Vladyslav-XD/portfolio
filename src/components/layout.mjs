@@ -1,6 +1,6 @@
 // The document around every page: <head>, skip link, <body>.
 
-import { html, attrs } from '../../build/lib/html.mjs';
+import { html, attrs, SafeHtml } from '../../build/lib/html.mjs';
 import { site, labels } from '../data/site.mjs';
 
 function seoLinks(ctx) {
@@ -8,15 +8,35 @@ function seoLinks(ctx) {
 ${ctx.alternates.map((alt) => html`<link rel="alternate" hreflang="${alt.lang}" href="${ctx.absolute(alt.path)}">\n`)}`;
 }
 
-function openGraph(ctx, { title, description }) {
+/**
+ * What link previews show. Open Graph (messengers, LinkedIn) and the X card may each have a shorter description
+ * of their own (share.description, share.card); their title is the page's title.
+ */
+function openGraph(ctx, { title, description, share }) {
+  const image = ctx.image(site.ogImage);
+  const shared = share.description || description;
   return html`<meta name="description" content="${description}">
+<meta name="author" content="${site.author}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
-<meta property="og:description" content="${description}">
+<meta property="og:description" content="${shared}">
 <meta property="og:url" content="${ctx.absolute(ctx.path)}">
 <meta property="og:image" content="${ctx.absolute(site.ogImage)}">
+<meta property="og:image:width" content="${image.width}">
+<meta property="og:image:height" content="${image.height}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${share.card || shared}">
+<meta name="twitter:image" content="${ctx.absolute(site.ogImage)}">
 `;
+}
+
+/**
+ * Structured data (JSON-LD) for search engines and AI agents: the one block of the site that is written into the
+ * page. It is data, not a script that runs, so the Content-Security-Policy lets it through (docs/architecture.md).
+ */
+function structuredData(data) {
+  return html`<script type="application/ld+json">${new SafeHtml(JSON.stringify(data).replace(/</g, '\\u003c'))}</script>\n`;
 }
 
 /**
@@ -39,10 +59,11 @@ ${ctx.assets.preload.map((href) => html`<link rel="modulepreload" href="${href}"
 }
 
 /**
- * props: ctx, title, description, robots, indexable (canonical, hreflang, description and Open Graph tags),
- * skipLink, htmlAttrs, bodyAttrs, body. A page that search engines may index must have a description.
+ * props: ctx, title, description, share ({ description, card }: shorter texts for link previews), structured
+ * (JSON-LD data), robots, indexable (canonical, hreflang, description and Open Graph tags), skipLink, htmlAttrs,
+ * bodyAttrs, body. A page that search engines may index must have a description.
  */
-export function layout({ ctx, title, description, robots, indexable = true, skipLink = true, htmlAttrs = {}, bodyAttrs = {}, body }) {
+export function layout({ ctx, title, description, share = {}, structured, robots, indexable = true, skipLink = true, htmlAttrs = {}, bodyAttrs = {}, body }) {
   if (indexable && !description) throw new Error(`Page "${ctx.page.id}" (${ctx.lang}) has no description`);
   return html`<!doctype html>
 <html lang="${ctx.lang}"${attrs(htmlAttrs)}>
@@ -50,7 +71,7 @@ export function layout({ ctx, title, description, robots, indexable = true, skip
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-${indexable ? seoLinks(ctx) : null}${indexable ? openGraph(ctx, { title, description }) : null}${robots ? html`<meta name="robots" content="${robots}">\n` : null}${scriptSettings(ctx)}<link rel="icon" type="image/png" href="${site.icon}">
+${indexable ? seoLinks(ctx) : null}${indexable ? openGraph(ctx, { title, description, share }) : null}${robots ? html`<meta name="robots" content="${robots}">\n` : null}${structured ? structuredData(structured) : null}${scriptSettings(ctx)}<link rel="icon" type="image/png" href="${site.icon}">
 <link rel="stylesheet" href="${ctx.assets.css}">
 ${scripts(ctx)}
 </head>

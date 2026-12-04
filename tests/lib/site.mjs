@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LANGS, pagePath } from '../../build/lib/i18n.mjs';
+import { LANGS, pageFile, pagePath } from '../../build/lib/i18n.mjs';
 import { parseHtml } from '../../build/lib/html-reader.mjs';
 import { pages } from '../../src/pages/index.mjs';
 
@@ -16,8 +16,7 @@ export function requireDist() {
 
 /** Every rebuilt page in every language: { id, lang, url, file (inside dist), page }. */
 export const builtPages = pages.flatMap((page) => LANGS.map(({ code }) => {
-  const url = pagePath(page.file, code);
-  return { id: page.id, lang: code, url, file: url.slice(1) || 'index.html', page };
+  return { id: page.id, lang: code, url: pagePath(page.file, code), file: pageFile(page.file, code), page };
 }));
 
 export function readDist(relative) {
@@ -33,3 +32,8 @@ export function readTree(relative) {
 
 export const legacy = JSON.parse(readFileSync(path.join(ROOT, 'build/legacy.json'), 'utf8'));
 export const hosting = JSON.parse(readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+
+// Hosts a page may ask besides the site and the analytics: the two IP location services of the home page's distance
+// line, which the Privacy text names (docs/architecture.md, "Other hosts in the policy").
+const LOCATION_HOSTS = ['ipwho.is', 'get.geojs.io'];
+export const mayAsk = (pageId) => (pageId === 'home' ? LOCATION_HOSTS : []);

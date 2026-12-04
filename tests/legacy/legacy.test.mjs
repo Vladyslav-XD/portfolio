@@ -8,7 +8,7 @@ import { requireDist } from '../lib/site.mjs';
 
 requireDist();
 
-for (const script of ['check-home.mjs', 'check-references.mjs']) {
+for (const script of ['check-references.mjs']) {
   test(`legacy pages: ${script}`, () => {
     const run = spawnSync(process.execPath, [fileURLToPath(new URL(`./${script}`, import.meta.url))], { encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr || run.stdout);

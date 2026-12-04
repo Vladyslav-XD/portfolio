@@ -1,6 +1,7 @@
 // 404: /404.html (served by Vercel for every unknown address) and /uk/404.html.
 // The English file also carries the Ukrainian copy and title: boot.js switches <html lang> and the title when the
 // address starts with /uk/ or the browser's first language is Ukrainian, and CSS shows the copy in that language.
+// Each copy links to the home page of its own language.
 
 import { html, attrs } from '../../build/lib/html.mjs';
 import { DEFAULT_LANG, LANGS, pick } from '../../build/lib/i18n.mjs';
@@ -15,7 +16,7 @@ function copy(ctx, lang, alternate) {
   return html`<div class="balance__copy" lang="${lang}"${attrs({ 'data-alternate': alternate })}>
 <p class="balance__heading t-label" data-js="balance-idle">${t(notFound.heading)}</p><p class="balance__heading t-label" data-js="balance-done" hidden>${t(notFound.headingDone)}</p>
 <p class="balance__text" data-js="balance-idle">${t(notFound.text)}</p><p class="balance__text" data-js="balance-done" hidden>${t(notFound.textDone)}</p>
-<a class="balance__restore" href="${ctx.href('home')}" data-js="balance-restore">${arrow('←')} ${t(notFound.restore)}</a>
+<a class="balance__restore" href="${ctx.href('home', '', lang)}" data-js="balance-restore">${arrow('←')} ${t(notFound.restore)}</a>
 </div>`;
 }
 

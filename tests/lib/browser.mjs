@@ -52,9 +52,10 @@ export async function startBrowser({ overrides, publicHost, start = {} } = {}) {
       await page.viewport(width, height);
       await page.language(language);
       await page.media({ 'prefers-reduced-motion': reducedMotion ? 'reduce' : 'no-preference' });
-      // The theme, the music choice and the analytics answer live in localStorage: set them on a blank page of the site first.
+      // The theme, the music choice and the analytics answer live in localStorage: set them on a blank page of the site
+      // first. Nothing else is left from a page opened before (the hero arrangement, the hint that was closed).
       await page.goto(`${origin}/robots.txt`, 0);
-      await page.evaluate(`localStorage.setItem('vf-theme', ${JSON.stringify(theme)}); localStorage.setItem('vf-music', 'off'); sessionStorage.clear(); ${storedConsent(consent)}`);
+      await page.evaluate(`localStorage.clear(); localStorage.setItem('vf-theme', ${JSON.stringify(theme)}); localStorage.setItem('vf-music', 'off'); sessionStorage.clear(); ${storedConsent(consent)}`);
       page.errors.length = 0;
       page.requests.length = 0;
       if (!scripts) await page.send('Emulation.setScriptExecutionDisabled', { value: true });
@@ -239,7 +240,8 @@ export const contrast = `() => { ${HELPERS}
 export const nothingFocusableWhenClosed = `() => { ${HELPERS}
   const out = [];
   for (const el of document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')) {
-    if (el.tabIndex < 0 || el.disabled) continue;
+    // Nothing inert or with visibility: hidden can take focus (the closed More about me panel, a closed sheet).
+    if (el.tabIndex < 0 || el.disabled || el.closest('[inert]') || getComputedStyle(el).visibility !== 'visible') continue;
     const r = el.getBoundingClientRect();
     const rendered = el.getClientRects().length > 0;
     const closedDialog = el.closest('dialog:not([open])');
@@ -275,7 +277,8 @@ export async function keyboardWalk(page, limit = 80) {
       return {
         name: '<' + el.tagName.toLowerCase() + '> "' + (el.getAttribute('aria-label') || el.textContent).replace(/\\s+/g, ' ').trim().slice(0, 40) + '"',
         index: window.__controls.indexOf(el),
-        ring: (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none',
+        // The ring may be drawn by ::before or ::after: a link that stands for its whole row draws it around the row.
+        ring: [cs, getComputedStyle(el, '::before'), getComputedStyle(el, '::after')].some((style) => (style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0) || style.boxShadow !== 'none'),
         onScreen: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && r.width > 0 && r.height > 0,
       };
     })()`);

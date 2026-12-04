@@ -1,0 +1,86 @@
+/* Questions, answered. Without scripts every answer is open; with scripts one at a time (features/faq.js). */
+
+.faq {
+  padding: 72px 48px 80px;
+  background: var(--surface);
+  color: var(--ink);
+  border-top: var(--rule-thick) solid var(--rule);
+}
+.faq__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-10);
+  margin-bottom: 30px;
+}
+.faq__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(28px, 4.2vw, 56px);
+  letter-spacing: -0.02em;
+}
+.faq__kicker {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+  color: var(--muted);
+}
+.faq__list { border-bottom: var(--rule-hair) solid var(--hair); }
+.faq-item {
+  --number: var(--red-text);
+  border-top: var(--rule-hair) solid var(--hair);
+}
+.faq-item--blue { --number: var(--blue-text); }
+.faq-item--ink { --number: var(--ink); }
+.faq-item__heading { margin: 0; }
+.faq-item__question {
+  display: flex;
+  align-items: center;
+  gap: var(--space-22);
+  width: 100%;
+  padding: 26px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+html:not(.js) .faq-item__question { cursor: default; }
+.faq-item__number {
+  min-width: 34px;
+  font-size: var(--text-13);
+  color: var(--number);
+}
+.faq-item__text {
+  flex: 1;
+  font-weight: 700;
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.faq-item__sign {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--muted);
+}
+.faq-item[data-open] .faq-item__sign { transform: rotate(45deg); }
+.faq-item__question:hover .faq-item__sign { color: var(--ink); }
+.faq-item__answer { display: grid; grid-template-rows: 1fr; }
+.faq-item__copy {
+  min-height: 0;
+  max-width: 760px;
+  padding: 0 0 30px 56px;
+  overflow: hidden;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.62;
+  opacity: .86;
+}
+html.js .faq-item:not([data-open]) .faq-item__answer { grid-template-rows: 0fr; }
+html.js .faq-item:not([data-open]) .faq-item__copy { padding-bottom: 0; visibility: hidden; }
+.faq-item__paragraph { margin: 0; }
+/* One empty line between the paragraphs of an answer. */
+.faq-item__paragraph + .faq-item__paragraph { margin-top: 1.62em; }
+
+@media (max-width: 899.98px) {
+  .faq { padding-right: var(--space-20); padding-left: var(--space-20); }
+}

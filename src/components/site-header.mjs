@@ -32,15 +32,15 @@ function menuButton(ctx) {
 }
 
 function phoneMenu(ctx, current) {
-  const links = navigation.filter((item) => item.phone !== false).map((item) => html`<a class="phone-menu__link" href="${ctx.href(item.page, item.hash)}"${attrs({ 'aria-current': item.id === current ? 'page' : null })}>${ctx.t(item.label)}</a>`);
+  const links = navigation.filter((item) => !item.phone || item.phone.includes(ctx.page.id)).map((item) => html`<a class="phone-menu__link" href="${ctx.href(item.page, item.hash)}"${attrs({ 'aria-current': item.id === current ? 'page' : null })}>${ctx.t(item.label)}</a>`);
   return html`<nav class="phone-menu" id="phone-menu" aria-label="${ctx.t(labels.menu)}" data-js="phone-menu">${links}<div class="phone-menu__controls">${themeControl({ ctx })}${langControl({ ctx })}</div><a class="phone-menu__talk" href="${ctx.href(letsTalk.page, letsTalk.hash)}">${ctx.t(letsTalk.label)} ${arrow('→')}</a></nav>`;
 }
 
-/** props: ctx, current (id of the navigation item of this page). */
-export function siteHeader({ ctx, current }) {
+/** props: ctx, current (id of the navigation item of this page), back (false on the home page: no Back link). */
+export function siteHeader({ ctx, current, back = true }) {
   const home = ctx.href('home');
   return html`<header class="site-header">
-<div class="site-header__bar"><a class="site-header__home" href="${home}"><span class="logo-mark t-display">${site.logo}</span><span class="u-sr-only">, ${ctx.t(labels.home)}</span></a><a class="site-header__back t-label" href="${home}">${arrow('←')} ${ctx.t(labels.back)}</a>${siteNav(ctx, current)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
+<div class="site-header__bar"><a class="site-header__home" href="${home}"><span class="logo-mark t-display">${site.logo}</span><span class="u-sr-only">, ${ctx.t(labels.home)}</span></a>${back ? html`<a class="site-header__back t-label" href="${home}">${arrow('←')} ${ctx.t(labels.back)}</a>` : null}${siteNav(ctx, current)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
 ${phoneMenu(ctx, current)}
 </header>`;
 }

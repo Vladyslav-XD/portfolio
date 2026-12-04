@@ -1,17 +1,20 @@
 // Every rebuilt page at 360, 390, 1280 and 1440 px, and on a short phone screen (390 × 664: the browser bars showing),
 // in both languages, light and dark, with and without motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast, keyboard order and visible focus,
-// nothing focusable inside closed panels, no console errors, no request to another host.
+// nothing focusable inside closed panels, no console errors, no request to another host (the home page: only the two distance services).
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { builtPages } from '../lib/site.mjs';
+import { builtPages, mayAsk } from '../lib/site.mjs';
 import { WIDTHS, contrast, heightFor, keyboardWalk, noSidewaysScroll, noSmallText, nothingFocusableWhenClosed, otherHosts, phoneTargets, problems, settle, startBrowser } from '../lib/browser.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
 after(async () => { await browser?.close(); });
 
-async function checkPage(page, width) {
+// The home page asks one of two services roughly where the visitor is, for the distance from Dublin
+// (features/distance.js; mayAsk() in tests/lib/site.mjs). No page asks any other host.
+
+async function checkPage(page, width, id) {
   await settle(page);
   assert.deepEqual(await problems(page, noSidewaysScroll), [], 'sideways scroll');
   assert.deepEqual(await problems(page, noSmallText), [], 'text under 12 px');
@@ -22,7 +25,7 @@ async function checkPage(page, width) {
   assert.ok(walk.stops > 0, 'the page has no keyboard stops');
   assert.deepEqual(walk.problems, [], 'keyboard');
   assert.deepEqual(page.errors, [], 'console errors');
-  assert.deepEqual(otherHosts(page, browser.url), [], 'requests to other hosts');
+  assert.deepEqual(otherHosts(page, browser.url).filter((host) => !mayAsk(id).includes(host)), [], 'requests to other hosts');
 }
 
 const SIZES = [...WIDTHS.map((width) => [width, heightFor(width)]), [390, 664]];
@@ -36,7 +39,7 @@ for (const built of builtPages) {
           try {
             assert.equal(await page.evaluate('document.documentElement.lang'), built.lang);
             assert.equal(await page.evaluate(`document.documentElement.getAttribute('data-theme') || 'light'`), theme);
-            await checkPage(page, width);
+            await checkPage(page, width, built.id);
           } finally {
             page.disconnect();
           }

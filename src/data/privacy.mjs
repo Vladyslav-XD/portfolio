@@ -1,6 +1,6 @@
 // The Privacy panel, the footer control that opens it, and the consent banner. All copy is { en, uk }.
-// The panel's texts are those of the legacy home page's panel (index.html, #vf-privacy), word for word:
-// tests/static/privacy.test.mjs keeps the two equal until rebuild step 2 rebuilds the home page.
+// The panel's texts are those of the legacy home page's panel, word for word; tests/static/privacy.test.mjs keeps
+// the sentences that were decided with Vlad.
 // The banner's texts and the "Your choice" row are Vlad's, approved on 2 December 2026.
 
 export const privacy = {

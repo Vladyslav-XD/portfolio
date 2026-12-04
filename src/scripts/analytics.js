@@ -1,5 +1,6 @@
 // Analytics of every page: the rebuilt ones (app.js) and the legacy ones (pages/legacy.js). Three services, and the
-// custom events the legacy pages always sent, so the reports continue across the rebuild.
+// custom events the legacy pages always sent, so the reports continue across the rebuild: track() sends one, the
+// events of the page's controls are in page-events.js (legacy pages: legacy/events.js).
 //
 // - Vercel Web Analytics runs for everyone: it sets no cookies. Its script is served by Vercel from the site's own
 //   origin.
@@ -181,16 +182,6 @@ function pageName() {
   return path.replace(/\.html$/, '') || 'home';
 }
 
-function onClick(event) {
-  const hit = event.target instanceof Element ? event.target.closest('[data-js="painting"], [data-js="theme-toggle"], [data-js="language-switch"]') : null;
-  if (!hit) return;
-  const kind = hit.getAttribute('data-js');
-  if (kind === 'painting') track('art_open', { painting: hit.getAttribute('data-title-en') });
-  if (kind === 'language-switch') track('lang_toggle', { to: reported(hit.hreflang) });
-  // The theme changes in the button's own click handler, which runs after this one.
-  if (kind === 'theme-toggle') setTimeout(() => { tag('theme', theme()); track('theme_toggle', { to: theme() }); });
-}
-
 /** scroll_depth at 25, 50 and 75 % and read_complete at 90 %, each once per page view. */
 function measureDepth() {
   const root = document.documentElement;
@@ -223,8 +214,6 @@ export function start() {
   if (!live) return;
   allowed = mayStart('clarity');
   for (const service of Object.keys(SERVICES)) startService(service);
-  // In the capture phase, so an event is counted even when a handler stops it.
-  document.addEventListener('click', onClick, true);
   // A script's load event does not bubble: it reaches the document only in the capture phase.
   document.addEventListener('load', afterLateScript, true);
   addEventListener('scroll', measureDepth, { passive: true });

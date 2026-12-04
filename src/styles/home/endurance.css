@@ -1,0 +1,441 @@
+/* Beyond the desk: the charts and the photo album of More about me (features/album.js).
+   A bar's length belongs to its event and stands here; the bars grow when the section opens. */
+
+.endurance {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--rule-thick);
+  border-top: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.endurance__charts {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 3vw, 34px);
+  padding: clamp(22px, 4vw, 42px);
+  background: var(--surface);
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-10);
+}
+.chart-head__goal {
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+/* The six marathon majors: the two that were run are filled. */
+.majors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.majors__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+.major {
+  display: flex;
+  flex: 1 1 84px;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 84px;
+  padding: 9px 11px 8px;
+  border: var(--rule-mid) solid var(--hair);
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.major--red,
+.major--black {
+  border: 0;
+  background: var(--red);
+  color: var(--cream);
+}
+.major--black { background: var(--black); }
+.major--red .major__time,
+.major--black .major__time { font-weight: 700; }
+
+/* A row or a major that has an entry in the album shows it; the one on show is framed. */
+.major--red,
+.major--black,
+.chart-row { transition: opacity .25s; }
+html.js .major--red,
+html.js .major--black,
+html.js .chart-row { cursor: pointer; }
+.major[data-on],
+.chart-row[data-on] { outline: var(--rule-mid) solid var(--ink); outline-offset: 3px; }
+
+/* Two bar charts: marathon times against three hours, swims against 22 km. */
+.chart {
+  --bar: var(--red);
+  --goal: var(--red-text);
+  display: flex;
+  flex-direction: column;
+}
+.chart--water { --bar: var(--blue); --goal: var(--blue-text); }
+.chart .chart-head__goal { letter-spacing: var(--track-label); color: var(--goal); }
+.chart__rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-14);
+}
+.chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.chart-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--space-12);
+  min-height: 19px;
+  padding-right: var(--space-12);
+}
+.chart-row__place {
+  font-size: var(--text-12);
+  letter-spacing: .04em;
+}
+.chart-row__where { color: var(--muted); }
+.chart-row__result {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: var(--text-12);
+}
+.chart-row__best {
+  padding: 3px 5px 2px;
+  background: var(--bar);
+  color: var(--cream);
+  line-height: 1;
+  letter-spacing: var(--track-label);
+}
+.chart-row__bar {
+  position: relative;
+  height: 20px;
+}
+.chart-row__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--length);
+  background: var(--bar);
+}
+html.js .endurance:not([data-run]) .chart-row__fill { width: 0; }
+.chart-row__fill--amsterdam { --length: 76.51%; transition: width 1.6s var(--ease-out) .2s; }
+/* Past three hours the bar goes pale. */
+.chart-row__fill--london { --length: 81.88%; background: linear-gradient(to right, var(--red) 0%, var(--red) 97.70%, var(--red-40) 97.70%, var(--red-40) 100%); }
+.chart-row__fill--chicago { --length: 90.82%; background: linear-gradient(to right, var(--red) 0%, var(--red) 88.09%, var(--red-40) 88.09%, var(--red-40) 100%); }
+.chart-row__fill--orta { --length: 65.9%; }
+.chart-row__fill--croatia { --length: 45.5%; }
+.chart-row__fill--skadovsk { --length: 36.4%; }
+.chart-row__fill--kyiv5k { --length: 22.7%; }
+.chart-row__km {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin-left: 8px;
+  transform: translateY(-50%);
+  font-weight: 700;
+  font-size: var(--text-12);
+  color: var(--ink);
+  white-space: nowrap;
+}
+/* Marathon: the track ends at three hours, where the goal line stands. Water: the track is the whole 22 km. */
+.chart--marathon .chart-row__bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 80%;
+  background: var(--hair);
+}
+.chart--marathon .chart-row__bar::after,
+.chart--water .chart__rows::after,
+.chart__axis::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 3px;
+  background: var(--bar);
+}
+.chart--marathon .chart-row__bar::after { top: -4px; bottom: -4px; left: 80%; margin-left: -1px; }
+.chart--water .chart__rows::after { top: -3px; right: 0; bottom: -3px; }
+.chart--water .chart-row__bar { background: var(--hair); }
+.chart__axis {
+  position: relative;
+  height: 30px;
+  font-size: var(--text-12);
+}
+.chart__axis::before { top: 0; height: 12px; }
+.chart--marathon .chart__axis::before { left: 80%; margin-left: -1px; }
+.chart--water .chart__axis::before { right: 0; }
+.chart__from,
+.chart__to {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  color: var(--muted);
+}
+.chart__to {
+  left: auto;
+  color: var(--goal);
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.chart--marathon .chart__to { left: 80%; transform: translateX(-50%); }
+.chart--water .chart__to { right: 0; }
+.chart__note {
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-13);
+  line-height: 1.5;
+  opacity: .7;
+}
+
+/* The album */
+.album {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rule-thick);
+  min-width: 0;
+  background: var(--rule);
+}
+.album__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(360px, 42vw, 470px);
+  overflow: hidden;
+  background: var(--black);
+  color: var(--cream);
+  touch-action: pan-y;
+  user-select: none;
+}
+html.js .album__stage { cursor: pointer; }
+.album__stage:focus-visible { outline: var(--focus-width) solid var(--blue); outline-offset: var(--focus-offset-inside); }
+.album__slot,
+.album__frame {
+  position: absolute;
+  inset: 0;
+}
+.album__frame {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.album__slot,
+.album__frame,
+.album__caption {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+.album__slot[data-on],
+.album__frame[data-on],
+.album__caption[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease, visibility 0s linear 0s;
+}
+/* Where each photo is cropped from. */
+.album__frame--amsterdam-run { object-position: 50% 70%; }
+.album__frame--amsterdam-joy { object-position: 92% 22%; }
+.album__frame--amsterdam-finish { object-position: 52% 30%; }
+.album__frame--amsterdam-bell { object-position: 50% 60%; }
+.album__frame--london { object-position: 50% 40%; }
+.album__frame--dublin { object-position: 45% 18%; }
+.album__frame--orta-solo,
+.album__frame--kropswim-selfie { object-position: 50% 28%; }
+.album__frame--orta { object-position: 50% 26%; }
+.album__frame--croatia-award { object-position: 40% 40%; }
+.album__frame--croatia-medal,
+.album__frame--kyiv-relay,
+.album__frame--dnipro-damage { object-position: 50% 45%; }
+.album__frame--kyiv-finish { object-position: 50% 30%; }
+.album__frame--kyiv-medal { object-position: 38% 50%; }
+.album__frame--skadovsk-wife { object-position: 36% 40%; }
+.album__frame--skadovsk-exit { object-position: 43% 40%; }
+.album__frame--romanchuk { object-position: 42% 40%; }
+/* Three photos show whole. */
+.album__frame--chicago,
+.album__frame--skadovsk-brand,
+.album__frame--dnipro-pool { object-fit: contain; object-position: 50% 36%; }
+
+.album__dots {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+.album__dot {
+  width: 7px;
+  height: 7px;
+  background: var(--cream);
+  opacity: .38;
+  transition: opacity .2s;
+}
+.album__dot[data-on] { opacity: 1; }
+.album__tag {
+  position: absolute;
+  top: 18px;
+  left: var(--space-20);
+  z-index: 4;
+  margin: 0;
+  padding: 6px var(--space-10);
+  background: var(--black);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  pointer-events: none;
+}
+.album__caption {
+  --kicker: var(--red-light);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  padding: 44px var(--space-24) var(--space-22);
+  background: linear-gradient(to top, var(--shade-97) 0%, var(--shade-93) 32%, var(--shade-78) 58%, var(--shade-42) 82%, var(--shade-0) 100%);
+  pointer-events: none;
+}
+.album__caption--yellow { --kicker: var(--yellow); }
+.album__caption--blue { --kicker: var(--blue-light); }
+.album__caption--cream { --kicker: var(--cream); }
+.album__kicker {
+  margin: 0;
+  font-size: var(--text-12);
+  line-height: 1.45;
+  letter-spacing: var(--track-wide);
+  color: var(--kicker);
+}
+.album__big {
+  margin: 6px 0 0;
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.album__time {
+  font-weight: 700;
+  font-size: clamp(13px, 1.3vw, 17px);
+  letter-spacing: .02em;
+  opacity: .82;
+}
+.album__line {
+  max-width: 30ch;
+  margin: 9px 0 0;
+  font-weight: 700;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.album__text {
+  margin: 8px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+  opacity: .75;
+  text-wrap: pretty;
+}
+.album__link {
+  display: inline-flex;
+  column-gap: .3em;
+  margin-top: var(--space-12);
+  padding: 6px 0 3px;
+  border-bottom: var(--rule-mid) solid var(--yellow);
+  font-weight: 700;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  pointer-events: auto;
+}
+.album__link:hover { border-bottom-color: var(--cream); }
+
+.album__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px var(--space-10);
+  padding: var(--space-12) clamp(12px, 1.6vw, 18px);
+  background: var(--surface);
+}
+.album__nav {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: var(--rule-mid) solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--text-16);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.album__nav:hover { background: var(--ink); color: var(--paper); }
+.album__nav:active { transform: translateY(1px); }
+.album__index {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  order: -1;
+  min-width: 0;
+}
+.album__go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.album__square {
+  width: 12px;
+  height: 12px;
+  background: var(--red);
+  opacity: .3;
+  transition: opacity .2s, transform .2s;
+}
+.album__square--blue { background: var(--blue); }
+.album__square--yellow { background: var(--yellow); }
+.album__square--ink { background: var(--ink); }
+.album__go:hover .album__square { opacity: .7; }
+.album__go[data-on] .album__square { opacity: 1; transform: scale(1.3); }
+.album__count {
+  flex: 1 1 auto;
+  font-weight: 700;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 899.98px) {
+  .endurance { grid-template-columns: 1fr; }
+  .album__stage { min-height: min(118vw, 560px); }
+}
+@media (max-width: 520px) {
+  .album__index { display: none; }
+}

@@ -32,9 +32,11 @@
   letter-spacing: var(--track-label);
   color: var(--header-muted);
 }
+/* Next to the menu button, also on the home page, where no Back link pushes it there. */
 .site-header__music {
   display: none;
   align-items: center;
+  margin-left: auto;
   padding: 0 var(--space-10);
   border-left: var(--rule-hair) solid var(--hair);
 }
@@ -183,6 +185,8 @@ a.site-nav__link:hover { color: var(--red-text); }
   letter-spacing: var(--track-label);
   --lang-switch-muted: var(--muted);
 }
+/* The hairline stands between the two controls, not at the edge of the screen. */
+.phone-menu__control:last-child { border-right: 0; }
 .phone-menu__values {
   display: flex;
   align-items: center;

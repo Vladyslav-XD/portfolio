@@ -3,11 +3,14 @@
 // Everything else (legacy pages, downloads, new tabs, modified clicks, #anchors) is left to the browser,
 // and so is any page that fails to load or swap, or comes from another build (a deployment since this page loaded).
 // Each swap calls history.pushState with the new address, which Vercel Web Analytics counts as a page view.
+// A new page starts at its top, or at the element its address names (/#works). A switch to the other language of
+// the same page is different: the reader stays where they were and what was open stays open (navigation/keep-place.js).
 
 import { loadPage, warm } from '../navigation/page-loader.js';
 import { discard, prepare, swap } from '../navigation/page-swap.js';
 import { createScrollMemory } from '../navigation/scroll-memory.js';
 import { createAnnouncer, focusHeading } from '../navigation/announcer.js';
+import { isOtherLanguage, notePlace } from '../navigation/keep-place.js';
 
 const keyOf = (url) => url.pathname + url.search;
 
@@ -27,6 +30,26 @@ function softAddress(link, pages) {
 
 const linkOf = (event) => (event.target instanceof Element ? event.target.closest('a[href]') : null);
 const isPlainClick = (event) => !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+
+/** Where a page that was just put in place starts: the element its address names, or its top. */
+function startAt(url) {
+  const target = url.hash.length > 1 ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+  if (target) target.scrollIntoView({ behavior: 'instant' });
+  else scrollTo(0, 0);
+}
+
+/**
+ * Where the reader is on a page that was just put in place. After a language switch: where they were, with the
+ * focus on the switch. On a new page: at its start, with the focus on its heading. After Back or Forward: where
+ * that page was left.
+ */
+function arrive({ url, push, place, scroll }) {
+  if (place && place.restore()) return;
+  focusHeading();
+  if (place) return;
+  if (push) startAt(url);
+  else scrollTo(0, scroll.position());
+}
 
 function leave(stopPage) {
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
@@ -57,15 +80,17 @@ export function init({ startPage, stopPage }) {
       const next = await loadPage(url);
       const ready = await prepare(next);
       if (ticket !== latest) { discard(ready); return; }
+      // Back and Forward between the two languages keep the place too.
+      const place = isOtherLanguage(url) ? notePlace() : null;
+      if (place) place.carry(next);
       leave(stopPage);
       // The new title first: the analytics read it when the address changes.
       if (push) { document.title = next.title; scroll.push(url); pushed = true; }
       swap(next, ready);
       shown = keyOf(url);
       startPage(ready.features);
-      focusHeading();
+      arrive({ url, push, place, scroll });
       announce(document.title);
-      scrollTo(0, push ? 0 : scroll.position());
     } catch (error) {
       if (ticket !== latest) return;
       if (push && !pushed) location.assign(url.href);
@@ -80,7 +105,6 @@ export function init({ startPage, stopPage }) {
     if (keyOf(url) === shown) scrollTo(0, 0);
     else show(url, { push: true });
   });
-
   warmOnHover(pages, () => shown);
 
   addEventListener('popstate', () => {

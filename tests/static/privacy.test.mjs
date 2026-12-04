@@ -1,36 +1,11 @@
-// The Privacy panel says the same on every page: the shared panel of the rebuilt pages and the case pages
-// (src/data/privacy.mjs) and the legacy home page's own panel (index.html, #vf-privacy), in both languages.
-// The two tests of the legacy home page go with it (rebuild step 2), when the home page renders the shared panel too.
+// The texts of the Privacy panel (src/data/privacy.mjs), which every page shows: the rebuilt pages and, until they
+// are rebuilt, the case pages. What the panel must say was decided with Vlad; these tests keep those sentences.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { find, findAll } from '../../build/lib/html-reader.mjs';
-import { legacy, readTree, requireDist } from '../lib/site.mjs';
 import { privacy } from '../../src/data/privacy.mjs';
 
-requireDist();
-
 const pair = (text) => [text.en, text.uk];
-/** The panel's copy in reading order, as [English, Ukrainian] pairs. */
-function shared() {
-  const rows = privacy.rows.flatMap((row) => [pair(row.label), pair(row.text), ...(row.id === 'analytics' ? [pair(privacy.choice.label), pair(privacy.choice.denied), pair(privacy.choice.granted)] : [])]);
-  return [pair(privacy.title), [privacy.heading.en.join('<br>'), privacy.heading.uk.join('<br>')], pair(privacy.intro), ...rows, pair(privacy.updated)];
-}
-
-test('the legacy home page\'s Privacy panel and src/data/privacy.mjs say the same', { skip: !legacy.pages.some((page) => page.file === 'index.html') }, () => {
-  const panel = find(readTree('index.html'), (node) => node.attrs?.id === 'vf-privacy');
-  assert.ok(panel, 'index.html has #vf-privacy');
-  const home = findAll(panel, (node) => 'data-en' in (node.attrs || {})).map((node) => [node.attrs['data-en'], node.attrs['data-ua']]);
-  assert.deepEqual(home, shared());
-  const close = find(panel, (node) => node.attrs?.id === 'vf-privacy-close');
-  assert.deepEqual([close.attrs['data-en-aria'], close.attrs['data-ua-aria']], pair(privacy.close));
-});
-
-test('the footer control is called Privacy, as the home page\'s link', { skip: !legacy.pages.some((page) => page.file === 'index.html') }, () => {
-  const link = find(readTree('index.html'), (node) => node.attrs?.id === 'vf-privacy-open');
-  assert.deepEqual([link.attrs['data-en'], link.attrs['data-ua']], pair(privacy.open));
-});
-
 // What the analytics row promises about advertising. It names no single cookie of Microsoft's: after "Allow" Microsoft
 // may set its own (CLID, MUID and others, on its own domains), which the sentences tested below cover (Vlad, 3 Dec 2026;
 // tests/live/services.test.mjs).
@@ -43,7 +18,7 @@ test('the analytics row: no ads, no ad networks, no data selling; no MUID', () =
 
 // After "Allow", Clarity's tag request can set Microsoft's own cookie CLID on www.clarity.ms (seen by the monthly check
 // on GitHub's runner in the USA), which the site cannot delete. The analytics row says so, in Vlad's words, right
-// after the sentence about masking; the first test above keeps the legacy home page's panel the same.
+// after the sentence about masking.
 const OUTSIDE = {
   en: 'Clarity masks any text you type. If you choose “Allow”, Microsoft may also set its own cookies outside this site. This site can’t delete them, but you can delete them in your browser settings. Your browser keeps your choice for 6 months.',
   uk: 'Clarity маскує будь-який текст, який ти вводиш. Якщо ти обереш «Дозволити», Microsoft може поставити ще й власні кукі поза цим сайтом. Сайт не може їх видалити, але ти можеш видалити в налаштуваннях свого браузера. Браузер пам’ятає твій вибір 6 місяців.',
@@ -61,4 +36,15 @@ test('the Privacy texts use ’, never a straight apostrophe', () => {
   const walk = (value) => (typeof value === 'string' ? texts.push(value) : Object.values(value || {}).forEach(walk));
   walk(privacy);
   assert.deepEqual(texts.filter((words) => words.includes("'")), []);
+});
+
+// The home page asks two services for a rough place (the distance line of More about me); the panel says so, in the
+// words of the board. No row about fonts: the site serves its own. The date is the month of the last change.
+test('the LOCATION row names both services and says the place is not stored; no FONTS row; last updated December 2026', () => {
+  const row = privacy.rows.find((entry) => entry.id === 'location');
+  assert.deepEqual(pair(row.label), ['LOCATION', 'МІСЦЕ']);
+  assert.ok(row.text.en.includes('your browser asks ipwho.is (or get.geojs.io as a backup) for an approximate location based on your IP address. The site only uses it to work out the distance and does not store it.'));
+  assert.ok(row.text.uk.includes('ipwho.is') && row.text.uk.includes('get.geojs.io'), 'Ukrainian names them too');
+  assert.deepEqual(privacy.rows.filter((entry) => /font/i.test(entry.id) || /Google Fonts/.test(entry.text.en)), []);
+  assert.deepEqual(pair(privacy.updated), ['Based in Dublin, Ireland · Last updated December 2026', 'Дублін, Ірландія · Оновлено: грудень 2026']);
 });

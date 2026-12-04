@@ -7,8 +7,12 @@ import { LANGS, pagePath } from '../../build/lib/i18n.mjs';
 import { accessibleName, isShown, nameContainsLabel, visibleLabel } from '../lib/a11y.mjs';
 import { builtPages, readDist, readTree, requireDist } from '../lib/site.mjs';
 import { site } from '../../src/data/site.mjs';
+import { home } from '../../src/data/home.mjs';
 
 requireDist();
+
+// Pages with shorter texts of their own for link previews: Open Graph, then the X card.
+const PREVIEWS = { home: { og: home.shareDescription, card: home.cardDescription } };
 
 const isControl = (node) => node.tag === 'button' || (node.tag === 'a' && 'href' in node.attrs);
 const describe = (node) => `<${node.tag}${node.attrs.class ? ` class="${node.attrs.class}"` : ''}>`;
@@ -40,20 +44,27 @@ for (const built of builtPages) {
     assert.deepEqual(alternates, { ...expected, 'x-default': site.origin + pagePath(built.page.file, LANGS[0].code) });
   });
 
-  test(`${name} description: required when the page may be indexed, the same in the Open Graph tags`, () => {
+  test(`${name} description: required when the page may be indexed; link previews show it, or the page's shorter text`, () => {
     const meta = (key) => { const node = find(head, (el) => el.tag === 'meta' && (el.attrs.name === key || el.attrs.property === key)); return node ? node.attrs.content : undefined; };
     const robots = meta('robots') || '';
     if (/noindex/.test(robots)) { assert.equal(meta('description'), undefined, 'a noindex page needs no description'); return; }
     assert.ok((meta('description') || '').length > 20, 'a description');
-    assert.equal(meta('og:description'), meta('description'));
-    assert.equal(meta('og:title'), textOf(find(head, (node) => node.tag === 'title')));
+    const preview = PREVIEWS[built.id];
+    const title = textOf(find(head, (node) => node.tag === 'title'));
+    assert.equal(meta('og:description'), preview ? preview.og[built.lang] : meta('description'));
+    assert.equal(meta('twitter:description'), preview ? preview.card[built.lang] : meta('description'));
+    assert.deepEqual([meta('og:title'), meta('twitter:title')], [title, title]);
+    assert.equal(meta('twitter:image'), meta('og:image'));
+    assert.deepEqual([meta('og:image:width'), meta('og:image:height')], ['1200', '630']);
   });
 
   test(`${name} no inline styles, scripts or event handlers`, () => {
     for (const node of all) {
       assert.ok(!('style' in node.attrs), `${describe(node)} has a style attribute`);
       assert.notEqual(node.tag, 'style', 'a <style> element');
-      if (node.tag === 'script') assert.ok(node.attrs.src && node.children.length === 0, 'a <script> without src, or with content');
+      // Structured data (JSON-LD) is the one block written into a page: data, not a script that runs.
+      if (node.tag === 'script' && node.attrs.type !== 'application/ld+json') assert.ok(node.attrs.src && node.children.length === 0, 'a <script> without src, or with content');
+      if (node.tag === 'script' && node.attrs.type === 'application/ld+json') assert.ok(!node.attrs.src && closest(node, (parent) => parent.tag === 'head'), 'structured data is a block in <head>');
       for (const attr of Object.keys(node.attrs)) assert.ok(!/^on/i.test(attr), `${describe(node)} has ${attr}`);
       assert.ok(!/^\s*javascript:/i.test(node.attrs.href || ''), `${describe(node)} has a javascript: link`);
     }
@@ -74,7 +85,8 @@ for (const built of builtPages) {
       assert.ok('alt' in img.attrs, `${img.attrs.src} has no alt`);
       assert.match(img.attrs.width || '', /^\d+$/, `${img.attrs.src} has no width`);
       assert.match(img.attrs.height || '', /^\d+$/, `${img.attrs.src} has no height`);
-      const firstScreen = closest(img, (node) => hasClass(node, 'painting-card--hero'));
+      // The first screen: the painting of the Paintings hero, and the portrait of the home hero in the light theme.
+      const firstScreen = closest(img, (node) => hasClass(node, 'painting-card--hero')) || img === find(body, (node) => hasClass(node, 'hero-portrait__image'));
       if (!firstScreen) assert.deepEqual([img.attrs.loading, img.attrs.decoding], ['lazy', 'async'], `${img.attrs.src} must load lazily`);
     }
   });

@@ -24,7 +24,7 @@ function copyOf(root) {
   visit(root);
   for (const node of elements(root)) {
     // Not copy: settings for the browser, search engines and the site's own scripts.
-    if (node.tag === 'meta' && /^(viewport|robots|og:url|og:image|og:type|twitter:card|vf-.+)$/.test(node.attrs.property || node.attrs.name || '')) continue;
+    if (node.tag === 'meta' && /^(viewport|robots|og:url|og:image|og:type|twitter:card|twitter:image|vf-.+)$/.test(node.attrs.property || node.attrs.name || '')) continue;
     for (const [attr, value] of Object.entries(node.attrs)) if (TEXT_ATTRIBUTES.test(attr) && value.trim()) out.push(value.trim());
   }
   return out;

@@ -101,3 +101,16 @@ test('phone menu: a tap outside closes it, the menu button still opens and close
   await page.press('Escape');
   assert.deepEqual(await page.evaluate(STATE), { ...CLOSED, focus: 'menu-button' }, 'Escape closes it and focus is on the button');
 }));
+
+for (const pathname of ['/', '/art.html']) {
+  test(`phone menu on ${pathname}: the hairline stands between Theme and Language, not at the edge of the screen`, options, async () => {
+    const page = await browser.open(pathname, { width: 390, height: 664 });
+    try {
+      await tapOn(page, '[data-js="menu-button"]');
+      await until(page, MENU_OPEN);
+      const lines = await page.evaluate(`[...document.querySelectorAll('.phone-menu__control')].map((control) => parseFloat(getComputedStyle(control).borderRightWidth) > 0)`);
+      assert.deepEqual(lines, [true, false]);
+      assert.equal(await page.evaluate(`Math.round(document.querySelector('.phone-menu__values').getBoundingClientRect().right)`), 390 - 24, 'EN / УКР ends at the padding of the row');
+    } finally { page.disconnect(); }
+  });
+}

@@ -1,17 +1,15 @@
-// The phone hero of the legacy home page (docs/architecture.md, "The phone hero of the home page"): the photo tile is
+// The phone hero of the home page (docs/architecture.md, "The phone hero of the home page"): the photo tile is
 // never wider than the photo can fill, so the tile colour never shows beside the shoulders, and no text of a service
 // tile is cut by its tile. Checked at the visible sizes of real phones (the browser bars take the rest), in all nine
 // tilt positions and on every frame of the way there, in both languages, with reduced motion, after a resize and a
-// rotation, in both themes. Delete this file with the legacy home page (rebuild step 4).
+// rotation, in both themes.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { startBrowser } from '../lib/browser.mjs';
-import { legacy } from '../lib/site.mjs';
 import { QUIET_MS, until } from '../lib/wait.mjs';
 
 const SIZES = [[360, 560], [375, 553], [390, 664], [393, 659], [402, 660], [430, 740], [402, 874]];
-const skip = !legacy.pages.some((page) => page.file === 'index.html');
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -22,17 +20,18 @@ after(async () => { await browser?.close(); });
 // The drawn photo follows the image's object-fit and object-position, so a change to them (to cover, say) is
 // measured too.
 const PROBE = `window.hero = (() => {
-  const comp = document.querySelector('[data-mh-comp]');
-  const img = comp.querySelector('.vf-portrait');
+  const comp = document.querySelector('[data-js="hero-stage"]');
+  // The portrait of the theme on screen (the other theme's files are not displayed).
+  const img = [...comp.querySelectorAll('[data-js="hero-portrait"]')].find((image) => image.getClientRects().length > 0);
   // The head in the four portrait files, as fractions of the file, from their transparent pixels: hair at 0.17,
   // neck at 0.71, ears at 0.26 and 0.75. With a little room.
   const HEAD = { left: 0.25, right: 0.76, top: 0.16, bottom: 0.72 };
   // the most any text of a service tile sticks out of its tile, on any side, and which text that is
-  const cut = () => [...comp.querySelectorAll('[data-mh-svc]')].reduce((most, tile) => {
+  const cut = () => [...comp.querySelectorAll('.hero-block--red, .hero-block--blue, .hero-block--black, .hero-block--yellow')].reduce((most, tile) => {
     const t = tile.getBoundingClientRect(), range = document.createRange();
     range.selectNodeContents(tile);
     for (const q of range.getClientRects()) {
-      if (!q.width) continue;
+      if (q.width <= 1) continue; // nothing drawn, or a name only screen readers get
       const out = Math.max(t.left - q.left, q.right - t.right, t.top - q.top, q.bottom - t.bottom);
       if (out > most.cut) most = { cut: out, cutText: tile.innerText.replace(/\\s+/g, ' ').trim() };
     }
@@ -47,7 +46,7 @@ const PROBE = `window.hero = (() => {
     const [px, py] = s.objectPosition.split(' ').map((v) => parseFloat(v) / 100);
     const x = t.left + (t.width - w) * px, y = t.top + (t.height - h) * py;
     const head = [x + HEAD.left * w, y + HEAD.top * h, x + HEAD.right * w, y + HEAD.bottom * h];
-    const header = document.querySelector('#vf-root header').getBoundingClientRect().height;
+    const header = document.querySelector('.site-header').getBoundingClientRect().height;
     return {
       tileW: t.width, tileH: t.height,
       gap: t.width - (Math.min(t.right, x + w) - Math.max(t.left, x)),
@@ -83,22 +82,29 @@ const PROBE = `window.hero = (() => {
   };
 })()`;
 
+// The portrait of the theme on screen has loaded.
+const PORTRAIT_READY = `[...document.querySelectorAll('[data-js="hero-portrait"]')].some((image) => image.getClientRects().length > 0 && image.naturalWidth > 0)`;
+
 /** cx: -1 left … 1 right, cy: -1 towards you … 1 away, as the phone's tilt handler reads gamma and beta. */
 const tilt = (cx, cy) => `window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 0, gamma: ${50 * cx}, beta: ${40 + 50 * cy} }))`;
 
 async function openHero({ width, height, theme = 'light', language = 'en', reducedMotion = false }) {
   const page = await browser.open('/', { width, height, theme, reducedMotion });
-  await until(page, "document.querySelector('[data-mh-comp] .vf-portrait')?.naturalWidth > 0");
-  await switchLanguage(page, language);
+  await until(page, PORTRAIT_READY);
   await page.evaluate(PROBE);
+  await switchLanguage(page, language);
   return page;
 }
 
-/** The page's own language switch (in the phone menu), as a visitor uses it: 'en' or 'uk'. */
+/**
+ * The page's own language switch (in the phone menu), as a visitor uses it: 'en' or 'uk'. The other language is
+ * another page, swapped in place, so the probe is set up again on it.
+ */
 async function switchLanguage(page, language) {
   if (await page.evaluate('document.documentElement.lang') === language) return;
-  await page.evaluate("document.getElementById('vf-mobile-lang').click()");
-  await until(page, `document.documentElement.lang === '${language}' && document.querySelector('[data-mh-comp] .vf-portrait').complete`);
+  await page.evaluate(`document.querySelector('.phone-menu [data-js="language-switch"]').click()`);
+  await until(page, `document.documentElement.lang === '${language}' && ${PORTRAIT_READY}`);
+  await page.evaluate(PROBE);
 }
 
 function assertHolds(at, where) {
@@ -130,7 +136,7 @@ async function nineTilts(page, language, rest) {
 
 SIZES.forEach(([width, height], index) => {
   const [languages, theme] = index % 2 ? [['uk', 'en'], 'dark'] : [['en', 'uk'], 'light'];
-  test(`${width}×${height}, ${theme}: photo and texts fit their tiles in the nine tilt positions and on the way, in both languages`, { skip, timeout: 120000 }, async () => {
+  test(`${width}×${height}, ${theme}: photo and texts fit their tiles in the nine tilt positions and on the way, in both languages`, { timeout: 120000 }, async () => {
     const page = await openHero({ width, height, theme, language: languages[0] });
     try {
       for (const language of languages) {
@@ -148,7 +154,7 @@ SIZES.forEach(([width, height], index) => {
   });
 });
 
-test('reduced motion: photo and texts fit at every size, in both languages, and a tilt moves nothing', { skip, timeout: 90000 }, async () => {
+test('reduced motion: photo and texts fit at every size, in both languages, and a tilt moves nothing', { timeout: 90000 }, async () => {
   const [[width, height]] = SIZES;
   const page = await openHero({ width, height, theme: 'dark', reducedMotion: true });
   try {
@@ -169,7 +175,7 @@ test('reduced motion: photo and texts fit at every size, in both languages, and 
   }
 });
 
-test('after a resize and a rotation, also while tilted, photo and texts fit their tiles', { skip, timeout: 90000 }, async () => {
+test('after a resize and a rotation, also while tilted, photo and texts fit their tiles', { timeout: 90000 }, async () => {
   const page = await openHero({ width: 402, height: 874, language: 'uk' });
   try {
     // Tilted right and towards you: the photo tile is short and narrow, the long Ukrainian title of tile 04 is
@@ -186,16 +192,16 @@ test('after a resize and a rotation, also while tilted, photo and texts fit thei
   }
 });
 
-test('the laptop portrait stays as it was: object-fit cover, it fills its block, the phone hero is hidden', { skip, timeout: 90000 }, async () => {
+test('the laptop portrait stays as it was: object-fit cover, it fills its block, the phone bar is hidden', { timeout: 90000 }, async () => {
   const page = await browser.open('/', { width: 1280 });
   try {
     const laptop = await page.evaluate(`(() => {
-      const img = document.querySelector('[data-block="portrait"] .vf-portrait'), s = getComputedStyle(img);
+      const img = [...document.querySelectorAll('[data-block="portrait"] [data-js="hero-portrait"]')].find((image) => image.getClientRects().length > 0), s = getComputedStyle(img);
       const a = img.getBoundingClientRect(), b = img.parentElement.getBoundingClientRect();
       return { fit: s.objectFit, position: s.objectPosition, fills: Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1,
-        phoneHero: getComputedStyle(document.getElementById('vf-hero-m')).display };
+        phoneBar: getComputedStyle(document.querySelector('.hero-bar')).display };
     })()`);
-    assert.deepEqual(laptop, { fit: 'cover', position: '50% 28%', fills: true, phoneHero: 'none' });
+    assert.deepEqual(laptop, { fit: 'cover', position: '50% 28%', fills: true, phoneBar: 'none' });
   } finally {
     page.disconnect();
   }

@@ -13,19 +13,19 @@ export const site = {
   // Google Analytics 4: gtag.js for the site's measurement ID, loaded from Google's host at run time, after "Allow".
   googleTag: 'https://www.googletagmanager.com/gtag/js?id=G-JBVL0WE7ST',
   logo: 'VF',
+  author: 'Vlad Filon',
   brand: 'VLAD FILON',
 };
 
-/** Pages that are not rebuilt yet: they have one address for both languages. */
-export const legacyRoutes = {
-  home: '/',
-};
+/** Pages that are not rebuilt yet (the case pages): each has one address for both languages. */
+const LEGACY_PAGES = ['pace-tape', 'mocktail-finder', 'charon', 'drug-dozy', 'coffee-audit', 'tverdokhlib', 'language-course', 'race-planner', 'bookworm-community', 'smart-school', 'my-eco-pharmacy'];
+export const legacyRoutes = Object.fromEntries(LEGACY_PAGES.map((id) => [id, `/${id}.html`]));
 
-/** Header navigation. `phone: false` leaves an item out of the phone menu. */
+/** Header navigation. `phone` lists the pages whose phone menu has the item; without it, every phone menu has it. */
 export const navigation = [
   { id: 'work', label: { en: 'Work', uk: 'Роботи' }, page: 'home', hash: '#works' },
   { id: 'about', label: { en: 'About', uk: 'Про мене' }, page: 'home', hash: '#about' },
-  { id: 'faq', label: { en: 'FAQ', uk: 'FAQ' }, page: 'home', hash: '#faq', phone: false },
+  { id: 'faq', label: { en: 'FAQ', uk: 'FAQ' }, page: 'home', hash: '#faq', phone: ['home'] },
   { id: 'art', label: { en: 'Paintings', uk: 'Картини' }, page: 'art', hash: '' },
 ];
 

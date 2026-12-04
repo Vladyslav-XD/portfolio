@@ -1,5 +1,5 @@
 // The published scripts in dist/assets/site: each one is valid JavaScript (the build strips comments and
-// rewrites import paths), and none of them reaches for another host.
+// rewrites import paths), and none of them reaches for another host, apart from the two distance services.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,10 +24,14 @@ test('every published script parses', () => {
   }
 });
 
-test('no published script or style sheet names another host', () => {
+// The two services that tell the home page roughly where the visitor is (features/distance.js), both in connect-src
+// of the Content-Security-Policy (docs/architecture.md, "Other hosts in the policy").
+const DISTANCE_SERVICES = ['https://ipwho.is/', 'https://get.geojs.io/v1/ip/geo.json'];
+
+test('no published script or style sheet names another host, apart from the two distance services', () => {
   const sheets = readdirSync(folder).filter((name) => name.endsWith('.css')).map((name) => path.join(folder, name));
   for (const file of [...scripts, ...sheets]) {
-    const hosts = readFileSync(file, 'utf8').match(/\bhttps?:\/\/[^\s'"`)]+/g) || [];
+    const hosts = (readFileSync(file, 'utf8').match(/\bhttps?:\/\/[^\s'"`)]+/g) || []).filter((address) => !DISTANCE_SERVICES.includes(address));
     assert.deepEqual(hosts, [], `${path.relative(DIST, file)} mentions ${hosts.join(', ')}`);
   }
 });

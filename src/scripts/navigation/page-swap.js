@@ -2,7 +2,7 @@
 // the style sheet and the body. Elements marked data-persist (the route announcer, the consent banner, the Privacy
 // panel and their style sheet) stay.
 
-const DESCRIBES_PAGE = 'title, meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][hreflang]';
+const DESCRIBES_PAGE = 'title, meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][hreflang], script[type="application/ld+json"]';
 // Attributes of <html> that scripts own; a swap leaves them alone.
 const KEPT_ON_ROOT = ['class', 'data-theme', 'data-navigation'];
 

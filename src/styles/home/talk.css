@@ -1,0 +1,289 @@
+/* Let's Talk: a dialog with a blue rail and a form in two steps; a full-screen sheet on phones (features/talk.js). */
+
+.talk {
+  width: min(860px, calc(100% - 48px));
+  max-width: none;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 3px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.talk[open] { display: grid; grid-template-columns: 300px 1fr; }
+.talk::backdrop { background: var(--veil-70); }
+/* The page behind does not scroll while the dialog is open. */
+html:has(.talk[open]) { overflow: hidden; }
+.talk a:focus-visible,
+.talk button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset);
+}
+
+.talk__close {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: var(--rule-mid) solid var(--rule);
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-16);
+  cursor: pointer;
+}
+
+.talk__rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 460px;
+  padding: 34px 30px;
+  background: var(--blue);
+  color: var(--cream);
+}
+.talk__step {
+  display: inline-block;
+  margin: 0;
+  padding: 5px var(--space-12);
+  border: var(--rule-hair) solid var(--cream);
+  border-radius: 40px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+}
+.talk__heading {
+  margin: 26px 0 0;
+  font-weight: 800;
+  font-size: 34px;
+  line-height: .95;
+  letter-spacing: -0.02em;
+}
+.talk__contact {
+  margin: 0;
+  font-size: var(--text-12);
+  line-height: 1.7;
+}
+.talk__dot { display: none; }
+.talk__place { display: block; white-space: nowrap; }
+
+.talk__form {
+  position: relative;
+  padding: 34px 34px 30px;
+}
+.talk__title {
+  margin: 6px 0 var(--space-24);
+  font-weight: 800;
+  font-size: 26px;
+}
+.talk__label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--blue-text);
+}
+.talk__label--budget { margin-bottom: var(--space-12); }
+.talk__input {
+  width: 100%;
+  margin-bottom: var(--space-22);
+  padding: var(--space-10) 0;
+  border: 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+}
+/* The caret alone is a weak sign of focus: the line under the field takes the focus colour. */
+.talk__input:focus-visible { border-bottom-color: var(--focus-colour); }
+.talk__input[autocomplete="organization"] { margin-bottom: 30px; }
+textarea.talk__input {
+  margin-bottom: 26px;
+  font-size: 17px;
+  resize: vertical;
+}
+.talk__input[aria-invalid="true"] { margin-bottom: 8px; border-bottom-color: var(--red); }
+.talk__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-weight: 600;
+  font-size: var(--text-13);
+  line-height: 1.3;
+}
+.talk__bang {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-round);
+  background: var(--red);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: var(--text-12);
+  line-height: 18px;
+  text-align: center;
+}
+
+/* The filled buttons: Continue, Send message, Open the email again. */
+.talk__go,
+.talk__back,
+.talk__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: .3em;
+  min-height: 48px;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: var(--text-16);
+  cursor: pointer;
+}
+.talk__go--next { background: var(--blue); }
+.talk__go--again { padding: var(--space-12) var(--space-24); }
+.talk__go,
+.talk__close,
+.talk__whatsapp { transition: transform .14s ease, filter .15s ease, background-color .18s ease, color .18s ease; }
+.talk__go:hover,
+.talk__close:hover,
+.talk__whatsapp:hover { filter: brightness(.93); transform: translateY(-1px); }
+.talk__go:active,
+.talk__close:active,
+.talk__whatsapp:active,
+.talk__back:active { transform: scale(.97); }
+.talk__back,
+.talk__copy {
+  padding: var(--space-12) var(--space-22);
+  border: var(--rule-mid) solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+}
+.talk__back {
+  font-size: var(--text-15);
+  transition: background-color .18s ease, color .18s ease, transform .12s ease;
+}
+.talk__back:hover { background: var(--ink); color: var(--paper); }
+.talk__copy { padding: var(--space-10) var(--space-24); }
+
+.talk__budgets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.talk__budget {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  padding: 9px var(--space-14);
+  border: var(--rule-mid) solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-13);
+  cursor: pointer;
+}
+.talk__budget[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+.talk__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.talk__pane--done {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 300px;
+}
+.talk__done {
+  margin: 0;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.05;
+}
+.talk__done:focus { outline: none; }
+.talk__sent {
+  max-width: 380px;
+  margin: var(--space-16) 0 0;
+  font-weight: 500;
+  font-size: var(--text-16);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.talk__last {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: 28px;
+}
+.talk__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  column-gap: .3em;
+  min-height: var(--target);
+  font-weight: 600;
+  font-size: var(--text-16);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 899.98px) {
+  .talk {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border: 0;
+  }
+  .talk[open] { display: flex; flex-direction: column; }
+  .talk__rail {
+    flex: none;
+    justify-content: flex-start;
+    gap: var(--space-14);
+    min-height: 0;
+    padding: var(--space-16) var(--space-20) 18px;
+  }
+  .talk__heading { margin-top: var(--space-16); font-size: 28px; }
+  .talk__dot,
+  .talk__place { display: inline; }
+  .talk__close {
+    right: var(--space-16);
+    border-color: var(--cream);
+    color: var(--cream);
+  }
+  .talk__form,
+  .talk__pane {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  .talk__form { padding: var(--space-24) var(--space-20) 28px; }
+  .talk__pane--done { justify-content: flex-start; min-height: 0; padding-top: 8px; }
+  .talk__go--next { align-self: flex-start; margin-top: auto; }
+  .talk__actions { margin-top: auto; }
+  .talk__last {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  .talk__whatsapp { align-self: flex-start; }
+}

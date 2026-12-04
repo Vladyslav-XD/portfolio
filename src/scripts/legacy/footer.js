@@ -1,13 +1,12 @@
-// A Privacy control in the footer of every legacy page, at the start of its place line (the home page has its own,
-// #vf-privacy-open, and keeps it). The legacy runtime renders and swaps footers whenever it likes, so every footer
-// that appears without one gets one. Its two texts ride along in data-en / data-ua, which the legacy language
+// A Privacy control in the footer of every legacy page, at the start of its place line. The legacy runtime renders
+// and swaps footers whenever it likes, so every footer that appears without one gets one. Its two texts ride along in data-en / data-ua, which the legacy language
 // switch reads. Delete with the last legacy page (rebuild step 4).
 
 import { privacyOpen } from '../../components/privacy-open.mjs';
 import { privacy } from '../../data/privacy.mjs';
 import { render, textPicker } from '../consent/kit.js';
 
-const HAS_ONE = '[data-js="privacy-open"], #vf-privacy-open';
+const HAS_ONE = '[data-js="privacy-open"]';
 
 function place() {
   for (const footer of document.querySelectorAll('footer')) {

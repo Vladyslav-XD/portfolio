@@ -31,7 +31,9 @@ export async function untilEqual(page, expression, expected, message) {
     if (isDeepStrictEqual(actual, expected)) return;
     await pause(POLL_MS);
   }
-  assert.deepEqual(actual, expected, message);
+  // Without a message the failure shows the two values; an undefined message would hide them behind a type error.
+  if (message === undefined) assert.deepEqual(actual, expected);
+  else assert.deepEqual(actual, expected, message);
 }
 
 /** Waits until `check()` (run here, in the test) is true: for what the test records, such as the requests. */

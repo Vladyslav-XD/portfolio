@@ -1,0 +1,185 @@
+/* The call to action and the footer of the home page. */
+
+.cta {
+  padding: 88px 48px 80px;
+  background: var(--blue);
+  color: var(--cream);
+  border-top: var(--rule-thick) solid var(--rule);
+  --focus-colour: var(--cream);
+}
+.cta__kicker {
+  margin: 0;
+  /* The line of the legacy page was 21 px high with the label 3 px from its top. */
+  padding: 3px 0 1px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+}
+.cta__title {
+  margin: var(--space-14) 0 0;
+  font-weight: 900;
+  font-size: clamp(42px, 7.5vw, 116px);
+  line-height: .86;
+  letter-spacing: -0.03em;
+}
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) 28px;
+  margin-top: 38px;
+}
+.cta__button {
+  padding: var(--space-14) 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  color: var(--black);
+  font-weight: 700;
+  font-size: clamp(16px, 1.8vw, 21px);
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, transform .1s ease;
+}
+.cta__button:hover { background: var(--black); color: var(--cream); }
+.cta__button:active,
+.home-footer__pill:active { transform: scale(.97); }
+
+.home-footer {
+  padding: 56px 48px 40px;
+  background: var(--surface);
+  color: var(--ink);
+  border-top: var(--rule-thick) solid var(--rule);
+}
+.home-footer__top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: start;
+  gap: 48px;
+}
+.home-footer__label {
+  margin: 0 0 18px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.home-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+.home-footer__pill {
+  padding: 9px 18px;
+  border: var(--rule-mid) solid var(--ink);
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: var(--text-15);
+  transition: background-color .18s ease, color .18s ease, transform .12s ease;
+}
+.home-footer__pill:hover { background: var(--ink); color: var(--paper); }
+
+.whatsapp {
+  display: flex;
+  align-items: center;
+  gap: var(--space-22);
+  padding: var(--space-24);
+  border: var(--rule-mid) solid var(--ink);
+}
+.whatsapp__qr {
+  display: block;
+  flex: none;
+  width: 124px;
+  height: 124px;
+  padding: 6px;
+  border: var(--rule-mid) solid var(--black);
+  background: var(--cream);
+  object-fit: contain;
+}
+.whatsapp__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 20px;
+}
+.whatsapp__note {
+  max-width: 200px;
+  margin: 6px 0 var(--space-14);
+  font-size: var(--text-12);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.whatsapp__link {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: var(--text-14);
+  transition: transform .14s ease, filter .15s ease;
+}
+.whatsapp__link:hover { filter: brightness(.93); transform: translateY(-1px); }
+.whatsapp__link:active { transform: scale(.97); }
+
+.home-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-10);
+  margin-top: 46px;
+  padding-top: var(--space-22);
+  border-top: var(--rule-hair) solid var(--hair);
+}
+.home-footer__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-12);
+  margin: 0;
+}
+.home-footer__name {
+  font-weight: 800;
+  font-size: var(--text-15);
+}
+.home-footer__year,
+.home-footer__place {
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.home-footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+/* The Privacy control is a full-height target here on every width, as on the legacy home page. */
+.home-footer__end .privacy-open {
+  min-height: var(--target);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 899.98px) {
+  .cta,
+  .home-footer { padding-right: var(--space-20); padding-left: var(--space-20); }
+  .home-footer__top { grid-template-columns: 1fr; }
+  .home-footer__pill {
+    display: inline-flex;
+    align-items: center;
+    column-gap: .3em;
+    min-height: var(--target);
+  }
+  /* A phone cannot scan its own screen: no QR code, and the link becomes the wide button. */
+  .whatsapp { padding: var(--space-20); }
+  .whatsapp__qr,
+  .whatsapp__note { display: none; }
+  .whatsapp__text { flex: 1 1 auto; }
+  .whatsapp__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: .3em;
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--space-14);
+    font-size: var(--text-16);
+  }
+}

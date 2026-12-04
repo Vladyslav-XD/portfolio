@@ -39,6 +39,12 @@ export function missingLanguages(data, path = 'data') {
   return children.flatMap(([key, value]) => missingLanguages(value, path + key));
 }
 
+/** Where a page is written inside dist/: 'art.html', 'uk/art.html', 'index.html', 'uk/index.html'. */
+export function pageFile(file, lang) {
+  const { prefix } = LANGS.find((entry) => entry.code === lang);
+  return `${prefix}/${file}`.slice(1);
+}
+
 /** '/art.html' in English, '/uk/art.html' in Ukrainian; 'index.html' becomes the folder itself. */
 export function pagePath(file, lang) {
   const { prefix } = LANGS.find((entry) => entry.code === lang);

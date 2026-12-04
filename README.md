@@ -21,7 +21,7 @@ Portfolio website for **Vlad Filon, UX / Product Designer & Design Engineer**. I
 ├── build/                    # The build script (Node standard library only) and the legacy list
 ├── tests/                    # Unit, static, legacy and browser tests
 ├── docs/                     # architecture.md, maintenance.md, deployment notes
-├── index.html, *.html        # Legacy pages not rebuilt yet (see build/legacy.json), with assets/
+├── *.html                    # Legacy pages not rebuilt yet (see build/legacy.json), with assets/
 └── dist/                     # Build output (git-ignored); the only thing that is deployed
 ```
 

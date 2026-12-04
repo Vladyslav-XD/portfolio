@@ -9,7 +9,7 @@
 // - a cookie of theirs on the site's host, or Clarity's tab id, stays after "Don't allow";
 // - after "Allow", a cookie of another domain appears that is not one of Microsoft's own (below), or MUID on the
 //   site's host; or the page asks a host other than its own, Clarity's, Google's and the two the Privacy text names
-//   for the legacy home page's distance from Dublin (ipwho.is, get.geojs.io);
+//   for the home page's distance from Dublin (ipwho.is, get.geojs.io);
 // - the console shows a warning or an error.
 // Microsoft's own cookies that its cookie page lists (CLID, MUID, ANONCHK, MR, SM), on Microsoft's domains, and the
 // requests to c.clarity.ms and c.bing.com (the MUID sync pixel of Clarity's tag) are accepted after "Allow" (Vlad,
@@ -41,7 +41,7 @@ const WATCH_S = { beforeAnswer: 3, afterWithdrawal: 15, afterNavigation: 5 };
 const GOOGLE_BATCH_MS = 10000;
 // Tries of a page whose Clarity tag Microsoft's server answers with 400 (see above).
 const TAG_TRIES = 3;
-// The IP location services the Privacy text names (its location row), asked by the legacy home page.
+// The IP location services the Privacy text names (its location row), asked by the home page.
 const LOCATION_HOSTS = ['ipwho.is', 'get.geojs.io'];
 
 // Microsoft's own cookies that its cookie page lists, on Microsoft's domains: accepted after "Allow" only (see above).
@@ -154,19 +154,19 @@ function track(page, notes) {
 const click = (page, selector) => page.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].find((el) => el.getClientRects().length > 0).click()`);
 
 /**
- * "Allow" or "Don't allow" in the Privacy panel (the legacy home page has its own), which then closes. Returns
+ * "Allow" or "Don't allow" in the Privacy panel, which then closes. Returns
  * where the page's requests stood (`from`) and the time (`at`) at the click.
  */
 async function answerInPrivacy(page, choice) {
-  await click(page, 'footer [data-js="privacy-open"], #vf-privacy-open');
+  await click(page, 'footer [data-js="privacy-open"]');
   const button = `[data-js="consent-choice"][data-choice="${choice}"]`;
   await until(page, `[...document.querySelectorAll('${button}')].some((el) => el.getClientRects().length > 0)`);
   page.mark(`${choice === 'granted' ? '"Allow"' : '"Don\'t allow"'} in Privacy`);
   const clicked = { from: page.requests.length, at: Date.now() };
   await click(page, button);
   await until(page, `JSON.parse(localStorage.getItem('vf-consent')).choice === '${choice}'`);
-  await page.evaluate("document.querySelector('dialog.privacy[open]')?.close(); document.querySelector('#vf-privacy-close')?.click()");
-  await until(page, "![...document.querySelectorAll('dialog.privacy, #vf-privacy')].some((el) => el.getClientRects().length > 0)");
+  await page.evaluate("document.querySelector('dialog.privacy[open]')?.close()");
+  await until(page, "![...document.querySelectorAll('dialog.privacy')].some((el) => el.getClientRects().length > 0)");
   return clicked;
 }
 
@@ -271,9 +271,19 @@ test('Paintings: Clarity and Google start after "Allow" only, and "Don\'t allow"
   await nothingForeign(visit, 'Paintings');
 });
 
-test('the legacy home page: the same with its own Privacy panel', { timeout: 240000 }, async () => {
+test('the home page: the same, across a soft navigation to Paintings and Back', { timeout: 240000 }, async () => {
   const visit = await allowed('/');
-  await withdrawn(visit, 'home');
+  const navigate = async () => {
+    visit.page.mark('to /art.html (soft navigation)');
+    await click(visit.page, '.site-nav__link[href="/art.html"]');
+    await until(visit.page, "location.pathname === '/art.html' && document.querySelector('.art-hero') !== null");
+    await visitor(visit.page, WATCH_S.afterNavigation);
+    visit.page.mark('Back');
+    await visit.page.evaluate('history.back()');
+    await until(visit.page, "location.pathname === '/' && document.querySelector('[data-js=\"work\"]') !== null");
+    await visitor(visit.page, WATCH_S.afterNavigation);
+  };
+  await withdrawn(visit, 'home', navigate);
   await allowedAgain(visit, 'home');
   await nothingForeign(visit, 'home');
 });

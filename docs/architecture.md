@@ -21,10 +21,11 @@ build/            the build script and its helpers (Node, standard library only)
 src/
   pages/          one module per page: metadata + a render function
   components/     functions (props) → HTML string (the banner, Privacy panel and Privacy control render in the browser too)
-  data/           all copy as { en, uk }, plus lists (paintings, navigation)
-  styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css
-  scripts/        browser code: boot.js, app.js, analytics.js, pages/*.js (one entry per page), features/*.js, navigation/*.js,
-                  consent/*.js (answer, banner, Privacy panel), legacy/*.js (the legacy pages' share, until step 4)
+  data/           all copy as { en, uk }, plus lists (paintings, work rows, navigation)
+  styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css, home/*.css (the sections of the home page)
+  scripts/        browser code: boot.js, app.js, analytics.js, page-events.js, pages/*.js (one entry per page), features/*.js,
+                  navigation/*.js, consent/*.js (answer, banner, Privacy panel), hero/, about/, talk/ (arithmetic and texts
+                  without DOM, unit-tested), legacy/*.js (the legacy pages' share, until step 4)
 public/           static files copied as they are (fonts, images, audio, favicon)
 tests/            quality/, unit/, static/, browser/, legacy/, lib/
 docs/             this file and maintenance.md
@@ -51,7 +52,9 @@ Hashes are the first 10 hex characters of the SHA-256 of the file content, so a 
 
 ### What each page gets in `<head>`
 
-`<html lang>`, charset, viewport, `<title>`, canonical link, `hreflang` alternates (`en`, `uk`, `x-default` = English), `<meta name="description">` and Open Graph tags with the same texts, the icon, one style sheet, `boot.js`, the page's entry module and its `modulepreload` links. A page that search engines may index must have a description in every language: the build fails without it. The 404 page is `noindex` and has none.
+`<html lang>`, charset, viewport, `<title>`, canonical link, `hreflang` alternates (`en`, `uk`, `x-default` = English), `<meta name="description">`, `<meta name="author">`, Open Graph and X card tags (the title, the description, the 1200 × 630 preview image with its size), the icon, one style sheet, `boot.js`, the page's entry module and its `modulepreload` links. A page that search engines may index must have a description in every language: the build fails without it. The 404 page is `noindex` and has none. A page may give link previews a shorter text of its own (`share` in `layout()`): the home page does, for Open Graph and for the X card (texts approved on 4 Dec 2026, `src/data/home.mjs`).
+
+**Structured data.** The two home pages carry one `<script type="application/ld+json">` in `<head>`: a `ProfilePage` with its `Person`, the `WebSite` and a `FAQPage` (`src/components/home/structured-data.mjs`, built from `src/data`). It is the one block written into a page: data, not a script that runs, so the Content-Security-Policy (which blocks inline scripts) does not apply to it and the browser reports nothing; `<` is written as `\u003c` inside it. It says nothing that is not on the page or in its description: `tests/static/structured-data.test.mjs` parses it and looks every text up on the page. No other page has one, and a soft navigation swaps it with the rest of the head.
 
 Six more tags are settings for the scripts: `<meta name="vf-pages">` lists the addresses soft navigation may swap in (every rebuilt page except the 404); `<meta name="vf-build">` is the build they come from (a fingerprint of the names of all the rebuilt pages' modules); `<meta name="vf-analytics">`, `<meta name="vf-clarity">` and `<meta name="vf-google">` hold the addresses of the three analytics scripts; `<meta name="vf-consent-css">` the style sheet of the banner and the Privacy panel, loaded when one of them is first needed.
 
@@ -78,9 +81,10 @@ A component takes one props object and returns `html\`…\``. A page module expo
 
 ## Content
 
-- `src/data/site.mjs`: origin, navigation, labels shared by all pages (menu, theme, language, music, viewer).
+- `src/data/site.mjs`: origin, navigation, labels shared by all pages (menu, theme, language, music, viewer). A navigation item may name the pages whose phone menu has it (`phone`): FAQ is in the phone menu of the home page only, as it was on the legacy pages.
 - `src/data/<page>.mjs`: the copy of one page.
 - `src/data/paintings.mjs`: the paintings list.
+- The home page: `home.mjs` (title, descriptions, the person for structured data), `hero.mjs`, `principles.mjs` (the 52 principles of the hero), `work.mjs` with `work-first.mjs` and `work-more.mjs` (the 14 rows), `about.mjs`, `album.mjs`, `faq.mjs`, `recommendations.mjs`, `talk.mjs` (call to action, footer, dialog), `contact.mjs` (links, CV) and `enquiry.mjs` (the address and the letter of the Let's Talk dialog; the one data file the dialog's script imports).
 
 A text is `{ en: '…', uk: '…' }`. Multi-line headings are `{ en: ['line', 'line'], uk: [...] }` and the template puts `<br>` between lines. Arrows and other decoration are added by templates (hidden from screen readers), never stored in the copy.
 
@@ -88,7 +92,7 @@ Texts that scripts need (button states, spoken names) are printed into the HTML 
 
 ## CSS
 
-Order: `tokens.css` → `fonts.css` → `base.css` → `components/*.css` → `pages/<page>.css`. A page lists exactly the files it uses.
+Order: `tokens.css` → `fonts.css` → `base.css` → `components/*.css` → `pages/<page>.css`. A page lists exactly the files it uses. The home page has one style sheet per section instead of one page file: `home/hero.css`, `work.css`, `about.css`, `endurance.css`, `faq.css`, `recommendations.css`, `cta.css` (with the footer), `talk.css`.
 
 **Tokens** (`src/styles/tokens.css`): colours for light and dark, font stacks, type sizes, spacing steps, radii, rule widths, motion. Components use tokens for every value that belongs to the system. A size that exists once, for one composition, stays a literal in that component with nothing else depending on it. A colour is never a literal outside `tokens.css` (checked, see "Code quality checks").
 
@@ -112,9 +116,16 @@ Order: `tokens.css` → `fonts.css` → `base.css` → `components/*.css` → `p
 
 | Element | Property | Why |
 |---|---|---|
-| cursor ring (Paintings) | `transform` | follows the pointer |
+| cursor ring | `transform` | follows the pointer |
 | music button label | `width` | animates to the measured width of the current label |
 | music button bars | `transform` | the wave follows a formula, 60 times a second |
+| hero blocks and the drop preview (home, laptops) | `--col`, `--row`, `--w`, `--h` | the visitor's arrangement; the style sheet turns them into a position (its own values are the default) |
+| a hero block being dragged | `--dx`, `--dy`, `z-index` | follows the pointer, above the others |
+| the hero (home, laptops) | `height` | at least 760 px, more when the text of APPROACH needs it (measured) |
+| the hero grid (home, phones) | `grid-template-columns`, `grid-template-rows` | the tilt, limited by what the photo and the texts need (below, "The phone hero") |
+| the hero (home, phones) | `--hero-header` | the measured height of the header's bar (without the open phone menu) |
+| the recommendations list | `--panel-width` | an open block's width in pixels, so its text does not reflow while the block grows |
+| a recommendation | `--progress` | the time bar of the open block, 0 to 1 |
 
 Everything else is CSS reacting to attributes.
 
@@ -139,11 +150,13 @@ The rule: each edge of every ring reaches 3:1 against the pixels it is drawn ove
 - No globals, no inline scripts, no inline event handlers. Size, nesting and the other limits of "Code quality checks" apply.
 - A feature that finds none of its elements does nothing.
 
-Page features in step 1: `theme` (switch + storage), `menu` (phone menu), `music` (header music button), `viewer` (painting viewer, native `<dialog>`), `cursor-ring` (mouse only), `protect` (no context menu or drag on images), `restore-balance` (404). Started once: `analytics`, the consent watcher, `soft-navigation`.
+Page features: `theme` (switch + storage), `menu` (phone menu), `music` (header music button), `viewer` (painting viewer, native `<dialog>`), `cursor-ring` (mouse only), `protect` (no context menu or drag on images), `restore-balance` (404). Started once: `analytics`, the consent watcher, `soft-navigation`.
+
+The home page adds: `hero-arrange` (laptops: drag, drop to swap, resize, arrow keys; `localStorage` `vf-hero-v7`; "Restore balance"), `hero-hint` (the hint under the hero, until the first change or its Close; `vf-hint-seen`), `hero-portrait` (the photo follows the theme and smiles under the pointer), `hero-tilt` and `hero-sheet` (phones: the tilt, and the sheet of a service or of the principles), `work-list` ("All 14 projects", the phone accordion, rows without a case page focusable on laptops), `about` (More about me opens to its real height; closed, it is inert), `album`, `habits`, `pronounce`, `cat`, `distance`, `faq`, `recommendations`, `talk` (the Let's Talk dialog, a native `<dialog>`). Arithmetic without DOM lives beside them and has unit tests: `hero/layout.js` (the 12 × 8 grid), `about/kilometres.js`, `talk/compose.js` (the letter).
 
 **Phone menu.** The menu button opens and closes it. It also closes when focus leaves it (Tab past its last item, Shift+Tab before its first), on a click or tap outside it, on a click of one of its links, and when the window grows to laptop width. Escape closes it and returns focus to the menu button. Leaving it moves focus nowhere special; if the control that took focus lies under the header or below the window, the page scrolls just enough to show it with its focus ring. A mouse press or a tap may move focus before its click arrives; then the click decides, so a tap on the menu button still toggles the menu.
 
-Storage keys, shared with the legacy pages: `vf-theme`, `vf-music` and `vf-consent` (the analytics answer) in `localStorage`, `vf-consent-first-page` (the first page of the tab, for the banner), `vf-music-pos` (position of the track, so it carries on after a real page load) and `vf-scroll` (scroll positions of history entries) in `sessionStorage`.
+Storage keys, with the names and meaning the legacy pages gave them: `vf-theme`, `vf-music`, `vf-consent` (the analytics answer), `vf-hero-v7` (the hero arrangement of the home page: `{ block: { col, row, w, h } }`; one that no longer fits the grid, or with two blocks on one cell, is dropped) and `vf-hint-seen` in `localStorage`, `vf-consent-first-page` (the first page of the tab, for the banner), `vf-music-pos` (position of the track, so it carries on after a real page load) and `vf-scroll` (scroll positions of history entries) in `sessionStorage`.
 
 ### Soft navigation
 
@@ -154,7 +167,9 @@ Links are real links. With scripts running, a plain click on a link to a rebuilt
 - **The music** is an `Audio` object held by `features/music.js`, not an element in the page, so it is outside everything that is swapped. A swap only gives it new buttons to follow.
 - **Accessibility:** after a swap, focus moves to the page's `h1` and the new title is put into a polite live region (it stays in `<body>`, marked `data-persist`, as do the consent banner and the Privacy panel; a swap closes the panel, and the banner opens again until it has an answer). A new page starts at the top; Back and Forward return to where the page was scrolled. Nothing is animated: the entrance animation of a page plays on a real load only (`<html data-navigation="soft">` switches it off).
 - **Back to a legacy page:** the legacy pages' own soft navigation can leave a history entry that the browser treats as part of the current document. When Back or Forward lands on an address that is not on the list, the page is loaded for real.
-- **A page of another kind** (other style sheet, other entry module) is handled by the same steps; that is what the home page, stories and case pages will use in step 2.
+- **A page of another kind** (other style sheet, other entry module) is handled by the same steps: Paintings and the home page swap this way, in both languages.
+- **A link with a `#section`** to another rebuilt page arrives at that section (`/#works` from Paintings); the features of the new page act on the address as on a real load (`#about` opens More about me, `#cta` opens Let's Talk).
+- **The language switch keeps the reader's place** (`navigation/keep-place.js`), on every rebuilt page: the other language of the same page (the address is one of the page's `hreflang` alternates) arrives with the same section at the same height of the window and with the same parts open, also on Back and Forward between the two. Two things make it work. An element that can be open carries `data-keep="<attributes>"` (for example `data-keep="data-open"`): the named attributes are copied to the same element of the arriving page, and its feature starts from them. The place is the block under a line 30 % down the window; it is found again by its position in the page (both languages have the same structure) and the page is scrolled until it stands where it stood. Focus stays on the language switch (on phones the menu closes, so it goes to the menu button). The arriving page has `<html data-kept>`, which features read to skip an entrance motion. Without JavaScript the switch is a normal page load to the top.
 
 ### Analytics
 
@@ -168,11 +183,22 @@ Every page measures with three services, the rebuilt pages and the legacy pages 
 
 `app.js` calls `start()` once and `pageView()` for the page the browser loaded and after every swap. `pageView()` names the page for the events, resets what is counted once per page view, and sets the three Clarity tags.
 
-| Sent | Data | When | Paintings | 404 |
+| Sent | Data | When | Paintings, home | 404 |
 |---|---|---|---|---|
 | Clarity tag `page` | the address without the language folder and `.html` (`art`; on the 404 page the missing address) | every page view | yes | yes |
 | Clarity tags `theme`, `lang` | `light` / `dark`; `en` / `ua` (the reports keep `ua` for Ukrainian) | every page view; `theme` again when it is switched | yes | yes |
 | `art_open` | `painting`: the English title, in both languages (`data-title-en`) | click on a painting | yes | no paintings |
+| `work_open` | `project`, `clickable`: 1 / 0 | laptops: a click in a project row (`project` is its title; `clickable` says whether the row has a case page). Phones: a tap on "Read the story" (`project` is the address of the case page, as the legacy page sent it, `clickable` 1); opening a row is no event | home | no rows |
+| `work_hover` | `project` | laptops: the pointer rests on a row for 600 ms, once per project and page view | home | |
+| `work_show_all` | none | click on "All 14 projects" / "Show fewer" | home | |
+| `hero_arrange` | `page` | laptops: the pointer lets go of a hero block, once per page view | home | |
+| `hero_restore` | none | click on "Restore balance" | home | |
+| `talk_open` | `page` | click on a Let's Talk button or on a link to `#cta` of the page that has the dialog | home | |
+| `talk_step2`, `talk_send` | none | click on Continue; on Send | home | |
+| `privacy_open` | none | click on the Privacy control of a footer | yes | no control |
+| `cv_download` | `file`: the address without the leading slash | click on a link with `download` or to a PDF | home | |
+| `contact_click` | `channel`: `email`, `whatsapp`, `linkedin`, `github` | click on such a link | home | |
+| `outbound_click` | `url` (120 characters at most) | click on any other link to another site | home | |
 | `theme_toggle` | `to`: `light` / `dark` | click on a theme switch | yes | no switch |
 | `lang_toggle` | `to`: `en` / `ua` | click on a language link | yes | no link |
 | `scroll_depth` | `percent`: 25, 50, 75; `page` | first time the scroll passes the mark, once per page view, on pages that scroll more than 200 px | yes | only if the window is short enough to scroll |
@@ -181,9 +207,9 @@ Every page measures with three services, the rebuilt pages and the legacy pages 
 
 An event goes to Vercel as `va('event', { name, data })`, to Clarity as `clarity('event', name)` and to Google Analytics as `gtag('event', name, data)`, the same names and data; the last two only after "Allow".
 
-The legacy pages send their own events through `src/scripts/legacy/events.js`, a port of the old script with the same names and data: `work_open`, `work_hover`, `work_show_all`, `hero_arrange`, `hero_restore`, `privacy_open` (the home page's own Privacy button), `talk_open`, `talk_step2`, `talk_send`, `art_open`, `theme_toggle`, `lang_toggle`, `cv_download`, `contact_click`, `outbound_click`. When the page that has a control is rebuilt, add its event to `onClick()` in analytics.js.
+The click and pointer events of the rebuilt pages are in `src/scripts/page-events.js` (`CLICKS`: a selector, the event name, how its data is read from the element); `app.js` starts it for every page view. When a control is added or rebuilt, add its event there. The legacy pages (the case pages) send theirs through `src/scripts/legacy/events.js`: `theme_toggle`, `lang_toggle`, `privacy_open` and the link events (`cv_download`, `contact_click`, `outbound_click`), which it takes from `page-events.js`.
 
-Three differences from the legacy script, all on purpose: a Ukrainian page reports the same `page` as the English one (the language is in `lang`, as before, when both languages shared one address); `lang_toggle` is sent on the click, before the other page arrives; the 404 page reports its real theme (the legacy one always said `light`). A fourth, a fix: a legacy page keeps its theme on its own root (`#vf-root`, `#pt-root` …); the legacy runtime's `#dc-root` comes first in the page and has no theme, so the old script reported `light` on dark case pages. `themeRoot()` takes the root that has a `data-theme`.
+`privacy_open` was sent by the home page only, for its own Privacy link; the shared Privacy control now sends it on every page that has one. Three differences from the legacy script, all on purpose: a Ukrainian page reports the same `page` as the English one (the language is in `lang`, as before, when both languages shared one address); `lang_toggle` is sent on the click, before the other page arrives; the 404 page reports its real theme (the legacy one always said `light`). A fourth, a fix: a legacy page keeps its theme on its own root (`#vf-root`, `#pt-root` …); the legacy runtime's `#dc-root` comes first in the page and has no theme, so the old script reported `light` on dark case pages. `themeRoot()` takes the root that has a `data-theme`.
 
 ### Consent
 
@@ -193,7 +219,7 @@ Decided by Vlad on 2 Dec 2026 (canvas, Decisions page, board "Consent · decided
 - **The answer** is kept in localStorage under `vf-consent` as `{"choice":"granted"|"denied","at":"<ISO time>"}` (`src/scripts/consent/choice.js`). It is valid for 183 days; after that, or when it cannot be read (a bad value, a time more than a day ahead), there is no answer and the banner asks again. When storage is blocked there is never an answer: Clarity and Google Analytics never load, and the banner does not ask a question whose answer could not be kept.
 - **Applying it** (`choose()`), at once and without a reload. "Allow" starts both, or resumes them (Clarity gets `start` with an empty settings object, which keeps the settings of its tag, then `consentv2` with analytics granted; Google's `ga-disable-G-JBVL0WE7ST` flag goes back to `false`). "Don't allow" after "Allow" stops both at once: `clarity('stop')` and `window['ga-disable-G-JBVL0WE7ST'] = true` (Google's opt-out for one measurement ID); then it deletes `_clck`, `_clsk`, `_ga` and `_ga_*` for this host and every parent domain (Google sets its cookies on the highest one) and Clarity's tab id `_cltk` in sessionStorage. Custom events then go to Vercel only.
   - Why `stop`, not `clarity('consent', false)`: in Clarity's script, `consent(false)` erases its cookies, stops, and starts again 250 ms later without cookies (the "no-consent mode" of its Consent API v2), so the recording goes on. `stop` and `start` are commands of Clarity's open-source script (microsoft/clarity, `packages/clarity-js/src/clarity.ts`), reached through `window.clarity` like the documented ones, but not on its documentation pages. A stopped Clarity does not restart on a soft navigation (its `pushState` hook checks that it is running). Clarity sends what it had recorded before the answer, once, as it stops. If its script was still on its way at the answer, the stop waits in its queue and runs right after Clarity's start; Clarity sets its cookies in between, so the site deletes what Clarity and Google keep again whenever one of their scripts finishes loading after "Don't allow" (`afterLateScript`).
-  - Google Analytics sends events in batches a few seconds apart: an event from before the answer (the legacy home page's `privacy_open`, sent by the click that opens Privacy) can leave in the next batch, up to about 5 s after "Don't allow". Nothing recorded after the answer is sent. The monthly check allows that one batch within 10 s of the answer and nothing after it. On the live home page (the real domain, 2026-12-03) Google's tag also asked `www.googletagmanager.com/a`, five times after "Allow" and once 0.5 s after "Don't allow"; the check runs on its test host and never sees it. Vlad kept the rule strict: exactly one `/g/collect`, nothing else (3 Dec 2026).
+  - Google Analytics sends events in batches a few seconds apart: an event from before the answer (`privacy_open`, sent by the click that opens Privacy) can leave in the next batch, up to about 5 s after "Don't allow". Nothing recorded after the answer is sent. The monthly check allows that one batch within 10 s of the answer and nothing after it. On the live home page (the real domain, 2026-12-03) Google's tag also asked `www.googletagmanager.com/a`, five times after "Allow" and once 0.5 s after "Don't allow"; the check runs on its test host and never sees it. Vlad kept the rule strict: exactly one `/g/collect`, nothing else (3 Dec 2026).
   - "Allow" again after "Don't allow" on the same page: Google keeps the visitor's id in memory and writes only its session cookie `_ga_JBVL0WE7ST` on its next hit; `_ga` comes back on the next page load, with a new id, so Google counts a new user from there. That suits a withdrawal (the old id was deleted). A second `gtag('config')` does not change it (tried with the real script, 2026-12-03).
   - Microsoft's own cookies (third-party cookies, on Microsoft's domains) and the MUID sync pixel. Decided by Vlad on 3 Dec 2026: after "Allow" they are allowed; the site does not block them, and the Privacy text covers them (after "Allow", Microsoft may set its own cookies outside this site; the site cannot delete them, the visitor can, in the browser settings). What was measured, and what was not:
     - In Ireland, with Clarity's real endpoints (the preview, 2026-12-03): none of these. No cookie on Microsoft's domains, and nothing asks `c.clarity.ms` or `c.bing.com`. The tag served there says `"track":false`.
@@ -201,11 +227,11 @@ Decided by Vlad on 2 Dec 2026 (canvas, Decisions page, board "Consent · decided
     - Microsoft's tag server sometimes answers 400 (once on GitHub, twice in about 40 tries from Ireland). Clarity then does not start on that page.
     - Microsoft's cookie page (updated 2026-10-16) lists `CLID`, `MUID`, `ANONCHK`, `MR` and `SM` as third-party cookies (`CLID`: "Identifies the first-time Clarity saw this user on any site using Clarity") and does not say when they are set.
     - The site cannot delete cookies of other domains, so they may stay after "Don't allow"; from that answer on, Clarity gets nothing but its one last upload.
-    - The monthly check accepts these five cookies on `clarity.ms` and `bing.com`, and requests to `c.clarity.ms` and `c.bing.com`, after "Allow" only. Before "Allow" any of them fails it, and so does, at any time, any other cookie of another domain, or any host other than the site's own, Clarity's, Google's and the two IP location services the Privacy text names (`ipwho.is`, `get.geojs.io`, legacy home page). Two log lines say which of them appeared. When the tag answers 400, the check opens the page again, at most 3 tries in all (docs/maintenance.md).
-- **The banner** (`src/scripts/consent/banner.js`, look in `src/styles/components/consent-banner.css`) is not on the first screen. It opens on the first scroll of a page (counted from after the load, so a restored scroll position is not one) or at once on the first change to another page: a soft navigation, or a new load of another page in the same tab (sessionStorage `vf-consent-first-page` holds the first page). A page that cannot scroll asks on the first page change. It asks only where the analytics run. It is a modal `<dialog>` (`showModal()`): the page behind is dimmed with `--veil-55`, inert, and does not scroll (`html:has(.consent[open]) { overflow: hidden }`); `cancel` is prevented, so Escape does nothing; focus starts on its heading (`tabindex="-1"`), and Tab goes round the Privacy link and the two answers only. Anything else that closes it (a soft navigation closes every dialog) opens it again. Its link opens the Privacy panel on top of it, scrolled to "Your choice"; closing the panel returns focus to the link; an answer there closes the banner too. On the legacy home page the composition hint is hidden while the banner is open and comes back after the answer if it has not been seen.
+    - The monthly check accepts these five cookies on `clarity.ms` and `bing.com`, and requests to `c.clarity.ms` and `c.bing.com`, after "Allow" only. Before "Allow" any of them fails it, and so does, at any time, any other cookie of another domain, or any host other than the site's own, Clarity's, Google's and the two IP location services the Privacy text names (`ipwho.is`, `get.geojs.io`, asked by the home page). Two log lines say which of them appeared. When the tag answers 400, the check opens the page again, at most 3 tries in all (docs/maintenance.md).
+- **The banner** (`src/scripts/consent/banner.js`, look in `src/styles/components/consent-banner.css`) is not on the first screen. It opens on the first scroll of a page (counted from after the load, so a restored scroll position is not one) or at once on the first change to another page: a soft navigation, or a new load of another page in the same tab (sessionStorage `vf-consent-first-page` holds the first page). A page that cannot scroll asks on the first page change. It asks only where the analytics run. It is a modal `<dialog>` (`showModal()`): the page behind is dimmed with `--veil-55`, inert, and does not scroll (`html:has(.consent[open]) { overflow: hidden }`); `cancel` is prevented, so Escape does nothing; focus starts on its heading (`tabindex="-1"`), and Tab goes round the Privacy link and the two answers only. Anything else that closes it (a soft navigation closes every dialog) opens it again. Its link opens the Privacy panel on top of it, scrolled to "Your choice"; closing the panel returns focus to the link; an answer there closes the banner too. On the home page the composition hint is hidden while the banner is open and comes back after the answer if it has not been seen (CSS).
 - **Only when needed.** `consent/consent.js` (2.1 KB) is on every page and only watches. The banner, the Privacy panel, their components, data and style sheet load with `import()` and a `<link>` when one of them is first needed (about 16 KB of modules and 6 KB of CSS); the budgets do not count them.
-- **The Privacy panel** is a shared component (`src/components/privacy-panel.mjs`, texts in `src/data/privacy.mjs`), rendered in the browser when it is first opened (`consent/privacy-dialog.js`). Its "Your choice" row has two pills with `aria-pressed`; the current answer is filled, and before an answer neither is. A press applies at once. Every footer has a Privacy control (`src/components/privacy-open.mjs`), a button that looks like the home page's Privacy link, shown only with JavaScript. The legacy home page keeps its own panel (`#vf-privacy`) with the same texts and the same row until step 2 rebuilds it; `tests/static/privacy.test.mjs` checks that it and `src/data/privacy.mjs` say the same.
-- **Legacy pages** get all of it from the same modules. They load `assets/js/vf-analytics.js` as they always did; the build writes that file now (`build/lib/legacy-kit.mjs`): a classic script that adds the `<meta>` settings of a rebuilt page and imports the hashed entry `src/scripts/pages/legacy.js`. That entry starts the analytics with the legacy events, watches for consent, and puts a Privacy control at the start of each footer's place line (`src/scripts/legacy/footer.js`; the home page has its own). Its style sheet, `legacy-kit.<hash>.css`, holds the tokens scoped to `.vf-kit` (the control and the two dialogs), so nothing of the rebuilt site touches a legacy page's own look; the dialogs take the legacy page's theme. The four `*.dc.html` fragments that case pages embed are not pages and load nothing.
+- **The Privacy panel** is a shared component (`src/components/privacy-panel.mjs`, texts in `src/data/privacy.mjs`), rendered in the browser when it is first opened (`consent/privacy-dialog.js`). Its "Your choice" row has two pills with `aria-pressed`; the current answer is filled, and before an answer neither is. A press applies at once. Every footer has a Privacy control (`src/components/privacy-open.mjs`), an underlined button, shown only with JavaScript. The home page uses the shared panel too (its own panel went with the legacy page); `tests/static/privacy.test.mjs` keeps the sentences that were decided.
+- **Legacy pages** get all of it from the same modules. They load `assets/js/vf-analytics.js` as they always did; the build writes that file now (`build/lib/legacy-kit.mjs`): a classic script that adds the `<meta>` settings of a rebuilt page and imports the hashed entry `src/scripts/pages/legacy.js`. That entry starts the analytics with the legacy events, watches for consent, and puts a Privacy control at the start of each footer's place line (`src/scripts/legacy/footer.js`). Its style sheet, `legacy-kit.<hash>.css`, holds the tokens scoped to `.vf-kit` (the control and the two dialogs), so nothing of the rebuilt site touches a legacy page's own look; the dialogs take the legacy page's theme. The four `*.dc.html` fragments that case pages embed are not pages and load nothing.
 
 **Modules loaded later.** The build follows `import('./x.js')` as well as static imports (`build/lib/assets.mjs`): a lazy module gets its content hash like any other, is not preloaded, and is not counted in the budgets. Because a file name is the hash of its code, which holds the names it imports, no module may import another (even lazily) that imports it back: `consent/answer.js` holds what the banner and the panel both need for that reason.
 
@@ -218,6 +244,8 @@ Decided by Vlad on 2 Dec 2026 (canvas, Decisions page, board "Consent · decided
 
 Everything can be read. The phone menu is shown open under the header; the language switch works (it is a link, and then a normal page load); "Restore balance" is a link to the home page. Controls that only make sense with scripts (theme, music, menu button) carry `.u-js-only` and are hidden.
 
+On the home page every part that scripts close is open: all 14 projects with their details, More about me, the five habits, every answer of the questions, all five recommendations one under another. The hero stands in its default arrangement. What needs a script is not shown: the buttons that open and close, the pagers, Pause, the album's arrows (its first photo shows), the hint under the hero, the tilt chip, the distance line and every Let's Talk button (the header's Let's Talk link and the footer's email link remain). `html:not(.js)` rules in the section style sheets do this; `tests/browser/home-sections.test.mjs` checks it.
+
 ## Accessibility rules the tests enforce
 
 Landmarks `header`, `nav`, `main`, `footer`; a skip link on pages with a header; one `h1`; headings in order; every image has `alt`, `width`, `height`; the spoken name of a control contains its visible text; no positive `tabindex`; unique ids. In the browser: no horizontal scroll, no text under 12 px, 44 px targets on phones, contrast 4.5:1 (3:1 for large text), visible focus, nothing focusable inside closed panels, no console errors, no requests to other hosts.
@@ -228,23 +256,23 @@ Landmarks `header`, `nav`, `main`, `footer`; a skip link on pages with a header;
 
 ## The phone hero of the home page
 
-On phones (up to 900 px wide) the home page opens with a grid of tiles that leans with the phone (legacy `index.html`, `#vf-hero-m`; the rebuilt home page keeps this rule). The portrait tile (column 2, rows 2 and 3) shows `portrait-*.png`, 1000 × 1182, with `object-fit: contain` at the bottom, so the whole head always shows.
+On phones (up to 900 px wide) the home page opens with a grid of tiles that leans with the phone (`src/scripts/features/hero-tilt.js`; the rule comes from the legacy page). The hero is one set of blocks for both layouts: on laptops a composition the visitor arranges, on phones this grid. The portrait tile (column 2, rows 2 and 3) shows `portrait-*.png`, 1000 × 1182, with `object-fit: contain` at the bottom, so the whole head always shows.
 
 **Rule: the portrait tile is never wider than the photo fills: tile width ≤ tile height × 1000 / 1182.** A wider tile shows the tile colour beside the shoulders. It holds at rest, at every tilt, with reduced motion, after a resize or a rotation, in both languages and both themes. Only the column split is limited. The hero height (the screen under the header, less the 58 px bar under it, at least 560 px) and the photo stay as they are, and the tilt still moves the grid inside the limit.
 
-**Rule: no service tile is lower or narrower than its text needs** (its padding, the number row, the gap and the title), so no text is cut by its tile. Same conditions as above. Only the row split and the column split are limited, never the design: a title breaks only at its `<br>`, so what it needs does not change with the tilt. If the photo rule and a text width ever disagree, the photo rule wins. If a screen is too low for the texts even at rest, the rows keep their rest split (none of the seven tested sizes is).
+**Rule: no service tile is lower or narrower than its text needs** (its padding, the number row, the gap and the title), so no text is cut by its tile. Same conditions as above. Only the row split and the column split are limited, never the design: a title breaks only at its `<br>`, so what it needs does not change with the tilt. If the photo rule and a text width ever disagree, the photo rule wins. If a screen is too low for the texts even at rest, the rows keep their rest split (none of the seven tested sizes is). Known and kept (Vlad): on short phone screens "PRINCIPLES I WORK BY" touches the top of the hair.
 
 How: for each frame, the tilt code first limits the row tilt, so that rows 2 and 4 stay as high as their texts. Then it limits column 2's share between what the texts of both columns need, and last to what the photo fills. It computes the tile sizes from the fractions it is about to set (not from the tiles, which may still be moving there). What the tilt does not change (the grid's inner size, its gaps, the intro row, what each text needs) is measured again when a `ResizeObserver` sees the grid or the intro change size (a resize, a rotation), when the language changes and when a font arrives. `tests/browser/hero-portrait.test.mjs` checks both rules at seven visible phone sizes, in all nine tilt positions and on every frame between them, in both languages. The laptop portrait (`object-fit: cover`, its own block) is not affected.
 
 ## 404
 
-Vercel serves `/404.html` for every unknown address. That file contains the copy in both languages, each in a block with its `lang`; CSS shows the block that matches `<html lang>`. English is the default. `boot.js` sets `<html lang="uk">` when the address starts with `/uk/` or the browser's first language is Ukrainian, before the first paint, and sets the tab title to the Ukrainian one («404 · Влад Філон»), which the file carries in `<html data-title-uk>`; the English title is "404 · Vlad Filon". `/uk/404.html` is the Ukrainian page itself. The 404 pages are `noindex` and have no canonical or hreflang links: the same file answers for any address.
+Vercel serves `/404.html` for every unknown address. That file contains the copy in both languages, each in a block with its `lang`; CSS shows the block that matches `<html lang>`. English is the default. `boot.js` sets `<html lang="uk">` when the address starts with `/uk/` or the browser's first language is Ukrainian, before the first paint, and sets the tab title to the Ukrainian one («404 · Влад Філон»), which the file carries in `<html data-title-uk>`; the English title is "404 · Vlad Filon". `/uk/404.html` is the Ukrainian page itself. "Restore balance" leads to the home page of the copy's language (`/` or `/uk/`). The 404 pages are `noindex` and have no canonical or hreflang links: the same file answers for any address.
 
 ## Hosting
 
 `vercel.json` sets the build command (`build` then the quality, unit, static and legacy checks: a failing check stops the deploy), the output directory `dist`, security headers and cache rules.
 
-- **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity and the three Google documents for Google Analytics (below). Legacy pages are excluded from this header (they need inline code until they are rebuilt); the exclusion list in `vercel.json` must match `build/legacy.json`, and a unit test checks it.
+- **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity, the three Google documents for Google Analytics and, for connections only, the two services of the home page's distance line (below). The home page is under the policy since it was rebuilt. Legacy pages are excluded from this header (they need inline code until they are rebuilt); the exclusion list in `vercel.json` must match `build/legacy.json`, and a unit test checks it.
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` that allows motion sensors and autoplay for this site only and switches camera, microphone, location and payment off.
 - `/assets/site/*` (hashed CSS and JS): cached for a year, immutable. Fonts: 30 days. HTML: always revalidated.
 
@@ -252,7 +280,7 @@ Vercel serves `/404.html` for every unknown address. That file contains the copy
 
 ### Other hosts in the policy
 
-Clarity's and Google Analytics', each where its own documentation puts it, and nothing else.
+Clarity's and Google Analytics', each where its own documentation puts it, the two location services of the home page, and nothing else.
 
 **Clarity.** The source is Microsoft's page "Content Security Policy" for Clarity (learn.microsoft.com/clarity, setup-and-installation/clarity-csp, read on 2 Dec 2026). It asks for `https://*.clarity.ms` and `https://c.bing.com`.
 
@@ -272,6 +300,15 @@ Microsoft puts both in `default-src`. This policy names every kind of request it
 | `https://*.google.com` | connect | Listed by Google for connections in this variant. |
 
 Google's guide uses `script-src-elem`; this policy's `script-src` covers it. The hosts of Google's full variant (`*.g.doubleclick.net`, `pagead2.googlesyndication.com`, `*.google.<TLD>`, `frame-src`) are for Ads features and are left out. gtag.js is loaded from a file with no inline snippet, so no nonce and no `'unsafe-inline'`.
+
+**The distance line of the home page** ("You're about ≈1,850 km from my desk", More about me). The page asks a service for the rough place of the visitor's IP address and works out the distance to Dublin itself (`src/scripts/features/distance.js`); the Privacy text names both services in its LOCATION row.
+
+| Host | Directives | Reason |
+|---|---|---|
+| `https://ipwho.is` | connect | Asked first: one `fetch` of `https://ipwho.is/`, which answers with a latitude and a longitude. |
+| `https://get.geojs.io` | connect | The backup, asked only when the first does not answer: `https://get.geojs.io/v1/ip/geo.json`. |
+
+Both are in `connect-src` only: nothing of theirs is loaded as a script, an image or a style. The page sends them nothing but the request itself, asks once per tab, and keeps nothing. When neither answers, the line stays hidden.
 
 If the browser console on the deployed site shows a "Refused to …" line that names Clarity or Google, the policy is missing something: check the two guides again before adding a host.
 
@@ -306,10 +343,15 @@ Uncompressed bytes, checked by `tests/static/budgets.test.mjs`. A budget is a ce
 
 | Page | HTML | CSS | JS (all modules + boot) |
 |---|---|---|---|
-| Paintings | 22 KB | 30 KB | 32 KB |
-| 404 | 4 KB | 16 KB | 22 KB |
+| Home | 160 KB | 88 KB | 100 KB |
+| Paintings | 22 KB | 30 KB | 40 KB |
+| 404 | 4 KB | 16 KB | 30 KB |
 
-After rebuild step 1 (consent, and the reload after a new deployment) the pages weigh: Paintings 17.2 KB HTML (18.8 KB in Ukrainian), 25.4 KB CSS, 30.5 KB JS; 404 3.2 KB HTML (2.6 KB in Ukrainian), 13.2 KB CSS, 20.7 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 17 KB of the JS is the shared part every page loads (page life, soft navigation, analytics with the custom events and the consent gate); it is cached once for the whole site. The banner and the Privacy panel load only when needed and are not counted. The JS budgets rose by 6 KB with consent and by 2 KB with the reload after a new deployment (see the CHANGELOG).
+After rebuild step 2 the pages weigh: home 121.5 KB HTML (142.7 KB in Ukrainian), 76.5 KB CSS, 87.4 KB JS in 38 files; Paintings 17.8 KB HTML (19.5 KB in Ukrainian), 25.9 KB CSS, 36.5 KB JS; 404 3.5 KB HTML (2.9 KB in Ukrainian), 13.6 KB CSS, 26.6 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 23 KB of the JS is the shared part every page loads (page life, soft navigation with the language switch that keeps the place, analytics with the events of all pages and the consent gate); it is cached once for the whole site. The banner and the Privacy panel load only when needed and are not counted.
+
+The home page's HTML is large because nothing is fetched later: every project with its details, More about me, ten answers and five recommendations are in the page, in one language (Ukrainian text takes two bytes a letter). The 52 principles of the hero are a data module (6.6 KB of the JS). For comparison, the legacy home page was one file of 575 KB (both languages, styles and scripts inline) and loaded React (139 KB) and the Claude Design runtime (57 KB) on top.
+
+History of the JS budgets: +6 KB with consent and +2 KB with the reload after a new deployment (step 1); Paintings 32 → 40 KB and 404 22 → 30 KB in step 2, when the events of all pages moved into one shared module and the language switch learned to keep the place (see the CHANGELOG).
 
 ## How to…
 
@@ -317,7 +359,9 @@ After rebuild step 1 (consent, and the reload after a new deployment) the pages 
 
 **Add a painting.** Put the WebP into `public/assets/images/art/`, add one entry to `src/data/paintings.mjs`. Sizes, the counter and both languages follow.
 
-**Add a work row.** (From step 2, when the home page is rebuilt.) One entry in `src/data/work.mjs`.
+**Add a work row.** One entry in `src/data/work-first.mjs` (the rows shown at once) or `work-more.mjs` (behind "All projects"); the labels of the button count the rows. A row with `page` links to that case page.
+
+**Add a question.** One entry in `src/data/faq.mjs`; the page and its structured data follow.
 
 **Add a language.** Add its code to `LANGS` in `build/lib/i18n.mjs` with its URL prefix; the build then fails on every text that lacks it, which gives the list of what to translate. Add the language to the switch component.
 

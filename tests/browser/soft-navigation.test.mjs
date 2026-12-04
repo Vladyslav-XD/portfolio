@@ -71,13 +71,19 @@ async function until(page, expression, timeout = 8000) {
   return false;
 }
 
+// The link in the footer of every rebuilt page that leads to the home page.
+const HOME_LINK = '.site-footer__home';
 const onPath = (pathname) => `location.pathname === ${JSON.stringify(pathname)} && document.documentElement.lang !== ''`;
 
-test('a click on EN / УКР swaps the page: address, language, head, focus on the h1, title announced', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
+test('a click on EN / УКР swaps the page: address, language, head, title announced; the reader stays where they were, with the focus on the switch', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
   const mark = await page.evaluate('window.__mark');
   await page.evaluate('scrollTo(0, 700)');
-  await clickOn(page, '.lang-switch');
+  const [x, y] = await centreOf(page, '.lang-switch');
+  const left = await page.evaluate('Math.round(scrollY)'); // where the English page is when the link is clicked
+  assert.ok(left > 100, 'the page is scrolled before the click');
+  await page.click(x, y);
   assert.ok(await until(page, `${onPath('/uk/art.html')} && document.querySelector('[aria-live]').textContent !== ''`));
+  assert.equal(await page.evaluate(`document.activeElement.matches('.lang-switch')`), true, 'focus stays on the language switch');
   assert.deepEqual(await page.evaluate(state), {
     path: '/uk/art.html',
     mark,
@@ -88,32 +94,32 @@ test('a click on EN / УКР swaps the page: address, language, head, focus on t
     ogTitle: 'Не арт · Картини · Влад Філон',
     alternates: 'en /art.html, uk /uk/art.html, x-default /art.html',
     heading: 'Картини, яких ніхто не просив',
-    focus: 'H1',
+    focus: 'A',
     announced: 'Не арт · Картини · Влад Філон',
-    scroll: 0,
+    scroll: left,
     sheets: 1,
   });
   assert.deepEqual(await page.evaluate('window.__pushed'), [`${browser.url}/uk/art.html`], 'one history.pushState with the new address: one page view for Vercel Web Analytics');
   assert.deepEqual(page.errors, []);
 }));
 
-test('Back and Forward swap too, and return to where the page was scrolled', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
+test('a link to another page starts it at its top with the focus on the h1; Back and Forward swap too, and return to where each page was scrolled', options, () => withPage('/art.html', { width: 1280 }, async (page) => {
   const mark = await page.evaluate('window.__mark');
   await page.evaluate('scrollTo(0, 700)');
-  const [x, y] = await centreOf(page, '.lang-switch');
-  const left = await page.evaluate('Math.round(scrollY)'); // where the English page is when the link is clicked
+  const [x, y] = await centreOf(page, HOME_LINK);
+  const left = await page.evaluate('Math.round(scrollY)'); // where Paintings is when the link is clicked
   assert.ok(left > 100, 'the page is scrolled before the click');
   await page.click(x, y);
-  assert.ok(await until(page, onPath('/uk/art.html')));
-  assert.equal(await page.evaluate('Math.round(scrollY)'), 0, 'a new page starts at the top');
+  assert.ok(await until(page, `${onPath('/')} && document.querySelector('[data-js="work"]') !== null`));
+  await untilEqual(page, `((now) => [now.mark, now.focus, now.scroll])(${state})`, [mark, 'H1', 0], 'a new page starts at the top, with the focus on its heading');
   await page.evaluate('scrollTo(0, 300)');
   await page.evaluate('history.back()');
-  assert.ok(await until(page, `${onPath('/art.html')} && document.documentElement.lang === 'en'`));
+  assert.ok(await until(page, `${onPath('/art.html')} && document.querySelector('.art-hero') !== null`));
   // The swap is done when focus and the scroll position are back as they were.
   await untilEqual(page, `((now) => [now.mark, now.lang, now.title, now.heading, now.focus, now.scroll])(${state})`, [mark, 'en', 'Not Art · Paintings · Vlad Filon', 'Paintings nobody asked for', 'H1', left]);
   await page.evaluate('history.forward()');
-  assert.ok(await until(page, `${onPath('/uk/art.html')} && document.documentElement.lang === 'uk'`));
-  await untilEqual(page, `((now) => [now.mark, now.lang, now.scroll])(${state})`, [mark, 'uk', 300]);
+  assert.ok(await until(page, `${onPath('/')} && document.querySelector('[data-js="work"]') !== null`));
+  await untilEqual(page, `((now) => [now.mark, now.scroll])(${state})`, [mark, 300]);
   assert.equal((await page.evaluate('window.__pushed')).length, 1, 'Back and Forward push nothing');
   assert.deepEqual(page.errors, []);
 }));
@@ -204,7 +210,7 @@ test('ten swaps in a row leave no duplicate listeners', options, () => withPage(
 
 test('a staged page of another kind: style sheet and features are switched, with no page load', options, async () => {
   const listed = new Map(overrides);
-  listed.set('/art.html', readDist('art.html').replace('content="/art.html /uk/art.html"', 'content="/art.html /uk/art.html /staged/uk/art.html"').replace(/href="\/uk\/art\.html" hreflang="uk"/g, 'href="/staged/uk/art.html" hreflang="uk"'));
+  listed.set('/art.html', readDist('art.html').replace(/(<meta name="vf-pages" content="[^"]*)"/, '$1 /staged/uk/art.html"').replace(/href="\/uk\/art\.html" hreflang="uk"/g, 'href="/staged/uk/art.html" hreflang="uk"'));
   const other = await startBrowser({ overrides: listed });
   try {
     const page = await other.open('/art.html', { width: 1280, inject: PROBE });
@@ -254,8 +260,10 @@ test('legacy pages, new tabs, modified clicks and anchors are left to the browse
   await page.evaluate(`document.querySelector('.skip-link').focus()`);
   await page.press('Enter');
   await untilEqual(page, '[location.pathname, location.hash, window.__mark, window.__pushed.length]', ['/art.html', '#main', mark, 0], 'the skip link is an anchor on this page');
+  // Paintings links to no legacy page itself; the home page does (its case pages), so one of those links is borrowed.
+  await page.evaluate(`document.querySelector('.site-footer__home').setAttribute('href', '/pace-tape.html')`);
   await clickOn(page, '.site-footer__home');
-  assert.ok(await until(page, `location.pathname === '/' && window.__mark !== ${mark}`), 'a link to a legacy page is a normal load');
+  assert.ok(await until(page, `location.pathname === '/pace-tape.html' && window.__mark !== ${mark}`), 'a link to a legacy page is a normal load');
 }));
 
 test('without JavaScript the language link loads the other page', options, () => withPage('/art.html', { width: 1280, scripts: false, inject: '' }, async (page) => {

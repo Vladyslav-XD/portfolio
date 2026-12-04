@@ -1,0 +1,382 @@
+/* Selected Work. One row, two layouts: on laptops the row opens on hover and keyboard focus; on phones its head
+   is a button and one row is open at a time (features/work-list.js). */
+
+.work {
+  padding: 70px 48px 76px;
+  background: var(--surface);
+  color: var(--ink);
+  border-top: var(--rule-thick) solid var(--rule);
+}
+.work__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-10);
+  margin-bottom: 34px;
+}
+.work__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(28px, 4.2vw, 56px);
+  letter-spacing: -0.02em;
+}
+.work__title:focus { outline: none; }
+.work__kicker {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.work-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 2.5px solid var(--rule);
+}
+/* The rows after "All 14 projects". Without scripts the whole list shows. */
+html.js .work:not([data-all]) .work-row[data-extra] { display: none; }
+
+/* The colour a row takes when it opens, the colour of its text then, and of the text on a button in that colour.
+   A black row follows the theme. */
+.work-row { --row: var(--blue); --row-ink: var(--cream); --row-contrast: var(--black); }
+.work-row--yellow { --row: var(--yellow); --row-ink: var(--black); --row-contrast: var(--cream); }
+.work-row--red { --row: var(--red); }
+.work-row--black { --row: var(--surface); --row-ink: var(--ink); --row-contrast: var(--paper); }
+
+.work-row__number {
+  font-size: var(--text-13);
+  color: var(--muted);
+}
+.work-row__title {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.work-row__meta {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  color: var(--muted);
+}
+.work-row__description { margin: 0; }
+.work-detail__tagline {
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.work-detail__column, .work-detail__text, .work-detail__list { margin: 0; padding: 0; }
+.work-detail__label {
+  font-size: var(--text-12);
+  letter-spacing: .16em;
+}
+.work-detail__text, .work-detail__item { font-weight: 500; }
+.work-detail__list {
+  display: grid;
+  list-style: none;
+}
+/* A small square before each item, in the colour of the text. */
+.work-detail__item {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  align-items: baseline;
+  line-height: 1.4;
+}
+.work-detail__item::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: translateY(-2px);
+}
+
+.work__show-all {
+  display: inline-flex;
+  column-gap: .3em;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  margin-top: 18px;
+  padding: 11px var(--space-22);
+  border: var(--rule-mid) solid var(--rule);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--text-13);
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, transform .12s ease;
+}
+.work__show-all > span {
+  display: inline-flex;
+  column-gap: .3em;
+}
+.work__show-all:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.work__show-all:active { transform: scale(.97); }
+
+/* ---- Laptops ---- */
+@media (min-width: 900px) {
+  .work-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px 1fr 84px;
+    gap: 18px;
+    align-items: center;
+    padding: var(--space-24) var(--space-22);
+    overflow: hidden;
+    background: var(--surface);
+    transition: background .25s ease, padding-left .25s ease, color .25s ease;
+  }
+  .work-row + .work-row { border-top: 2.5px solid var(--rule); }
+  .work-row:focus { outline: none; }
+  .work-row__title {
+    font-size: clamp(20px, 2.4vw, 32px);
+    line-height: 1;
+  }
+  .work-row__meta { margin: var(--space-10) 0 0; }
+  .work-row__description {
+    margin-top: 6px;
+    font-weight: 500;
+    font-size: var(--text-14);
+    color: var(--muted);
+  }
+  .work-row__toggle, .work-row__actions, .work-row__no-case, .work-row__nda-dot { display: none; }
+  .work-row__read, .work-row__nda {
+    font-weight: 700;
+    font-size: var(--text-12);
+    letter-spacing: .08em;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--muted);
+    transition: color .25s;
+  }
+  /* READ is the link of the whole row. */
+  .work-row__read::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .page .work-row__read:focus-visible { outline: none; }
+  /* Work under NDA says so where the other rows say READ. */
+  .work-row__nda {
+    position: absolute;
+    right: var(--space-22);
+    top: 50%;
+    width: 84px;
+    transform: translateY(-50%);
+  }
+
+  .work-detail {
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .4s ease, opacity .3s ease, margin-top .3s ease;
+  }
+  .work-detail__tagline {
+    margin: 0;
+    padding-top: var(--space-16);
+    border-top: var(--rule-hair) solid;
+    font-size: 17px;
+  }
+  .work-detail__columns {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1.1fr;
+    gap: var(--space-24);
+    padding-top: var(--space-14);
+  }
+  .work-detail__group + .work-detail__group { margin-top: var(--space-14); }
+  .work-detail__label { margin-bottom: 7px; }
+  .work-detail__text {
+    font-size: var(--text-13);
+    line-height: 1.45;
+  }
+  .work-detail__list { gap: 4px; }
+
+  /* Open: the pointer is over the row, or the keyboard is on it (its READ link, or the row itself when it has no case). */
+  .work-row:hover, .work-row:focus-visible, .work-row:has(.work-row__read:focus-visible) {
+    padding-left: 30px;
+    background: var(--row);
+    color: var(--row-ink);
+  }
+  .work-row:is(:hover, :focus-visible, :has(.work-row__read:focus-visible)) :is(.work-row__number, .work-row__meta, .work-row__description, .work-row__read, .work-row__nda) { color: var(--row-ink); }
+  .work-row:is(:hover, :focus-visible, :has(.work-row__read:focus-visible)) .work-detail {
+    max-height: 360px;
+    margin-top: var(--space-14);
+    opacity: 1;
+  }
+  /* The ring takes the colour of the row's text: a blue ring would vanish on the blue and red rows. */
+  .work-row:focus-visible, .work-row__read:focus-visible::after {
+    outline: var(--focus-width) solid var(--row-ink);
+    outline-offset: var(--focus-offset-inside);
+  }
+  /* A black row keeps the colour of the page: an ink frame shows that it is open. */
+  .work-row--black:is(:hover, :focus-visible, :has(.work-row__read:focus-visible)) { box-shadow: inset 0 0 0 2.5px var(--ink); }
+
+  html:not(.js) .work-detail {
+    max-height: none;
+    margin-top: var(--space-14);
+    opacity: 1;
+  }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 899.98px) {
+  .work {
+    padding-left: var(--space-20);
+    padding-right: var(--space-20);
+  }
+  .work-list { border-top-width: .5px; }
+  .work-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 44px;
+    grid-template-rows: minmax(70px, auto) auto;
+    align-items: center;
+    border-top: var(--rule-mid) solid var(--rule);
+  }
+  .work-row__body { display: contents; }
+  .work-row__number, .work-row__head {
+    position: relative;
+    z-index: 1;
+    grid-row: 1;
+    pointer-events: none;
+  }
+  .work-row__number {
+    grid-column: 1;
+    padding-left: var(--space-14);
+  }
+  .work-row__head {
+    grid-column: 2;
+    padding: var(--space-12) 0;
+  }
+  .work-row__title {
+    font-size: 20px;
+    line-height: 1.05;
+  }
+  .work-row__meta { margin: 6px 0 0; }
+  .work-row__read { display: none; }
+  /* The head of the row is one button: it lies under the texts and carries the sign. */
+  .work-row__toggle {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .work-row__sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--target);
+    height: var(--target);
+    font-weight: 400;
+    font-size: 26px;
+  }
+  .work-row__sign::before { content: '+'; }
+  .work-row__toggle[aria-expanded="true"] .work-row__sign::before { content: '−'; }
+  .work-row__toggle[aria-expanded="true"] {
+    background: var(--row);
+    color: var(--row-ink);
+  }
+  .work-row[data-open] :is(.work-row__number, .work-row__meta, .work-row__title) { color: var(--row-ink); }
+  .page .work-list :is(button, a):focus-visible {
+    outline: var(--focus-width) solid currentColor;
+    outline-offset: -6px;
+  }
+
+  /* The open part: the row's colour, one column. */
+  .work-row__more {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 18px var(--space-22) 48px;
+    border-top: var(--rule-hair) solid var(--row-ink);
+    background: var(--row);
+    color: var(--row-ink);
+  }
+  html.js .work-row:not([data-open]) .work-row__more { display: none; }
+  .work-detail, .work-detail__columns, .work-detail__column { display: contents; }
+  .work-detail__tagline {
+    order: 1;
+    margin: var(--space-16) 0 0;
+    font-size: 18px;
+  }
+  .work-row__description {
+    order: 2;
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: var(--text-16);
+    line-height: 1.45;
+  }
+  .work-detail__group--lead { order: 3; }
+  .work-detail__group--list { order: 4; }
+  .work-detail__group--note { order: 5; }
+  .work-detail__label { margin: 18px 0 6px; }
+  .work-detail__text {
+    font-size: var(--text-15);
+    line-height: 1.45;
+  }
+  .work-detail__list { gap: 6px; }
+  .work-row__no-case {
+    order: 6;
+    margin: var(--space-20) 0 0;
+    font-size: var(--text-12);
+    letter-spacing: var(--track-wide);
+  }
+  .work-row__actions {
+    order: 7;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    margin-top: var(--space-22);
+    border: 2.5px solid var(--row-ink);
+  }
+  /* Only "Let's Talk": the button carries the frame itself. */
+  .work-row__actions--single {
+    grid-template-columns: 1fr;
+    border: 0;
+  }
+  .work-row__story, .work-row__talk {
+    display: flex;
+    column-gap: .3em;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 6px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--text-15);
+    text-align: center;
+  }
+  .work-row__story {
+    background: var(--row-ink);
+    color: var(--row-contrast);
+  }
+  .work-row__talk {
+    width: 100%;
+    border: 0;
+    border-left: 2.5px solid var(--row-ink);
+    background: transparent;
+    color: var(--row-ink);
+    cursor: pointer;
+  }
+  .work-row__actions--single .work-row__talk { border: 2.5px solid var(--row-ink); }
+  /* A black row keeps the colour of the page: an ink frame goes round the open row. */
+  .work-row--black .work-row__toggle[aria-expanded="true"] { box-shadow: inset 2.5px 0 0 var(--ink), inset -2.5px 0 0 var(--ink), inset 0 2.5px 0 var(--ink); }
+  .work-row--black .work-row__more { box-shadow: inset 2.5px 0 0 var(--ink), inset -2.5px 0 0 var(--ink), inset 0 -2.5px 0 var(--ink); }
+}
+
+/* Rows in view rise into place while the page arrives (features/work-list.js sets data-arrive on laptops). */
+.work-row[data-arrive] { transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+.work-row[data-arrive="wait"] {
+  opacity: 0;
+  transform: translateY(20px);
+}

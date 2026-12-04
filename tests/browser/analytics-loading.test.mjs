@@ -6,7 +6,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn } from '../lib/browser.mjs';
-import { builtPages, legacy, readDist } from '../lib/site.mjs';
+import { builtPages, legacy, mayAsk, readDist } from '../lib/site.mjs';
 import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, analyticsStarted, asked, count, hostsOf, isClarityHost, isGoogleHost, scrolledTo, startAnalyticsBrowser, tagsAsked } from '../lib/analytics.mjs';
 import { LEGACY_CONTROL } from '../lib/consent.mjs';
 import { QUIET_MS, until } from '../lib/wait.mjs';
@@ -38,7 +38,7 @@ test('on a local address a rebuilt page loads no analytics and sends nothing, ev
     await page.evaluate('window.__tick(12)');
     await page.sleep(QUIET_MS); // the clicks, the scroll and the clock have been handled: watch for anything sent late
     assert.deepEqual(await page.evaluate('window.__sent'), [], built.url);
-    assert.deepEqual(hostsOf(page), [new URL(browser.url).host], `${built.url}: only the test server`);
+    assert.deepEqual(hostsOf(page).filter((host) => !mayAsk(built.id).includes(host)), [new URL(browser.url).host], `${built.url}: only the test server`);
     assert.equal(count(page, site.analyticsScript), 0, built.url);
     assert.deepEqual(page.errors, [], built.url);
     page.disconnect();
@@ -50,7 +50,7 @@ test('on a public address, after "Allow", a rebuilt page contacts its own origin
     const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl, consent: 'granted' });
     await analyticsStarted(page, true, built.url);
     const own = new URL(browser.publicUrl).host;
-    assert.deepEqual(hostsOf(page).filter((host) => host !== own && !isClarityHost(host) && !isGoogleHost(host)), [], built.url);
+    assert.deepEqual(hostsOf(page).filter((host) => host !== own && !isClarityHost(host) && !isGoogleHost(host) && !mayAsk(built.id).includes(host)), [], built.url);
     assert.equal(count(page, site.analyticsScript), 1, `${built.url}: Vercel's script, once`);
     assert.equal(count(page, CLARITY_TAG), 1, `${built.url}: the Clarity tag, once`);
     assert.equal(count(page, GOOGLE_TAG), 1, `${built.url}: Google's tag, once`);
@@ -62,7 +62,7 @@ test('on a public address, after "Allow", a rebuilt page contacts its own origin
     assert.deepEqual(queues.clarity.slice(1).map((call) => call.slice(0, 2).join(' ')), ['set page', 'set theme', 'set lang'], built.url);
     assert.deepEqual(queues.google, GOOGLE_START, built.url);
     assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), false, built.url);
-    assert.deepEqual(page.errors.filter((error) => !error.includes('clarity.ms') && !error.includes('googletagmanager.com')), [], built.url);
+    assert.deepEqual(page.errors.filter((error) => !error.includes('clarity.ms') && !error.includes('googletagmanager.com') && !mayAsk(built.id).some((host) => error.includes(host))), [], built.url);
     page.disconnect();
   }
 });
@@ -73,7 +73,7 @@ test('on a public address, before an answer and after "Don’t allow", a rebuilt
       const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl, consent });
       const where = `${built.url}, ${consent || 'no answer'}`;
       await analyticsStarted(page, false, where);
-      assert.deepEqual(hostsOf(page), [new URL(browser.publicUrl).host], `${where}: only the site's own origin`);
+      assert.deepEqual(hostsOf(page).filter((host) => !mayAsk(built.id).includes(host)), [new URL(browser.publicUrl).host], `${where}: only the site's own origin`);
       assert.equal(count(page, site.analyticsScript), 1, where);
       assert.equal(await page.evaluate('typeof window.clarity + " " + typeof window.gtag + " " + typeof window.dataLayer'), 'undefined undefined undefined', where);
       assert.equal(await page.evaluate('document.cookie'), '', `${where}: no cookies`);

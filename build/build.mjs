@@ -4,7 +4,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DEFAULT_LANG, LANGS, missingLanguages, pagePath, pick } from './lib/i18n.mjs';
+import { DEFAULT_LANG, LANGS, missingLanguages, pageFile, pagePath, pick } from './lib/i18n.mjs';
 import { bundleCss, fingerprint, hashedName, moduleGraph, publishModules, squeezeJs, staticClosure } from './lib/assets.mjs';
 import { legacyLoader, scopeTokens } from './lib/legacy-kit.mjs';
 import { imageSize } from './lib/images.mjs';
@@ -112,9 +112,10 @@ function imageReader() {
 
 /** What a page template gets: language, texts, addresses, hashed assets, image sizes. */
 function context({ page, lang, pages, site, legacyRoutes, assets, image }) {
-  const href = (id, hash = '') => {
+  // The page's own language, unless a block in another language asks for its own (the 404 file carries both).
+  const href = (id, hash = '', language = lang) => {
     const target = pages.find((entry) => entry.id === id);
-    if (target) return pagePath(target.file, lang) + hash;
+    if (target) return pagePath(target.file, language) + hash;
     if (id in legacyRoutes) return legacyRoutes[id] + hash;
     throw new Error(`href(): unknown page "${id}"`);
   };
@@ -172,7 +173,7 @@ export async function build({ log = console.log } = {}) {
   for (const { page, assets } of published) {
     for (const { code } of LANGS) {
       const ctx = context({ page, lang: code, pages, site, legacyRoutes, assets: { ...assets, build }, image });
-      write(pagePath(page.file, code).slice(1), String(page.render(ctx)));
+      write(pageFile(page.file, code), String(page.render(ctx)));
     }
   }
 

@@ -12,17 +12,23 @@ requireDist();
 
 const KB = 1024;
 const BUDGETS = {
-  art: { html: 22 * KB, css: 30 * KB, js: 32 * KB },
-  'not-found': { html: 4 * KB, css: 16 * KB, js: 22 * KB },
+  // The whole page is in its HTML, in one language: 14 projects, the album, 10 answers, 5 recommendations, the dialog.
+  home: { html: 160 * KB, css: 88 * KB, js: 100 * KB },
+  // JS of every page grew by about 6 KB in rebuild step 2: the events of all pages in one module and the language
+  // switch that keeps the reader's place (CHANGELOG).
+  art: { html: 22 * KB, css: 30 * KB, js: 40 * KB },
+  'not-found': { html: 4 * KB, css: 16 * KB, js: 30 * KB },
 };
 
+// A script the page loads; structured data (JSON-LD) is a block of the page itself and counts as HTML.
+const isScriptFile = (node) => node.tag === 'script' && node.attrs.type !== 'application/ld+json';
 const size = (href) => statSync(path.join(DIST, href)).size;
 
 function weigh(built) {
   const root = readTree(built.file);
   const css = findAll(root, (node) => node.tag === 'link' && node.attrs.rel === 'stylesheet').map((node) => node.attrs.href);
   const js = [
-    ...findAll(root, (node) => node.tag === 'script').map((node) => node.attrs.src),
+    ...findAll(root, isScriptFile).map((node) => node.attrs.src),
     ...findAll(root, (node) => node.tag === 'link' && node.attrs.rel === 'modulepreload').map((node) => node.attrs.href),
   ];
   return { html: size(built.file), css: css.reduce((sum, href) => sum + size(href), 0), js: js.reduce((sum, href) => sum + size(href), 0) };
@@ -44,7 +50,7 @@ test('style sheets and scripts have a content hash in their name', () => {
     const root = readTree(built.file);
     const hrefs = [
       ...findAll(root, (node) => node.tag === 'link' && /^(stylesheet|modulepreload)$/.test(node.attrs.rel || '')).map((node) => node.attrs.href),
-      ...findAll(root, (node) => node.tag === 'script').map((node) => node.attrs.src),
+      ...findAll(root, isScriptFile).map((node) => node.attrs.src),
     ];
     for (const href of hrefs) assert.match(href, /^\/assets\/site\/(js\/)?[\w-]+\.[0-9a-f]{10}\.(css|js)$/, href);
   }

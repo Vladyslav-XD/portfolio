@@ -1,0 +1,614 @@
+/* Home page hero. One set of blocks, two layouts: on laptops a 12 × 8 composition whose blocks can be moved and
+   resized (features/hero-arrange.js), on phones a grid of tiles that leans with the phone (features/hero-tilt.js).
+   docs/architecture.md, "The phone hero of the home page", holds the two rules of the phone grid. */
+
+.hero {
+  position: relative;
+  transition: background-color var(--time-theme);
+}
+.hero-block { overflow: hidden; }
+.hero-block:focus { outline: none; }
+.hero-block:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset-inside);
+}
+.hero-block--name { background: var(--surface); }
+.hero-block--approach {
+  background: var(--stone);
+  border: var(--rule-mid) solid var(--rule);
+}
+.hero-block--red { background: var(--red); color: var(--cream); --focus-colour: var(--focus-on-red); }
+.hero-block--blue { background: var(--blue); color: var(--cream); --focus-colour: var(--cream); }
+.hero-block--black { background: var(--black); color: var(--cream); --focus-colour: var(--focus-on-dark); }
+.hero-block--yellow { background: var(--yellow); color: var(--black); --focus-colour: var(--black); }
+.hero-block--portrait {
+  background: var(--portrait-ground);
+  transition: background-color var(--time-theme);
+}
+/* The default composition of the laptop hero, in cells of its 12 × 8 grid. The script reads it from here. */
+.hero-block--name { --col: 0; --row: 0; --w: 6; --h: 5; }
+.hero-block--approach { --col: 0; --row: 5; --w: 6; --h: 3; }
+.hero-block--red { --col: 6; --row: 0; --w: 3; --h: 3; }
+.hero-block--blue { --col: 6; --row: 3; --w: 3; --h: 3; }
+.hero-block--black { --col: 6; --row: 6; --w: 3; --h: 2; }
+.hero-block--yellow { --col: 9; --row: 6; --w: 3; --h: 2; }
+.hero-block--portrait { --col: 9; --row: 0; --w: 3; --h: 6; }
+
+.hero-name__greeting {
+  margin: 0;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.hero-name__title {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.hero-name__role, .hero-name__line { margin: 0; }
+.hero-name__role { font-weight: 500; color: var(--muted); }
+.hero-name__line { font-weight: 600; color: var(--ink); }
+
+.hero-service__number {
+  display: block;
+  align-self: flex-start;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+}
+.hero-service__title { display: block; font-weight: 800; }
+.hero-service__description { font-weight: 500; }
+
+.hero-portrait__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* The smile shows while the pointer is over the portrait. */
+.hero-portrait__image--smile { display: none; }
+.hero-block--portrait:hover .hero-portrait__image--smile { display: block; }
+.hero-block--portrait:hover .hero-portrait__image--neutral { display: none; }
+
+.hero-approach__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--header-muted);
+}
+.hero-approach__text {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---- Laptops: the composition ---- */
+@media (min-width: 900px) {
+  .hero {
+    min-height: 760px;
+    overflow: hidden;
+    background: var(--line);
+  }
+  /* A block covers --w × --h cells from cell (--col, --row) of the 12 × 8 grid, which lies 6 px inside the hero;
+     3 px are left free on each side of a block. --dx and --dy follow the pointer while a block is dragged. */
+  .hero-block, .hero__preview {
+    position: absolute;
+    left: calc(var(--col) * (100% - 12px) / 12 + 9px + var(--dx, 0px));
+    top: calc(var(--row) * (100% - 12px) / 8 + 9px + var(--dy, 0px));
+    width: calc(var(--w) * (100% - 12px) / 12 - 6px);
+    height: calc(var(--h) * (100% - 12px) / 8 - 6px);
+  }
+  .hero-block {
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  html.js .hero-block { cursor: grab; }
+  html.js .hero-block[data-drag="move"] { cursor: grabbing; }
+  html.js .hero-block[data-drag="resize"] { cursor: nwse-resize; }
+  /* How fast a block settles: after a drop, a swap, an arrow key, Restore balance. */
+  .hero-block[data-motion] { transition: left var(--settle) cubic-bezier(.5, 0, .2, 1), top var(--settle), width var(--settle), height var(--settle); }
+  .hero-block[data-motion="drop"] { --settle: .18s; }
+  .hero-block[data-motion="swap"] { --settle: .26s; }
+  .hero-block[data-motion="key"] { transition: left .12s, top .12s, width .12s, height .12s; }
+  .hero-block[data-motion="restore"] { --settle: .3s; }
+  .hero-block[data-drag] { transition: none; }
+
+  .hero-block--name { padding: 38px 42px; }
+  .hero-block--approach { padding: 36px 42px; }
+  .hero-block--red { padding: 20px 22px; }
+  .hero-block--blue { padding: 22px; }
+  .hero-block--black { padding: 22px; border: var(--rule-mid) solid var(--rule); }
+  .hero-block--yellow { padding: 22px; }
+  .hero-block--portrait { }
+
+  .hero-name__lines { display: contents; }
+  .hero-name__greeting { font-size: var(--text-13); }
+  .hero-name__title {
+    margin: 10px 0 0;
+    font-size: clamp(52px, 7.5vw, 132px);
+    line-height: .82;
+  }
+  .hero-name__role, .hero-name__line {
+    font-size: clamp(14px, 1.35vw, 17px);
+    letter-spacing: .01em;
+  }
+  .hero-name__role { margin-top: 22px; }
+  .hero-name__line { margin-top: 6px; }
+
+  .hero-service__text { margin-top: auto; }
+  .hero-service__title {
+    font-size: clamp(16px, 1.7vw, 23px);
+    line-height: .98;
+  }
+  .hero-block--red .hero-service__title { font-size: clamp(17px, 1.7vw, 23px); }
+  .hero-block--blue .hero-service__title { font-size: clamp(18px, 1.9vw, 28px); }
+  /* The description opens while the pointer is over the block. */
+  .hero-service__description {
+    max-height: 0;
+    margin: 8px 0 0;
+    overflow: hidden;
+    font-size: 12.5px;
+    line-height: 1.4;
+    opacity: 0;
+    transition: opacity .3s ease, max-height .35s ease;
+  }
+  .hero-block--black .hero-service__description {
+    margin-top: 6px;
+    font-size: var(--text-12);
+    line-height: 1.32;
+  }
+  .hero-block:hover .hero-service__description {
+    max-height: 110px;
+    opacity: 1;
+  }
+  .hero-service__open, .hero-portrait__principles, .hero-bar, .hero-sheet { display: none; }
+
+  .hero-portrait__image {
+    object-fit: cover;
+    object-position: 50% 28%;
+  }
+  .hero-quote {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16px 18px;
+    background: var(--black-85);
+    color: var(--cream);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none;
+  }
+  .hero-block--portrait:hover .hero-quote[data-ready] {
+    opacity: 1;
+    transform: none;
+  }
+  .hero-quote__label {
+    margin: 0 0 8px;
+    font-size: var(--text-12);
+    letter-spacing: var(--track-kicker);
+    color: var(--yellow);
+  }
+  .hero-quote__text {
+    margin: 0;
+    font-style: italic;
+    font-weight: 500;
+    font-size: var(--text-14);
+    line-height: 1.4;
+  }
+  .hero-quote__author {
+    margin: 7px 0 0;
+    font-size: var(--text-12);
+    color: var(--sand);
+    white-space: pre-wrap;
+  }
+
+  .hero-approach__text {
+    margin: 0;
+    font-size: clamp(15px, 1.45vw, 20px);
+    line-height: 1.42;
+  }
+
+  /* The corner that resizes a block: its mark shows while the pointer is over the block. */
+  .hero-block__resize {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 24px;
+    height: 24px;
+    cursor: nwse-resize;
+    touch-action: none;
+  }
+  .hero-block__resize::after {
+    content: '';
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 10px;
+    height: 10px;
+    border-right: 2.5px solid currentColor;
+    border-bottom: 2.5px solid currentColor;
+    opacity: 0;
+    transition: opacity .18s;
+  }
+  .hero-block:hover .hero-block__resize::after { opacity: .5; }
+
+  /* The grid and the place a block will take, shown while a block is moved, resized or has keyboard focus. */
+  .hero__gridlines {
+    position: absolute;
+    inset: 6px;
+    z-index: 1;
+    background-image: repeating-linear-gradient(to right, var(--cream-16) 0 1px, transparent 1px calc(100% / 12)), repeating-linear-gradient(to bottom, var(--cream-16) 0 1px, transparent 1px calc(100% / 8));
+    opacity: 0;
+    transition: opacity .2s;
+    pointer-events: none;
+  }
+  .hero__preview {
+    z-index: 2;
+    border: var(--rule-mid) dashed var(--cream);
+    opacity: 0;
+    transition: opacity .12s;
+    pointer-events: none;
+  }
+  .hero[data-editing] .hero__gridlines,
+  .hero[data-editing] .hero__preview { opacity: 1; }
+
+  /* Restore balance: there while the pointer or the focus is in the hero, gone 0.4 s after they leave. */
+  .hero__controls {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
+    padding: var(--space-14) var(--space-16);
+    opacity: 0;
+    transition: opacity .35s .4s;
+    pointer-events: none;
+  }
+  .hero:hover .hero__controls,
+  .hero:focus-within .hero__controls {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+  .hero__restore {
+    padding: 9px 13px;
+    border: var(--rule-mid) solid var(--black);
+    background: var(--black);
+    color: var(--cream);
+    font-weight: 700;
+    font-size: var(--text-12);
+    letter-spacing: .04em;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform .14s ease, filter .15s ease;
+    --focus-colour: var(--focus-on-dark);
+  }
+  .hero__restore:hover { filter: brightness(.93); transform: translateY(-1px); }
+  .hero__restore:active { transform: scale(.97); }
+
+  /* Without scripts the composition cannot be moved: a plain grid, as high as its texts need. */
+  html:not(.js) .hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    padding: 9px;
+  }
+  html:not(.js) .hero__stage { display: contents; }
+  html:not(.js) .hero-block {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    grid-column: calc(var(--col) + 1) / span var(--w);
+    grid-row: calc(var(--row) + 1) / span var(--h);
+  }
+  html:not(.js) .hero-service__description {
+    max-height: none;
+    opacity: 1;
+  }
+}
+
+/* The hint under the laptop composition. */
+.hero-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 66px;
+  padding: var(--space-10) var(--space-16);
+  background: var(--paper);
+  border-bottom: var(--rule-thick) solid var(--rule);
+}
+.hero-hint__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: var(--target);
+  margin: 0;
+  padding: 8px var(--space-14);
+  border: var(--rule-mid) solid var(--black);
+  background: var(--black);
+  color: var(--cream);
+  white-space: nowrap;
+}
+.hero-hint__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--yellow);
+  color: var(--black);
+}
+.hero-hint__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+.hero-hint__lead {
+  font-weight: 700;
+  font-size: var(--text-13);
+  letter-spacing: .02em;
+}
+.hero-hint__keys {
+  font-size: var(--text-12);
+  letter-spacing: .03em;
+}
+.hero-hint__close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  border: var(--rule-mid) solid var(--rule);
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-16);
+  cursor: pointer;
+}
+.hero-hint__close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+/* Not while the consent banner asks its question, and never on phones. */
+html:has(dialog.consent[open]) .hero-hint { display: none; }
+
+/* ---- Phones: the tiles ---- */
+@media (max-width: 899.98px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    background: var(--rule);
+  }
+  .hero-hint, .hero__gridlines, .hero__preview, .hero__controls, .hero-block__resize, .hero-quote { display: none; }
+
+  /* As high as the screen under the header, less the bar below; the script sets the two splits when the phone leans. */
+  .hero__stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    height: max(560px, calc(100svh - var(--hero-header, 71px) - 58px));
+    padding: 6px;
+  }
+  .hero__stage .hero-block {
+    min-width: 0;
+    min-height: 0;
+  }
+  .hero-block--name {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: 22px 20px 18px;
+  }
+  .hero-name { display: contents; }
+  .hero-name__greeting { font-size: var(--text-12); }
+  .hero-name__title {
+    margin: 0;
+    font-size: clamp(44px, 15vw, 64px);
+    line-height: .84;
+  }
+  .hero-name__role, .hero-name__line { font-size: var(--text-15); }
+  .hero-name__line { margin-top: 2px; }
+
+  .hero-block--red, .hero-block--blue, .hero-block--black, .hero-block--yellow {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: var(--space-14);
+  }
+  .hero-block--red { grid-column: 1; grid-row: 2; }
+  .hero-block--blue { grid-column: 1; grid-row: 3; }
+  .hero-block--black { grid-column: 1; grid-row: 4; }
+  .hero-block--yellow { grid-column: 2; grid-row: 4; }
+  .hero-service__number { min-height: 20px; }
+  .hero-service__title {
+    font-size: 17px;
+    line-height: 1.04;
+  }
+  .hero-service__description { display: none; }
+  /* The whole tile is the button; its plus sits in the top right corner. */
+  .hero-service__open {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: var(--space-14);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    --focus-offset: var(--focus-offset-inside);
+  }
+  .hero-service__plus {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .hero-block--portrait {
+    position: relative;
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+  .hero-portrait__image {
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+  .hero-portrait__principles {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    max-width: 132px;
+    padding: 6px var(--space-12);
+    border: 0;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: var(--text-12);
+    line-height: 1.3;
+    letter-spacing: var(--track-wide);
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .hero-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 58px;
+    padding: 0 8px 0 20px;
+    background: var(--surface);
+    border-top: var(--rule-mid) solid var(--rule);
+  }
+  .hero-bar__work {
+    display: flex;
+    column-gap: .3em;
+    align-items: center;
+    min-height: var(--target);
+    font-weight: 800;
+    font-size: var(--text-16);
+    color: var(--ink);
+  }
+  .hero-bar__tilt {
+    min-height: var(--target);
+    padding: 0 var(--space-16);
+    border: var(--rule-mid) solid var(--ink);
+    border-radius: 40px;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: var(--text-12);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .hero-block--approach { padding: 24px 22px; }
+  .hero-approach__text {
+    margin: var(--space-12) 0 0;
+    font-size: var(--text-15);
+    line-height: 1.45;
+  }
+
+  /* The bottom sheet: a service in its tile's colours, or a principle on black. */
+  .hero-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 300;
+    padding: 22px 20px calc(24px + env(safe-area-inset-bottom));
+    border-top: var(--rule-thick) solid var(--rule);
+    background: var(--black);
+    color: var(--cream);
+    transform: translateY(105%);
+    transition: transform .45s var(--ease-soft);
+    --focus-colour: var(--focus-on-dark);
+  }
+  .hero-sheet[data-open] { transform: none; }
+  .hero-sheet[data-colour="red"] { background: var(--red); --focus-colour: var(--focus-on-red); }
+  .hero-sheet[data-colour="blue"] { background: var(--blue); --focus-colour: var(--cream); }
+  .hero-sheet[data-colour="yellow"] { background: var(--yellow); color: var(--black); --focus-colour: var(--black); }
+  .hero-sheet__number {
+    margin: 0;
+    font-size: var(--text-12);
+    letter-spacing: var(--track-chip);
+  }
+  .hero-sheet__title {
+    margin: var(--space-10) 0 0;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.08;
+  }
+  .hero-sheet[data-colour="principles"] .hero-sheet__title {
+    font-size: 23px;
+    line-height: 1.18;
+  }
+  .hero-sheet__text {
+    margin: var(--space-12) 0 18px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .hero-sheet__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-sheet__next, .hero-sheet__close {
+    min-height: var(--target);
+    padding: 0 18px;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: var(--text-12);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .hero-sheet__next {
+    border: 0;
+    background: var(--cream);
+    color: var(--black);
+  }
+  .hero-sheet__close {
+    border: var(--rule-mid) solid currentColor;
+    background: transparent;
+    color: inherit;
+  }
+
+  /* Without scripts nothing opens a sheet: the tiles are as high as their texts, with the descriptions in them. */
+  html:not(.js) .hero__stage {
+    height: auto;
+    grid-template-rows: auto;
+  }
+  html:not(.js) .hero-service__description {
+    display: block;
+    margin: 6px 0 0;
+    font-size: var(--text-14);
+    line-height: 1.4;
+  }
+  html:not(.js) .hero-block--portrait { min-height: 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sheet { transition: none; }
+}

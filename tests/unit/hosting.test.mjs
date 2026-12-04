@@ -30,12 +30,16 @@ const GOOGLE_HOSTS = {
   connect: ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.google.com'],
 };
 
-test('the Content-Security-Policy allows this site and the documented Clarity and Google Analytics hosts, nothing else', () => {
+// The home page asks one of these roughly where the visitor is, for the distance from Dublin (features/distance.js;
+// docs/architecture.md, "Other hosts in the policy"). Connections only: no script, image or frame of theirs.
+const DISTANCE_HOSTS = ['https://ipwho.is', 'https://get.geojs.io'];
+
+test('the Content-Security-Policy allows this site, the documented Clarity and Google Analytics hosts and the two distance services, nothing else', () => {
   const policy = Object.fromEntries(csp.split('; ').map((directive) => { const [name, ...sources] = directive.split(' '); return [name, sources]; }));
   const expected = {
     'default-src': ["'self'"], 'script-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.script], 'style-src': ["'self'"],
     'img-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.img], 'font-src': ["'self'"], 'media-src': ["'self'"],
-    'connect-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.connect], 'object-src': ["'none'"],
+    'connect-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.connect, ...DISTANCE_HOSTS], 'object-src': ["'none'"],
     'base-uri': ["'self'"], 'form-action': ["'self'"], 'frame-ancestors': ["'self'"],
   };
   assert.deepEqual(policy, expected);
@@ -44,9 +48,8 @@ test('the Content-Security-Policy allows this site and the documented Clarity an
 
 test('rebuilt pages and unknown addresses get the policy; legacy pages do not', () => {
   const has = (pathname) => 'Content-Security-Policy' in headersFor(pathname, hosting);
-  for (const pathname of ['/art.html', '/uk/art.html', '/404.html', '/uk/404.html', '/no-such-page', '/uk/nothing/here']) assert.ok(has(pathname), pathname);
+  for (const pathname of ['/', '/uk/', '/art.html', '/uk/art.html', '/404.html', '/uk/404.html', '/no-such-page', '/uk/nothing/here']) assert.ok(has(pathname), pathname);
   for (const page of legacy.pages) assert.ok(!has(`/${page.file}`), page.file);
-  if (legacy.pages.some((page) => page.file === 'index.html')) assert.ok(!has('/'), 'the legacy home page');
 });
 
 test('every address gets the security headers; hashed files are cached for a year', () => {

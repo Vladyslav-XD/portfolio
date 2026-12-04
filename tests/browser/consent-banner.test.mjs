@@ -8,7 +8,6 @@ import { clickOn, contrast, phoneTargets, problems } from '../lib/browser.mjs';
 import { STUBS, analyticsStarted, hostsOf, startAnalyticsBrowser } from '../lib/analytics.mjs';
 import { BANNER, BANNER_OPEN, RING_INSIDE, focused, wheel } from '../lib/consent.mjs';
 import { QUIET_MS, still, until } from '../lib/wait.mjs';
-import { legacy } from '../lib/site.mjs';
 import { banner } from '../../src/data/privacy.mjs';
 
 let browser;
@@ -129,9 +128,9 @@ test('no banner where the analytics do not run (a local address), nor when stora
   page.disconnect();
 });
 
-const HINT_SHOWN = `[...document.querySelectorAll('#vf-hero-bar')].some((bar) => bar.getClientRects().length > 0)`;
+const HINT_SHOWN = `document.querySelector('[data-js="hero-hint"]').getClientRects().length > 0`;
 
-test('the home page: the composition hint waits while the banner is open and shows after the answer', { ...options, skip: !legacy.pages.some((item) => item.file === 'index.html') }, async () => {
+test('the home page: the composition hint waits while the banner is open and shows after the answer', options, async () => {
   const page = await visit('/', { width: 1440 });
   await until(page, HINT_SHOWN);
   await wheel(page);

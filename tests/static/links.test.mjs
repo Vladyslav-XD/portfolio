@@ -1,4 +1,5 @@
 // Every address a rebuilt page points to exists in dist/, and every #anchor exists in its target page.
+// Only the contact and fundraising links of src/data lead outside the site.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,8 +8,13 @@ import path from 'node:path';
 import { elements, find } from '../../build/lib/html-reader.mjs';
 import { builtPages, DIST, readTree, requireDist } from '../lib/site.mjs';
 import { site } from '../../src/data/site.mjs';
+import { contact } from '../../src/data/contact.mjs';
+import { fund } from '../../src/data/about.mjs';
 
 requireDist();
+
+// The only addresses a link may lead to outside the site: Vlad's contacts and the two fundraising pages (src/data).
+const OUTSIDE = new Set([`mailto:${contact.email}`, contact.whatsapp, contact.linkedin, contact.github, ...fund.links.flatMap((link) => (typeof link.href === 'string' ? [link.href] : Object.values(link.href)))]);
 
 const URL_ATTRIBUTES = ['href', 'src', 'poster', 'data-full', 'data-track'];
 
@@ -34,8 +40,9 @@ function targetFile(value, fromUrl) {
 for (const built of builtPages) {
   test(`${built.url}: every link, script, style sheet and image resolves`, () => {
     for (const { node, attr, value } of references(readTree(built.file))) {
+      if (node.tag === 'a' && attr === 'href' && OUTSIDE.has(value)) continue;
       const target = targetFile(value, built.url);
-      assert.ok(!target.external, `<${node.tag}> ${attr}="${value}" leaves the site`);
+      assert.ok(!target.external, `<${node.tag}> ${attr}="${value}" leaves the site and is not a contact or fundraising link of src/data`);
       assert.ok(existsSync(target.file), `<${node.tag}> ${attr}="${value}" points to a missing file`);
       if (!target.hash || !target.file.endsWith('.html')) continue;
       const page = readTree(path.relative(DIST, target.file));

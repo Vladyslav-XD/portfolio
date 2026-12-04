@@ -75,7 +75,7 @@ test('Restore balance, keyboard and Ukrainian: Enter on the link does the same',
   await page.press('Enter');
   const after = await page.evaluate(copy);
   assert.deepEqual([after.state, after.lines], ['restored', ['РІВНОВАГУ ВІДНОВЛЕНО', 'Повертаю тебе до композиції…', '← Відновити рівновагу']]);
-  assert.equal(await pathAfter(page, '/', 4000), '/');
+  assert.equal(await pathAfter(page, '/uk/', 4000), '/uk/', 'the Ukrainian home page');
 }));
 
 test('Restore balance, touch on a phone', options, () => withPage('/404.html', { width: 390 }, async (page) => {
@@ -94,7 +94,8 @@ test('Restore balance with reduced motion: no animation, the home page opens at 
 test('without JavaScript: English copy, and Restore balance is a plain link home', options, () => withPage('/uk/anything', { width: 390, scripts: false }, async (page) => {
   const state = await page.evaluate(copy);
   assert.deepEqual([state.lang, state.title, state.lines], ['en', TITLE.en, ENGLISH]);
-  assert.equal(await page.evaluate(`document.querySelector('.balance__copy[lang="en"] [data-js="balance-restore"]').getAttribute('href')`), '/');
+  const home = (lang) => page.evaluate(`document.querySelector('.balance__copy[lang="${lang}"] [data-js="balance-restore"]').getAttribute('href')`);
+  assert.deepEqual([await home('en'), await home('uk')], ['/', '/uk/'], 'each copy leads to the home page of its language');
 }));
 
 test('the blocks drift until the balance is restored', options, () => withPage('/404.html', { width: 1280 }, async (page) => {

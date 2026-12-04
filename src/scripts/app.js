@@ -5,13 +5,15 @@
 import { pageView, start as startAnalytics } from './analytics.js';
 import { pageChanged, watchConsent } from './consent/consent.js';
 import { init as softNavigation } from './features/soft-navigation.js';
+import { watchEvents } from './page-events.js';
 
 let mounted = false;
 let page = null;
 
-/** Starts the features of the page that is in the document now, and tells analytics which page it is. */
+/** Starts the features of the page that is in the document now and its events, and tells analytics which page it is. */
 export function startPage(features) {
   page = new AbortController();
+  watchEvents(page.signal);
   for (const init of features) init({ signal: page.signal });
   pageView();
 }
