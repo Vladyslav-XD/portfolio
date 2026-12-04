@@ -88,14 +88,14 @@ test('a click on EN / УКР swaps the page: address, language, head, title anno
     path: '/uk/art.html',
     mark,
     lang: 'uk',
-    title: 'Не арт · Картини · Влад Філон',
+    title: 'Майже арт · Картини · Влад Філон',
     canonical: 'https://www.vladfilon.com/uk/art.html',
     description: 'Особисті картини Влада Філона олією та акрилом.',
-    ogTitle: 'Не арт · Картини · Влад Філон',
+    ogTitle: 'Майже арт · Картини · Влад Філон',
     alternates: 'en /art.html, uk /uk/art.html, x-default /art.html',
     heading: 'Картини, яких ніхто не просив',
     focus: 'A',
-    announced: 'Не арт · Картини · Влад Філон',
+    announced: 'Майже арт · Картини · Влад Філон',
     scroll: left,
     sheets: 1,
   });
@@ -116,7 +116,7 @@ test('a link to another page starts it at its top with the focus on the h1; Back
   await page.evaluate('history.back()');
   assert.ok(await until(page, `${onPath('/art.html')} && document.querySelector('.art-hero') !== null`));
   // The swap is done when focus and the scroll position are back as they were.
-  await untilEqual(page, `((now) => [now.mark, now.lang, now.title, now.heading, now.focus, now.scroll])(${state})`, [mark, 'en', 'Not Art · Paintings · Vlad Filon', 'Paintings nobody asked for', 'H1', left]);
+  await untilEqual(page, `((now) => [now.mark, now.lang, now.title, now.heading, now.focus, now.scroll])(${state})`, [mark, 'en', 'Almost Art · Paintings · Vlad Filon', 'Paintings nobody asked for', 'H1', left]);
   await page.evaluate('history.forward()');
   assert.ok(await until(page, `${onPath('/')} && document.querySelector('[data-js="work"]') !== null`));
   await untilEqual(page, `((now) => [now.mark, now.scroll])(${state})`, [mark, 300]);

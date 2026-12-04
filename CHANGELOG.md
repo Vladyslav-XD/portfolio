@@ -1,3 +1,21 @@
+# Paintings: "Not Art" becomes "Almost Art" (2026-12-04)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's decision of 4 Dec, asked through Cowork.
+
+## Changes
+- `src/data/art.mjs`, the label above the heading: "ALMOST ART" / «МАЙЖЕ АРТ» (was "NOT ART" / «НЕ АРТ»).
+- The title of the page: "Almost Art · Paintings · Vlad Filon" / «Майже арт · Картини · Влад Філон». `og:title` and `twitter:title` follow it.
+- Nothing else on the page changes: the heading, the lead, the descriptions and the paintings stay. No style changed.
+- Older entries of this file keep the old name: they tell what was true then.
+
+## Looked at
+- The label at 360 and 1440 px, English and Ukrainian, light and dark: one line in all eight cases, 90 px wide in English and 80 px in Ukrainian, in the red of the theme.
+
+## Tests
+- `tests/browser/paintings.test.mjs`: 8 new tests, the label's text and that it is on one line and inside the window, at 360 and 1440 px, both languages, both themes.
+- `tests/browser/soft-navigation.test.mjs` names the new title in both languages.
+- `npm test` is green on Node 26.14.0: 292 fast tests and 304 browser tests.
+
 # Rebuild step 2, follow-up: one phone menu, focus in comparisons (2026-12-04)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Asked by Cowork for Vlad, after Cowork's own check of step 2 (commit 2a6a560 on an exact copy: the build and all tests pass; the closed page is identical to the legacy page; one difference in the open states, the focus line in Let's Talk).

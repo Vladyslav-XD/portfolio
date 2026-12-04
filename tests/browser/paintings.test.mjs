@@ -222,3 +222,22 @@ test('without JavaScript: content is readable, the menu is open, the language li
   assert.deepEqual(state, { heading: 'Paintings nobody asked for', lead: '1', menuLinks: 6, paintings: 10, scriptOnly: 0, language: '/uk/art.html' });
   assert.deepEqual(await problems(page, noSidewaysScroll), []);
 }));
+
+// The label above the heading (Vlad, 4 Dec: "Almost Art"): its text, and the whole of it on one line.
+const LABEL = `(() => {
+  const label = document.querySelector('.art-hero__kicker');
+  const range = document.createRange();
+  range.selectNodeContents(label);
+  const box = label.getBoundingClientRect();
+  return { text: label.textContent, lines: new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size, inside: box.left >= 0 && box.right <= innerWidth && label.scrollWidth <= label.clientWidth };
+})()`;
+for (const [pathname, text] of [['/art.html', 'ALMOST ART'], ['/uk/art.html', 'МАЙЖЕ АРТ']]) {
+  for (const width of [360, 1440]) {
+    for (const theme of ['light', 'dark']) {
+      test(`the label on ${pathname} at ${width} px, ${theme}: "${text}" on one line`, options, () => withPage(pathname, { width, theme }, async (page) => {
+        await until(page, still('.art-hero'));
+        assert.deepEqual(await page.evaluate(LABEL), { text, lines: 1, inside: true });
+      }));
+    }
+  }
+}
