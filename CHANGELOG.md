@@ -1,3 +1,25 @@
+# After "Don't allow": Clarity stops in the same task as the click; the check reads its uploads (2026-12-05)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. The live check was red again after the push of 4980bda: two Clarity uploads after "Don't allow" on the home page. Vlad's answers (5 Dec, through Cowork) set the new rule.
+
+## What was wrong in the entry below
+- "A race in the test, not in the site" was half of it. With the moment noted by the page itself, the run on GitHub still showed two uploads after the click. Both halves, measured here by reading the uploads through Chrome (30 answers on a browser slowed down 6 times):
+  - Clarity's own timing: it compresses a regular upload before sending it, so one put together 1 to 2 ms before the click leaves 1 to 4 ms after it (3 of 30). It holds nothing later than the click.
+  - The site: the click reached `choose()` through `import('./answer.js')`, so Clarity was stopped a few milliseconds after the click, not at it. In 2 of 14 answers on the home page its last upload held one change of the page from that gap (a frame of the home page's own animation, 1 ms after the click). Nothing a visitor did was in it, but it was recorded after the answer.
+
+## Changes
+- `src/scripts/consent/consent.js`: a click on a choice button calls `choose()` itself, in the same task; `src/scripts/consent/answer.js` gets `announce()` (the answer on the buttons and the `vf:consent` event), which is what waits for the module now. `answer()` is `choose()` and `announce()`, as the banner uses it. No visible change, no text changed; the Privacy text stays.
+- The rule of the live check (Vlad, 5 Dec): after "Don't allow" at most two Clarity uploads within the first second, the regular one collected before the answer and the last one, then nothing. The test reads both and fails when either holds an event recorded after the click, except the click itself and Clarity's closing records in the last one.
+- `tests/lib/clarity.mjs` (new): reads an upload from Chrome's report of the request (gzipped or plain), and the rule as a function that names what breaks it. A failure message quotes each late event.
+- Decided here, under Vlad's rule of 5 Dec (adjust the check alone while nothing goes out before "Allow" and nothing recorded after "Don't allow" is sent): the closing records are Metric, Dimension, Baseline, Variable and Summary. Dimension was added after the first run: on a recording about one second old, the stop writes the name of Clarity's own upload server (`[792,1,4,["f.clarity.ms"]]`), 1 to 2 ms after the click.
+- `docs/maintenance.md` (the live check, the row in "When a run is red", `consent-choice`) and `docs/architecture.md` ("Consent") say the same.
+
+## Tests
+- `tests/browser/consent-choice.test.mjs`, new: "Don't allow" in Privacy is applied in the same task as the click (Clarity's stop, the kept answer and Google's switch are there before the click returns). 12 of 12 pass.
+- `tests/unit/clarity-uploads.test.mjs`, new, 5 tests: both forms of an upload are read; what cannot be read is named; the rule passes with no upload, the last one alone, or a regular one and the last one; it names a late event, a third upload, an upload later than 1 s, an unread upload and a missing click.
+- `tests/live/services.test.mjs` against the real scripts (clarity-js 0.8.77): 2 of 2, four times on a browser slowed down 6 times and once at full speed. After the change, 8 measured answers on the home page: one upload after the click each time, with closing records only.
+- Run here, by the working rules of 5 Dec: the build, the fast tests and the touched files. The other browser tests run on GitHub.
+
 # CI after the push of step 2: the Clarity check and a page that gave no answer (2026-12-05)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. The first CI run with the rebuilt home page (commit db9d830) was red in three jobs: a browser test of the home page got no answer from Chrome in two of three "Build and test" jobs, and the live check saw two Clarity requests after "Don't allow". Asked by Vlad: find out why.

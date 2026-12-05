@@ -8,7 +8,7 @@
 // in the panel or in the legacy home page's own panel) applies its answer at once.
 
 import { readChoice } from './choice.js';
-import { isLive } from '../analytics.js';
+import { choose, isLive } from '../analytics.js';
 import { lazy, takeWish } from '../lazy.js';
 
 // The first page this tab showed, so a later load of another page counts as a page change.
@@ -36,9 +36,11 @@ function onClick(event) {
   const control = event.target instanceof Element ? event.target.closest('[data-js="privacy-open"], [data-js="consent-choice"]') : null;
   if (!control) return;
   if (control.dataset.js === 'privacy-open') { openPrivacy(control); return; }
-  // A panel with choice buttons has already loaded answer.js (the legacy home page's own panel has not). Should it
-  // fail, the fresh page opens the Privacy panel, where the visitor answers again.
-  lazy(() => import('./answer.js').then((given) => given.answer(control.dataset.choice)), 'privacy').catch(() => {});
+  // The answer is applied here, in the same task as the click: after "Don't allow" Clarity records nothing more,
+  // not even for the milliseconds a module takes to arrive. Showing the answer on the buttons can wait for
+  // answer.js; should that fail, the fresh page opens the Privacy panel, which shows the kept answer.
+  choose(control.dataset.choice);
+  lazy(() => import('./answer.js').then((given) => given.announce(control.dataset.choice)), 'privacy').catch(() => {});
 }
 
 function cameFromAnotherPage() {

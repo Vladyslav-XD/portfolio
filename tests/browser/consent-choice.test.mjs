@@ -160,6 +160,23 @@ test('Privacy shows the current answer; "Don’t allow" there stops both at once
   page.disconnect();
 });
 
+test('"Don’t allow" in Privacy is applied in the same task as the click: Clarity is stopped and the answer kept before the click returns', options, async () => {
+  const page = await visit('/art.html', { consent: 'granted' });
+  await tagsAsked(page, '"Allow" kept');
+  await clickOn(page, '[data-js="privacy-open"]');
+  await until(page, PANEL_OPEN);
+  // One task: nothing of the page (a frame of an animation, a module that arrives) can run between the click and the stop.
+  const atOnce = await page.evaluate(`(() => {
+    window.__sent.splice(0);
+    document.querySelector('dialog.privacy [data-choice="denied"]').click();
+    return [window.__sent.filter((item) => item.service === 'clarity').map((item) => item.call[0]), JSON.parse(localStorage.getItem('vf-consent')).choice, window['ga-disable-${GOOGLE_ID}']];
+  })()`);
+  assert.deepEqual(atOnce, [['stop'], 'denied', true]);
+  await until(page, shows('denied'));
+  assert.deepEqual(await calls(page, 'clarity'), [['stop']], 'and only once');
+  page.disconnect();
+});
+
 // Stands in for Clarity's and Google's scripts arriving late: Clarity starts as its script runs, sets its cookies and
 // tab id, then runs the stop that waited in its queue.
 const LATE = `${KEEP_THEIRS} window.__late = (window.__late || 0) + 1;`;

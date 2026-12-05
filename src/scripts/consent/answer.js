@@ -13,9 +13,14 @@ export function showChoice() {
   }
 }
 
-/** Applies an answer at once and tells the page (the banner closes on it). */
-export function answer(choice) {
-  choose(choice);
+/** Shows an answer that has been applied on the choice buttons and tells the page (the banner closes on it). */
+export function announce(choice) {
   showChoice();
   document.dispatchEvent(new CustomEvent('vf:consent', { detail: { choice } }));
+}
+
+/** Applies an answer at once and announces it. */
+export function answer(choice) {
+  choose(choice);
+  announce(choice);
 }

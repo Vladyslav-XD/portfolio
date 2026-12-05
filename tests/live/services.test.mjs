@@ -3,9 +3,10 @@
 // (Clarity's /collect, Google's /g/collect and anything else) are answered here with an empty 204: nothing reaches
 // Microsoft or Google. The other tests stub both services; only this one sees a change in their code. It fails when
 // - anything goes to Clarity or Google before "Allow", or a cookie of theirs or of another domain is there;
-// - after "Don't allow", Clarity gets anything but its one last upload (the stop sends what was recorded before the
-//   answer), or Google anything but one batch (one /g/collect, with what was recorded before the answer: see
-//   docs/architecture.md, "Consent") within 10 s, also after a soft navigation and Back;
+// - after "Don't allow", Clarity gets more than two uploads in the first second (a regular one, collected before the
+//   answer, and the last one, sent by the stop), anything later, or an event recorded after the click in either
+//   (tests/lib/clarity.mjs reads both); or Google anything but one batch (one /g/collect, with what was recorded
+//   before the answer: see docs/architecture.md, "Consent") within 10 s, also after a soft navigation and Back;
 // - a cookie of theirs on the site's host, or Clarity's tab id, stays after "Don't allow";
 // - after "Allow", a cookie of another domain appears that is not one of Microsoft's own (below), or MUID on the
 //   site's host; or the page asks a host other than its own, Clarity's, Google's and the two the Privacy text names
@@ -29,6 +30,7 @@ import assert from 'node:assert/strict';
 import { CLARITY_TAG, analyticsStarted, isClarityHost, isGoogleHost, startAnalyticsBrowser } from '../lib/analytics.mjs';
 import { BANNER_OPEN, wheel } from '../lib/consent.mjs';
 import { NOTE_MOMENT, watchMoments } from '../lib/browser.mjs';
+import { brokenAfterAnswer, isUpload as isRecording, uploadsSince, watchUploads } from '../lib/clarity.mjs';
 import { until } from '../lib/wait.mjs';
 
 // Their scripts, fetched for real. Everything else on https is answered by the stand-in.
@@ -107,7 +109,6 @@ async function visitor(page, seconds, done = () => false) {
 const hostOf = (url) => new URL(url).host;
 const short = (url) => { const { host, pathname } = new URL(url); return host + pathname; };
 const isTheirs = (url) => isClarityHost(hostOf(url)) || isGoogleHost(hostOf(url));
-const isRecording = (url) => isClarityHost(hostOf(url)) && new URL(url).pathname.endsWith('/collect');
 const isPageView = (url) => /google-analytics\.com$/.test(hostOf(url)) && new URL(url).pathname.endsWith('/collect');
 
 /**
@@ -155,10 +156,8 @@ function track(page, notes) {
 const click = (page, selector) => page.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].find((el) => el.getClientRects().length > 0).click()`);
 
 /**
- * "Allow" or "Don't allow" in the Privacy panel, which then closes. Returns where the page's requests stood (`from`)
- * and the time (`at`) when the page handled the click, as the page itself noted it (watchMoments): a regular upload
- * of Clarity's, about a second after a scroll, can leave in the milliseconds before the click reaches the page, and
- * is not a request after the answer.
+ * "Allow" or "Don't allow" in the Privacy panel, which then closes. Returns the moment the page handled the click, as
+ * the page itself noted it (watchMoments): where its requests stood (`from`) and the time (`at`).
  */
 async function answerInPrivacy(page, choice) {
   await click(page, 'footer [data-js="privacy-open"]');
@@ -183,6 +182,7 @@ async function openAndAllow(pathname) {
   const notes = watchConsole(page);
   track(page, notes);
   await watchMoments(page);
+  watchUploads(page);
   const visit = { page, notes, host, name: pathname === '/' ? 'home' : 'Paintings', refused: false };
   page.on(({ method, params }) => {
     if (method === 'Network.responseReceived' && params.response.url.startsWith(CLARITY_TAG) && params.response.status === 400) visit.refused = true;
@@ -223,18 +223,20 @@ async function allowed(pathname) {
 }
 
 /**
- * "Don't allow" in Privacy, then a visitor (and `more`, a navigation): from the click on, Clarity gets at most its
- * last upload, Google at most one batch within GOOGLE_BATCH_MS and then nothing, and nothing of theirs is kept on
- * the site's host (Microsoft's own cookies may stay: see above).
+ * "Don't allow" in Privacy, then a visitor (and `more`, a navigation): from the click on, Clarity gets nothing that
+ * was recorded after it (brokenAfterAnswer), Google at most one batch within GOOGLE_BATCH_MS and then nothing, and
+ * nothing of theirs is kept on the site's host (Microsoft's own cookies may stay: see above).
  */
 async function withdrawn(visit, where, more = async () => {}) {
   const { page, host } = visit;
-  const { from, at } = await answerInPrivacy(page, 'denied');
+  const answered = await answerInPrivacy(page, 'denied');
+  const { from, at } = answered;
   await visitor(page, WATCH_S.afterWithdrawal);
   await more();
   await noteMicrosoft(visit);
-  const clarity = page.requests.slice(from).filter((url) => isClarityHost(hostOf(url)));
-  assert.ok(clarity.length <= 1 && clarity.every(isRecording), `${where}: at most one Clarity request after "Don't allow", its last upload; got ${clarity.length}: ${clarity.map(short).join(', ') || 'none'}\n    ${page.story()}`);
+  const other = page.requests.slice(from).filter((url) => isClarityHost(hostOf(url)) && !isRecording(url)).map((url) => `a request to ${short(url)}`);
+  const broken = [...other, ...brokenAfterAnswer(uploadsSince(page, answered), at)];
+  assert.ok(broken.length === 0, `${where}: after "Don't allow" Clarity sends nothing recorded after the answer: at most a regular upload and its last one, in the first second; got ${broken.join('; ')}\n    ${page.story()}`);
   const google = page.timed.filter((request) => request.at >= at && isGoogleHost(hostOf(request.url))).map((request) => ({ url: short(request.url), ms: request.at - at }));
   const oneBatch = google.length === 0 || (google.length === 1 && google[0].url.endsWith('/g/collect') && google[0].ms <= GOOGLE_BATCH_MS);
   assert.ok(oneBatch, `${where}: after "Don't allow", Google sends at most one batch (one /g/collect) within ${GOOGLE_BATCH_MS / 1000} s, then nothing; got ${google.map((request) => `${request.url} after ${request.ms} ms`).join(', ')}\n    ${page.story()}`);
