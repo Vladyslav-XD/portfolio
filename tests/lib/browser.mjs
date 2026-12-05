@@ -87,23 +87,12 @@ function record(message, page) {
   if (method === 'Log.entryAdded' && params.entry.level === 'error') page.errors.push(`${params.entry.source}: ${params.entry.text} ${params.entry.url || ''}`.trim());
 }
 
+export { NOTE_MOMENT, settle, watchMoments } from './settle.mjs';
+
 /** Hosts a page asked for, other than the test server itself. */
 export function otherHosts(page, serverUrl) {
   const own = new URL(serverUrl).host;
   return [...new Set(page.requests.map((url) => { try { return new URL(url).host; } catch { return url; } }))].filter((host) => host && host !== own);
-}
-
-/** Scrolls through the page so lazy images load, then returns to the top and waits for fonts. */
-export async function settle(page) {
-  await page.evaluate(`(async () => {
-    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo(0, y); await wait(40); }
-    scrollTo(0, 0);
-    await document.fonts.ready;
-    const pending = [...document.images].filter((img) => !img.complete && img.getClientRects().length > 0);
-    await Promise.race([Promise.all(pending.map((img) => img.decode().catch(() => {}))), wait(5000)]);
-    await wait(900);
-  })()`);
 }
 
 /** The middle of the first element that matches a selector and is displayed, scrolled into view. */

@@ -82,6 +82,10 @@ async function startOnce(command, args, limit) {
   return null;
 }
 
+// How long a command waits for Chrome's answer, and how long the question after a missing answer waits.
+const ANSWER_MS = 30000;
+const PROBE_MS = 3000;
+
 // A page under test never hands an address to another program. Chrome would pass a mailto: link to the mail app of
 // the computer the tests run on, which opens a letter there on every run. Every page gets this script before its
 // own: such a navigation is cancelled and noted in window.__handedOver, where a test can read it.
@@ -133,8 +137,10 @@ async function connect(url) {
   let nextId = 0;
   const pending = new Map();
   const listeners = new Set();
+  const state = { crashed: false, answerMs: ANSWER_MS };
   socket.onmessage = (event) => {
     const message = JSON.parse(event.data);
+    if (message.method === 'Inspector.targetCrashed') state.crashed = true;
     if (message.id && pending.has(message.id)) {
       const { resolve, reject } = pending.get(message.id);
       pending.delete(message.id);
@@ -143,14 +149,22 @@ async function connect(url) {
       for (const listener of listeners) listener(message);
     }
   };
-  // Every command gets an answer or fails after 30 seconds, so a stuck browser is an error with a name, not a hang.
-  const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const ask = (method, params, ms) => new Promise((resolve, reject) => {
     const id = ++nextId;
-    const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Chrome did not answer ${method} within 30 seconds`)); }, 30000);
+    const timer = setTimeout(() => { pending.delete(id); reject(Object.assign(new Error(`Chrome did not answer ${method} within ${ms / 1000} seconds`), { unanswered: true })); }, ms);
     pending.set(id, { resolve: (value) => { clearTimeout(timer); resolve(value); }, reject: (error) => { clearTimeout(timer); reject(error); } });
     socket.send(JSON.stringify({ id, method, params }));
   });
+  // Every command gets an answer or fails after 30 seconds, so a stuck browser is an error with a name, not a hang.
+  // The error says what was asked and what the page was doing, so a red run names its cause.
+  const send = (method, params = {}) => ask(method, params, state.answerMs).catch(async (error) => {
+    if (!error.unanswered) throw error;
+    throw new Error(`${error.message}${await whatThePageDoes(ask, state, method, params)}`);
+  });
   const page = pageApi(send, listeners, () => socket.close());
+  /** For tests of this file: a shorter wait for an answer. */
+  page.answerWithin = (ms) => { state.answerMs = ms; };
+  await send('Inspector.enable');
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Page.addScriptToEvaluateOnNewDocument', { source: STAY_IN_BROWSER });
@@ -160,6 +174,20 @@ async function connect(url) {
   await send('Network.enable');
   await send('Log.enable');
   return page;
+}
+
+/**
+ * For the error of a command that got no answer: the expression that was evaluated, and whether the page's process
+ * crashed, its scripts are busy, or a promise in the expression is simply still waiting.
+ */
+async function whatThePageDoes(ask, state, method, params) {
+  const asked = method === 'Runtime.evaluate' ? ` Asked: ${params.expression.replace(/\s+/g, ' ').trim().slice(0, 160)}.` : '';
+  if (state.crashed) return `${asked} The page's process had crashed.`;
+  const alive = await ask('Runtime.evaluate', { expression: '1', returnByValue: true }, PROBE_MS).then(() => true, () => false);
+  if (state.crashed) return `${asked} The page's process had crashed.`;
+  return alive
+    ? `${asked} The page still answers a simple question: its scripts are not busy, so a promise in what was asked is still waiting.`
+    : `${asked} The page answers nothing at all: its scripts are busy (a long task or an endless loop), or its process is gone.`;
 }
 
 function pageApi(send, listeners, disconnect) {

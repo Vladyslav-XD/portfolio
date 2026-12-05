@@ -28,6 +28,7 @@ import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { CLARITY_TAG, analyticsStarted, isClarityHost, isGoogleHost, startAnalyticsBrowser } from '../lib/analytics.mjs';
 import { BANNER_OPEN, wheel } from '../lib/consent.mjs';
+import { NOTE_MOMENT, watchMoments } from '../lib/browser.mjs';
 import { until } from '../lib/wait.mjs';
 
 // Their scripts, fetched for real. Everything else on https is answered by the stand-in.
@@ -154,16 +155,18 @@ function track(page, notes) {
 const click = (page, selector) => page.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].find((el) => el.getClientRects().length > 0).click()`);
 
 /**
- * "Allow" or "Don't allow" in the Privacy panel, which then closes. Returns
- * where the page's requests stood (`from`) and the time (`at`) at the click.
+ * "Allow" or "Don't allow" in the Privacy panel, which then closes. Returns where the page's requests stood (`from`)
+ * and the time (`at`) when the page handled the click, as the page itself noted it (watchMoments): a regular upload
+ * of Clarity's, about a second after a scroll, can leave in the milliseconds before the click reaches the page, and
+ * is not a request after the answer.
  */
 async function answerInPrivacy(page, choice) {
   await click(page, 'footer [data-js="privacy-open"]');
   const button = `[data-js="consent-choice"][data-choice="${choice}"]`;
   await until(page, `[...document.querySelectorAll('${button}')].some((el) => el.getClientRects().length > 0)`);
   page.mark(`${choice === 'granted' ? '"Allow"' : '"Don\'t allow"'} in Privacy`);
-  const clicked = { from: page.requests.length, at: Date.now() };
-  await click(page, button);
+  await page.evaluate(`(() => { const button = [...document.querySelectorAll(${JSON.stringify(button)})].find((el) => el.getClientRects().length > 0); ${NOTE_MOMENT}; button.click(); })()`);
+  const clicked = page.moments.at(-1);
   await until(page, `JSON.parse(localStorage.getItem('vf-consent')).choice === '${choice}'`);
   await page.evaluate("document.querySelector('dialog.privacy[open]')?.close()");
   await until(page, "![...document.querySelectorAll('dialog.privacy')].some((el) => el.getClientRects().length > 0)");
@@ -179,6 +182,7 @@ async function openAndAllow(pathname) {
   const page = await browser.open(pathname, { origin: browser.publicUrl, network: answerServices(browser.publicUrl) });
   const notes = watchConsole(page);
   track(page, notes);
+  await watchMoments(page);
   const visit = { page, notes, host, name: pathname === '/' ? 'home' : 'Paintings', refused: false };
   page.on(({ method, params }) => {
     if (method === 'Network.responseReceived' && params.response.url.startsWith(CLARITY_TAG) && params.response.status === 400) visit.refused = true;
