@@ -17,6 +17,15 @@ const PROBE = 'window.__mark = Math.random();';
 const HOME = `document.querySelector('[data-js="work"]') !== null && document.querySelector('.site-header') !== null`;
 const CASE = `location.pathname === '/pace-tape.html' && document.querySelector('[id$="-root"]') !== null`;
 const PAINTINGS = `location.pathname === '/art.html' && document.querySelector('.art-hero') !== null`;
+const first = (href) => `document.querySelector('a[href="${href}"]')`;
+/**
+ * A click on a link of a legacy page, once the page has drawn it: its runtime puts the root in first and the links a
+ * moment later, so a click right after CASE found no link on a slow machine (CI, 5 Dec 2026).
+ */
+async function follow(page, link) {
+  await until(page, `Boolean(${link})`);
+  await page.evaluate(`${link}.click()`);
+}
 
 test('the home page and a case page: a normal page load each way, and Back works', options, async () => {
   const page = await browser.open('/', { width: 1280, inject: PROBE });
@@ -27,7 +36,7 @@ test('the home page and a case page: a normal page load each way, and Back works
     await until(page, CASE);
     const caseMark = await page.evaluate('window.__mark');
     assert.notEqual(caseMark, mark, 'the case page is a new document');
-    await page.evaluate(`document.querySelector('a[href="index.html"]').click()`);
+    await follow(page, first('index.html'));
     // The case pages link to "index.html": the rebuilt page shows its own address, "/".
     await until(page, `location.pathname === '/' && ${HOME}`);
     assert.notEqual(await page.evaluate('window.__mark'), caseMark, 'the rebuilt home page is a new document');
@@ -43,16 +52,16 @@ test('a case page links to the sections of the rebuilt home page: Work, About an
   const page = await browser.open('/pace-tape.html', { width: 1280, inject: PROBE });
   try {
     await until(page, CASE);
-    await page.evaluate(`document.querySelector('a[href="index.html#about"]').click()`);
+    await follow(page, first('index.html#about'));
     await until(page, `location.pathname === '/' && location.hash === '#about' && ${HOME} && document.querySelector('[data-js="about"]').hasAttribute('data-open')`);
     await until(page, `Math.abs(document.getElementById('about').getBoundingClientRect().top - 64) <= 1`);
     await page.evaluate('history.back()');
     await until(page, CASE);
-    await page.evaluate(`document.querySelector('a[href="index.html#cta"]').click()`);
+    await follow(page, first('index.html#cta'));
     await until(page, `location.pathname === '/' && ${HOME} && document.querySelector('[data-js="talk"]').open`);
     await page.evaluate('history.back()');
     await until(page, CASE);
-    await page.evaluate(`document.querySelector('a[href="index.html#works"]').click()`);
+    await follow(page, first('index.html#works'));
     await until(page, `location.hash === '#works' && ${HOME} && Math.abs(document.getElementById('works').getBoundingClientRect().top) <= 64`);
   } finally { page.disconnect(); }
 });
@@ -62,7 +71,7 @@ test('a case page and Paintings: a normal page load, and Back shows the case pag
   try {
     await until(page, CASE);
     const mark = await page.evaluate('window.__mark');
-    await page.evaluate(`document.querySelector('a[href="art.html"]').click()`);
+    await follow(page, first('art.html'));
     await until(page, PAINTINGS);
     assert.notEqual(await page.evaluate('window.__mark'), mark);
     await page.evaluate('history.back()');
@@ -77,7 +86,7 @@ test('two case pages still swap in place (the legacy soft navigation), and Back 
     await until(page, CASE);
     const mark = await page.evaluate('window.__mark');
     await page.evaluate('scrollTo(0, 600)');
-    await page.evaluate(`[...document.querySelectorAll('a[href="mocktail-finder.html"]')].find((link) => link.getClientRects().length).click()`);
+    await follow(page, `[...document.querySelectorAll('a[href="mocktail-finder.html"]')].find((link) => link.getClientRects().length)`);
     await until(page, shown('mocktail-finder.html', 'Mocktail Finder'));
     assert.deepEqual(await page.evaluate('[window.__mark, Math.round(scrollY)]'), [mark, 0], 'the same document, the new page at its top');
     await page.evaluate('history.back()');

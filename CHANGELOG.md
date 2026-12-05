@@ -1,3 +1,11 @@
+# After the release of step 2: a race in the `legacy-bridge` test (2026-12-05)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Step 2 was released at 278e039 (main moved by fast-forward; the live site passed the release list). On main, "Build and test (Node latest)" of the Monthly check failed once and passed when run again. Vlad: fix it.
+
+- What the run showed: `tests/browser/legacy-bridge.test.mjs`, `TypeError: Cannot read properties of null (reading 'click')`. The test waited for the root of a legacy case page and clicked a link at once; the page's runtime draws its links a moment after the root. Seen here once in two runs on a browser slowed down 12 times.
+- Fix, in the test only: `follow()` waits until the link is there, then clicks it. All six clicks on legacy links of that file use it. No site file changed.
+- Checked here: the file 8 times on a browser slowed down 12 times and once at full speed, 4 of 4 each time; the fast tests. `main` does not have this commit; it gets it with the next release.
+
 # /uk/ answers itself: no "trailingSlash" rule (2026-12-05)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Found by the release check on the Vercel preview of e069b2a, before the merge; the release stopped there. Vlad's answer (5 Dec, through Cowork): fix first, then release in the same run.
