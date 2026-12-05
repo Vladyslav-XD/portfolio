@@ -1,3 +1,23 @@
+# CI after the push of step 2: the Clarity check and a page that gave no answer (2026-12-05)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. The first CI run with the rebuilt home page (commit db9d830) was red in three jobs: a browser test of the home page got no answer from Chrome in two of three "Build and test" jobs, and the live check saw two Clarity requests after "Don't allow". Asked by Vlad: find out why.
+
+## The Clarity check: a race in the test, not in the site
+- What the run showed: after the second "Don't allow" on the home page, two requests to `i.clarity.ms/collect`, 1 ms apart.
+- Measured inside the page, 19 times, with the real Clarity script: after the page handles the click there is always exactly one request, the last upload of `clarity('stop')` (a beacon, 0 to 4 ms after the click). Clarity's regular upload (an XMLHttpRequest) leaves about a second after a scroll. The test's visitor scrolls, waits a second and clicks, and the test counted "after the answer" from a moment a few milliseconds before the click reached the page. A regular upload that left in those milliseconds was counted as sent after the answer.
+- Fix, in the test only: the page itself notes the moment it handles the click (`NOTE_MOMENT`, `watchMoments` in `tests/lib/settle.mjs`). Chrome reports that note in the same stream as the page's requests, in the order they happened, so the count starts exactly there. `src/scripts/analytics.js` is unchanged.
+
+## The page that gave no answer: cause not found yet
+- What the run showed: `Chrome did not answer Runtime.evaluate within 30 seconds`, in one test of the group "/ at a phone size, reduced motion" in each of two jobs (360 × 844 dark; 390 × 664 light). The third job passed the same tests.
+- Not reproduced here: the six tests of that group 8 times on a browser slowed down 6 times (48 of 48 pass), and the whole `pages` file twice, slowed down 4 times, with two other test files running beside it (240 of 240 pass).
+- So the cause is not known. What changed is that the next red run will name it: the error now says what was asked and whether the page's process crashed, its scripts were busy, or a promise was still waiting (`tests/lib/chrome.mjs`). `settle()` no longer waits without end: a page that grows faster than it is scrolled, or fonts that never finish loading, fail the test with the heights or the font names.
+- Not changed on purpose, until the cause has a name: pages a test has finished with stay open in Chrome until the file ends (up to 120 in `pages`); Chrome is started without the switches that keep hidden pages from being slowed down.
+
+## Tests
+- `tests/browser/test-library.test.mjs` (new, 4 tests): the error of a command without an answer, for a promise that never settles and for busy scripts; `settle()` on a page that never stops growing; a noted moment stands exactly between the requests made before and after it (XMLHttpRequest, beacon and fetch).
+- `tests/live/services.test.mjs`, run here twice against the real scripts: 2 of 2 pass both times.
+- `npm test` is green on Node 26.14.0: 292 fast tests and 308 browser tests (304 before, 4 new). Mail after the run: no new window.
+
 # Paintings: "Not Art" becomes "Almost Art" (2026-12-04)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's decision of 4 Dec, asked through Cowork.
