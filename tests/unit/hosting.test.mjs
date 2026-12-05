@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { cspSource } from '../../build/lib/hosting.mjs';
-import { headersFor, serve, sourceToRegExp } from '../../build/lib/server.mjs';
+import { headersFor, serve, slashRedirect, sourceToRegExp } from '../../build/lib/server.mjs';
 import { hosting, legacy, ROOT } from '../lib/site.mjs';
 
 const cspRule = hosting.headers.find((rule) => rule.headers.some((header) => header.key === 'Content-Security-Policy'));
@@ -88,6 +88,14 @@ test('cspSource() covers every address once the legacy list is empty', () => {
   assert.equal(cspSource({ pages: [{ file: 'index.html' }], paths: [] }), '/((?!index\\.html).+)');
 });
 
+test('slashRedirect() follows the "trailingSlash" rule: false takes the slash off, true adds it to an address without an extension, no rule moves nothing', () => {
+  const addresses = ['/', '/uk/', '/uk', '/uk/art.html', '/pace-tape/widgetbook/', '/pace-tape/widgetbook/assets/NOTICES', '/nothing'];
+  const moved = (config) => Object.fromEntries(addresses.map((address) => [address, slashRedirect(address, config)]).filter(([, to]) => to));
+  assert.deepEqual(moved({}), {});
+  assert.deepEqual(moved({ trailingSlash: false }), { '/uk/': '/uk', '/pace-tape/widgetbook/': '/pace-tape/widgetbook' });
+  assert.deepEqual(moved({ trailingSlash: true }), { '/uk': '/uk/', '/pace-tape/widgetbook/assets/NOTICES': '/pace-tape/widgetbook/assets/NOTICES/', '/nothing': '/nothing/' });
+});
+
 const site = mkdtempSync(path.join(tmpdir(), 'vf-serve-'));
 mkdirSync(path.join(site, 'uk'));
 writeFileSync(path.join(site, 'index.html'), 'home');
@@ -115,4 +123,23 @@ test('serve() answers like the deployment: files, folders, 404.html and headers'
   } finally {
     await server.close();
   }
+});
+
+test('serve() redirects as the "trailingSlash" rule says, with 308 and the query kept; with no rule a folder answers at both addresses', async () => {
+  writeFileSync(path.join(site, 'uk/index.html'), 'головна');
+  const ask = async (config, address) => {
+    const server = await serve({ root: site, config });
+    try {
+      const answer = await fetch(server.url + address, { redirect: 'manual' });
+      return [answer.status, answer.headers.get('location') || (await answer.text())];
+    } finally {
+      await server.close();
+    }
+  };
+  assert.deepEqual(await ask({}, '/uk/'), [200, 'головна']);
+  assert.deepEqual(await ask({}, '/uk'), [200, 'головна']);
+  assert.deepEqual(await ask({ trailingSlash: false }, '/uk/?from=menu'), [308, '/uk?from=menu']);
+  assert.deepEqual(await ask({ trailingSlash: false }, '/'), [200, 'home']);
+  assert.deepEqual(await ask({ trailingSlash: true }, '/uk'), [308, '/uk/']);
+  assert.deepEqual(await ask({ trailingSlash: true }, '/uk/art.html'), [200, 'картини']);
 });

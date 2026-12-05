@@ -1,3 +1,21 @@
+# /uk/ answers itself: no "trailingSlash" rule (2026-12-05)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Found by the release check on the Vercel preview of e069b2a, before the merge; the release stopped there. Vlad's answer (5 Dec, through Cowork): fix first, then release in the same run.
+
+## What was wrong
+- `vercel.json` had `"trailingSlash": false`, so Vercel answered `/uk/` with 308 and sent it to `/uk`. The page's canonical link, its hreflang links and `sitemap.xml` say `/uk/`, and so do the site's own links. Visitors saw the right page after one redirect; a search engine got a canonical address that redirects. `/pace-tape/widgetbook/`, linked from the Pace Tape case page, was redirected the same way.
+- No test saw it: the local server copied Vercel's headers and 404, not this rule, and answered a folder at both addresses.
+
+## Changes
+- `vercel.json`: the `"trailingSlash"` rule is gone. Vercel now redirects no address; a folder page answers at both `/uk/` and `/uk`, and the canonical link says which is the page's address. Decided here (Vlad: "you choose how"): `true` would also redirect every address without a file extension, a wrong address before its 404 and the Widgetbook's `assets/NOTICES` among them; no rule changes nothing else.
+- `build/lib/server.mjs`: `slashRedirect()` follows the rule of `vercel.json` (`false`, `true` or none) and the server answers 308 as Vercel does, so the browser tests and `build/serve.mjs` see what a visitor sees.
+- `docs/architecture.md` ('No "trailingSlash" rule') and `docs/maintenance.md` (the `addresses` test, the row in "When a run is red", what to look at on a preview after a change to `vercel.json`).
+
+## Tests
+- `tests/static/addresses.test.mjs`, new, 2 tests: every address the site names (the sitemap with its alternates, canonical and hreflang links, every link to the site in every page of `dist/`, legacy ones too) answers 200 at that very address. With the old rule it failed with two lines: `/uk/ (in sitemap.xml) answers 308 and sends to /uk` and the same for `/pace-tape/widgetbook/`.
+- `tests/unit/hosting.test.mjs`, 2 new tests: `slashRedirect()` for the three forms of the rule; `serve()` answers 308 with the query kept, and a folder at both addresses when there is no rule.
+- Run here: the build, the fast tests and the browser files that open a folder address. The rest runs on GitHub.
+
 # After "Don't allow": Clarity stops in the same task as the click; the check reads its uploads (2026-12-05)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. The live check was red again after the push of 4980bda: two Clarity uploads after "Don't allow" on the home page. Vlad's answers (5 Dec, through Cowork) set the new rule.

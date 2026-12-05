@@ -1,5 +1,5 @@
 // A static server for dist/ that behaves like the Vercel deployment:
-// headers from vercel.json and 404.html (status 404) for unknown addresses.
+// headers from vercel.json, its "trailingSlash" rule and 404.html (status 404) for unknown addresses.
 // Used by build/serve.mjs and by the browser tests.
 
 import { createServer } from 'node:http';
@@ -26,6 +26,18 @@ export function headersFor(pathname, config) {
     for (const { key, value } of rule.headers) out[key] = value;
   }
   return out;
+}
+
+/**
+ * Where vercel.json's "trailingSlash" rule sends an address before any file is looked for, or null. false: the slash
+ * comes off every address but "/". true: an address whose last part has no file extension gets one. No rule: nothing
+ * is redirected, and a folder answers with its index.html at both addresses.
+ */
+export function slashRedirect(pathname, config) {
+  const { trailingSlash } = config;
+  if (trailingSlash === false && pathname.length > 1 && pathname.endsWith('/')) return pathname.replace(/\/+$/, '') || '/';
+  if (trailingSlash === true && !pathname.endsWith('/') && !path.posix.extname(pathname)) return `${pathname}/`;
+  return null;
 }
 
 function resolveFile(root, pathname) {
@@ -56,8 +68,11 @@ function sendFile(req, res, { file, status, extra }) {
 
 /** Answers one request from `site`: { root, config, overrides }. */
 function handle(req, res, { root, config, overrides }) {
+  const asked = new URL(req.url, 'http://localhost');
+  const moved = slashRedirect(asked.pathname, config);
+  if (moved) { res.writeHead(308, { Location: moved + asked.search }); res.end(); return; }
   let pathname;
-  try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { pathname = '/'; }
+  try { pathname = decodeURIComponent(asked.pathname); } catch { pathname = '/'; }
   const extra = { 'Cache-Control': 'public, max-age=0, must-revalidate', ...headersFor(pathname, config) };
   if (overrides.has(pathname)) {
     const body = Buffer.from(overrides.get(pathname));

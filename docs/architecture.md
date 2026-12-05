@@ -15,7 +15,7 @@ How vladfilon.com is built. Read this before changing anything; `docs/maintenanc
 ```
 build/            the build script and its helpers (Node, standard library only)
   build.mjs       entry point: node build/build.mjs  →  dist/
-  serve.mjs       local preview of dist/ with the same headers and 404 as Vercel
+  serve.mjs       local preview of dist/ with the same headers, redirects and 404 as Vercel
   legacy.json     pages and folders still copied unchanged (empty at the end of step 4)
   lib/            html tag, i18n, image sizes, fingerprints, sitemap, HTML reader, static server, legacy kit
 src/
@@ -277,7 +277,9 @@ Vercel serves `/404.html` for every unknown address. That file contains the copy
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` that allows motion sensors and autoplay for this site only and switches camera, microphone, location and payment off.
 - `/assets/site/*` (hashed CSS and JS): cached for a year, immutable. Fonts: 30 days. HTML: always revalidated.
 
-`build/serve.mjs` and the tests use the same `vercel.json`, so headers and the 404 behave locally as they do on Vercel.
+`build/serve.mjs` and the tests use the same `vercel.json`, so headers, the 404 and the trailing-slash rule behave locally as they do on Vercel.
+
+**No "trailingSlash" rule.** `vercel.json` has none, so Vercel redirects no address: a file answers at its own address, and a folder page answers with its `index.html` at both `/uk/` and `/uk`. The site names the form with the slash everywhere (canonical and hreflang links, `sitemap.xml`, its own links: `/uk/`, `/pace-tape/widgetbook/`), and the canonical link tells a search engine which of the two is the page's address. With `"trailingSlash": false` (until 5 Dec 2026) Vercel answered `/uk/` with a 308 to `/uk`: the canonical address of the Ukrainian home page was a redirect. `"trailingSlash": true` would send `/uk` to `/uk/`, but also every address without a file extension, a wrong one before its 404 and the Widgetbook's `assets/NOTICES` among them. The local server follows whatever the rule is (`slashRedirect()` in `build/lib/server.mjs`), and `tests/static/addresses.test.mjs` asks it for every address the site names: each must answer 200 itself.
 
 ### Other hosts in the policy
 

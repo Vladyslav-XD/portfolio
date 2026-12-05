@@ -66,6 +66,7 @@ npm run build && node --test "tests/live/*.test.mjs"
 - `scripts`: every published script parses; no script or style sheet names another host.
 - `unused`: every file in `dist/` is used by something, or is on the generated list of unreferenced legacy files.
 - `sitemap`: `sitemap.xml` and `robots.txt`.
+- `addresses`: every address the site names (the sitemap with its alternates, canonical and hreflang links, every link to the site in every page of `dist/`, legacy ones too) answers 200 at that very address from the local server, which follows `vercel.json`; a redirect fails it.
 - `privacy`: the sentences of the Privacy panel that were decided (no ads, Microsoft's own cookies, the LOCATION row with both services, the date).
 - `home`: the home page in both languages, what was decided on the legacy page and can be read from the markup: approved title and descriptions, 14 work rows (11 with a story), the hero's parts, More about me, recommendations, the Let's Talk dialog, the footer, no text under 12 px, no React and no Claude Design runtime.
 - `structured-data`: the JSON-LD of the two home pages parses, has the page, the person, the site and the questions, and every text in it is on the page or in its description; no other page has any.
@@ -135,6 +136,7 @@ Open the failed run; the message of the first failing test says what is wrong an
 | `requests to other hosts` | a page asked another site for something | host the file in `public/` |
 | `contrast`, `targets under 44 px`, `text under 12 px`, `sideways scroll` | a design rule is broken at the width in the test name | fix the CSS |
 | `Tab order … is not the document order` | focus skips or reorders controls | fix the markup order or a stray `tabindex` |
+| `… answers 308 and sends to …` (static, `addresses`) | an address the site names for a page is redirected: a rule in `vercel.json` (`trailingSlash`, `cleanUrls`, `redirects`) and the address in the page, the sitemap or a link disagree | make them agree: change the rule, or the address the build writes; architecture, 'No "trailingSlash" rule' |
 | `Chrome was not found` | no Chrome on the machine | install Chrome or set `CHROME_BIN` |
 | only the monthly "newest Node" job is red | the next Node release changes something the build or tests use | fix it before that release becomes the LTS; the site itself is not affected |
 | `nothing goes to Clarity or Google before "Allow"` (live) | the site loads or sends something before the answer | fix it first: it breaks the promise in the Privacy text |
@@ -154,7 +156,7 @@ Open the failed run; the message of the first failing test says what is wrong an
 ## What still needs a person
 
 - **Texts and design.** Nothing checks that a sentence is good or that a page is beautiful.
-- **The Vercel preview.** Headers (`vercel.json`) are tested locally through `build/serve.mjs`, which reads the same file; the first deploy after a change to `vercel.json` is worth one look at the preview.
+- **The Vercel preview.** Headers and the trailing-slash rule (`vercel.json`) are tested locally through `build/lib/server.mjs`, which reads the same file; it copies those two things of Vercel and nothing else, so the first deploy after a change to `vercel.json` is worth one look at the preview: the status of `/uk/`, `/uk`, a page with `.html`, a wrong address and `/pace-tape/widgetbook/`.
 - **The analytics accounts.** The tests stub Clarity and Google Analytics; their own settings live in their dashboards:
   - Google Analytics → Admin → Data streams → the web stream → Enhanced measurement: **Page views** on, and under its advanced settings **Page changes based on browser history events** on. The site sends no page view of its own: with this off, a soft navigation is not counted; with a manual one added, it would be counted twice.
   - Google Analytics → Admin → Data collection: Google signals off (the tag also says so).
@@ -164,5 +166,5 @@ Open the failed run; the message of the first failing test says what is wrong an
 
 ```bash
 npm run build
-node build/serve.mjs      # http://127.0.0.1:8000, same headers and 404 as Vercel; PORT=… changes the port
+node build/serve.mjs      # http://127.0.0.1:8000, same headers, redirects and 404 as Vercel; PORT=… changes the port
 ```
