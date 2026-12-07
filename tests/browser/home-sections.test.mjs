@@ -240,6 +240,39 @@ test('Recommendations on laptops: a click opens a block; Pause becomes Play and 
   });
 });
 
+// Opening a block on laptops changes no height while it grows: its panel keeps the width of an open block, so its
+// text does not wrap into a narrow column for a moment. On 7 Dec 2026 the list was 1232 px high for about 0.1 s
+// instead of 520, everything under it jumped, the page could scroll by itself, and a click on Pause missed it.
+// The first look is taken in the click itself, when the block has just started to grow.
+test('Recommendations on laptops: opening a block moves nothing under it while the block grows', options, async () => {
+  for (const width of [1280, 1440]) {
+    await withPage('/', { width }, async (page) => {
+      await page.evaluate(`(() => {
+        const list = document.querySelector('[data-js="recs"]');
+        const pause = document.querySelector('[data-js="recs-pause"]');
+        const note = () => window.__looks.push([Math.round(list.getBoundingClientRect().height), Math.round(pause.getBoundingClientRect().top + scrollY)]);
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('[data-js="rec-open"]')) return;
+          note();
+          const start = performance.now();
+          const frame = () => { note(); if (performance.now() - start < 1400) requestAnimationFrame(frame); };
+          requestAnimationFrame(frame);
+        });
+      })()`);
+      for (const n of [3, 5, 2]) {
+        await page.evaluate('window.__looks = []');
+        await clickOn(page, `[data-js="rec"]:nth-child(${n}) [data-js="rec-open"]`);
+        await page.sleep(1500);
+        await until(page, STILL);
+        const looks = await page.evaluate('window.__looks');
+        const [height, pause] = looks.at(-1);
+        const moved = looks.filter(([h, p]) => Math.abs(h - height) > 1 || Math.abs(p - pause) > 1);
+        assert.deepEqual(moved, [], `${width} px, block ${n}: the list stays ${height} px high and Pause at ${pause} px from the top of the page while the block grows`);
+      }
+    });
+  }
+});
+
 test('The footer: an ink WhatsApp pill; on phones it is full width and at least 48 px, and the QR code and its line are not shown; Privacy is underlined, 44 px', options, async () => {
   const footer = `(() => {
     const link = document.querySelector('.whatsapp__link');

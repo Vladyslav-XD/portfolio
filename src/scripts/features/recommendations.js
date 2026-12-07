@@ -14,10 +14,15 @@ const two = (number) => String(number).padStart(2, '0');
 function createCarousel(list, count) {
   const items = [...list.querySelectorAll('[data-js="rec"]')];
   const state = { current: 0, elapsed: 0 };
-  /** The panel keeps the width of an open block while its block is still growing. */
+  /**
+   * The panel keeps the width of an open block while its block is still growing: exactly that width, to a fraction
+   * of a pixel, because it does not shrink (styles/home/recommendations.css), so a wider one would be cut off.
+   */
   const size = () => {
-    const room = list.clientWidth - GAP * (items.length - 1);
-    list.style.setProperty('--panel-width', `${Math.ceil((room * GROW) / (GROW + items.length - 1)) + 1}px`);
+    const style = getComputedStyle(list);
+    const inside = list.getBoundingClientRect().width - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+    const room = inside - GAP * (items.length - 1);
+    list.style.setProperty('--panel-width', `${(room * GROW) / (GROW + items.length - 1)}px`);
   };
   const show = (index) => {
     state.current = (index + items.length) % items.length;

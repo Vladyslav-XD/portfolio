@@ -202,7 +202,9 @@
 }
 
 /* Laptops with scripts: a row. The open one is seven times as wide as a closed one; the width of its panel is
-   set by the script, so the text does not flow again while the block grows. */
+   set by the script, so the text does not flow again while the block grows. The panel does not shrink (flex: none):
+   in a block that has only started to grow, its text would wrap into a narrow column, the list would be far higher
+   for a moment and everything under it would jump (7 Dec 2026). The block clips the panel while it grows. */
 @media (min-width: 900px) {
   html.js .recs__list { flex-direction: row; min-height: clamp(380px, 42vw, 520px); }
   html.js .rec {
@@ -213,7 +215,7 @@
   html.js .rec[data-current] { flex-grow: 7; background: var(--surface); }
   html.js .rec__open { display: flex; }
   html.js .rec[data-current] .rec__open { visibility: hidden; }
-  html.js .rec__panel { display: none; flex: 0 1 auto; width: var(--panel-width); }
+  html.js .rec__panel { display: none; flex: none; width: var(--panel-width); }
   html.js .rec[data-current] .rec__panel { display: grid; }
   html.js .rec[data-current] .rec__quote { animation: rec-fade .45s ease .28s both, rec-rise .55s var(--ease-soft) .28s both; }
   html.js .rec__progress {
