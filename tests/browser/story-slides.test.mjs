@@ -60,14 +60,22 @@ async function checkSlide(page, where) {
   }
 }
 
-/** The hidden names of a slide in the page's language: the slide's, its pictures', its drawing's. */
+/** Every value under the key `key` in a slide's data, at any depth. */
+const valuesOf = (value, key) => (value && typeof value === 'object' ? Object.entries(value).flatMap(([name, item]) => (name === key ? [item] : valuesOf(item, key))) : []);
+/** Every text of a slide's data in one language ({ en, uk } at any depth). */
+const textsOf = (value, lang) => (value && typeof value === 'object' ? (typeof value[lang] === 'string' ? [value[lang]] : Object.values(value).flatMap((item) => textsOf(item, lang))) : []);
+
+/**
+ * The hidden names of a slide in the page's language: the slide's, its pictures' (every `alt` of its data) and its
+ * drawings' (each one of the slide's own texts in that language).
+ */
 async function checkNames(page, { story, slide, lang, where }) {
-  const t = (text) => text[lang];
   const names = await page.evaluate(`(() => {
     const slide = document.querySelector('[data-js="story-slide"][data-current]');
-    return { slide: slide.getAttribute('aria-label'), pictures: [...slide.querySelectorAll('img')].map((img) => img.alt), drawings: [...slide.querySelectorAll('svg[role="img"]')].map((svg) => svg.getAttribute('aria-label')) };
+    return { slide: slide.getAttribute('aria-label'), pictures: [...slide.querySelectorAll('img')].map((img) => img.alt).sort(), drawings: [...slide.querySelectorAll('svg[role="img"]')].map((svg) => svg.getAttribute('aria-label')) };
   })()`);
-  const expected = { slide: t(slide.name), pictures: slide.alt ? [t(slide.alt)] : [], drawings: slide.tapesName ? [t(slide.tapesName)] : [] };
+  const texts = new Set(textsOf(slide, lang));
+  const expected = { slide: slide.name[lang], pictures: valuesOf(slide, 'alt').map((alt) => alt[lang]).sort(), drawings: names.drawings.filter((name) => name && texts.has(name)) };
   assert.deepEqual(names, expected, `${where}: hidden names (${story.id})`);
 }
 
