@@ -103,7 +103,10 @@
   --ca-mock-stripe: #ECEAE4;
   --ca-mock-stripe-light: #F4F2EC;
 
-  /* Tverdokhlib Running Team */
+  /* Tverdokhlib Running Team: the club's chalk, track teal and lane orange. */
+  --trt-chalk: #FEFEFE;
+  --trt-teal: #188294;
+  --trt-orange: #E25737;
 
   /* Language Course Landing: the landing page's palette, as its UI kit names it. */
   --lc-cloud: #EEF0F4;

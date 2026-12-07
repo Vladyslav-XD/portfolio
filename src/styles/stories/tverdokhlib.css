@@ -1,1 +1,494 @@
-/* The Tverdokhlib Running Team story: its own slides and colours. Not built yet. */
+/* The Tverdokhlib Running Team story: the club's colours, the cover with the emblem on its stage (a tap changes the
+   background: scripts/story/emblem.js) and the slides of its own (components/story/tverdokhlib.mjs), as on the canvas
+   boards tverdokhlib-01 … -09. Every slide but the last stands on the club's chalk in both themes, so it pins the
+   light theme's text colours. Pictures without an <img> of their own are drawn here. */
+
+.story--tverdokhlib .story-slide:not(.story-slide--end) {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  background: var(--trt-chalk);
+  color: var(--ink);
+}
+.story--tverdokhlib .story-mark--teal { background: var(--trt-teal); }
+.story--tverdokhlib .story-mark--orange { background: var(--trt-orange); }
+
+/* Labels in ink, in bold: the colour names, the typeface. */
+.trt-strong {
+  font-size: var(--text-12);
+  font-weight: 700;
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+
+/* The body of a text slide, and its heading. */
+.trt-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--space-22);
+}
+.trt-heading {
+  margin: 6px 0 0;
+  font-size: 26px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+/* Cover: the stage takes the free space and gives way first on a short screen. */
+.trt-cover {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-22);
+}
+.trt-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  margin: var(--space-14) calc(-1 * var(--space-22)) 0;
+  padding: 18px 0;
+  border-top: var(--rule-mid) solid var(--black);
+  border-bottom: var(--rule-mid) solid var(--black);
+  background: var(--trt-chalk);
+  transition: background-color .35s ease;
+}
+.trt-stage[data-state="teal"] { background: var(--trt-teal); }
+.trt-stage[data-state="orange"] { background: var(--trt-orange); }
+.trt-stage[data-state="ink"] { background: var(--black); }
+/* The three emblems lie on one another; the one of the background shows (design fixes E14, E24): the teal-filled
+   badge on chalk, the reversed badge (without its shadow) on teal and ink, the full-colour emblem on orange.
+   A drawn picture's box has the picture's own shape, so the picture fills it (100% 100%), and it is drawn on the
+   same whole pixels as an <img> of that size would be. */
+.trt-stage__emblem {
+  grid-area: 1 / 1;
+  height: 290px;
+  max-height: 100%;
+  background: center / 100% 100% no-repeat;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.trt-stage__emblem--teal {
+  aspect-ratio: 1006 / 1351;
+  background-image: url('/assets/images/stories/tverdokhlib/emblem-teal.svg');
+}
+.trt-stage__emblem--full {
+  aspect-ratio: 951 / 1305;
+  background-image: url('/assets/images/stories/tverdokhlib/emblem-full.svg');
+}
+.trt-stage__emblem--badge {
+  aspect-ratio: 1006 / 1351;
+  background-image: url('/assets/images/stories/tverdokhlib/emblem-badge.svg');
+}
+.trt-stage[data-state="chalk"] .trt-stage__emblem--teal,
+.trt-stage[data-state="teal"] .trt-stage__emblem--badge,
+.trt-stage[data-state="orange"] .trt-stage__emblem--full,
+.trt-stage[data-state="ink"] .trt-stage__emblem--badge { opacity: 1; }
+/* The button lies over the stage, inside its rules; its ring is drawn inside, in a colour that holds on each background. */
+.trt-stage__button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  --focus-offset: var(--focus-offset-inside);
+}
+.trt-stage[data-state="teal"] .trt-stage__button,
+.trt-stage[data-state="orange"] .trt-stage__button { --focus-colour: var(--black); }
+.trt-stage[data-state="ink"] .trt-stage__button { --focus-colour: var(--focus-on-dark); }
+.trt-stage__hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-10);
+  margin: var(--space-10) 0 var(--space-16);
+}
+.trt-stage__dots {
+  display: flex;
+  gap: 6px;
+}
+.trt-stage__dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--black);
+}
+.trt-stage__dot--chalk { background: var(--trt-chalk); }
+.trt-stage__dot--teal { background: var(--trt-teal); }
+.trt-stage__dot--orange { background: var(--trt-orange); }
+.trt-stage__dot--ink { background: var(--black); }
+.trt-stage__dot[data-current] {
+  outline: var(--rule-mid) solid var(--black);
+  outline-offset: 2px;
+}
+/* With scripts the slide has the screen's height: the stage takes what the texts leave, down to a least height
+   (a basis of 0, so its emblem does not count in the slide's least height); below that the slide scrolls. */
+.js .trt-stage {
+  flex-basis: 0;
+  min-height: 150px;
+}
+/* Without scripts the stage is a picture: no hint under it. */
+html:not(.js) .trt-stage { margin-bottom: var(--space-16); }
+.trt-cover__title {
+  margin: 0;
+  font-size: 38px;
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.025em;
+}
+.trt-cover__lead {
+  margin: var(--space-12) 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.trt-stripe {
+  flex: none;
+  display: flex;
+  height: 34px;
+  border-top: var(--rule-mid) solid var(--black);
+}
+.trt-stripe__part--teal { flex: 3; background: var(--trt-teal); }
+.trt-stripe__part--orange { flex: 2; background: var(--trt-orange); }
+.trt-stripe__part--chalk { flex: 1; background: var(--trt-chalk); }
+
+/* What I did: the facts, then the points share the height down to the bar. */
+.trt-did__facts {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.trt-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.trt-did__key {
+  flex: none;
+  width: 96px;
+  padding-top: 2px;
+}
+.trt-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.trt-did__points,
+.trt-research__cards {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.trt-did__point {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--hair);
+}
+.trt-did__text {
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Research: three cards, each with a close-up of the emblem (decorative), sharing the height. */
+.trt-research__cards { margin-top: var(--space-16); }
+.trt-research__card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  padding: var(--space-12) 0;
+  border-top: var(--rule-mid) solid var(--hair);
+}
+/* A close-up: the emblem at a set width, moved so that the part the card is about shows in the window. */
+.trt-crop {
+  position: relative;
+  flex: none;
+  box-sizing: content-box;
+  width: 104px;
+  height: 128px;
+  overflow: hidden;
+  border: var(--rule-mid) solid var(--black);
+  background: var(--trt-chalk);
+}
+.trt-crop__emblem {
+  position: absolute;
+  aspect-ratio: 1006 / 1351;
+  background: url('/assets/images/stories/tverdokhlib/emblem-teal.svg') center / 100% 100% no-repeat;
+}
+.trt-crop--1 .trt-crop__emblem { top: -34px; left: -8px; width: 225px; }
+.trt-crop--2 .trt-crop__emblem { top: -98px; left: -69px; width: 241px; }
+.trt-crop--3 .trt-crop__emblem { top: -259px; left: -196px; width: 367px; }
+.trt-research__text { min-width: 0; }
+.trt-research__source {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.trt-research__label { line-height: 1.35; }
+.trt-research__finding {
+  margin: 6px 0 0;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.trt-research__in {
+  margin: 6px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.4;
+}
+
+/* The mark: photo, silhouette and emblem in one strip, the captions under them, then the parts of the emblem. */
+.trt-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: var(--space-14);
+  border: var(--rule-mid) solid var(--black);
+}
+.trt-strip__step,
+.trt-version {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-right: var(--rule-mid) solid var(--black);
+}
+.trt-strip__step:last-child,
+.trt-version:last-child { border-right: 0; }
+.trt-strip__frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 182px;
+  overflow: hidden;
+}
+.trt-strip__frame--silhouette { padding: var(--space-10); }
+.trt-strip__frame--emblem { padding: 8px; }
+.trt-strip__caption,
+.trt-version__caption {
+  border-top: var(--rule-mid) solid var(--black);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+.trt-strip__caption { padding: 7px 8px; }
+/* Each picture's box has the picture's own shape, which it fills (as on the stage). */
+.trt-strip__picture,
+.trt-version__picture {
+  display: block;
+  background: center / 100% 100% no-repeat;
+}
+/* A photo fills its frame and is cut to it (here and on the applications). */
+.trt-strip__image,
+.trt-application__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.trt-strip__image { object-position: 50% 30%; }
+.trt-strip__picture--silhouette {
+  height: 160px;
+  aspect-ratio: 422 / 800;
+  background-image: url('/assets/images/stories/tverdokhlib/silhouette.svg');
+}
+.trt-strip__picture--emblem {
+  width: 100%;
+  max-height: 168px;
+  aspect-ratio: 1006 / 1351;
+  background-image: url('/assets/images/stories/tverdokhlib/emblem-teal.svg');
+}
+.trt-parts {
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.trt-parts__row {
+  display: flex;
+  gap: var(--space-12);
+  padding: 9px 0;
+  border-top: var(--rule-mid) solid var(--hair);
+}
+.trt-parts__number {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 40px;
+}
+.trt-parts__digits {
+  font-size: var(--text-12);
+  font-weight: 700;
+  letter-spacing: var(--track-chip);
+}
+.trt-parts__title {
+  font-size: var(--text-16);
+  font-weight: 700;
+}
+.trt-parts__text {
+  margin-top: 2px;
+  font-size: var(--text-14);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Colour and type: three swatches, the typeface, and the three versions of the mark at the bottom. */
+.trt-page--colour { gap: var(--space-14); }
+.trt-swatches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trt-swatch {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-14);
+}
+.trt-swatch__colour {
+  flex: none;
+  width: 96px;
+  min-height: 72px;
+}
+.trt-swatch__colour--teal { background: var(--trt-teal); }
+.trt-swatch__colour--orange { background: var(--trt-orange); }
+.trt-swatch__colour--chalk {
+  border: var(--rule-mid) solid var(--hair);
+  background: var(--trt-chalk);
+}
+.trt-swatch__text { padding: 4px 0; }
+.trt-swatch__about,
+.trt-type__about {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+.trt-type {
+  padding-top: var(--space-12);
+  border-top: var(--rule-mid) solid var(--black);
+}
+.trt-type__about { margin-top: 4px; }
+.trt-versions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: auto;
+  border: var(--rule-mid) solid var(--black);
+}
+.trt-version__frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+  padding: 8px;
+}
+.trt-version__caption { padding: 6px 8px; }
+.trt-version__picture--primary {
+  height: 88px;
+  aspect-ratio: 1006 / 1351;
+  background-image: url('/assets/images/stories/tverdokhlib/emblem-teal.svg');
+}
+.trt-version__picture--simplified {
+  height: 88px;
+  aspect-ratio: 422 / 800;
+  background-image: url('/assets/images/stories/tverdokhlib/emblem-simplified.svg');
+}
+.trt-version__picture--compact {
+  height: 88px;
+  aspect-ratio: 1;
+  background-image: url('/assets/images/stories/tverdokhlib/emblem-compact.svg');
+}
+
+/* A short screen (a small phone, or a phone with the browser's bars): the pictures of the strip and the versions
+   give way first, each keeping its shape; then the slide scrolls. */
+@media (max-height: 700px) {
+  .js .trt-strip__frame { height: 120px; }
+  .js .trt-strip__picture--silhouette { height: 100%; }
+  .js .trt-strip__picture--emblem {
+    width: auto;
+    height: 100%;
+  }
+  .js .trt-version__frame { height: 72px; }
+  .js .trt-version__picture { height: 56px; }
+}
+
+/* Applications: the photo takes the space above its caption and gives way first, down to a least height; the
+   caption's edge has its colour. */
+.trt-application__photo {
+  position: relative;
+  flex: 1;
+  min-height: 120px;
+  overflow: hidden;
+}
+.trt-application__photo--instagram { background: var(--trt-teal); }
+.trt-application__image--tee { object-position: 55% 50%; }
+.trt-application__image--instagram { object-fit: contain; }
+/* Without scripts the slides stand one under another, with no height to share: the photo is shown whole. */
+html:not(.js) .trt-application__image {
+  position: static;
+  height: auto;
+  max-height: 80vh;
+}
+.trt-application__caption {
+  flex: none;
+  padding: var(--space-14) var(--space-22) var(--space-16);
+  border-top: var(--rule-mid) solid var(--black);
+  border-left: 10px solid var(--trt-teal);
+  background: var(--trt-chalk);
+}
+.trt-application__caption--orange { border-left-color: var(--trt-orange); }
+.trt-application__title {
+  margin: 6px 0 0;
+  font-size: 22px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.trt-application__text {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+/* The avatar at four sizes (decorative): the mark stays legible down to a thumbnail. */
+.trt-avatars {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trt-avatars__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.trt-avatars__picture {
+  display: block;
+  border-radius: var(--radius-round);
+  background: url('/assets/images/stories/tverdokhlib/avatar.png') center / cover;
+}
+.trt-avatars__picture--1 { width: 84px; height: 84px; }
+.trt-avatars__picture--2 { width: 54px; height: 54px; }
+.trt-avatars__picture--3 { width: 36px; height: 36px; }
+.trt-avatars__picture--4 { width: 22px; height: 22px; }
