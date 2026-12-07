@@ -64,7 +64,12 @@
 
   /* CHARON */
 
-  /* Drug Dozy */
+  /* Drug Dozy: the cover, the marks, the organiser's lids and the verdicts, the same in both themes. */
+  --dd-blue: #1E3FCF;
+  --dd-red: #D6231A;
+  --dd-yellow: #F2C200;
+  --dd-night: #DEDCD6;
+  --dd-green: #2E9E5B;
 
   /* E-commerce UX Audit: the cover's path line, the screenshots' ground, the shop's colours in the "Should be" mocks. */
   --ca-path: #322c23;
