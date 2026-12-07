@@ -1,7 +1,8 @@
 // The ravens of the CHARON story (scripts/story/ravens.js, design fixes E8 and J14): with reduced motion they sit on
 // their perches at once and cover no text and no picture on any slide, in both languages, and none are on the last
 // slide; with motion the flock flies to the new slide from the edge it comes in from, crosses the last slide and
-// leaves; a tap turns a raven to ash for good and does not turn the slide; a soft navigation leaves nothing behind.
+// leaves; what a raven does by itself (it bobs, it hops) ends within 5 s after it lands (WCAG 2.2.2); a tap turns a
+// raven to ash for good and does not turn the slide; a soft navigation leaves nothing behind.
 // A raven standing on letters (data-char, the cover's title) stands on its own word: that word is not counted.
 
 import { test, before, after } from 'node:test';
@@ -57,6 +58,21 @@ const FIRST_FLIGHTS = `[0, 1].map((i) => {
   return flight ? flight[2] : null;
 })`;
 const where = `location.hash || '#1'`;
+// From now on, every change of a raven's state with its time: [which raven, state, ms].
+const TIMED = `(() => {
+  window.__timed = [];
+  const ravens = [...document.querySelectorAll('.ch-ravens [data-js="raven"]')];
+  new MutationObserver((changes) => {
+    for (const { target } of changes) window.__timed.push([ravens.indexOf(target), target.getAttribute('data-state'), performance.now()]);
+  }).observe(document.querySelector('.ch-ravens'), { subtree: true, attributeFilter: ['data-state'] });
+})()`;
+// Where the ravens stand, and what of them still moves.
+const STILL = `({
+  spots: [...document.querySelectorAll('.ch-ravens [data-js="raven"]')].map((raven) => raven.style.left + ' ' + raven.style.top),
+  moving: document.querySelector('.ch-ravens').getAnimations({ subtree: true }).filter((motion) => motion.playState === 'running').map((motion) => motion.animationName),
+})`;
+// The hops are tried about every 4.2 s (story/ravens.js): a wait this long would see one.
+const HOP_MS = 4500;
 
 async function withPage(pathname, pageOptions, run) {
   const page = await browser.open(pathname, { width: 390, consent: 'denied', inject: 'window.__mark = Math.random()', ...pageOptions });
@@ -120,6 +136,23 @@ test('with motion the flock flies to the new slide: from the left edge going on,
   await until(page, `${BOTH_PERCHED} && ${FIRST_FLIGHTS}.every(Boolean)`, FLIGHT_MS);
   assert.deepEqual(await page.evaluate(FIRST_FLIGHTS), [`${right}px`, `${right}px`], 'going back, both fly in from the right edge');
   await assertFree(page, 'slide 2');
+}));
+
+test('with motion, what the ravens do by themselves ends within 5 s after they land: no bob, no hop later', options, () => withPage(`${STORY}#2`, {}, async (page) => {
+  await until(page, BOTH_PERCHED, FLIGHT_MS);
+  await page.evaluate(TIMED);
+  await tapOn(page, '[data-js="story-next"]');
+  await untilEqual(page, where, '#3');
+  const LANDED = `[0, 1].map((i) => window.__timed.find(([raven, state]) => raven === i && state === 'perched')?.[2])`;
+  await until(page, `${LANDED}.every(Boolean)`, FLIGHT_MS);
+  const landed = await page.evaluate(LANDED);
+  await until(page, `performance.now() > ${Math.max(...landed) + 5000}`, FLIGHT_MS);
+  const still = await page.evaluate(STILL);
+  assert.deepEqual(still.moving, [], '5 s after landing nothing of the ravens moves');
+  await page.sleep(HOP_MS);
+  assert.deepEqual(await page.evaluate(STILL), still, 'and no raven hops later');
+  const late = await page.evaluate(`window.__timed.filter(([raven, , at]) => at > ${JSON.stringify(landed)}[raven] + 5000)`);
+  assert.deepEqual(late, [], 'no raven changes its state more than 5 s after it landed');
 }));
 
 test('with motion the flock crosses the last slide and leaves it', options, () => withPage(`${STORY}#8`, {}, async (page) => {

@@ -67,14 +67,15 @@
   width: 2px;
   background: var(--ca-path);
 }
-/* The dot's runner spans the path less the dot, so a move of its own height takes the dot from the top to the end. */
+/* The dot's runner spans the path less the dot, so a move of its own height takes the dot from the top to the end.
+   It runs down once, in 5 s, and stays at the last stop (WCAG 2.2.2: nothing moves by itself for longer). */
 .ca-path__dot {
   position: absolute;
   left: 6px;
   top: var(--space-12);
   width: var(--space-12);
   height: calc(100% - 36px);
-  animation: ca-run 7s cubic-bezier(.5, 0, .5, 1) infinite;
+  animation: ca-run 5s cubic-bezier(.5, 0, .5, 1) both;
 }
 .ca-path__dot::before {
   content: '';

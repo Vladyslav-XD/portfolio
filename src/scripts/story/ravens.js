@@ -1,8 +1,10 @@
 // The CHARON story's ravens (design fixes E8 and J14), after the ravens of the CHARON site: one flock of two follows
 // the reader through the story, in a layer over the slides (hidden from screen readers; only the ravens take a
 // pointer). On every story-change the flock flies to perches on the new slide, from the left edge going on, from
-// the right going back; about every 4 s one hops to another free perch. A tap turns a raven to ash for good and
-// does not turn the slide (the ravens are [data-tap], story/gestures.js). On the last slide the flock flies away.
+// the right going back. What a raven does by itself after it lands ends within 5 s (WCAG 2.2.2, Vlad 7 Dec 2026):
+// it bobs twice (stories/charon.css), and a hop to another free perch starts only when it lands before those 5 s
+// are over; after a hop it sits still (data-rest). A tap turns a raven to ash for good and does not turn the slide
+// (the ravens are [data-tap], story/gestures.js). On the last slide the flock flies away.
 // A perch is a line marked in the slide (data-js="raven-perch", components/story/charon.mjs), skipped when a raven
 // there would cover a text or a picture: measured once the fonts have loaded, and again on scroll and resize.
 // With reduced motion the ravens sit on their perches at once: no flight, no hop, no ash, none on the last slide.
@@ -11,6 +13,8 @@
 
 // Where a raven's feet are in its box.
 const FEET = { x: 29, y: 52 };
+// How long a raven may move by itself after it lands from a flight the visitor started.
+const LIVELY_MS = 5000;
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pen = null;
@@ -113,12 +117,21 @@ function land(raven, perch, view) {
   place(raven, 'perched');
 }
 
+/** A raven that landed from the visitor's flight: it bobs, and may hop for LIVELY_MS. */
+function liven(raven) {
+  raven.until = performance.now() + LIVELY_MS;
+  raven.el.removeAttribute('data-rest');
+}
+
+/** How long a flight over `distance` pixels takes. */
+const flightTime = (distance) => Math.max(1400, Math.min(3600, distance * 5));
+
 /** Flies along a curve over both ends, eased, then calls `done`; a new flight or a landing stops it on its way. */
 function fly(raven, to, done) {
   const trip = ++raven.trip;
   const from = { x: raven.x, y: raven.y };
   const distance = Math.hypot(to.x - from.x, to.y - from.y);
-  const duration = Math.max(1400, Math.min(3600, distance * 5));
+  const duration = flightTime(distance);
   const top = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - Math.min(160, 60 + distance * 0.3) };
   const start = performance.now();
   raven.face = to.x > from.x ? -1 : 1;
@@ -137,9 +150,10 @@ function fly(raven, to, done) {
   requestAnimationFrame(step);
 }
 
-function flyTo(raven, perch, view) {
+/** Flies to a perch and lands there, then calls `then`. */
+function flyTo(raven, perch, view, then) {
   raven.perch = perch;
-  fly(raven, spotOf(feetOf(perch, view)), () => land(raven, perch, view));
+  fly(raven, spotOf(feetOf(perch, view)), () => { land(raven, perch, view); then(); });
 }
 
 /** A tapped raven turns to ash and stays gone: the bits scatter and fall from where it was. With reduced motion it
@@ -207,11 +221,12 @@ async function arrive(flock, view, from) {
     raven.perch = free.shift() || null;
     if (!raven.perch) place(raven, 'away');
     else if (now) land(raven, raven.perch, view);
-    else setTimeout((perch) => { if (round === flock.round) flyTo(raven, perch, view); }, 250 + raven.i * 500, raven.perch);
+    else setTimeout((perch) => { if (round === flock.round) flyTo(raven, perch, view, () => liven(raven)); }, 250 + raven.i * 500, raven.perch);
   }
 }
 
-/** About every 4 s one perched raven hops to another free perch of the slide. */
+/** About every 4 s one perched raven hops to another free perch of the slide, if it lands there within its
+ *  LIVELY_MS; then it sits still. */
 function hop(flock, view) {
   const sitting = perched(flock);
   if (!sitting.length || view.last || calm()) return;
@@ -220,7 +235,8 @@ function hop(flock, view) {
   const free = perchesOf(flock, view.slide).filter((perch) => !taken.includes(perch) && usable(perch, view));
   const perch = free[Math.floor(Math.random() * free.length)];
   const to = perch && spotOf(feetOf(perch, view));
-  if (to && Math.hypot(to.x - raven.x, to.y - raven.y) >= 30) flyTo(raven, perch, view);
+  const distance = to ? Math.hypot(to.x - raven.x, to.y - raven.y) : 0;
+  if (distance >= 30 && performance.now() + flightTime(distance) <= raven.until) flyTo(raven, perch, view, () => raven.el.setAttribute('data-rest', ''));
 }
 
 export function init({ signal }) {

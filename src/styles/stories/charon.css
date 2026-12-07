@@ -303,8 +303,10 @@
   filter: blur(9px);
 }
 .ch-raven__pose { position: relative; }
-.ch-raven__pose--perch { animation: ch-raven-idle 2.4s ease-in-out infinite; }
-.ch-raven + .ch-raven .ch-raven__pose--perch { animation-duration: 2.75s; }
+/* A raven that lands bobs twice, within 5 s (WCAG 2.2.2); after a hop it sits still (data-rest, story/ravens.js). */
+.ch-raven__pose--perch { animation: ch-raven-idle 2.4s ease-in-out 2; }
+.ch-raven + .ch-raven .ch-raven__pose--perch { animation-duration: 2.45s; }
+.ch-raven[data-rest] .ch-raven__pose--perch { animation: none; }
 .ch-raven__pose--fly {
   display: none;
   animation: ch-raven-bob 1.25s ease-in-out infinite;
