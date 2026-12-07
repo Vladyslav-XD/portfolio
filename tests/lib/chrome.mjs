@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { PROBE_MS, whatThePageDoes } from './no-answer.mjs';
 
 const CANDIDATES = [
   process.env.CHROME_BIN,
@@ -82,9 +83,8 @@ async function startOnce(command, args, limit) {
   return null;
 }
 
-// How long a command waits for Chrome's answer, and how long the question after a missing answer waits.
+// How long a command waits for Chrome's answer (the questions after a missing answer: tests/lib/no-answer.mjs).
 const ANSWER_MS = 30000;
-const PROBE_MS = 3000;
 
 // A page under test never hands an address to another program. Chrome would pass a mailto: link to the mail app of
 // the computer the tests run on, which opens a letter there on every run. Every page gets this script before its
@@ -110,12 +110,31 @@ export async function launchChrome({ args = [], command = [findChrome()], startM
   throw new Error(`Chrome did not start in ${TRIES} tries of ${startMs / 1000} seconds each. No test was run again. If it happens again, re-run the job; if it happens often, look at the Chrome of that machine.`);
 }
 
+/** The ids of the tabs open in this Chrome, or null when Chrome itself does not answer within PROBE_MS. */
+async function openTabs(port) {
+  try {
+    const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(PROBE_MS) })).json();
+    return targets.filter((target) => target.type === 'page').map((target) => target.id);
+  } catch { return null; }
+}
+
 function browserApi(started) {
   const pages = [];
   return {
+    /** The process id of Chrome itself (tests/browser/test-library.test.mjs stops its renderers). */
+    pid: started.chrome.pid,
+    tabs: () => openTabs(started.port),
     async openPage() {
       const target = await (await fetch(`http://127.0.0.1:${started.port}/json/new?about:blank`, { method: 'PUT' })).json();
-      const page = await connect(target.webSocketDebuggerUrl);
+      const page = await connect(target.webSocketDebuggerUrl, () => openTabs(started.port));
+      page.id = target.id;
+      // A test's tab is closed when the test lets go of it. Tabs left open kept their pages, and a process each, for
+      // the rest of the file: about 250 in pages.test.mjs.
+      const disconnect = page.disconnect;
+      page.disconnect = () => {
+        disconnect();
+        fetch(`http://127.0.0.1:${started.port}/json/close/${target.id}`).catch(() => { /* Chrome has already gone */ });
+      };
       pages.push(page);
       return page;
     },
@@ -131,7 +150,7 @@ function keyEvent(type, key, modifiers) {
   return { type, key, code: key === ' ' ? 'Space' : key, windowsVirtualKeyCode: codes[key] || 0, modifiers, ...(key === 'Enter' ? { text: '\r' } : {}) };
 }
 
-async function connect(url) {
+async function connect(url, tabs) {
   const socket = new WebSocket(url);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   let nextId = 0;
@@ -159,7 +178,8 @@ async function connect(url) {
   // The error says what was asked and what the page was doing, so a red run names its cause.
   const send = (method, params = {}) => ask(method, params, state.answerMs).catch(async (error) => {
     if (!error.unanswered) throw error;
-    throw new Error(`${error.message}${await whatThePageDoes(ask, state, method, params)}`);
+    const found = await whatThePageDoes({ ask, state, listeners, tabs }, method, params);
+    throw Object.assign(new Error(`${error.message}${found.text}`), { stalled: found.stalled === true });
   });
   const page = pageApi(send, listeners, () => socket.close());
   /** For tests of this file: a shorter wait for an answer. */
@@ -173,21 +193,10 @@ async function connect(url) {
   await send('Emulation.setFocusEmulationEnabled', { enabled: true });
   await send('Network.enable');
   await send('Log.enable');
+  // On from the start: only then can the debugger stop a script that is already running and say where it is
+  // (whatThePageDoes). No page of the site has a debugger statement.
+  await send('Debugger.enable');
   return page;
-}
-
-/**
- * For the error of a command that got no answer: the expression that was evaluated, and whether the page's process
- * crashed, its scripts are busy, or a promise in the expression is simply still waiting.
- */
-async function whatThePageDoes(ask, state, method, params) {
-  const asked = method === 'Runtime.evaluate' ? ` Asked: ${params.expression.replace(/\s+/g, ' ').trim().slice(0, 160)}.` : '';
-  if (state.crashed) return `${asked} The page's process had crashed.`;
-  const alive = await ask('Runtime.evaluate', { expression: '1', returnByValue: true }, PROBE_MS).then(() => true, () => false);
-  if (state.crashed) return `${asked} The page's process had crashed.`;
-  return alive
-    ? `${asked} The page still answers a simple question: its scripts are not busy, so a promise in what was asked is still waiting.`
-    : `${asked} The page answers nothing at all: its scripts are busy (a long task or an endless loop), or its process is gone.`;
 }
 
 function pageApi(send, listeners, disconnect) {

@@ -31,6 +31,9 @@ export async function startBrowser({ overrides, publicHost, start = {} } = {}) {
   return {
     url: server.url,
     publicUrl: publicHost ? `http://${publicHost}:${server.port}` : null,
+    /** Chrome's process id, and the ids of its open tabs (page.id; tests/browser/test-library.test.mjs). */
+    pid: chrome.pid,
+    tabs: chrome.tabs,
     /** Serves another build from now on (tests/lib/deployment.mjs), or dist/ again when `root` is left out. */
     deploy: (root = DIST) => server.deploy(root),
     /**
@@ -88,6 +91,7 @@ function record(message, page) {
 }
 
 export { NOTE_MOMENT, settle, watchMoments } from './settle.mjs';
+export { onceMoreIfStalled } from './no-answer.mjs';
 
 /** Hosts a page asked for, other than the test server itself. */
 export function otherHosts(page, serverUrl) {

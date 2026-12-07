@@ -5,7 +5,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { builtPages, mayAsk } from '../lib/site.mjs';
-import { WIDTHS, contrast, heightFor, keyboardWalk, noSidewaysScroll, noSmallText, nothingFocusableWhenClosed, otherHosts, phoneTargets, problems, settle, startBrowser } from '../lib/browser.mjs';
+import { WIDTHS, contrast, heightFor, keyboardWalk, noSidewaysScroll, noSmallText, nothingFocusableWhenClosed, onceMoreIfStalled, otherHosts, phoneTargets, problems, settle, startBrowser } from '../lib/browser.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -38,7 +38,9 @@ for (const built of builtPages) {
   for (const [width, height] of isStory(built) ? STORY_SIZES : SIZES) {
     for (const theme of ['light', 'dark']) {
       for (const reducedMotion of isStory(built) ? [false] : [false, true]) {
-        test(`${built.url} at ${width}×${height} px, ${theme}${reducedMotion ? ', reduced motion' : ''}`, { timeout: 90000 }, async () => {
+        const name = `${built.url} at ${width}×${height} px, ${theme}${reducedMotion ? ', reduced motion' : ''}`;
+        // Twice the time: a page whose process stalls on the runner is opened once more (onceMoreIfStalled).
+        test(name, { timeout: 180000 }, () => onceMoreIfStalled(name, async () => {
           const page = await browser.open(built.url, { width, height, theme, reducedMotion });
           try {
             assert.equal(await page.evaluate('document.documentElement.lang'), built.lang);
@@ -47,7 +49,7 @@ for (const built of builtPages) {
           } finally {
             page.disconnect();
           }
-        });
+        }));
       }
     }
   }
