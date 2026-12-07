@@ -2,6 +2,8 @@
 // light and dark, in both languages. Nothing is cut: the slide's own area scrolls when its content is taller, and
 // pictures keep their shape. No text under 12 px, targets of at least 44 px, contrast, the hidden names in the page's
 // language, and the keyboard order on each slide.
+// The longest browser check, so it has a folder of its own: GitHub runs it in groups of stories side by side
+// (ci.yml), each group named in STORIES (ids, separated by commas); without STORIES every story is checked.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,6 +17,9 @@ before(async () => { browser = await startBrowser(); });
 after(async () => { await browser?.close(); });
 
 const SIZES = [[360, 560], [390, 664], [402, 660]];
+const only = process.env.STORIES ? process.env.STORIES.split(',').map((id) => id.trim()) : null;
+for (const id of only || []) assert.ok(stories.some((story) => story.id === id), `STORIES names a story that does not exist: "${id}"`);
+const chosen = only ? stories.filter((story) => only.includes(story.id)) : stories;
 // The slide is past its own fade. Motion inside it may go on (the audit's dot runs in a loop).
 const ARRIVED = `document.querySelector('[data-js="story-slide"][data-current]').getAnimations().every((motion) => motion.playState !== 'running')`;
 
@@ -67,12 +72,13 @@ const textsOf = (value, lang) => (value && typeof value === 'object' ? (typeof v
 
 /**
  * The hidden names of a slide in the page's language: the slide's, its pictures' (every `alt` of its data) and its
- * drawings' (each one of the slide's own texts in that language).
+ * drawings' (each one of the slide's own texts in that language). A drawing is anything named as a picture
+ * (`role="img"`): an SVG, or a picture a style sheet draws.
  */
 async function checkNames(page, { story, slide, lang, where }) {
   const names = await page.evaluate(`(() => {
     const slide = document.querySelector('[data-js="story-slide"][data-current]');
-    return { slide: slide.getAttribute('aria-label'), pictures: [...slide.querySelectorAll('img')].map((img) => img.alt).sort(), drawings: [...slide.querySelectorAll('svg[role="img"]')].map((svg) => svg.getAttribute('aria-label')) };
+    return { slide: slide.getAttribute('aria-label'), pictures: [...slide.querySelectorAll('img')].map((img) => img.alt).sort(), drawings: [...slide.querySelectorAll('[role="img"]')].map((drawing) => drawing.getAttribute('aria-label')) };
   })()`);
   const texts = new Set(textsOf(slide, lang));
   const expected = { slide: slide.name[lang], pictures: valuesOf(slide, 'alt').map((alt) => alt[lang]).sort(), drawings: names.drawings.filter((name) => name && texts.has(name)) };
@@ -84,7 +90,7 @@ const frameNames = `(() => ({
   steps: [...document.querySelectorAll('.story__step')].map((step) => step.getAttribute('aria-label')),
 }))()`;
 
-for (const story of stories) {
+for (const story of chosen) {
   for (const lang of ['en', 'uk']) {
     const url = pagePath(`stories/${story.id}.html`, lang);
     for (const [width, height] of SIZES) {

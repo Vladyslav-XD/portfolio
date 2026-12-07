@@ -73,7 +73,7 @@ test('pages and assets/js/vf-analytics.js are asked for again on every visit: no
 test('package.json has no dependencies and follows the Node LTS without manual bumps', () => {
   const manifest = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   for (const key of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) assert.ok(!(key in manifest), `package.json must not have ${key}`);
-  assert.deepEqual(Object.keys(manifest.scripts), ['build', 'test']);
+  assert.deepEqual(Object.keys(manifest.scripts), ['build', 'test', 'test:site', 'test:stories']);
   assert.match(manifest.engines.node, /^>=\d+$/, 'a lower bound only, so Vercel moves to each new LTS by itself');
   assert.equal(readFileSync(path.join(ROOT, '.nvmrc'), 'utf8').trim(), 'lts/*');
 });

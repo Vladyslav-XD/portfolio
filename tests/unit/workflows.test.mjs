@@ -107,3 +107,16 @@ test('monthly.yml also runs on a push that changes the live checks, their helper
 test('monthly.yml switches itself on again after every run', () => {
   assert.match(workflow('monthly.yml'), /run: gh workflow enable monthly\.yml/);
 });
+
+test('ci.yml checks every phone story slide by slide, each in exactly one group, and the site tests apart', async () => {
+  const text = workflow('ci.yml');
+  assert.match(text, /\n      - run: npm run test:site\n/);
+  assert.match(text, /\n      - run: npm run test:stories\n        env:\n          STORIES: \$\{\{ matrix\.stories \}\}\n/);
+  const block = text.match(/\n        stories:\n((?: {10}- [\w,-]+\n)+)/);
+  assert.ok(block, 'no list of story groups in ci.yml');
+  const named = block[1].trim().split('\n').flatMap((line) => line.replace(/^\s*- /, '').split(','));
+  const { stories } = await import('../../src/data/stories.mjs');
+  assert.deepEqual([...named].sort(), stories.map((story) => story.id).sort(), 'each story once, in one group');
+  const scripts = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).scripts;
+  assert.equal(scripts.test, 'npm run test:site && npm run test:stories', 'npm test is both parts');
+});

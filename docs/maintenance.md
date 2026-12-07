@@ -6,7 +6,7 @@ What keeps the site correct without anyone remembering to do anything, and what 
 
 | When | Where | What |
 |---|---|---|
-| Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test` on the current Node LTS: build, then quality, unit, static, legacy and browser tests |
+| Every push and pull request | GitHub Actions, `.github/workflows/ci.yml` | `npm test` on the current Node LTS, in five jobs side by side: `npm run test:site` (build, then quality, unit, static, legacy and browser tests) and `npm run test:stories` (the phone stories slide by slide, `tests/stories/`) for four groups of stories, each named in `STORIES`. `tests/unit/workflows.test.mjs` checks that every story is in exactly one group |
 | Every push | same workflow, job "Monthly check is switched on" | checks that GitHub has not switched the monthly workflow off; if it has, switches it on again and leaves a notice on the run, which stays green; any error reading the state other than a 404 makes the run red |
 | Every deploy | Vercel, `vercel.json` → `buildCommand` | build, then quality, unit, static and legacy tests. If one fails, the deploy stops and the live site stays as it was |
 | 1st of every month | GitHub Actions, `.github/workflows/monthly.yml` | `npm test` on the current Node LTS and on the newest Node release; consent against the real Clarity and Google scripts (job "Clarity and Google on the built site", `tests/live/`); then the workflow switches itself on again |
@@ -20,7 +20,7 @@ Locally the same thing is one command:
 npm test
 ```
 
-It needs Node (the current LTS or newer) and Google Chrome. If Chrome is somewhere unusual, set `CHROME_BIN` to its path.
+It needs Node (the current LTS or newer) and Google Chrome. If Chrome is somewhere unusual, set `CHROME_BIN` to its path. The phone stories slide by slide take the longest; to check only some of them: `STORIES=pace-tape,charon npm run test:stories`.
 
 A browser test never waits a fixed time for a result. It waits for the condition it checks (`tests/lib/wait.mjs`: `until`, `untilEqual`, `waitFor`). A check that something does not happen first waits for a sign that the code which would make it happen has run (Vercel's script asked for, the kit's Privacy control in a legacy footer), then watches for `QUIET_MS` (500 ms). To find a test that only passes on a fast machine, run the browser tests with Chrome's CPU throttling, every page four times slower:
 
@@ -61,7 +61,7 @@ npm run build && node --test "tests/live/*.test.mjs"
 - `pages`: document basics, canonical and hreflang, link previews (Open Graph and X card), no inline styles or scripts (structured data is the one block allowed, in `<head>`), unique ids, images with alt, width and height, complete buttons and links, spoken names that contain the visible text, landmarks, one h1, heading order, skip link, language link, dialogs.
 - `links`: every address and `#anchor` on a rebuilt page exists.
 - `twins`: every English page has a Ukrainian page with the same structure.
-- `copy`: no long dash outside `tests/static/allowed.json`; no English left on Ukrainian pages.
+- `copy`: no long dash outside `tests/static/allowed.json` and the stories' own lists `tests/static/allowed/<id>.json` (each story's Latin names and quotes as its Ukrainian boards show them); no English left on Ukrainian pages.
 - `budgets`: HTML, CSS and JS sizes per page; hashed names.
 - `scripts`: every published script parses; no script or style sheet names another host.
 - `unused`: every file in `dist/` is used by something, or is on the generated list of unreferenced legacy files.
@@ -95,7 +95,9 @@ npm run build && node --test "tests/live/*.test.mjs"
 - `home-hero`: the laptop hero is at least 760 px and grows with its text; arrow keys, drag and drop, resize; the arrangement is kept (`vf-hero-v7`) and "Restore balance" brings the default back; the hint (`vf-hint-seen`); on phones the tiles' places and the sheets of the services and the principles.
 - `home-events`: every custom event of the home page once, with the legacy name and data (`work_open`, `work_hover`, `work_show_all`, `hero_arrange`, `hero_restore`, `talk_open`, `talk_step2`, `talk_send`, `privacy_open`, `cv_download`, `contact_click`, `outbound_click`), on a laptop and a phone.
 - `story`: a phone story's behaviour: Previous and Next, the arrow keys (the focus goes to the slide; not with Shift, not while the menu is open), taps on the two zones and swipes, a tap on a control inside a slide and a vertical move do not turn, a mouse click does not; the address `#N` (replaced, a reload stays, Back leaves in one step); the language switch keeps the slide; from an open work row to the story and Back to the open row, Forward to the slide; "← All work" with the music playing on; without JavaScript every slide one under another; the centred column on a laptop; reduced motion.
-- `story-slides`: every slide of every story at 360 × 560, 390 × 664 and 402 × 660, light and dark, both languages: nothing cut (the slide scrolls instead, pictures keep their shape), no text under 12 px, 44 px targets, contrast, the hidden names in the page's language; the keyboard order of each slide, opened at `#N`.
+- `story-slides` (`tests/stories/`, run by `npm run test:stories`): every slide of every story at 360 × 560, 390 × 664 and 402 × 660, light and dark, both languages: nothing cut (the slide scrolls instead, pictures keep their shape), no text under 12 px, 44 px targets, contrast, the hidden names in the page's language; the keyboard order of each slide, opened at `#N`.
+- `story-ravens`: the CHARON ravens: with reduced motion they sit at once and cover no text on slides 1–8 (English light, Ukrainian dark), none on the last slide; a tap turns a raven to ash and does not turn the slide; with motion they come in from the left going on and from the right going back, cross the last slide and leave; nothing stays after a soft navigation home; no console errors.
+- `story-emblem`: the Tverdokhlib emblem: four presses go round chalk → teal → orange → ink with the right emblem, spoken name and square, in both languages, without turning the slide; Enter and Space; instant with reduced motion; the first background without JavaScript; the language switch keeps it; no console errors.
 - `story-events`: the banner opens on the first slide change; after "Allow" `story_open`, `story_slide`, `story_end` (once), `story_full_case` and `story_next`, each once to the three services; no second `story_open` after a language switch.
 - `hero-portrait`: the phone hero of the home page. At seven visible phone sizes (360 × 560 to 430 × 740, and 402 × 874), in all nine tilt positions and on every frame of the way there, in both languages: the photo is as wide as its tile, the whole head is inside it, and no text of a service tile sticks out of its tile. Also with reduced motion, after a resize and a rotation, in both themes (rules: architecture, "The phone hero of the home page").
 

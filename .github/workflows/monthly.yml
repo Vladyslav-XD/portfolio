@@ -25,7 +25,8 @@ jobs:
   test:
     name: Build and test (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # npm test in one job, the phone stories slide by slide included (ci.yml runs them in groups side by side).
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:

@@ -12,7 +12,7 @@ import { LIMITS, readScript, RULES as JS_RULES, repeatedLines } from '../lib/js-
 import { readStyles, RULES as CSS_RULES, repeatedRules } from '../lib/css-rules.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const SCRIPT_FOLDERS = ['src/scripts', 'src/components', 'src/pages', 'src/data', 'build', 'tests/lib', 'tests/unit', 'tests/static', 'tests/browser', 'tests/quality'];
+const SCRIPT_FOLDERS = ['src/scripts', 'src/components', 'src/pages', 'src/data', 'build', 'tests/lib', 'tests/unit', 'tests/static', 'tests/browser', 'tests/stories', 'tests/quality'];
 const STYLE_FOLDERS = ['src/styles'];
 
 /** The files under `folders` whose names match `pattern`, as paths from the repository root. */
