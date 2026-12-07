@@ -1,1 +1,289 @@
-/* The IT Smart School story: its own slides and colours. Not built yet. */
+/* The IT Smart School story: its colours, the cover, "What I did", the research, "What it is", the screens and the
+   Messenger. As on the boards, the cover, "What I did" and the screens stand on a grey paper in both themes
+   (they pin the light text tokens); the research and "What it is" stand on the portfolio's paper and follow the
+   theme. Its blue, yellow and red are the site's own. */
+
+.story-slide--smart-school-cover,
+.story-slide--smart-school-did,
+.story-slide--smart-school-screen,
+.story-slide--smart-school-messenger {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  background: var(--ss-paper);
+  color: var(--ink);
+}
+.story-slide--smart-school-research,
+.story-slide--smart-school-what {
+  padding: 20px var(--space-22);
+  background: var(--paper);
+}
+.story-slide--smart-school-research { gap: var(--space-12); }
+.story-slide--smart-school-what { gap: var(--space-14); }
+
+/* What the slides share: the marks, the small labels in capitals, the headings, the lists, the pictures. */
+.ss-mark { flex: none; width: 10px; height: 10px; }
+.ss-mark--blue { background: var(--blue); }
+.ss-mark--yellow { background: var(--yellow); }
+.ss-mark--red { background: var(--red); }
+.ss-did__key,
+.ss-persona__about,
+.ss-persona__key,
+.ss-band__label,
+.ss-what__band,
+.ss-chat__tag {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+.ss-did__key,
+.ss-persona__about,
+.ss-persona__key { color: var(--muted); }
+.ss-did__heading,
+.ss-screen__heading {
+  margin: 6px 0 0;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.ss-did__heading { font-size: 26px; }
+.ss-screen__heading { font-size: 24px; }
+.ss-research__heading,
+.ss-what__heading {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.12;
+  font-weight: 800;
+}
+.ss-did__points,
+.ss-what__points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+.ss-cover__art,
+.ss-screen__frame {
+  border-top: var(--rule-mid) solid var(--rule);
+  border-bottom: var(--rule-mid) solid var(--rule);
+  background: var(--ss-white);
+}
+.ss-cover__image,
+.ss-screen__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.js .ss-cover__image,
+.js .ss-screen__image,
+.ss-chat__image {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* Cover: the dashboard takes what the texts leave, filled from its top left corner. */
+.ss-cover__head {
+  flex: none;
+  padding: var(--space-22) var(--space-22) var(--space-14);
+}
+.ss-cover__art { flex: 1; min-height: 0; }
+.js .ss-cover__image { object-position: 0 0; }
+.ss-cover__body {
+  flex: none;
+  padding: 20px var(--space-22) var(--space-22);
+}
+.ss-cover__title {
+  margin: 0;
+  font-size: 40px;
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.025em;
+}
+.ss-cover__lead {
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-16);
+  line-height: 1.45;
+  font-weight: 600;
+}
+.ss-stripe {
+  flex: none;
+  display: flex;
+  height: 34px;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.ss-stripe__blue { flex: 3; background: var(--blue); }
+.ss-stripe__yellow { flex: 1; background: var(--yellow); }
+.ss-stripe__white { flex: 2; background: var(--ss-white); }
+
+/* What I did: the rows sit closer than on other stories, so the six points end above the bar. */
+.ss-did {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-16) var(--space-22);
+}
+.ss-did__facts {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.ss-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: 7px 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.ss-did__key { flex: none; width: 96px; padding-top: 2px; }
+.ss-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.ss-did__points {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.ss-did__point {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 6px 0;
+  border-top: var(--rule-mid) solid var(--hair);
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Research: the two personas, and what gets in their way. */
+.ss-research__lead {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+}
+.ss-persona {
+  padding: 11px var(--space-14);
+  border: var(--rule-mid) solid var(--rule);
+  border-left-width: 8px;
+}
+.ss-persona--blue { border-left-color: var(--blue); }
+.ss-persona--yellow { border-left-color: var(--yellow); }
+.ss-persona__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ss-persona__name {
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: 700;
+}
+.ss-persona__about { margin: 0; }
+.ss-persona__facts { margin: 8px 0 0; }
+.ss-persona__fact { font-size: var(--text-13); line-height: 1.4; }
+.ss-persona__fact + .ss-persona__fact { margin-top: 6px; }
+.ss-persona__value { margin: 0; }
+.ss-persona__value--goal { font-weight: 600; }
+.ss-band {
+  margin-top: auto;
+  padding: var(--space-12) var(--space-14) var(--space-14);
+  background: var(--blue);
+  color: var(--cream);
+}
+.ss-band__label { margin: 0; font-weight: 700; }
+.ss-band__text {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* What it is: four parts in one box, and the facts in a band. The label takes the site's blue. */
+.ss-what__label { color: var(--blue-text); }
+.ss-what__points {
+  margin: 0;
+  border: var(--rule-mid) solid var(--rule);
+}
+.ss-what__point {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-12);
+}
+.ss-what__point + .ss-what__point { border-top: var(--rule-mid) solid var(--rule); }
+.ss-what__mark {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border: var(--rule-mid) solid var(--rule);
+}
+.ss-what__title {
+  font-size: var(--text-16);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.ss-what__text {
+  margin: 4px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+}
+.ss-what__band {
+  margin: 0;
+  padding: var(--space-10) var(--space-12);
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.6;
+}
+
+/* A screenshot: the frame takes what the heading and the caption leave, filled from the top. The caption is as tall
+   as the longest caption of the series (three lines in Ukrainian), so every line of the four slides sits at the
+   same height. The teacher's journal shows the whole page, on the page's own grey. */
+.ss-screen__head {
+  flex: none;
+  padding: 18px var(--space-22) var(--space-12);
+}
+.ss-screen__frame--whole { background: var(--ss-journal); }
+.js .ss-screen__frame { flex: 1; min-height: 0; }
+.js .ss-screen__frame--whole .ss-screen__image { object-fit: contain; }
+.ss-screen__caption {
+  flex: none;
+  min-height: 94px;
+  padding: var(--space-14) var(--space-22);
+  border-left: 10px solid;
+}
+.ss-screen__caption--blue { border-left-color: var(--blue); }
+.ss-screen__caption--yellow { border-left-color: var(--yellow); }
+.ss-screen__text {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.45;
+}
+
+/* Messenger: the same chat in the light and the dark theme, one above the other, each with its tag. On a short
+   slide both give way alike, down to what their tags need. */
+.ss-screen__frame--chats {
+  display: flex;
+  flex-direction: column;
+}
+.js .ss-screen__frame--chats { min-height: 80px; }
+.ss-chat {
+  position: relative;
+  flex: 0 1 261px;
+  min-height: 0;
+  overflow: hidden;
+}
+.ss-chat + .ss-chat { border-top: var(--rule-mid) solid var(--rule); }
+.ss-chat__image { display: block; width: 100%; }
+.ss-chat__tag {
+  position: absolute;
+  bottom: 10px;
+  right: var(--space-12);
+  padding: 4px 8px;
+}
+.ss-chat__tag--light { background: var(--black); color: var(--cream); }
+.ss-chat__tag--dark { background: var(--cream); color: var(--black); }

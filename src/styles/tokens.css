@@ -123,7 +123,10 @@
   --bw-orange: #E08A12;
   --bw-white: #FCFCFC;
 
-  /* IT Smart School */
+  /* IT Smart School: the slides' grey paper, the white behind its pictures and the journal page's own grey. */
+  --ss-paper: #F3F4F7;
+  --ss-white: #FCFCFC;
+  --ss-journal: #F1F2F6;
 
   /* Pharmacy Brand System */
 
