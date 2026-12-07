@@ -66,7 +66,16 @@
 
   /* Drug Dozy */
 
-  /* E-commerce UX Audit */
+  /* E-commerce UX Audit: the cover's path line, the screenshots' ground, the shop's colours in the "Should be" mocks. */
+  --ca-path: #322c23;
+  --ca-shot: #fff;
+  --ca-mock-paper: #FAFAF7;
+  --ca-mock-ink: #1a1a1a;
+  --ca-mock-rule: #E2E0DA;
+  --ca-mock-muted: #5a5a5a;
+  --ca-mock-button: #111;
+  --ca-mock-stripe: #ECEAE4;
+  --ca-mock-stripe-light: #F4F2EC;
 
   /* Tverdokhlib Running Team */
 

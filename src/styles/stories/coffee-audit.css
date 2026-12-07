@@ -1,1 +1,497 @@
-/* The E-commerce UX Audit story: its own slides and colours. Not built yet. */
+/* The E-commerce UX Audit story (components/story/coffee-audit.mjs), as on the canvas boards coffee-audit-01 … -08.
+   The slides keep the boards' colours in both themes: the cover is black, the others stand on the portfolio's cream
+   and pin the light text tokens. The shop's own colours in the mocks are tokens (--ca-*). */
+
+.story-slide--coffee-audit-did,
+.story-slide--coffee-audit-losses,
+.story-slide--coffee-audit-pair,
+.story-slide--coffee-audit-plan {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  padding: 18px var(--space-22);
+  background: var(--cream);
+  color: var(--ink);
+}
+.ca-heading {
+  margin: 6px 0 0;
+  font-size: 24px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.ca-heading--small { font-size: 22px; }
+
+/* The cover: the buyer's path, seven stops; a cream dot runs down it in 7 s (it stands still with reduced motion). */
+.story-slide--coffee-audit-cover {
+  --muted: var(--muted-on-black);
+  --focus-colour: var(--focus-on-dark);
+  gap: var(--space-16);
+  padding: var(--space-22);
+  background: var(--black);
+  color: var(--cream);
+}
+.ca-cover__label { color: inherit; }
+.ca-cover__title {
+  margin: 18px 0 0;
+  font-size: 40px;
+  line-height: .92;
+  font-weight: 900;
+  letter-spacing: -.025em;
+}
+.ca-cover__lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.ca-cover__path {
+  margin: 6px 0 0;
+  font-weight: 400;
+}
+.ca-path {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-10);
+  padding-left: 30px;
+}
+.ca-path::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: var(--space-12);
+  bottom: var(--space-12);
+  width: 2px;
+  background: var(--ca-path);
+}
+/* The dot's runner spans the path less the dot, so a move of its own height takes the dot from the top to the end. */
+.ca-path__dot {
+  position: absolute;
+  left: 6px;
+  top: var(--space-12);
+  width: var(--space-12);
+  height: calc(100% - 36px);
+  animation: ca-run 7s cubic-bezier(.5, 0, .5, 1) infinite;
+}
+.ca-path__dot::before {
+  content: '';
+  display: block;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-round);
+  background: var(--cream);
+  box-shadow: 0 0 0 3px var(--black);
+}
+@keyframes ca-run {
+  to { transform: translateY(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca-path__dot { animation: none; }
+}
+.ca-path__stops {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-path__stop {
+  position: relative;
+  padding: 3px 0;
+  font-size: var(--text-16);
+  line-height: 1.5;
+  font-weight: 600;
+}
+.ca-path__stop::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: var(--space-12);
+  height: var(--space-12);
+  background: var(--red);
+}
+.ca-path__stop--important::before { background: var(--yellow); }
+.ca-path__stop--end::before {
+  border-radius: var(--radius-round);
+  background: var(--black);
+  box-shadow: inset 0 0 0 2px var(--cream);
+}
+.ca-path__level {
+  margin-left: 8px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  color: var(--red-light);
+}
+.ca-path__level--important { color: var(--yellow); }
+.ca-cover__client {
+  margin: auto 0 0;
+  color: inherit;
+  opacity: .85;
+}
+
+/* What I checked: the facts, then the points share the height down to the bar. */
+.ca-did__facts {
+  margin: var(--space-10) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.ca-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.ca-did__key {
+  flex: none;
+  width: 96px;
+  padding-top: 2px;
+}
+.ca-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.ca-did__points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.ca-did__point {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--hair);
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.ca-did__point::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+}
+
+/* Where the business loses: one row per stop, with its level, the page and the principle. */
+.ca-losses__rows {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.ca-losses__row {
+  padding: 7px 0;
+  border-top: var(--rule-mid) solid var(--hair);
+}
+.ca-losses__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ca-losses__level {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--red);
+  color: var(--cream);
+  font-size: var(--text-12);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ca-losses__level--important {
+  background: var(--yellow);
+  color: var(--black);
+}
+.ca-losses__page {
+  font-size: var(--text-15);
+  font-weight: 700;
+}
+.ca-losses__text {
+  margin: 3px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.35;
+}
+
+/* Before and after: the two pictures share the free space above, between and below them (the slide's ::before and
+   ::after are the first two of those spaces, placed by `order`; the mock's figure grows into the third). When the
+   slide is short the screenshot gives way first: it keeps its shape, its red frames stay on the problem, and the
+   spaces keep 14 px, so a tag never covers what is above it. It never grows past its width (cqw: the slide's; the
+   1/64 px keeps the browser's rounding of the height from taking the frame under its full width). */
+.story-slide--coffee-audit-pair {
+  container-type: inline-size;
+  padding: var(--space-14) var(--space-22) var(--space-12);
+}
+.story-slide--coffee-audit-pair::before,
+.story-slide--coffee-audit-pair::after {
+  content: '';
+  flex: 1 1 0;
+  min-height: var(--space-14);
+}
+.story-slide--coffee-audit-pair::before { order: 1; }
+.story-slide--coffee-audit-pair::after { order: 3; }
+.ca-pair__shot {
+  order: 2;
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-self: center;
+  min-height: 150px;
+  max-height: calc((100cqw - 4px) * var(--shot) + 4px + 1px / 64);
+  margin: 0;
+}
+.ca-pair__shot--product-page { --shot: calc(772 / 780); }
+.ca-pair__shot--cart { --shot: calc(380 / 780); }
+.ca-pair__shot--checkout { --shot: calc(612 / 780); }
+.ca-pair__mock {
+  order: 4;
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.ca-tag {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 7px;
+  background: var(--red);
+  color: var(--cream);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ca-tag--mock { background: var(--blue); }
+.ca-shot {
+  position: relative;
+  flex: none;
+  box-sizing: content-box;
+  aspect-ratio: 1 / var(--shot);
+  overflow: hidden;
+  border: var(--rule-mid) solid var(--black);
+  border-radius: 8px;
+  background: var(--ca-shot);
+}
+.ca-shot__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ca-shot__mark {
+  position: absolute;
+  border: 3px solid var(--red);
+  border-radius: 6px;
+}
+.ca-shot__mark--prices { left: 1.03%; top: 4.92%; width: 97.95%; height: 19.95%; }
+.ca-shot__mark--buy { left: 1.54%; top: 80.57%; width: 97.18%; height: 18.91%; }
+.ca-shot__mark--total { left: 1.92%; top: 41.05%; width: 96.15%; height: 53.16%; }
+.ca-shot__mark--pickup { left: 1.28%; top: 5.56%; width: 97.44%; height: 25.82%; }
+
+/* The shop's "Should be" mocks. */
+.ca-mock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--space-16);
+  border: 1px solid var(--ca-mock-rule);
+  border-radius: 12px;
+  background: var(--ca-mock-paper);
+  color: var(--ca-mock-ink);
+}
+.ca-mock__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+  margin-top: 4px;
+}
+.ca-mock__price {
+  font-size: 24px;
+  font-weight: 800;
+}
+.ca-mock__note {
+  font-size: var(--text-12);
+  color: var(--ca-mock-muted);
+}
+.ca-mock__note--link,
+.ca-mock__promo { text-decoration: underline; }
+.ca-mock__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ca-mock__label {
+  font-size: var(--text-12);
+  font-weight: 600;
+  color: var(--ca-mock-muted);
+}
+.ca-mock__input {
+  padding: 8px var(--space-12);
+  border: 1px solid var(--ca-mock-ink);
+  border-radius: 6px;
+  font-size: var(--text-13);
+}
+.ca-mock__input--empty { color: var(--fixed-muted); }
+.ca-mock__buy {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ca-mock__stepper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--ca-mock-ink);
+  border-radius: 8px;
+  font-size: var(--text-14);
+}
+.ca-mock__button {
+  flex: 1;
+  padding: var(--space-12);
+  border-radius: 8px;
+  background: var(--ca-mock-button);
+  color: var(--cream);
+  text-align: center;
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+.ca-mock__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.ca-mock__thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: repeating-linear-gradient(45deg, var(--ca-mock-stripe) 0 8px, var(--ca-mock-stripe-light) 8px 16px);
+}
+.ca-mock__item-text {
+  flex: 1;
+  font-size: var(--text-12);
+  line-height: 1.4;
+}
+.ca-mock__item-name {
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ca-mock__item-sum {
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+.ca-mock__sums {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ca-mock-rule);
+  font-size: var(--text-12);
+}
+.ca-mock__sum {
+  display: flex;
+  justify-content: space-between;
+}
+.ca-mock__sum--total {
+  font-size: var(--text-14);
+  font-weight: 700;
+}
+.ca-mock__promo {
+  text-align: center;
+  font-size: var(--text-12);
+  color: var(--ca-mock-muted);
+}
+.ca-mock__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  font-size: var(--text-13);
+  line-height: 1.35;
+}
+.ca-mock__radio {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-16);
+  height: var(--space-16);
+  margin-top: 1px;
+  border: var(--rule-mid) solid var(--ca-mock-ink);
+  border-radius: var(--radius-round);
+}
+.ca-mock__radio--on::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--ca-mock-ink);
+}
+.ca-mock__chosen { font-weight: 600; }
+.ca-mock__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: 26px;
+}
+
+/* The plan: three iterations share the height, each with its colour. */
+.story-slide--coffee-audit-plan { padding-block: 20px; }
+.ca-plan__steps {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-plan__step {
+  flex: 1;
+  display: flex;
+  margin-top: var(--space-10);
+  border: var(--rule-mid) solid var(--rule);
+}
+.ca-plan__step::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  background: var(--red);
+}
+.ca-plan__step--yellow::before { background: var(--yellow); }
+.ca-plan__step--blue::before { background: var(--blue); }
+.ca-plan__body {
+  align-self: center;
+  padding: var(--space-10) var(--space-12);
+}
+.ca-plan__title {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+.ca-plan__text {
+  margin: 4px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.4;
+}
+.ca-plan__note {
+  margin: var(--space-14) 0 0;
+  font-size: var(--text-15);
+  line-height: 1.45;
+}
