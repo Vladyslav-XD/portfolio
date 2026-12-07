@@ -59,8 +59,10 @@ test('on a public address, after "Allow", a rebuilt page contacts its own origin
     assert.equal(await page.evaluate('typeof window.va + " " + typeof window.clarity + " " + typeof window.gtag'), 'function function function', built.url);
     const queues = await page.evaluate(QUEUES);
     assert.deepEqual(queues.clarity[0], CLARITY_GRANTED, built.url);
-    assert.deepEqual(queues.clarity.slice(1).map((call) => call.slice(0, 2).join(' ')), ['set page', 'set theme', 'set lang'], built.url);
-    assert.deepEqual(queues.google, GOOGLE_START, built.url);
+    // A story also reports that it was opened (story_open); its feature starts before the page's tags are set.
+    const story = built.id.startsWith('story-') ? built.id.slice('story-'.length) : null;
+    assert.deepEqual(queues.clarity.slice(1).map((call) => call.slice(0, 2).join(' ')), [...(story ? ['event story_open'] : []), 'set page', 'set theme', 'set lang'], built.url);
+    assert.deepEqual(queues.google, [...GOOGLE_START, ...(story ? [['event', 'story_open', { story }]] : [])], built.url);
     assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), false, built.url);
     assert.deepEqual(page.errors.filter((error) => !error.includes('clarity.ms') && !error.includes('googletagmanager.com') && !mayAsk(built.id).some((host) => error.includes(host))), [], built.url);
     page.disconnect();

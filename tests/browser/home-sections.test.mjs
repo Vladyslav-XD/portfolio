@@ -88,7 +88,7 @@ test('Selected Work on phones: the head of a row is a button; one row is open at
   await tapOn(page, '[aria-controls="work-01-more"]');
   await untilEqual(page, state, ['10000000000000', '10000000000000', 1]);
   await until(page, STILL);
-  assert.deepEqual(await page.evaluate(inPage(`const row = all('work-row')[0]; return [shown(row.querySelector('[data-js="work-story"]')), row.querySelector('[data-js="work-story"]').getAttribute('href'), shown(row.querySelector('[data-js="talk-open"]')), row.querySelector('[data-js="work-read"]').getClientRects().length];`)), [true, '/pace-tape.html', true, 0]);
+  assert.deepEqual(await page.evaluate(inPage(`const row = all('work-row')[0]; return [shown(row.querySelector('[data-js="work-story"]')), row.querySelector('[data-js="work-story"]').getAttribute('href'), shown(row.querySelector('[data-js="talk-open"]')), row.querySelector('[data-js="work-read"]').getClientRects().length];`)), [true, '/stories/pace-tape.html', true, 0], 'the first row, Pace Tape, leads to its story');
   await tapOn(page, '[aria-controls="work-03-more"]');
   await untilEqual(page, state, ['00100000000000', '00100000000000', 1]);
   assert.ok(await page.evaluate(`document.querySelector('[aria-controls="work-03-more"]').getBoundingClientRect().top >= -1`), 'the tapped row stays on screen when a row above closes');

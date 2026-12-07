@@ -31,6 +31,7 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 3: the
 - New: `tests/browser/story.test.mjs` (12), `story-slides.test.mjs` (14: every slide at 360 × 560, 390 × 664, 402 × 660, both themes and languages, and the keyboard order of each slide), `story-events.test.mjs` (3).
 - Changed: the static tests know the story pages (links to the App Store, no footer, the phone link of a row, budgets, Latin-only texts of the boards); `checkData()` reads `src/data/stories/` too; the contrast check skips inactive controls.
 - Run here: the build, the fast tests and the browser files this step touches. The full suite runs on GitHub.
+- The first GitHub run (003116d) was red in two older browser files this step touches too, not run here: `analytics-loading` expected no event on arrival (a story sends `story_open`, to Clarity before the page's tags) and `home-sections` expected the first phone row to lead to `/pace-tape.html` (now its story). Their expectations follow the stories in the next commit; no site file changed.
 
 ## Open questions
 1. Slide 3's label: the English board says "What it does", the Ukrainian one «01 · Що він робить». Built as the boards show. Drop the "01 ·" in Ukrainian?
