@@ -1,1 +1,4 @@
-{ "dashes": [], "latinOnUkrainianPages": [] }
+{
+  "dashes": [],
+  "latinOnUkrainianPages": ["Spocort", "Strava", "AreaLive", "Eventbrite"]
+}

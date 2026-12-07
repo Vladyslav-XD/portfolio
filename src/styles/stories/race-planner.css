@@ -1,1 +1,300 @@
-/* The Race Planner story: its own slides and colours. Not built yet. */
+/* The Race Planner story. The cover and the key screens (the app's dark ground) and "What I did" (cream) keep their
+   colours in both themes; "Research" and "What it is" stand on the paper and follow the theme, the magenta stays. */
+
+/* Cover: the wordmark takes the free space and gives way first when the slide is short. */
+.story-slide--race-planner-cover {
+  --focus-colour: var(--focus-on-dark);
+  background: var(--rp-ground);
+  color: var(--cream);
+}
+.rp-cover__head {
+  flex: none;
+  padding: var(--space-22) var(--space-22) 0;
+}
+/* The labels on the dark ground: the cover's line and "Key screens" (below). */
+.rp-cover__meta,
+.rp-screen__label {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  color: var(--muted-on-black);
+}
+.rp-cover__logo {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--space-12);
+}
+.rp-cover__wordmark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.rp-cover__foot {
+  flex: none;
+  padding: 0 var(--space-22) var(--space-24);
+}
+.rp-cover__title {
+  margin: 0;
+  font-size: 38px;
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.025em;
+}
+.rp-cover__lead {
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-16);
+  line-height: 1.45;
+  font-weight: 600;
+}
+.rp-cover__stripe {
+  flex: none;
+  display: flex;
+  height: 34px;
+}
+.rp-cover__band--magenta {
+  flex: 3;
+  background: var(--rp-magenta);
+}
+.rp-cover__band--cream {
+  flex: 2;
+  background: var(--cream);
+}
+
+/* What I did: on cream in both themes, so it pins the light text tokens. The lines share the height down to the bar. */
+.story-slide--race-planner-did {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  background: var(--cream);
+  color: var(--ink);
+}
+.rp-did {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--space-22);
+}
+.rp-did__heading {
+  margin: 6px 0 0;
+  font-size: 26px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.rp-did__facts {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.rp-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.rp-did__key {
+  flex: none;
+  width: 96px;
+  padding-top: 2px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rp-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.rp-did__points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.rp-did__point {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--hair);
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.rp-did__mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+.rp-did__mark--ink { background: var(--black); }
+.rp-did__mark--magenta { background: var(--rp-magenta); }
+
+/* Research: four apps, each with what it is good at (✓) and what it misses (✗), then the gap they left. */
+.story-slide--race-planner-research {
+  gap: var(--space-12);
+  padding: 20px var(--space-22);
+  background: var(--paper);
+}
+.rp-research__heading,
+.rp-is__heading {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.12;
+  font-weight: 800;
+}
+.rp-research__lead {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+}
+.rp-research__apps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--rule-mid) solid var(--rule);
+}
+.rp-research__app { padding: 9px var(--space-12); }
+.rp-research__app + .rp-research__app { border-top: var(--rule-mid) solid var(--rule); }
+.rp-research__name {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.25;
+  font-weight: 700;
+}
+.rp-research__line {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 0;
+  font-size: var(--text-13);
+  line-height: 1.4;
+}
+.rp-research__line--misses { margin-top: 2px; }
+.rp-research__sign {
+  flex: none;
+  margin-top: 3px;
+  fill: none;
+  stroke-width: 2.2;
+}
+.rp-research__sign--good { stroke: var(--ink); }
+.rp-research__sign--misses { stroke: var(--rp-magenta); }
+.rp-research__gap {
+  margin-top: auto;
+  padding: var(--space-12) var(--space-14) var(--space-14);
+  background: var(--rp-magenta);
+  color: var(--cream);
+}
+.rp-research__gap-label {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.rp-research__gap-text {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* What it is: the framed rows share the height down to the band. */
+.story-slide--race-planner-is {
+  gap: var(--space-14);
+  padding: 20px var(--space-22);
+  background: var(--paper);
+}
+.rp-is__list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--rule-mid) solid var(--rule);
+}
+.rp-is__row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-12);
+}
+.rp-is__row + .rp-is__row { border-top: var(--rule-mid) solid var(--rule); }
+.rp-is__mark {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rp-magenta);
+}
+.rp-is__title {
+  margin: 0;
+  font-size: var(--text-16);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.rp-is__text {
+  margin: 4px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+}
+.rp-is__band {
+  margin: 0;
+  padding: var(--space-10) var(--space-12);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-12);
+  line-height: 1.6;
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+
+/* Key screens: the screenshot fills the slide from its top and gives way first; the caption bar is 126 px high
+   (taller only when a narrow phone wraps its text). Without scripts the whole screenshot shows. */
+.story-slide--race-planner-screen {
+  --focus-colour: var(--focus-on-dark);
+  background: var(--rp-ground);
+  color: var(--cream);
+}
+.rp-screen__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.js .rp-screen__picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.js .rp-screen__image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.rp-screen__caption {
+  flex: none;
+  min-height: 126px;
+  padding: 14px var(--space-22) var(--space-16);
+  border-top: var(--rule-mid) solid var(--rp-magenta);
+  border-left: var(--space-10) solid var(--rp-magenta);
+}
+.rp-screen__title {
+  margin: 6px 0 0;
+  font-size: 22px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.rp-screen__text {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
