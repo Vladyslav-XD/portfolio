@@ -1,3 +1,42 @@
+# Rebuild step 3, part 2: the other ten phone stories (2026-12-07)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 3: the 11 phone stories", part 2 ("Start part 2"): the other ten stories as one batch, in both languages; push, check the preview, report. No merge into main and no release.
+
+## What a visitor gets
+- Ten more stories, each at `/stories/<id>.html` and `/uk/stories/<id>.html`, from the boards of `_handoff/canvas/BOARDS.md`: Mocktail Finder (14 slides), CHARON (9), Drug Dozy (6), E-commerce UX Audit (8), Tverdokhlib Running Team (9), Language Course Landing (8), Race Planner (11), Bookworm Community (10), IT Smart School (9), Pharmacy Brand System (12). With Pace Tape: 109 slides in each language.
+- On a phone, "Read the story" in each of the eleven rows leads to its story. "Next story" on each last slide leads to the next story; Pharmacy's leads back to Pace Tape.
+- Motion of their own: the CHARON ravens follow the reader from slide to slide, perch only where they cover nothing, and turn to ash on a tap; the audit's dot runs along the cover's path; the Tverdokhlib emblem is a button that moves through four backgrounds; the Mocktail bubbles rise once and rest. With reduced motion all of it stands still.
+
+## Against the boards
+- Every slide compared with its board at 390 × 844, pixel by pixel, focus drawn, English and Ukrainian. All slides but the last of each story: 0.00 % in the slide area, the progress and the bar. Two exceptions under 0.1 %: Tverdokhlib slide 3 (0.02 %) and Pharmacy slide 5 (0.01 %), where the style sheet draws a cropped picture and Chrome smooths its curved edges a little differently from an `<img>`.
+- The last slide of each story differs by 20–25 % from its list down, as in Pace Tape: the Privacy control under the actions (decision 8).
+
+## Decided here, by the docs and the boards (Vlad may change any of them)
+- Theme: a slide drawn on the site's paper on its board follows the theme; a slide on the product's own paper (covers, screens, most "What I did" slides) keeps it in both themes, with light text colours fixed. CHARON's "What I did" is on cream in both, as its board.
+- Kinds of their own where a board differs from the shared kinds (one-line "What I did" rows, screens with a heading and a caption bar, the research slides); a shared "What I did" with one-line rows would serve seven stories (later).
+- Pictures are the boards' own files (JPEG, WebP, PNG, SVG), not compressed again. A slide's `<img>` loads one slide ahead. Tverdokhlib and Pharmacy draw some pictures with the style sheet (crops, close-ups), each named with `role="img"` where it means something; those load when their slide shows.
+- The CHARON raven's drawing is a `<template>` on the cover, so the page's script stays small; the ravens cover no text or picture and are hidden from screen readers. The emblem's spoken name follows the background, as the board names it ("Emblem on teal. Tap to change the background.") and the language switch keeps the background.
+- The Mocktail bubbles rise once (the boards repeat it without end; WCAG 2.2.2). The audit's dot loops in 7 s, as design fix E9 asks.
+- "Next story" of IT Smart School reads "· 11 Pharmacy Brand System", as the boards; the numbers are the boards' row numbers.
+- Budgets: story JS 48 → 56 KB (CHARON is 47.1 KB with the ravens; 48 KB left it 0.2 KB of room). 404 HTML 4 → 5 KB: every page lists the addresses soft navigation may swap in, two more for each story (the 404 page is now 4.1 KB). Measured weights are in `docs/architecture.md`.
+- Tests on GitHub: the slide-by-slide check moved to `tests/stories/` and runs in four groups of stories side by side (`STORIES` in `ci.yml`), so no job comes near its time limit; `npm test` is `npm run test:site` and `npm run test:stories`. The monthly run keeps one job per Node version, now with 60 minutes.
+
+## Tests
+- New: `tests/browser/story-ravens.test.mjs` (6) and `story-emblem.test.mjs` (6); each made to fail once on purpose (a raven on a text, a name that does not follow) to see that it can.
+- Changed: `story-slides` reads every picture a slide names and every element named as a picture (`role="img"`), each checked against the slide's own texts in the page's language; `pages` checks a story's page at 360 × 560, 390 × 664 and 1440 px (its slides are checked one by one in `story-slides`) and waits only for the slide's own fade, since motion inside a slide may go on; per-story lists of allowed Latin texts and long dashes (`tests/static/allowed/<id>.json`); `workflows` checks that every story is in exactly one group of `ci.yml`.
+- Run here: the build, the fast tests (687), `story-slides` and `pages` for all ten stories, `story-ravens`, `story-emblem`, and the shared story and home files. The full suite runs on GitHub.
+
+## Open questions
+1. Boards and design fixes disagree; built as the boards (the docs' rule: ask). IT Smart School "What I did" still has "Personas: a teacher and a student" and "Problem definition: …", which E18 removes. Its research headline is "Teachers and students need very different things." on the board, "Two users, two very different jobs." in E18. Bookworm "What I did" still starts with the research bullet, which E17 removes.
+2. The research texts of Tverdokhlib and Pharmacy (E12, E22, E23) come from the boards, but were written during the redesign; the case pages have no research section. Are they true to the real research?
+3. Looping motion: the audit's dot and the ravens' small movements go on as long as their slide is open; only the system's Reduce Motion stops them. WCAG 2.2.2 asks for a way to pause motion that lasts more than 5 s. Stop them after one run, like the bubbles, or add a pause control (needs a design)?
+4. Small wording: "Всередині" on the Mocktail boards, «Усередині» in Pace Tape; Pharmacy slide 5 has a colon after the bold words in English, none in Ukrainian; the English description of the Pharmacy logo is "Моя Еко Аптека logo"; the Language Course cover's hidden name stays English on the Ukrainian page. All as the boards. Make them even?
+5. Small layouts: the audit's title breaks at its hyphen at 360 px; Tverdokhlib slides 4–5 make their pictures smaller in one step at 700 px of height, not smoothly. Fine?
+6. CHARON slide 3 in the dark theme: the ravens keep their dark shadow. Fine?
+7. The Tverdokhlib case page (legacy) does not show the new emblem of E14/E24; only the story does. Later, with the case pages?
+8. Pictures: Tverdokhlib 1.8 MB, Pharmacy 1.3 MB, Race Planner 1.0 MB, the boards' files (one is 586 KB). They load one slide ahead, but on a slow phone a big one may come late. Compress them later (this Mac cannot write WebP)?
+9. Still open from part 1: the Ukrainian "01 ·" on Pace Tape slide 3; English App Store screenshots in the Ukrainian Pace Tape story; the story budgets, now 48 / 40 / 56 KB.
+
 # Rebuild step 3, part 1: the story engine and the Pace Tape story (2026-12-07)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 3: the 11 phone stories", part 1: the engine and one story, Pace Tape, in both languages; push, check the preview, then wait for his word before the other ten.

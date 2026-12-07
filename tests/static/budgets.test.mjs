@@ -17,10 +17,13 @@ const BUDGETS = {
   // JS of every page grew by about 6 KB in rebuild step 2: the events of all pages in one module and the language
   // switch that keeps the reader's place (CHANGELOG).
   art: { html: 22 * KB, css: 30 * KB, js: 40 * KB },
-  'not-found': { html: 4 * KB, css: 16 * KB, js: 30 * KB },
+  // 4 → 5 KB HTML in rebuild step 3: every page lists the addresses soft navigation may swap in (vf-pages), two
+  // more for each story.
+  'not-found': { html: 5 * KB, css: 16 * KB, js: 30 * KB },
   // Every phone story (story-<id>), rebuild step 3. Pace Tape, 13 slides: 27.0 KB HTML (30.6 KB in Ukrainian),
   // 30.3 KB CSS, 38.8 KB JS. Headroom for the longer stories and their special slides; pictures load lazily.
-  story: { html: 48 * KB, css: 40 * KB, js: 48 * KB },
+  // JS 48 → 56 KB in part 2: CHARON's ravens bring the story's JS to 47.8 KB.
+  story: { html: 48 * KB, css: 40 * KB, js: 56 * KB },
 };
 const budgetOf = (id) => BUDGETS[id] || (id.startsWith('story-') ? BUDGETS.story : undefined);
 
