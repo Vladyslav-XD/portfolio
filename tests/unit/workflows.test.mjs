@@ -120,3 +120,7 @@ test('ci.yml checks every phone story slide by slide, each in exactly one group,
   const scripts = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).scripts;
   assert.equal(scripts.test, 'npm run test:site && npm run test:stories', 'npm test is both parts');
 });
+
+test('ci.yml gives the site tests 30 minutes: they took 17 on 7 Dec 2026, and 20 left too little room', () => {
+  assert.match(workflow('ci.yml'), /\n    name: Build and test \(Node LTS\)\n    runs-on: ubuntu-latest\n(?: +#.*\n)*    timeout-minutes: 30\n/);
+});

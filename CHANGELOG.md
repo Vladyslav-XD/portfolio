@@ -1,3 +1,12 @@
+# Release of step 3, with two fixes (2026-12-07)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, then main. Vlad looked at the preview on his iPhone and said yes to one push of rebuild and to the release: main moves to the same commit by a fast-forward.
+
+## Fixes
+- Pharmacy slide 5 in Ukrainian is the board's text again: «Сталість на практиці.» and «Довіра і професіоналізм.», the bold word and no colon. The Ukrainian lines are built differently on purpose (E20: the meaning begins the sentence); the colon of part 2's answers was a mistake. «Особиста причетність:» keeps its colon, as on the board. Test (`copy`): slide 5 reads as on its board in both languages; it failed with the colon put back.
+- Link preview picture: messengers kept Vlad's old card, because the new picture had the old address and they keep pictures by address. The build now publishes it as `/assets/meta/og-image.<hash of its content>.png`, as it does the CSS and JS, and `og:image` and `twitter:image` on every page, the legacy ones too, name that address; width and height stay 1200 × 630. The old address keeps serving the new picture for posts that already link to it. Test: the `og:image` address of every page answers 200 with a 1200 × 630 picture, and so does the old one.
+- CI: the job with the site tests may take 30 minutes (it was 20; the last run took 17). Test (`workflows`): it failed with 20.
+
 # Rebuild step 3, part 2: Vlad's answers (2026-12-07)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad answered the open questions of part 2 and part 1, and said yes to one push of rebuild. No merge into main and no release.
