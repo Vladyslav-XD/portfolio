@@ -1,5 +1,6 @@
 // Every address a rebuilt page points to exists in dist/, and every #anchor exists in its target page.
-// Only the contact and fundraising links of src/data lead outside the site.
+// Only the contact and fundraising links of src/data and the product links of the stories (the App Store) lead
+// outside the site.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,11 +11,14 @@ import { builtPages, DIST, readTree, requireDist } from '../lib/site.mjs';
 import { site } from '../../src/data/site.mjs';
 import { contact } from '../../src/data/contact.mjs';
 import { fund } from '../../src/data/about.mjs';
+import { stories } from '../../src/data/stories.mjs';
 
 requireDist();
 
-// The only addresses a link may lead to outside the site: Vlad's contacts and the two fundraising pages (src/data).
-const OUTSIDE = new Set([`mailto:${contact.email}`, contact.whatsapp, contact.linkedin, contact.github, ...fund.links.flatMap((link) => (typeof link.href === 'string' ? [link.href] : Object.values(link.href)))]);
+// The only addresses a link may lead to outside the site: Vlad's contacts, the two fundraising pages (src/data) and
+// the links of the stories' slides to the products themselves.
+const productLinks = stories.flatMap((story) => story.slides.filter((slide) => slide.link).map((slide) => slide.link.href));
+const OUTSIDE = new Set([`mailto:${contact.email}`, contact.whatsapp, contact.linkedin, contact.github, ...fund.links.flatMap((link) => (typeof link.href === 'string' ? [link.href] : Object.values(link.href))), ...productLinks]);
 
 const URL_ATTRIBUTES = ['href', 'src', 'poster', 'data-full', 'data-track'];
 

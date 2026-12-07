@@ -1,0 +1,189 @@
+/* The Pace Tape story: the app's display face, its colours, the cover and "What it does".
+   The cover and "What it does" stand on the portfolio's paper and follow the theme; the tapes keep their colours. */
+
+/* Sofia Sans Extra Condensed 700–800 (OFL, public/assets/fonts/sofia-sans-extra-condensed/OFL.txt), as Google serves it. */
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('/assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-cyrillic-ext-normal-700-800.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('/assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-cyrillic-normal-700-800.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('/assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-ext-normal-700-800.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('/assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-normal-700-800.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.story--pace-tape {
+  --story-paper: var(--pt-paper);
+  --story-ink: var(--pt-ink);
+  --font-pt: 'Sofia Sans Extra Condensed', Archivo, sans-serif;
+}
+.story--pace-tape .story-mark--swim { background: var(--pt-swim); }
+.story--pace-tape .story-mark--bike { background: var(--pt-bike); }
+.story--pace-tape .story-mark--run { background: var(--pt-run); }
+
+/* Cover */
+.story-slide--pace-tape-cover {
+  padding: 20px 0 var(--space-22);
+  background: var(--paper);
+}
+.pt-cover__head { padding: 0 var(--space-22); }
+.pt-cover__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+.pt-cover__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-round);
+  background: var(--red);
+}
+/* One word a line, as on the board. */
+.pt-cover__title {
+  width: min-content;
+  margin: 18px 0 0;
+  font-size: 58px;
+  line-height: .9;
+  font-weight: 900;
+  letter-spacing: -.025em;
+}
+.pt-cover__tagline {
+  margin-top: var(--space-14);
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+/* The tapes give way first when the slide is short. */
+.pt-cover__tapes {
+  display: block;
+  flex: 0 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: var(--space-22) 0 0;
+}
+.pt-tape {
+  stroke: var(--pt-ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.pt-tape--swim { fill: var(--pt-swim); }
+.pt-tape--bike { fill: var(--pt-bike); }
+.pt-tape--run { fill: var(--pt-run); }
+.pt-tape__word {
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 34px;
+  fill: var(--pt-ink);
+}
+.pt-cover__foot {
+  margin-top: auto;
+  padding: 0 var(--space-22);
+}
+.pt-cover__meta {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pt-cover__fact {
+  margin-top: 4px;
+  font-size: var(--text-15);
+  font-weight: 600;
+}
+
+/* What it does: one row per sport, and the triathlon sum. */
+.story-slide--pace-tape-does {
+  gap: var(--space-14);
+  padding: 20px var(--space-22);
+  background: var(--paper);
+}
+.pt-does__heading {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.12;
+  font-weight: 800;
+}
+.pt-does__lead {
+  margin: 0;
+  font-size: var(--text-16);
+  line-height: 1.4;
+  font-weight: 700;
+}
+.pt-does__table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--paper);
+}
+.pt-does__row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.pt-does__row:last-child { border-bottom: 0; }
+:lang(uk) .pt-does__row { grid-template-columns: 118px minmax(0, 1fr); }
+.pt-does__sport {
+  padding: var(--space-10) 8px;
+  border-right: var(--rule-mid) solid var(--rule);
+  color: var(--pt-ink);
+  font-family: var(--font-pt);
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+:lang(uk) .pt-does__sport { font-size: 18px; }
+.pt-does__sport--swim { background: var(--pt-swim); }
+.pt-does__sport--bike { background: var(--pt-bike); }
+.pt-does__sport--run { background: var(--pt-run); }
+.pt-does__sport--total {
+  background: var(--pt-ink);
+  color: var(--pt-paper);
+}
+.pt-does__text {
+  margin: 0;
+  padding: 9px var(--space-10);
+  font-size: var(--text-14);
+  line-height: 1.38;
+  font-weight: 600;
+}
+.pt-does__band {
+  padding: var(--space-10) var(--space-12);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-12);
+  line-height: 1.6;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}

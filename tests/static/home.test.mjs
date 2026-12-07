@@ -15,6 +15,8 @@ import { fund } from '../../src/data/about.mjs';
 import { contact } from '../../src/data/contact.mjs';
 import { talk } from '../../src/data/talk.mjs';
 import { recommendations } from '../../src/data/recommendations.mjs';
+import { hasStory } from '../../src/components/story/links.mjs';
+import { pagePath } from '../../build/lib/i18n.mjs';
 
 requireDist();
 
@@ -68,7 +70,7 @@ for (const { lang, file } of PAGES) {
     assert.deepEqual([hero.tilt.wait.en, hero.tilt.wait.uk, hero.tilt.on.en, hero.tilt.on.uk], ['↻ Tap, then tilt', '↻ Натисни і нахиляй', 'Tilt on ✓', 'Нахил увімкнено ✓']);
   });
 
-  test(`${name} Selected Work: 14 rows, each with a closed toggle; 11 lead to a story, named with the project`, () => {
+  test(`${name} Selected Work: 14 rows, each with a closed toggle; 11 lead to a case and a story, named with the project`, () => {
     const rows = findAll(body, js('work-row'));
     assert.equal(rows.length, 14);
     for (const row of rows) {
@@ -81,7 +83,10 @@ for (const { lang, file } of PAGES) {
     for (const row of withStory) {
       const read = find(row, js('work-read'));
       const story = find(row, js('work-story'));
-      assert.ok(read.attrs.href && read.attrs.href === story.attrs.href, 'both links lead to the story');
+      // READ (laptops) opens the case page; "Read the story" (phones) the story, or the case page while it is not built.
+      const page = story.attrs['data-project'].replace(/\.html$/, '');
+      assert.equal(read.attrs.href, `/${page}.html`, 'READ leads to the case page');
+      assert.equal(story.attrs.href, hasStory(page) ? pagePath(`stories/${page}.html`, lang) : `/${page}.html`, '"Read the story" leads to the story');
       assert.ok(story.attrs['aria-label'].startsWith(lang === 'uk' ? 'Читати історію: ' : 'Read the story: '), story.attrs['aria-label']);
       assert.ok(story.attrs['aria-label'].endsWith(row.attrs['data-project']));
     }

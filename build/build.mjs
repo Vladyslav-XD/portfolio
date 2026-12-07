@@ -46,12 +46,13 @@ function copyLegacy(legacy) {
   }
 }
 
-/** Every text in src/data must exist in every language. */
+/** Every text in src/data and its folders (src/data/stories) must exist in every language. */
 async function checkData() {
   const problems = [];
-  for (const name of readdirSync(path.join(SRC, 'data')).filter((file) => file.endsWith('.mjs'))) {
-    const module = await import(pathToFileURL(path.join(SRC, 'data', name)).href);
-    problems.push(...missingLanguages({ ...module }, name.replace(/\.mjs$/, '')));
+  const data = path.join(SRC, 'data');
+  for (const file of filesUnder(data).filter((name) => name.endsWith('.mjs'))) {
+    const module = await import(pathToFileURL(file).href);
+    problems.push(...missingLanguages({ ...module }, path.relative(data, file).replace(/\.mjs$/, '')));
   }
   if (problems.length) throw new Error(`Texts without a language:\n  ${problems.join('\n  ')}`);
 }

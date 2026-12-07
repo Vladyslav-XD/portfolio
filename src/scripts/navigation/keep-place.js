@@ -2,6 +2,8 @@
 // put back at the same height on screen, and the parts that were open stay open: an element says which of its
 // attributes to hand over with data-keep="attribute names", and the features read them when they start. Both
 // language pages have the same structure, so an element is found again by its position in the page.
+// Back and Forward use the same open parts: a page comes back with what was open when it was left (openParts and
+// putParts, kept per history entry by features/soft-navigation.js).
 
 const KEEP = '[data-keep]';
 // The reading line: this share of the window's height, from its top.
@@ -57,8 +59,23 @@ function focusSwitch() {
  * restore(): after the new page has started, brings the same element to the same height and keeps the focus.
  *   False when there was nothing to focus, so the caller can focus the heading.
  */
+/** The kept attributes of the page that is shown now, in the order of its data-keep elements. */
+export function openParts() {
+  return [...document.querySelectorAll(KEEP)].map((element) => names(element).map((name) => element.getAttribute(name)));
+}
+
+/** Writes kept attributes into a fetched page before it is put in place; nothing when its structure differs. */
+export function putParts(next, state) {
+  const elements = [...next.querySelectorAll(KEEP)];
+  if (elements.length !== state.length) return;
+  elements.forEach((element, at) => names(element).forEach((name, n) => {
+    if (state[at][n] === null) element.removeAttribute(name);
+    else element.setAttribute(name, state[at][n]);
+  }));
+}
+
 export function notePlace() {
-  const state = [...document.querySelectorAll(KEEP)].map((element) => names(element).map((name) => element.getAttribute(name)));
+  const state = openParts();
   const anchor = atReadingLine();
   const path = pathTo(anchor);
   const top = anchor.getBoundingClientRect().top;
@@ -68,12 +85,7 @@ export function notePlace() {
     carry(next) {
       // For the features: this page takes the place of its other language, so nothing makes an entrance.
       next.documentElement.setAttribute('data-kept', '');
-      const elements = [...next.querySelectorAll(KEEP)];
-      if (elements.length !== state.length) return;
-      elements.forEach((element, at) => names(element).forEach((name, n) => {
-        if (state[at][n] === null) element.removeAttribute(name);
-        else element.setAttribute(name, state[at][n]);
-      }));
+      putParts(next, state);
     },
     restore() {
       settle();

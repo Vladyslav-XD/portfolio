@@ -115,7 +115,8 @@ for (const built of builtPages) {
     levels.forEach((level, i) => { if (i > 0) assert.ok(level - levels[i - 1] <= 1, `heading level jumps from h${levels[i - 1]} to h${level}`); });
     if (!find(body, (node) => node.tag === 'header')) return;
     assert.ok(find(body, (node) => node.tag === 'nav'), 'a <nav>');
-    assert.ok(find(body, (node) => node.tag === 'footer'), 'a <footer>');
+    // A story has no site footer: its Privacy control is on the last slide (src/pages/story.mjs).
+    if (built.page.footer !== false) assert.ok(find(body, (node) => node.tag === 'footer'), 'a <footer>');
     for (const nav of findAll(body, (node) => node.tag === 'nav')) assert.ok(nav.attrs['aria-label'], 'every <nav> has a name');
   });
 

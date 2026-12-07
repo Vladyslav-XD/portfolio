@@ -1,0 +1,111 @@
+// Every slide of every story on real phones: 360 × 560, 390 × 664 and 402 × 660 (a slide is designed at 390 × 844),
+// light and dark, in both languages. Nothing is cut: the slide's own area scrolls when its content is taller, and
+// pictures keep their shape. No text under 12 px, targets of at least 44 px, contrast, the hidden names in the page's
+// language, and the keyboard order on each slide.
+
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { contrast, keyboardWalk, noSmallText, phoneTargets, problems, startBrowser } from '../lib/browser.mjs';
+import { still, until, untilEqual } from '../lib/wait.mjs';
+import { stories, storyTexts } from '../../src/data/stories.mjs';
+import { pagePath } from '../../build/lib/i18n.mjs';
+
+let browser;
+before(async () => { browser = await startBrowser(); });
+after(async () => { await browser?.close(); });
+
+const SIZES = [[360, 560], [390, 664], [402, 660]];
+
+// Each text, picture and drawing of the slide shown lies inside the slide's scroll box and inside every box of the
+// slide that clips; a taller slide scrolls; a picture is not stretched.
+const nothingCut = `() => {
+  const out = [];
+  const slide = document.querySelector('[data-js="story-slide"][data-current]');
+  const name = (el) => '<' + el.tagName.toLowerCase() + '> "' + (el.textContent || el.getAttribute('alt') || '').replace(/\\s+/g, ' ').trim().slice(0, 30) + '"';
+  const box = slide.getBoundingClientRect();
+  const top = box.top - slide.scrollTop;
+  if (slide.scrollWidth > slide.clientWidth + 1) out.push('the slide is ' + slide.scrollWidth + ' px wide in ' + slide.clientWidth + ' px');
+  if (slide.scrollHeight > slide.clientHeight + 1 && !['auto', 'scroll'].includes(getComputedStyle(slide).overflowY)) out.push('the slide is taller than its area and does not scroll');
+  const items = [...slide.querySelectorAll('*')].filter((el) => el.getClientRects().length > 0
+    && (['IMG', 'svg'].includes(el.tagName) || [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim())));
+  for (const el of items) {
+    const r = el.getBoundingClientRect();
+    if (r.left < box.left - 1 || r.right > box.right + 1) out.push(name(el) + ' runs out sideways');
+    if (r.top < top - 1 || r.bottom > top + slide.scrollHeight + 1) out.push(name(el) + ' runs out of the slide');
+    for (let up = el.parentElement; up && up !== slide; up = up.parentElement) {
+      const cs = getComputedStyle(up);
+      if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+      const c = up.getBoundingClientRect();
+      if (r.left < c.left - 1 || r.right > c.right + 1 || r.top < c.top - 1 || r.bottom > c.bottom + 1) out.push(name(el) + ' is cut by ' + up.className);
+    }
+    if (el.tagName === 'IMG' && !['contain', 'cover', 'scale-down'].includes(getComputedStyle(el).objectFit)) {
+      const drawn = r.width / r.height;
+      const own = el.naturalWidth / el.naturalHeight;
+      if (Math.abs(drawn - own) > 0.02 * own) out.push(name(el) + ' is stretched');
+    }
+  }
+  return out;
+}`;
+
+/** The checks of one slide, from its top and, when it scrolls, from its end. */
+async function checkSlide(page, where) {
+  assert.deepEqual(await problems(page, nothingCut), [], `${where}: cut`);
+  assert.deepEqual(await problems(page, noSmallText), [], `${where}: text under 12 px`);
+  for (const end of [false, true]) {
+    if (end) await page.evaluate(`(() => { const slide = document.querySelector('[data-js="story-slide"][data-current]'); slide.scrollTop = slide.scrollHeight; })()`);
+    assert.deepEqual(await problems(page, phoneTargets), [], `${where}: targets under 44 px`);
+    assert.deepEqual(await problems(page, contrast), [], `${where}${end ? ', scrolled to its end' : ''}: contrast`);
+  }
+}
+
+/** The hidden names of a slide in the page's language: the slide's, its pictures', its drawing's. */
+async function checkNames(page, { story, slide, lang, where }) {
+  const t = (text) => text[lang];
+  const names = await page.evaluate(`(() => {
+    const slide = document.querySelector('[data-js="story-slide"][data-current]');
+    return { slide: slide.getAttribute('aria-label'), pictures: [...slide.querySelectorAll('img')].map((img) => img.alt), drawings: [...slide.querySelectorAll('svg[role="img"]')].map((svg) => svg.getAttribute('aria-label')) };
+  })()`);
+  const expected = { slide: t(slide.name), pictures: slide.alt ? [t(slide.alt)] : [], drawings: slide.tapesName ? [t(slide.tapesName)] : [] };
+  assert.deepEqual(names, expected, `${where}: hidden names (${story.id})`);
+}
+
+const frameNames = `(() => ({
+  area: document.querySelector('[data-js="story-area"]').getAttribute('aria-label'),
+  steps: [...document.querySelectorAll('.story__step')].map((step) => step.getAttribute('aria-label')),
+}))()`;
+
+for (const story of stories) {
+  for (const lang of ['en', 'uk']) {
+    const url = pagePath(`stories/${story.id}.html`, lang);
+    for (const [width, height] of SIZES) {
+      for (const theme of ['light', 'dark']) {
+        test(`${url}, every slide at ${width} × ${height}, ${theme}`, { timeout: 180000 }, async () => {
+          const page = await browser.open(url, { width, height, theme });
+          try {
+            assert.deepEqual(await page.evaluate(frameNames), { area: storyTexts.area[lang], steps: [storyTexts.previous[lang], storyTexts.next[lang]] });
+            for (const [index, slide] of story.slides.entries()) {
+              const where = `slide ${index + 1}`;
+              if (index > 0) await page.evaluate(`location.hash = '#${index + 1}'`);
+              await untilEqual(page, `document.querySelector('[data-js="story-counter"]').textContent`, `${index + 1} / ${story.slides.length}`);
+              await until(page, still('[data-js="story-slide"][data-current]')); // past its fade
+              await checkNames(page, { story, slide, lang, where });
+              await checkSlide(page, where);
+            }
+            assert.deepEqual(page.errors, [], 'console errors');
+          } finally { page.disconnect(); }
+        });
+      }
+    }
+    // A new page for each slide, opened at #N: a walk starts from the top of the page, not where the last one ended.
+    test(`${url}: the keyboard order on every slide, each opened at #N`, { timeout: 180000 }, async () => {
+      for (let n = 1; n <= story.slides.length; n++) {
+        const page = await browser.open(`${url}#${n}`, { width: 390, height: 664 });
+        try {
+          await untilEqual(page, `document.querySelector('[data-js="story-counter"]').textContent`, `${n} / ${story.slides.length}`);
+          const walk = await keyboardWalk(page);
+          assert.deepEqual(walk.problems, [], `slide ${n}: keyboard`);
+        } finally { page.disconnect(); }
+      }
+    });
+  }
+}

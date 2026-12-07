@@ -18,7 +18,11 @@ const BUDGETS = {
   // switch that keeps the reader's place (CHANGELOG).
   art: { html: 22 * KB, css: 30 * KB, js: 40 * KB },
   'not-found': { html: 4 * KB, css: 16 * KB, js: 30 * KB },
+  // Every phone story (story-<id>), rebuild step 3. Pace Tape, 13 slides: 27.0 KB HTML (30.6 KB in Ukrainian),
+  // 30.3 KB CSS, 38.8 KB JS. Headroom for the longer stories and their special slides; pictures load lazily.
+  story: { html: 48 * KB, css: 40 * KB, js: 48 * KB },
 };
+const budgetOf = (id) => BUDGETS[id] || (id.startsWith('story-') ? BUDGETS.story : undefined);
 
 // A script the page loads; structured data (JSON-LD) is a block of the page itself and counts as HTML.
 const isScriptFile = (node) => node.tag === 'script' && node.attrs.type !== 'application/ld+json';
@@ -36,7 +40,7 @@ function weigh(built) {
 
 for (const built of builtPages) {
   test(`${built.url}: HTML, CSS and JS are within budget`, () => {
-    const budget = BUDGETS[built.id];
+    const budget = budgetOf(built.id);
     assert.ok(budget, `no budget for page "${built.id}": add one to tests/static/budgets.test.mjs`);
     const actual = weigh(built);
     for (const kind of ['html', 'css', 'js']) {

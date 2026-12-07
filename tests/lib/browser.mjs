@@ -178,7 +178,7 @@ export const phoneTargets = `() => { ${HELPERS}
   return out;
 }`;
 
-/** Text contrast against the solid colours behind it: 4.5:1, or 3:1 for large text. */
+/** Text contrast against the solid colours behind it: 4.5:1, or 3:1 for large text; none for an inactive control. */
 export const contrast = `() => { ${HELPERS}
   const rgba = (value) => { const m = value.match(/[\\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
@@ -210,7 +210,8 @@ export const contrast = `() => { ${HELPERS}
   };
   const out = [];
   for (const el of textElements()) {
-    if (srOnly(el) || under(el) !== 'colour') continue;
+    // WCAG 1.4.3 asks nothing of an inactive control (Previous on a story's first slide).
+    if (srOnly(el) || el.closest(':disabled, [aria-disabled="true"]') || under(el) !== 'colour') continue;
     const cs = getComputedStyle(el);
     const behind = background(el);
     const colour = rgba(cs.color);

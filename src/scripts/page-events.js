@@ -1,7 +1,8 @@
 // The custom events of the rebuilt pages, with the names and data the old analytics script sent, so the reports
 // continue: art_open, work_open, work_hover, work_show_all, hero_arrange, hero_restore, talk_open, talk_step2,
-// talk_send, privacy_open, theme_toggle, lang_toggle, cv_download, contact_click, outbound_click. Each is sent once
-// per action. Scroll depth, read_complete and engaged_45s come from analytics.js.
+// talk_send, privacy_open, theme_toggle, lang_toggle, cv_download, contact_click, outbound_click, and the stories'
+// story_full_case and story_next. Each is sent once per action. Scroll depth, read_complete and engaged_45s come
+// from analytics.js; story_open, story_slide and story_end from features/story-slides.js.
 // When a control is added or rebuilt, add its event to CLICKS.
 
 import { currentPage, reported, tag, theme, track } from './analytics.js';
@@ -46,6 +47,8 @@ const CLICKS = [
   ['[data-js="talk-next"]', 'talk_step2', () => ({})],
   ['[data-js="talk-send"]', 'talk_send', () => ({})],
   ['[data-js="privacy-open"]', 'privacy_open', () => ({})],
+  ['[data-js="story-full-case"]', 'story_full_case', (hit) => ({ story: hit.dataset.story })],
+  ['[data-js="story-next-story"]', 'story_next', (hit) => ({ story: hit.dataset.story, to: hit.dataset.to })],
 ];
 
 function onClick(event) {

@@ -1,0 +1,319 @@
+/* The kinds of slide every story uses (components/story/slides.mjs), as on the canvas boards.
+   A slide in the product's colours ("What I did", a screenshot, "How it was made") pins the theme's tokens to the
+   light values inside itself, so it looks the same in both themes; each story's sheet sets --story-paper and
+   --story-ink and the colours of its marks. The last slide is black in both themes. */
+
+.story-slide--did,
+.story-slide--screen,
+.story-slide--made {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  background: var(--story-paper);
+  color: var(--ink);
+}
+
+.story-slide__label {
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.story-mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+
+/* What I did */
+.story-did {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-16) var(--space-22);
+}
+.story-did__heading {
+  margin: 6px 0 0;
+  font-size: 26px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.story-did__facts {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.story-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: 6px 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.story-did__key {
+  flex: none;
+  width: 96px;
+  padding-top: 2px;
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.story-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.story-did__points {
+  margin: var(--space-10) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.story-did__point {
+  display: flex;
+  gap: var(--space-12);
+  padding: 4px 0;
+  border-top: var(--rule-mid) solid var(--hair);
+}
+.story-did__point .story-mark { margin-top: var(--space-5); }
+.story-did__title {
+  font-size: var(--text-16);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.story-did__text {
+  margin-top: 2px;
+  font-size: var(--text-14);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* A screenshot: the picture gives way first when the slide is short. */
+.story-screen__head {
+  flex: none;
+  padding: var(--space-16) var(--space-22) var(--space-10);
+}
+.story-screen__frame {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 0 var(--space-22) var(--space-16);
+}
+.story-screen__image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  border: var(--rule-mid) solid var(--story-ink);
+}
+.js .story-screen__frame {
+  flex: 1;
+  min-height: 0;
+}
+.js .story-screen__image {
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.story-screen__more {
+  flex: none;
+  padding: 0 var(--space-22) var(--space-16);
+}
+.story-stripe {
+  flex: none;
+  display: flex;
+  height: 10px;
+}
+.story-stripe .story-mark {
+  flex: 1;
+  width: auto;
+  height: auto;
+}
+
+/* A pill link: the App Store link under the last screenshot, "Read the full case". */
+.story-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-16);
+  border: var(--rule-mid) solid var(--pill-colour);
+  border-radius: var(--radius-pill);
+  color: var(--pill-colour);
+  text-align: center;
+  font-size: var(--text-12);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.story-pill--ink {
+  --pill-colour: var(--ink);
+  padding: 0 var(--space-10);
+  letter-spacing: .04em;
+}
+.story-pill--cream { --pill-colour: var(--cream); }
+
+/* How it was made: groups of label and value rows; on the second and third slide the groups share the height. */
+.story-made {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-16) var(--space-22);
+}
+.story-made__heading {
+  margin: 6px 0 0;
+  font-size: 22px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.story-made__group {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-12);
+}
+.story-made__group--grow-2 { flex: 2; }
+.story-made__group--grow-3 { flex: 3; }
+.story-made__group--grow-4 { flex: 4; }
+.story-made__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: var(--rule-mid) solid var(--rule);
+  font-size: var(--text-16);
+  font-weight: 800;
+}
+.story-made__title .story-mark {
+  width: var(--space-12);
+  height: var(--space-12);
+}
+.story-made__rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.story-made__row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: var(--space-10);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.story-made__key {
+  padding-top: 2px;
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  line-height: 1.35;
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.story-made__value {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+.story-made--compact .story-made__group { margin-top: 8px; }
+.story-made--compact .story-made__row {
+  flex: none;
+  align-items: stretch;
+  padding: 2px 0;
+}
+.story-made--compact .story-made__value { font-size: var(--text-13); }
+
+/* The last slide: what the full case has, the case, Let's Talk, the next story and the Privacy control. */
+.story-slide--end {
+  --ink: var(--cream);
+  --muted: var(--muted-on-black);
+  --red-text: var(--red-light);
+  --focus-colour: var(--focus-on-dark);
+  gap: var(--space-14);
+  padding: var(--space-22);
+  background: var(--black);
+  color: var(--cream);
+}
+.story-slide--end .story-slide__label { color: var(--yellow); }
+.story-end__points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--cream-20);
+}
+.story-end__point {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--cream-20);
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.story-end__mark {
+  width: 8px;
+  height: 8px;
+  background: var(--yellow);
+  transform: translateY(-2px);
+}
+.story-end__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  margin-top: auto;
+}
+.story-end__talk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 18px;
+  background: var(--red);
+  color: var(--cream);
+  font-size: 24px;
+  font-weight: 700;
+  --focus-colour: var(--focus-on-red);
+}
+.story-end__talk .t-display {
+  font-size: 20px;
+  font-weight: 800;
+}
+.story-end__next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-10);
+  min-height: 52px;
+  padding: 0 18px;
+  border: var(--rule-mid) solid var(--cream);
+  color: var(--cream);
+  font-size: 20px;
+}
+.story-end__next-text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.story-end__next-label {
+  flex: none;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+.story-end__next-name {
+  font-size: var(--text-15);
+  font-weight: 700;
+}
+.story-end__privacy { display: flex; }

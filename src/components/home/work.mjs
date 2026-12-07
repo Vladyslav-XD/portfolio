@@ -1,12 +1,14 @@
 // Selected Work: the list of projects. One row serves both layouts. On laptops the row opens its detail on hover
 // and on keyboard focus, and the whole row is the link to the case page (the READ link, stretched over the row).
 // On phones the head of the row is a button that opens the row (one at a time, features/work-list.js), and the
-// open row ends with "Read the story" and "Let's Talk".
+// open row ends with "Read the story" (the project's phone story; its case page while the story is not built)
+// and "Let's Talk".
 
 import { html, attrs } from '../../../build/lib/html.mjs';
 import { work } from '../../data/work.mjs';
 import { letsTalk } from '../../data/site.mjs';
 import { arrow } from '../arrow.mjs';
+import { storyHref } from '../story/links.mjs';
 
 /** Where a group goes on phones: role and tools first, then the lists, then the other texts. */
 function groupKind(group) {
@@ -31,7 +33,7 @@ function actions(ctx, row, id) {
   const { t } = ctx;
   const talk = html`<button type="button" class="work-row__talk u-js-only" data-js="talk-open">${t(letsTalk.label)} ${arrow('→')}</button>`;
   if (!row.page) return html`${row.nda ? html`<p class="work-row__no-case t-label">${t(work.noCase)}</p>` : null}<div class="work-row__actions work-row__actions--single">${talk}</div>`;
-  const story = attrs({ class: 'work-row__story', href: ctx.href(row.page), 'aria-label': t(work.readStoryName) + row.title, 'data-js': 'work-story', 'data-project': `${row.page}.html` });
+  const story = attrs({ class: 'work-row__story', href: storyHref(ctx, row.page), 'aria-label': t(work.readStoryName) + row.title, 'data-js': 'work-story', 'data-project': `${row.page}.html` });
   return html`<div class="work-row__actions" id="${id}-actions"><a${story}>${t(work.readStory)} ${arrow('→')}</a>${talk}</div>`;
 }
 

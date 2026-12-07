@@ -36,11 +36,21 @@ function phoneMenu(ctx, current) {
   return html`<nav class="phone-menu" id="phone-menu" aria-label="${ctx.t(labels.menu)}" data-js="phone-menu">${links}<div class="phone-menu__controls">${themeControl({ ctx })}${langControl({ ctx })}</div><a class="phone-menu__talk" href="${ctx.href(letsTalk.page, letsTalk.hash)}">${ctx.t(letsTalk.label)} ${arrow('→')}</a></nav>`;
 }
 
-/** props: ctx, current (id of the navigation item of this page), back (false on the home page: no Back link). */
+/** The Back link: "← Back" to the home page, or a link of the page's own ({ label, href }: a story's "← All work"). */
+function backLink(ctx, back, home) {
+  if (!back) return null;
+  const { label, href } = back === true ? { label: ctx.t(labels.back), href: home } : back;
+  return html`<a class="site-header__back t-label" href="${href}">${arrow('←')} ${label}</a>`;
+}
+
+/**
+ * props: ctx, current (id of the navigation item of this page), back (false on the home page: no Back link;
+ * { label, href } for a link of the page's own).
+ */
 export function siteHeader({ ctx, current, back = true }) {
   const home = ctx.href('home');
   return html`<header class="site-header">
-<div class="site-header__bar"><a class="site-header__home" href="${home}"><span class="logo-mark t-display">${site.logo}</span><span class="u-sr-only">, ${ctx.t(labels.home)}</span></a>${back ? html`<a class="site-header__back t-label" href="${home}">${arrow('←')} ${ctx.t(labels.back)}</a>` : null}${siteNav(ctx, current)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
+<div class="site-header__bar"><a class="site-header__home" href="${home}"><span class="logo-mark t-display">${site.logo}</span><span class="u-sr-only">, ${ctx.t(labels.home)}</span></a>${backLink(ctx, back, home)}${siteNav(ctx, current)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
 ${phoneMenu(ctx, current)}
 </header>`;
 }

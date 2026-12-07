@@ -21,10 +21,11 @@ build/            the build script and its helpers (Node, standard library only)
 src/
   pages/          one module per page: metadata + a render function
   components/     functions (props) → HTML string (the banner, Privacy panel and Privacy control render in the browser too)
-  data/           all copy as { en, uk }, plus lists (paintings, work rows, navigation)
-  styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css, home/*.css (the sections of the home page)
+  data/           all copy as { en, uk }, plus lists (paintings, work rows, navigation); stories/ (one file per phone story)
+  styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css, home/*.css (the sections of the home page),
+                  stories/*.css (the frame, the shared slides, one file per story)
   scripts/        browser code: boot.js, app.js, analytics.js, page-events.js, pages/*.js (one entry per page), features/*.js,
-                  navigation/*.js, consent/*.js (answer, banner, Privacy panel), hero/, about/, talk/ (arithmetic and texts
+                  navigation/*.js, consent/*.js (answer, banner, Privacy panel), story/ (touch on a slide), hero/, about/, talk/ (arithmetic and texts
                   without DOM, unit-tested), legacy/*.js (the legacy pages' share, until step 4)
 public/           static files copied as they are (fonts, images, audio, favicon)
 tests/            quality/, unit/, static/, browser/, legacy/, lib/
@@ -84,6 +85,7 @@ A component takes one props object and returns `html\`…\``. A page module expo
 - `src/data/site.mjs`: origin, navigation, labels shared by all pages (menu, theme, language, music, viewer). The navigation is one list: the laptop header and the phone menu of every page show the same items in the same order (Work, About, FAQ, Paintings).
 - `src/data/<page>.mjs`: the copy of one page.
 - `src/data/paintings.mjs`: the paintings list.
+- `src/data/stories.mjs`: the phone stories in the order of the work list, and the texts of their frame; `src/data/stories/<id>.mjs`: the slides of one story (below, "Phone stories").
 - The home page: `home.mjs` (title, descriptions, the person for structured data), `hero.mjs`, `principles.mjs` (the 52 principles of the hero), `work.mjs` with `work-first.mjs` and `work-more.mjs` (the 14 rows), `about.mjs`, `album.mjs`, `faq.mjs`, `recommendations.mjs`, `talk.mjs` (call to action, footer, dialog), `contact.mjs` (links, CV) and `enquiry.mjs` (the address and the letter of the Let's Talk dialog; the one data file the dialog's script imports).
 
 A text is `{ en: '…', uk: '…' }`. Multi-line headings are `{ en: ['line', 'line'], uk: [...] }` and the template puts `<br>` between lines. Arrows and other decoration are added by templates (hidden from screen readers), never stored in the copy.
@@ -168,6 +170,7 @@ Links are real links. With scripts running, a plain click on a link to a rebuilt
 - **Accessibility:** after a swap, focus moves to the page's `h1` and the new title is put into a polite live region (it stays in `<body>`, marked `data-persist`, as do the consent banner and the Privacy panel; a swap closes the panel, and the banner opens again until it has an answer). A new page starts at the top; Back and Forward return to where the page was scrolled. Nothing is animated: the entrance animation of a page plays on a real load only (`<html data-navigation="soft">` switches it off).
 - **Back to a legacy page:** the legacy pages' own soft navigation can leave a history entry that the browser treats as part of the current document. When Back or Forward lands on an address that is not on the list, the page is loaded for real.
 - **From a legacy page:** the legacy pages have a soft navigation of their own (`assets/js/vf-nav.js`, deleted with them). It swaps in only pages of the legacy runtime and changes the address only when it can; a rebuilt page is a normal load, also when the link names a section (`index.html#about`). The legacy pages link to the home page as `index.html`: a rebuilt page that was reached by a folder's file name shows the folder's address instead (`/index.html` becomes `/`, with `history.replaceState` in `app.js`), so its own links, the events' `page` and the language switch work as at `/`.
+- **Back and Forward bring back what was open**, on every rebuilt page: when a history entry is left, the attributes of its `data-keep` elements are noted for it, and they are written into the page again when Back or Forward returns to it. So Back from a story shows Selected Work with the row that led there still open, and Forward returns to the slide that was left (a story keeps its slide in `data-keep="data-at"`).
 - **A page of another kind** (other style sheet, other entry module) is handled by the same steps: Paintings and the home page swap this way, in both languages.
 - **A link with a `#section`** to another rebuilt page arrives at that section (`/#works` from Paintings); the features of the new page act on the address as on a real load (`#about` opens More about me, `#cta` opens Let's Talk).
 - **The language switch keeps the reader's place** (`navigation/keep-place.js`), on every rebuilt page: the other language of the same page (the address is one of the page's `hreflang` alternates) arrives with the same section at the same height of the window and with the same parts open, also on Back and Forward between the two. Two things make it work. An element that can be open carries `data-keep="<attributes>"` (for example `data-keep="data-open"`): the named attributes are copied to the same element of the arriving page, and its feature starts from them. The place is the block under a line 30 % down the window; it is found again by its position in the page (both languages have the same structure) and the page is scrolled until it stands where it stood. Focus stays on the language switch (on phones the menu closes, so it goes to the menu button). The arriving page has `<html data-kept>`, which features read to skip an entrance motion. Without JavaScript the switch is a normal page load to the top.
@@ -205,6 +208,11 @@ Every page measures with three services, the rebuilt pages and the legacy pages 
 | `scroll_depth` | `percent`: 25, 50, 75; `page` | first time the scroll passes the mark, once per page view, on pages that scroll more than 200 px | yes | only if the window is short enough to scroll |
 | `read_complete` | `page` | the same, at 90 % | yes | the same |
 | `engaged_45s` | `page` | 45 seconds with the tab visible, once per visit | yes | yes |
+| `story_open` | `story`: the story's id (`pace-tape`) | a story arrives (a load or a swap; not after a language switch, the same visit) | stories | |
+| `story_slide` | `story`, `slide`: the number, from 1 | each change of slide, however it was made | stories | |
+| `story_end` | `story` | the last slide is reached, once per page view | stories | |
+| `story_full_case` | `story` | click on "Read the full case" on the last slide | stories | |
+| `story_next` | `story`, `to`: the id of the next story | click on "Next story" | stories | |
 
 An event goes to Vercel as `va('event', { name, data })`, to Clarity as `clarity('event', name)` and to Google Analytics as `gtag('event', name, data)`, the same names and data; the last two only after "Allow".
 
@@ -264,6 +272,21 @@ On phones (up to 900 px wide) the home page opens with a grid of tiles that lean
 **Rule: no service tile is lower or narrower than its text needs** (its padding, the number row, the gap and the title), so no text is cut by its tile. Same conditions as above. Only the row split and the column split are limited, never the design: a title breaks only at its `<br>`, so what it needs does not change with the tilt. If the photo rule and a text width ever disagree, the photo rule wins. If a screen is too low for the texts even at rest, the rows keep their rest split (none of the seven tested sizes is). Known and kept (Vlad): on short phone screens "PRINCIPLES I WORK BY" touches the top of the hair.
 
 How: for each frame, the tilt code first limits the row tilt, so that rows 2 and 4 stay as high as their texts. Then it limits column 2's share between what the texts of both columns need, and last to what the photo fills. It computes the tile sizes from the fractions it is about to set (not from the tiles, which may still be moving there). What the tilt does not change (the grid's inner size, its gaps, the intro row, what each text needs) is measured again when a `ResizeObserver` sees the grid or the intro change size (a resize, a rotation), when the language changes and when a font arrives. `tests/browser/hero-portrait.test.mjs` checks both rules at seven visible phone sizes, in all nine tilt positions and on every frame between them, in both languages. The laptop portrait (`object-fit: cover`, its own block) is not affected.
+
+## Phone stories
+
+A story is a short phone version of a case: slides in the product's own colours inside the portfolio's frame. One page per story and language, `/stories/<id>.html` and `/uk/stories/<id>.html`, where `<id>` is the id of the case page. The reference is the canvas boards `<story>-NN` and `<story>-NN-ua` (`_handoff/canvas/BOARDS.md`, kept locally): texts, hidden names and image descriptions are taken from them exactly, in both languages.
+
+- **Where they are linked.** On a phone, "Read the story" in an open work row; the row's link on laptops keeps opening the case page. `src/components/story/links.mjs` gives the address: the story when it is built, the case page until then. The last slide links to the next row that has a page ("Next story", the list wraps).
+- **The page.** `src/pages/story.mjs` makes one page module per entry of `src/data/stories.mjs` (page id `story-<id>`). Title "<Project> · Story · Vlad Filon"; description: the row's lead line and description; canonical, hreflang and sitemap as on every rebuilt page; no footer (the Privacy control sits on the last slide, under its actions).
+- **The frame** (`components/story/frame.mjs`, `styles/stories/frame.css`): the shared header with "← All work" (to `/#works`), Music and Menu; one progress segment per slide; the slide area (a labelled region); the bar with Previous, the real slide number ("4 / 13", read out politely) and Next. The page is exactly the window's height (`100dvh`); a slide whose content is taller scrolls inside its own area. On wider screens the story is a centred column of at most 430 px on the paper colour; the header stays full width.
+- **The slides** are `<section>`s named by the slide's name. `components/story/slides.mjs` renders the kinds that recur ("What I did", a screenshot, "How it was made", the last slide); a story's own slides (its cover) are in `components/story/<id>.mjs`, its own styles and fonts in `styles/stories/<id>.css`. The product's colours are tokens (`--pt-*` for Pace Tape) and do not change with the theme. Slides drawn on a light paper pin the light text tokens; the last slide is black in both themes. The frame follows the site's theme.
+- **Turning** (`features/story-slides.js`, `story/gestures.js`): Previous and Next; the arrow keys (not with a modifier, not while typing, not while the menu or a dialog is open), which also take the focus to the new slide, so a screen reader reads its name; on touch, a tap on the right two thirds goes on and on the left third goes back, a sideways swipe does the same, a move mostly up or down scrolls the slide. A touch on a control inside a slide is left to the control. A mouse click on a slide does nothing. No slide advances by itself. The ends are `aria-disabled`, not `disabled`, so the focus is not lost there.
+- **The address** holds the slide as `#N`. A change replaces the address (`history.replaceState`), so Back leaves the story in one step and a reload stays on the slide. The language switch hands the slide over (`data-keep="data-at"`).
+- **Consent and events.** The first change of slide asks for consent, as the first scroll does on other pages (the story page itself does not scroll). The page sends no `scroll_depth` or `read_complete`; `story_slide` and `story_end` stand for them (Analytics, above). The Clarity tag `page` is `stories/<id>`.
+- **Small phones.** A slide is designed at 390 × 844 and holds at 360 × 560, 390 × 664 and 402 × 660: pictures give way first (flexible boxes, `min-height: 0`, the picture keeps its shape), then the slide scrolls. Nothing is cut, no text is under 12 px. `tests/browser/story-slides.test.mjs` checks every slide so.
+- **Without JavaScript** every slide stands one under another with the links of the last slide; the progress, the bar and the Privacy control (it needs a script) are hidden.
+- **Pictures and fonts** are self-hosted: screenshots in `public/assets/images/stories/<id>/`, loaded lazily (the current and the next slide's load at once); a product font in `public/assets/fonts/<font>/` with its licence (Pace Tape: Sofia Sans Extra Condensed, SIL OFL).
 
 ## 404
 
@@ -349,16 +372,21 @@ Uncompressed bytes, checked by `tests/static/budgets.test.mjs`. A budget is a ce
 | Home | 160 KB | 88 KB | 100 KB |
 | Paintings | 22 KB | 30 KB | 40 KB |
 | 404 | 4 KB | 16 KB | 30 KB |
+| Each phone story | 48 KB | 40 KB | 48 KB |
 
 After rebuild step 2 the pages weigh: home 121.5 KB HTML (142.7 KB in Ukrainian), 76.5 KB CSS, 87.4 KB JS in 38 files; Paintings 17.9 KB HTML (19.6 KB in Ukrainian), 25.9 KB CSS, 36.5 KB JS; 404 3.5 KB HTML (2.9 KB in Ukrainian), 13.6 KB CSS, 26.6 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 23 KB of the JS is the shared part every page loads (page life, soft navigation with the language switch that keeps the place, analytics with the events of all pages and the consent gate); it is cached once for the whole site. The banner and the Privacy panel load only when needed and are not counted.
 
 The home page's HTML is large because nothing is fetched later: every project with its details, More about me, ten answers and five recommendations are in the page, in one language (Ukrainian text takes two bytes a letter). The 52 principles of the hero are a data module (6.6 KB of the JS). For comparison, the legacy home page was one file of 575 KB (both languages, styles and scripts inline) and loaded React (139 KB) and the Claude Design runtime (57 KB) on top.
+
+The phone stories (rebuild step 3): Pace Tape, 13 slides, weighs 27.0 KB HTML (30.6 KB in Ukrainian), 30.3 KB CSS (1.6 KB of it the product font's `@font-face`), 38.8 KB JS in 19 files; its six screenshots are 540 KB of JPEG and load one slide ahead. The budget leaves room for the longer stories (up to 14 slides) and their own slides and motion.
 
 History of the JS budgets: +6 KB with consent and +2 KB with the reload after a new deployment (step 1); Paintings 32 → 40 KB and 404 22 → 30 KB in step 2, when the events of all pages moved into one shared module and the language switch learned to keep the place (see the CHANGELOG).
 
 ## How to…
 
 **Add a page.** Create `src/data/<page>.mjs` (copy, with a title and a description), `src/pages/<page>.mjs` (metadata + `render`), `src/styles/pages/<page>.css`, and `src/scripts/pages/<page>.js` (it exports `features` and calls `mount(features)`). Add the page to `src/pages/index.mjs`; soft navigation then handles links to it (set `soft: false` on a page that must always be a real load). Add budgets in `tests/static/budgets.test.mjs`. If it replaces a legacy page, remove that page from `build/legacy.json` and from the exclusion list in `vercel.json`, and delete the old file.
+
+**Add a story.** Write `src/data/stories/<id>.mjs` from the boards (the kinds of slide in `components/story/slides.mjs`; a slide of its own goes into `components/story/<id>.mjs` and is added to `KINDS`), put its pictures into `public/assets/images/stories/<id>/`, add it to `stories` in `src/data/stories.mjs` and add `styles/stories/<id>.css` (its colours as tokens in `tokens.css`). The page, the phone link of its work row, "Next story" of the story before it, the sitemap and the tests follow.
 
 **Add a painting.** Put the WebP into `public/assets/images/art/`, add one entry to `src/data/paintings.mjs`. Sizes, the counter and both languages follow.
 

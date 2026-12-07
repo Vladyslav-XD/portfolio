@@ -1,0 +1,136 @@
+/* A story: the shared header, then the frame of the canvas boards "Story · 01" to "Story · 11": one progress
+   segment per slide, the slide, and the bar with Previous, the slide number and Next (components/story/frame.mjs).
+   With scripts the page is exactly the window's height and one slide shows at a time; a slide that does not fit
+   scrolls inside itself. Without scripts the slides stand one under another and the page scrolls.
+   On wider screens the story keeps its phone layout in a centred column on the paper. */
+
+.js .story-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.js .story-page > .site-header { flex: none; }
+/* The phone menu lies over the story, since the page itself does not scroll. */
+.js .story-page .phone-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - 100%);
+  overflow-y: auto;
+}
+
+.story {
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+  background: var(--paper);
+}
+.js .story {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Progress: one segment per slide; the segments up to the slide shown are filled. The header's thick rule is above
+   it (the boards draw a 4 px rule at the top of a 22 px strip). */
+.story__progress {
+  flex: none;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--space-12);
+  background: var(--paper);
+}
+.story__segment {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  background: var(--hair);
+}
+.story__segment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.story__segment[data-done]::after { transform: scaleX(1); }
+
+/* The slides. A tap or a swipe in the area turns the slide (features/story-slides.js); vertical scrolling stays the browser's. */
+.story__area { position: relative; }
+.js .story__area {
+  flex: 1;
+  min-height: 0;
+  touch-action: pan-y;
+}
+.story-slide {
+  display: flex;
+  flex-direction: column;
+}
+.js .story-slide {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A slide scrolls, so it decides what a touch does inside it, not the area: sideways moves stay a swipe. */
+  touch-action: pan-y;
+}
+.js .story-slide:not([data-current]) { display: none; }
+@keyframes story-arrive {
+  from { opacity: 0; }
+}
+.story[data-moved] .story-slide[data-current] { animation: story-arrive .3s var(--ease-out); }
+/* The slide shown is a stop of the Tab key (its content may scroll) and takes the focus from the arrow keys, so a
+   screen reader reads its name. The ring is drawn inside the slide, for the keyboard only. */
+.story-slide:focus { outline: none; }
+.story-slide:focus-visible { outline: var(--focus-width) solid var(--focus-colour); outline-offset: var(--focus-offset-inside); }
+
+/* The bar */
+.story__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 0 8px;
+  background: var(--paper);
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.story__step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: var(--rule-mid) solid var(--ink);
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+.story__step--next {
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+/* The first slide has no Previous, the last no Next: the button stays where it is, dimmed, and keeps its focus. */
+.story__step[aria-disabled="true"] {
+  opacity: .35;
+  cursor: default;
+}
+.story__counter {
+  font-size: var(--text-13);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}

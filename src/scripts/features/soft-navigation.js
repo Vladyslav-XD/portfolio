@@ -5,12 +5,14 @@
 // Each swap calls history.pushState with the new address, which Vercel Web Analytics counts as a page view.
 // A new page starts at its top, or at the element its address names (/#works). A switch to the other language of
 // the same page is different: the reader stays where they were and what was open stays open (navigation/keep-place.js).
+// Back and Forward bring a page back where it was left, with the parts that were open then (a work row, after
+// Back from a story).
 
 import { loadPage, warm } from '../navigation/page-loader.js';
 import { discard, prepare, swap } from '../navigation/page-swap.js';
 import { createScrollMemory } from '../navigation/scroll-memory.js';
 import { createAnnouncer, focusHeading } from '../navigation/announcer.js';
-import { isOtherLanguage, notePlace } from '../navigation/keep-place.js';
+import { isOtherLanguage, notePlace, openParts, putParts } from '../navigation/keep-place.js';
 
 const keyOf = (url) => url.pathname + url.search;
 
@@ -64,12 +66,38 @@ function warmOnHover(pages, shownKey) {
   }, true);
 }
 
+/**
+ * What the next page takes over before it is put in place. A switch to the other language: the reader's place,
+ * which is returned. Back or Forward: the parts that were open when that entry was left. A new page: nothing, and
+ * the open parts of the page that is left are noted for its entry.
+ */
+function handOver({ url, push, next, parts, scroll }) {
+  const place = isOtherLanguage(url) ? notePlace() : null;
+  if (place) place.carry(next);
+  else if (!push && parts.has(scroll.entry())) putParts(next, parts.get(scroll.entry()));
+  if (push) parts.set(scroll.entry(), openParts());
+  return place;
+}
+
+/** A plain click on a link soft navigation may handle: the same page goes to its top, another one is shown. */
+function watchLinks({ pages, isShown, show }) {
+  document.addEventListener('click', (event) => {
+    const url = isPlainClick(event) ? softAddress(linkOf(event), pages) : null;
+    if (!url) return;
+    event.preventDefault();
+    if (isShown(url)) scrollTo(0, 0);
+    else show(url, { push: true });
+  });
+}
+
 /** startPage and stopPage come from app.js: they start and stop the features of the page in the document. */
 export function init({ startPage, stopPage }) {
   const pages = softPages();
   if (!pages.size) return;
   const scroll = createScrollMemory();
   const announce = createAnnouncer();
+  // The open parts of each history entry's page when it was left, by entry.
+  const parts = new Map();
   let shown = keyOf(location);
   let latest = 0;
 
@@ -81,8 +109,7 @@ export function init({ startPage, stopPage }) {
       const ready = await prepare(next);
       if (ticket !== latest) { discard(ready); return; }
       // Back and Forward between the two languages keep the place too.
-      const place = isOtherLanguage(url) ? notePlace() : null;
-      if (place) place.carry(next);
+      const place = handOver({ url, push, next, parts, scroll });
       leave(stopPage);
       // The new title first: the analytics read it when the address changes.
       if (push) { document.title = next.title; scroll.push(url); pushed = true; }
@@ -98,17 +125,12 @@ export function init({ startPage, stopPage }) {
     }
   };
 
-  document.addEventListener('click', (event) => {
-    const url = isPlainClick(event) ? softAddress(linkOf(event), pages) : null;
-    if (!url) return;
-    event.preventDefault();
-    if (keyOf(url) === shown) scrollTo(0, 0);
-    else show(url, { push: true });
-  });
+  watchLinks({ pages, isShown: (url) => keyOf(url) === shown, show });
   warmOnHover(pages, () => shown);
 
   addEventListener('popstate', () => {
     if (keyOf(location) === shown) return; // a #anchor on this page
+    parts.set(scroll.entry(), openParts());
     scroll.traverse();
     // A legacy page's soft navigation may have left an entry that belongs to another page: load it for real.
     if (pages.has(location.pathname)) show(new URL(location.href), { push: false });

@@ -43,6 +43,18 @@
   --shade-78: rgba(8, 6, 3, .78);
   --shade-42: rgba(8, 6, 3, .42);
   --shade-0: rgba(8, 6, 3, 0);
+  /* Stories: a slide in a product's colours keeps them in both themes, with the light theme's muted text and
+     hairline; the last slide is black in both themes. */
+  --fixed-muted: #6f6a59;
+  --fixed-hair: #d3ccba;
+  --cream-20: rgba(244, 241, 232, .2);
+  --muted-on-black: #9a9282;
+  /* Pace Tape: the app's paper and ink, and the three tapes of its icon. */
+  --pt-paper: #EDEBE4;
+  --pt-ink: #0A0A0A;
+  --pt-swim: #00C8FF;
+  --pt-bike: #B6FF00;
+  --pt-run: #FF3EA5;
 
   /* Type: families */
   --font-display: Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif;

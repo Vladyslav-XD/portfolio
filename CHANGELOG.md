@@ -1,3 +1,42 @@
+# Rebuild step 3, part 1: the story engine and the Pace Tape story (2026-12-07)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 3: the 11 phone stories", part 1: the engine and one story, Pace Tape, in both languages; push, check the preview, then wait for his word before the other ten.
+
+## What a visitor gets
+- `/stories/pace-tape.html` and `/uk/stories/pace-tape.html`: 13 slides each, from the boards `pace-tape-01` … `-13` and `-ua`. On a phone, "Read the story" in the open Pace Tape row leads there; laptop rows still open the case page. The case pages did not change.
+- The frame: the shared header ("← All work" to Selected Work, Music, Menu), a progress segment per slide, Previous · "N / 13" · Next. Taps (right two thirds on, left third back), swipes, the arrow keys; nothing advances by itself. The slide is in the address (`#N`, replaced). Back from the story returns to Selected Work with the row open; Forward to the slide. Home ⇄ story swap in place, the music plays on.
+- The last slide: "Read the full case" (the case page at its case study), Let's Talk (`/#cta`), "Next story · 02 Mocktail Finder" (its case page until part 2 builds its story) and Privacy under them.
+- Without JavaScript: all slides one under another with the links of the last slide. On laptops: a centred column of 430 px.
+- Events (after "Allow" for Clarity and Google): `story_open`, `story_slide`, `story_end`, `story_full_case`, `story_next`. The banner opens on the first slide change.
+
+## Against the boards
+- Each slide compared with its board at 390 × 844, pixel by pixel, with focus drawn (a channel more than 48 of 255 apart counts): slides 1–12, English and Ukrainian, are identical in the slide area, the progress and the bar. Slide 13 differs (22 % of the area in English, 19 % in Ukrainian, from the list down) because the Privacy control was added under the actions (decision 8), so the list rows sit closer.
+- The header is the site's shared header (66 px + a 5 px rule) instead of the board's own (64 px + 4 px), so on a real 390 × 844 the slide area is 3 px lower than on the board (697 px, not 700).
+
+## Decided here, by the docs (Vlad may change any of them)
+- The slide shown is a stop of Tab (its content may scroll) and takes the focus from the arrow keys, with a focus ring drawn inside it; Previous and Next are `aria-disabled` at the ends (dimmed as on the boards; WCAG asks no contrast of an inactive control, and the test library now knows that).
+- Touch is read only from fingers and pens; a mouse click on a slide does nothing. The arrow keys are ignored while the menu or a dialog is open, while typing and with a modifier.
+- "Next story" is named by its visible text ("Next story Mocktail Finder"; the number is hidden from screen readers), not by the board's `aria-label` "Next story: Mocktail Finder": the spoken name must contain the visible text (WCAG 2.5.3).
+- Slides on the boards' light paper keep their light colours in the dark theme; the cover and "What it does" follow the theme as the boards' dark rules show; the last slide is black in both. Privacy there in the footer's look, in the last slide's muted colour (#9a9282 on #14110b, 6.1:1).
+- The phone menu opens over the story. The header stays full width on laptops; only the story is a column.
+- The screenshots are the boards' JPEGs (600 × 1304, 540 KB for six): this Mac cannot write WebP. The current and the next slide's pictures load at once, the rest lazily.
+- The Pace Tape font, Sofia Sans Extra Condensed (SIL OFL), moved from `assets/fonts/` into `public/assets/fonts/` with its licence: the same address, so the legacy case page keeps it.
+- Budgets for a story page: 48 KB HTML, 40 KB CSS, 48 KB JS (Pace Tape: 27.0 / 30.3 / 38.8 KB). Written into `docs/architecture.md`.
+
+## Found and fixed by the new tests
+- A sideways swipe that started on a slide did nothing: a slide scrolls, so the browser used its own touch rules, not the area's. The slides now say `touch-action: pan-y` themselves.
+- A story opened at `#4` lost the slide on the language switch: the slide was noted for the hand-over only after a change. It is noted from the start now.
+
+## Tests
+- New: `tests/browser/story.test.mjs` (12), `story-slides.test.mjs` (14: every slide at 360 × 560, 390 × 664, 402 × 660, both themes and languages, and the keyboard order of each slide), `story-events.test.mjs` (3).
+- Changed: the static tests know the story pages (links to the App Store, no footer, the phone link of a row, budgets, Latin-only texts of the boards); `checkData()` reads `src/data/stories/` too; the contrast check skips inactive controls.
+- Run here: the build, the fast tests and the browser files this step touches. The full suite runs on GitHub.
+
+## Open questions
+1. Slide 3's label: the English board says "What it does", the Ukrainian one «01 · Що він робить». Built as the boards show. Drop the "01 ·" in Ukrainian?
+2. The Ukrainian story shows the English App Store screenshots, as the boards do. The repo has Ukrainian ones (`store-uk-*`). Switch?
+3. The story budgets (48 / 40 / 48 KB): accept?
+
 # After the release of step 2: a race in the `legacy-bridge` test (2026-12-05)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Step 2 was released at 278e039 (main moved by fast-forward; the live site passed the release list). On main, "Build and test (Node latest)" of the Monthly check failed once and passed when run again. Vlad: fix it.

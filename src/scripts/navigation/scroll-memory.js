@@ -42,5 +42,9 @@ export function createScrollMemory() {
     position() {
       return positions.get(id) || 0;
     },
+    /** The id of the current entry. */
+    entry() {
+      return id;
+    },
   };
 }
