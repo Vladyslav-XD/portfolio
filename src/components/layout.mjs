@@ -10,7 +10,8 @@ ${ctx.alternates.map((alt) => html`<link rel="alternate" hreflang="${alt.lang}" 
 
 /**
  * What link previews show. Open Graph (messengers, LinkedIn) and the X card may each have a shorter description
- * of their own (share.description, share.card); their title is the page's title.
+ * of their own (share.description, share.card); their title is the page's title. The picture is named by its
+ * fingerprinted address (ctx.shareImage, build/build.mjs); its size is read from the file.
  */
 function openGraph(ctx, { title, description, share }) {
   const image = ctx.image(site.ogImage);
@@ -21,13 +22,13 @@ function openGraph(ctx, { title, description, share }) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${shared}">
 <meta property="og:url" content="${ctx.absolute(ctx.path)}">
-<meta property="og:image" content="${ctx.absolute(site.ogImage)}">
+<meta property="og:image" content="${ctx.absolute(ctx.shareImage)}">
 <meta property="og:image:width" content="${image.width}">
 <meta property="og:image:height" content="${image.height}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${share.card || shared}">
-<meta name="twitter:image" content="${ctx.absolute(site.ogImage)}">
+<meta name="twitter:image" content="${ctx.absolute(ctx.shareImage)}">
 `;
 }
 

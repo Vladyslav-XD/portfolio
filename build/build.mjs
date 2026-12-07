@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the site into dist/. Standard library only. See docs/architecture.md.
 
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DEFAULT_LANG, LANGS, missingLanguages, pageFile, pagePath, pick } from './lib/i18n.mjs';
@@ -31,8 +31,23 @@ function filesUnder(dir) {
   });
 }
 
-/** Copies the legacy pages and folders. A file that public/ already provided stops the build. */
-function copyLegacy(legacy) {
+/**
+ * The link preview picture under a name with a hash of its content, like the CSS and JS: a new picture gets a new
+ * address, so messengers, which keep pictures by address, fetch it again. Its first address (public/) keeps serving
+ * it for the posts that already link there. Returns the new address.
+ */
+function publishShareImage(site) {
+  const content = readFileSync(path.join(PUBLIC, site.ogImage));
+  const address = path.posix.join(path.posix.dirname(site.ogImage), hashedName(site.ogImage, content));
+  write(address.slice(1), content);
+  return address;
+}
+
+/**
+ * Copies the legacy pages and folders. A file that public/ already provided stops the build. A legacy page that
+ * names the link preview picture at its first address names the fingerprinted one (`share`: { from, to }).
+ */
+function copyLegacy(legacy, share) {
   for (const relative of legacy.paths) {
     const from = path.join(ROOT, relative);
     const files = statSync(from).isDirectory() ? filesUnder(from) : [from];
@@ -42,7 +57,7 @@ function copyLegacy(legacy) {
   }
   for (const page of legacy.pages) {
     if (existsSync(path.join(DIST, page.file))) throw new Error(`Legacy page "${page.file}" is already in dist/.`);
-    copyFileSync(path.join(ROOT, page.file), path.join(DIST, page.file));
+    write(page.file, readFileSync(path.join(ROOT, page.file), 'utf8').replaceAll(share.from, share.to));
   }
 }
 
@@ -112,7 +127,7 @@ function imageReader() {
 }
 
 /** What a page template gets: language, texts, addresses, hashed assets, image sizes. */
-function context({ page, lang, pages, site, legacyRoutes, assets, image }) {
+function context({ page, lang, pages, site, legacyRoutes, assets, image, shareImage }) {
   // The page's own language, unless a block in another language asks for its own (the 404 file carries both).
   const href = (id, hash = '', language = lang) => {
     const target = pages.find((entry) => entry.id === id);
@@ -127,6 +142,7 @@ function context({ page, lang, pages, site, legacyRoutes, assets, image }) {
     page,
     assets,
     image,
+    shareImage,
     href,
     softPages,
     t: (value) => pick(value, lang),
@@ -161,7 +177,8 @@ export async function build({ log = console.log } = {}) {
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
   cpSync(PUBLIC, DIST, { recursive: true, filter: notJunk });
-  copyLegacy(legacy);
+  const shareImage = publishShareImage(site);
+  copyLegacy(legacy, { from: site.origin + site.ogImage, to: site.origin + shareImage });
   await checkData();
 
   const image = imageReader();
@@ -173,7 +190,7 @@ export async function build({ log = console.log } = {}) {
   const build = fingerprint([...known.values()].map((module) => module.name).sort().join(' '));
   for (const { page, assets } of published) {
     for (const { code } of LANGS) {
-      const ctx = context({ page, lang: code, pages, site, legacyRoutes, assets: { ...assets, build }, image });
+      const ctx = context({ page, lang: code, pages, site, legacyRoutes, assets: { ...assets, build }, image, shareImage });
       write(pageFile(page.file, code), String(page.render(ctx)));
     }
   }

@@ -13,16 +13,21 @@ requireDist();
 
 const bytes = (file) => readFileSync(path.join(DIST, file));
 
-test('the link preview image is a 1200 × 630 PNG, and every page that names a preview image names this one', () => {
-  const png = bytes(site.ogImage);
+// The link preview picture is published under a name with a hash of its content (build/build.mjs), so a new picture
+// gets a new address: messengers keep pictures by address (Vlad, 7 Dec 2026). Its first address keeps serving it.
+const shareImage = path.posix.join(path.posix.dirname(site.ogImage), `og-image.${createHash('sha256').update(bytes(site.ogImage)).digest('hex').slice(0, 10)}.png`);
+
+test('the link preview image is a 1200 × 630 PNG under its fingerprinted name, and every page names that one', () => {
+  const png = bytes(shareImage);
   assert.deepEqual([png.subarray(1, 4).toString('latin1'), png.subarray(12, 16).toString('latin1')], ['PNG', 'IHDR']);
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
-  const pages = [...readdirSync(DIST), ...readdirSync(path.join(DIST, 'uk')).map((name) => `uk/${name}`)].filter((name) => name.endsWith('.html'));
-  assert.ok(pages.length > 10);
+  assert.ok(png.equals(bytes(site.ogImage)), 'the first address serves the same picture');
+  const pages = ['', 'uk', 'stories', 'uk/stories'].flatMap((folder) => readdirSync(path.join(DIST, folder)).filter((name) => name.endsWith('.html')).map((name) => path.posix.join(folder, name)));
+  assert.ok(pages.length > 40);
   for (const file of pages) {
     const html = readDist(file);
-    assert.ok(!html.includes('og-cover.png'), `${file} points to the old og-cover.png`);
-    for (const [, image] of html.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]*)">/g)) assert.equal(image, site.origin + site.ogImage, file);
+    assert.ok(!html.includes('og-cover.png') && !html.includes(site.ogImage), `${file} points to an old address of the preview picture`);
+    for (const [, image] of html.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]*)">/g)) assert.equal(image, site.origin + shareImage, file);
   }
 });
 

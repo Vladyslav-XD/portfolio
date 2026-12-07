@@ -43,3 +43,24 @@ test('every address the site names answers 200 itself, with no redirect, under t
   }
   assert.deepEqual(wrong, []);
 });
+
+// Every page's link preview picture (og:image and twitter:image) answers 200 at its own address with a 1200 × 630
+// PNG; so does the picture's first address, for the posts that already link there.
+test('the og:image address of every page answers 200 with an image of 1200 × 630', async () => {
+  const images = new Map(); // address -> the first page that names it
+  for (const page of [...pages, ...['stories', 'uk/stories'].flatMap((folder) => readdirSync(path.join(DIST, folder)).map((name) => path.join(folder, name)))]) {
+    const found = [...readDist(page).matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]*)">/g)].map((match) => local(match[1]));
+    // The design canvases kept from the old site (*.dc.html) and the 404 page are not shared, and name none.
+    if (!/\.dc\.html$|404\.html$/.test(page)) assert.ok(found.length > 0, `${page} names no preview picture`);
+    for (const address of found) if (!images.has(address)) images.set(address, page);
+  }
+  images.set(site.ogImage, 'its first address');
+  for (const [address, where] of images) {
+    const answer = await fetch(server.url + address, { redirect: 'manual' });
+    const png = Buffer.from(await answer.arrayBuffer());
+    assert.equal(answer.status, 200, `${address} (${where})`);
+    assert.equal(answer.headers.get('content-type'), 'image/png', `${address} (${where})`);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], `${address} (${where})`);
+  }
+  assert.equal(images.size, 2, 'one fingerprinted address on every page, and the first one');
+});

@@ -1,7 +1,8 @@
 // Which files in dist/ does nothing point to?
 // A file counts as referenced when its path (or, for a relative link, the end of its path) appears in a page,
 // a style sheet, a script or another text file of the site. Pages, robots.txt, sitemap.xml and favicon.ico are
-// entry points. A licence file counts when something next to it is referenced.
+// entry points, and so is the first address of the link preview picture: the pages name its fingerprinted copy, and
+// posts shared before 7 Dec 2026 still link to it. A licence file counts when something next to it is referenced.
 //
 // Run `node tests/lib/references.mjs --write` to regenerate tests/static/unreferenced-legacy.json.
 
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const TEXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg', '.webmanifest']);
-const ENTRY_POINTS = new Set(['robots.txt', 'sitemap.xml', 'favicon.ico']);
+const ENTRY_POINTS = new Set(['robots.txt', 'sitemap.xml', 'favicon.ico', 'assets/meta/og-image.png']);
 const LICENCE = /(^|[-/])(OFL|LICEN[CS]E)[^/]*$/i;
 
 function filesUnder(dir, base = dir) {

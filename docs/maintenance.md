@@ -70,7 +70,7 @@ npm run build && node --test "tests/live/*.test.mjs"
 - `privacy`: the sentences of the Privacy panel that were decided (no ads, Microsoft's own cookies, the LOCATION row with both services, the date).
 - `home`: the home page in both languages, what was decided on the legacy page and can be read from the markup: approved title and descriptions, 14 work rows (11 with a story), the hero's parts, More about me, recommendations, the Let's Talk dialog, the footer, no text under 12 px, no React and no Claude Design runtime.
 - `structured-data`: the JSON-LD of the two home pages parses, has the page, the person, the site and the questions, and every text in it is on the page or in its description; no other page has any.
-- `site-files`: the 1200 × 630 preview image, `favicon.ico`, `robots.txt` (one group for every crawler, which blocks no search engine and no AI crawler; only the listed legacy drafts are kept out), no `llms.txt` and no Markdown copies, React served by the site for the legacy pages.
+- `site-files`: the 1200 × 630 preview image under its fingerprinted name, named by every page (`addresses` checks that each page's `og:image` answers 200 with a 1200 × 630 picture), `favicon.ico`, `robots.txt` (one group for every crawler, which blocks no search engine and no AI crawler; only the listed legacy drafts are kept out), no `llms.txt` and no Markdown copies, React served by the site for the legacy pages.
 
 **Legacy** (`tests/legacy/`): the check of local references written during the redesign for the pages that are not rebuilt yet. It goes away as `build/legacy.json` empties. (The home page's list, `check-home.mjs`, went with rebuild step 2: each of its checks lives on in `tests/static/home`, `site-files`, `privacy` or `tests/browser/home-*`.)
 
