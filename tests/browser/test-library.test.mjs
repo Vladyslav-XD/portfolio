@@ -1,13 +1,14 @@
 // The test library itself, against real Chrome: when Chrome gives no answer, the error says what was asked and what
 // the page was doing (a script of its own that runs, with where it is; or a process that stalled on this machine,
-// the one case a test may run once more), and a page that never settles is an error with a reason. So a red run
+// the one case a test may run once more, with the processor time of Chrome's processes and Chrome's own log), and a
+// page that never settles is an error with a reason. So a red run
 // names its cause. A test's tab closes when the test lets go of it. And a moment the page notes stands exactly among
 // its requests.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import { NOTE_MOMENT, onceMoreIfStalled, settle, startBrowser, watchMoments } from '../lib/browser.mjs';
+import { chromeProcesses } from '../lib/chrome-processes.mjs';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -42,27 +43,34 @@ test('no answer, busy scripts: the error says a script of the page is running an
   } finally { page.disconnect(); }
 });
 
-/** Chrome's renderer processes (every process under Chrome's own whose command says --type=renderer). */
-function renderers(chromePid) {
-  const rows = execSync('ps -ax -o pid=,ppid=,command=').toString().trim().split('\n').map((line) => line.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/)).filter(Boolean);
-  const ours = new Set([String(chromePid)]);
-  for (let grew = true; grew;) {
-    grew = false;
-    for (const [, pid, parent] of rows) if (!ours.has(pid) && ours.has(parent)) { ours.add(pid); grew = true; }
-  }
-  return rows.filter(([, pid, , command]) => ours.has(pid) && command.includes('--type=renderer')).map(([, pid]) => Number(pid));
-}
+/** Chrome's renderer processes. */
+const renderers = () => chromeProcesses(browser.pid).filter(({ kind }) => kind === 'renderer').map(({ pid }) => pid);
 
-test('no answer, a page process that stalled: the error says it runs no script while Chrome answers, and marks it stalled', options, async () => {
+test('Chrome\'s processes: Chrome itself and its renderers, each with its state and processor time', options, async () => {
   const page = await browser.open('/404.html', { width: 390 });
-  const stopped = renderers(browser.pid);
+  try {
+    const found = chromeProcesses(browser.pid);
+    assert.equal(found.find(({ pid }) => pid === browser.pid)?.kind, 'browser');
+    assert.ok(found.some(({ kind }) => kind === 'renderer'), 'a renderer is among them');
+    for (const { state, cpu } of found) {
+      assert.match(state, /^[A-Za-z]$/);
+      assert.ok(Number.isFinite(cpu) && cpu >= 0, `processor time ${cpu}`);
+    }
+  } finally { page.disconnect(); }
+});
+
+test('no answer, a page process that stalled: the error says no script runs and no page process is busy, and marks it stalled', options, async () => {
+  const page = await browser.open('/404.html', { width: 390 });
+  const stopped = renderers();
   assert.ok(stopped.length > 0, 'Chrome has renderer processes');
   try {
     page.answerWithin(1000);
     // As on GitHub's runner on 4 and 7 Dec 2026: the page's process does nothing at all for a while.
     for (const pid of stopped) process.kill(pid, 'SIGSTOP');
     await assert.rejects(page.evaluate('document.title'), (error) => {
-      assert.match(error.message, /The page answers nothing at all and runs no script of its own: its process has stalled on this machine\. Chrome itself still answers, with \d+ tabs open; free memory [\d.]+ of [\d.]+ GB, load [\d. ]+\./);
+      assert.match(error.message, /The page answers nothing at all, runs no script of its own and no page process is busy: it has stalled on this machine\. Chrome itself still answers, with \d+ tabs open; free memory [\d.]+ of [\d.]+ GB, load [\d. ]+\./);
+      assert.match(error.message, new RegExp(`Processor time of Chrome's processes in [\\d.]+ s: .*renderer ${stopped[0]} stopped, 0\\.00 s`));
+      assert.match(error.message, /Chrome's own log, last 2 minutes: /);
       assert.equal(error.stalled, true);
       return true;
     });

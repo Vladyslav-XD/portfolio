@@ -1,3 +1,17 @@
+# After the release: why the stalls on GitHub got more frequent (2026-12-07)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad said yes to looking into it. Nothing on the site changes.
+
+## What is known
+- Since 4 Dec the home page has stalled 7 times on GitHub's runner: always on a phone size, in both languages, with and without reduced motion (not only with it, as written below), always 6 to 10 minutes into the job and right after a test of the same page at a phone size that passed. No other page and no laptop size ever stalled. Every phone test of the home page takes about 8.6 s with or without motion, and the second run of a stalled test passed every time.
+- Before the test changes of cc78689 (tabs close, the debugger on from the start) 3 of about 24 test jobs had a stall; after them 3 of 6. The runner image (ubuntu-26.04, 20261129.15.1), and so its Chrome, was the same in all of them. So the change is a likely cause of the higher rate, but 6 jobs are too few to be sure.
+- Linux cannot run on this Mac, so a stall cannot be caught here; it has to be caught on GitHub.
+
+## What changes
+- The error of a page that stalls now says what each of Chrome's processes did in about 3 seconds: running or waiting (on Linux also where the kernel holds a waiting one), and how much processor time it used. It also quotes what Chrome wrote to its own log in the last 2 minutes; that log (Chrome's stderr) was thrown away before and is now kept in `chrome.log` in its profile.
+- A page that runs no script but whose process is busy (layout or drawing that does not end) is now the page's fault: the test fails and is not run again. Only a stall in which no page process is busy runs the test once more. Before, both counted as a stall, so a layout without end could have been hidden.
+- Tests: `no-answer` (unit, made-up processes): a busy page process is never a stall, a waiting one is, and only recent log lines are quoted; `test-library`: Chrome's processes come with their state and processor time, and a stopped page process is a stall whose error shows it stopped, with 0.00 s.
+
 # Release of step 3, with two fixes (2026-12-07)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, then main. Vlad looked at the preview on his iPhone and said yes to one push of rebuild and to the release: main moves to the same commit by a fast-forward.

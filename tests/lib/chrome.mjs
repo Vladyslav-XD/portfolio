@@ -2,9 +2,10 @@
 // Our own minimal client: Node's built-in WebSocket and fetch, nothing else.
 
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { chromeProcesses, recentLog } from './chrome-processes.mjs';
 import { PROBE_MS, whatThePageDoes } from './no-answer.mjs';
 
 const CANDIDATES = [
@@ -24,6 +25,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // once more, with a fresh profile; only the start is tried again, never a test.
 const START_MS = 20000;
 const TRIES = 2;
+/** Chrome's own log (its stderr), in its profile. */
+const LOG = 'chrome.log';
 
 export function findChrome() {
   const found = CANDIDATES.find((file) => file && existsSync(file));
@@ -61,8 +64,10 @@ async function stop(started) {
 /** One start, with a fresh profile: { chrome, profile, kill, port }, or null after stopping a start that did not finish. */
 async function startOnce(command, args, limit) {
   const profile = mkdtempSync(path.join(tmpdir(), 'vf-chrome-'));
+  // Chrome's own log goes to a file in its profile; the error of a page that stalled quotes its last lines.
+  const log = openSync(path.join(profile, LOG), 'w');
   const flags = [
-    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--lang=en-IE',
+    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--lang=en-IE', '--enable-logging=stderr',
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio', '--disable-gpu',
     // Pages see a mouse that can hover (hover: hover, pointer: fine), whatever is attached to the machine.
     // Phone sizes switch on touch emulation, which reports a touch screen instead (hover: none, pointer: coarse).
@@ -71,7 +76,8 @@ async function startOnce(command, args, limit) {
     ...args,
     'about:blank',
   ];
-  const chrome = spawn(command[0], [...command.slice(1), ...flags], { stdio: 'ignore' });
+  const chrome = spawn(command[0], [...command.slice(1), ...flags], { stdio: ['ignore', 'ignore', log] });
+  closeSync(log);
   chrome.on('error', () => { /* it could not start at all: seen as "did not start" below */ });
   // Chrome never keeps the tests' process alive on its own; it is killed when that process ends.
   chrome.unref();
@@ -120,13 +126,19 @@ async function openTabs(port) {
 
 function browserApi(started) {
   const pages = [];
+  /** What the error of a page without an answer looks at besides the page (tests/lib/no-answer.mjs). */
+  const chrome = {
+    tabs: () => openTabs(started.port),
+    processes: () => chromeProcesses(started.chrome.pid),
+    log: () => recentLog(path.join(started.profile, LOG)),
+  };
   return {
     /** The process id of Chrome itself (tests/browser/test-library.test.mjs stops its renderers). */
     pid: started.chrome.pid,
-    tabs: () => openTabs(started.port),
+    tabs: chrome.tabs,
     async openPage() {
       const target = await (await fetch(`http://127.0.0.1:${started.port}/json/new?about:blank`, { method: 'PUT' })).json();
-      const page = await connect(target.webSocketDebuggerUrl, () => openTabs(started.port));
+      const page = await connect(target.webSocketDebuggerUrl, chrome);
       page.id = target.id;
       // A test's tab is closed when the test lets go of it. Tabs left open kept their pages, and a process each, for
       // the rest of the file: about 250 in pages.test.mjs.
@@ -150,7 +162,7 @@ function keyEvent(type, key, modifiers) {
   return { type, key, code: key === ' ' ? 'Space' : key, windowsVirtualKeyCode: codes[key] || 0, modifiers, ...(key === 'Enter' ? { text: '\r' } : {}) };
 }
 
-async function connect(url, tabs) {
+async function connect(url, chrome) {
   const socket = new WebSocket(url);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   let nextId = 0;
@@ -178,7 +190,7 @@ async function connect(url, tabs) {
   // The error says what was asked and what the page was doing, so a red run names its cause.
   const send = (method, params = {}) => ask(method, params, state.answerMs).catch(async (error) => {
     if (!error.unanswered) throw error;
-    const found = await whatThePageDoes({ ask, state, listeners, tabs }, method, params);
+    const found = await whatThePageDoes({ ask, state, listeners, chrome }, method, params);
     throw Object.assign(new Error(`${error.message}${found.text}`), { stalled: found.stalled === true });
   });
   const page = pageApi(send, listeners, () => socket.close());
