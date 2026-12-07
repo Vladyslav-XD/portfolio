@@ -1,5 +1,5 @@
 // Every rebuilt page at 360, 390, 1280 and 1440 px, and on a short phone screen (390 × 664: the browser bars showing),
-// in both languages, light and dark, with and without motion: no sideways scroll, no text under 12 px, 44 px targets on phones, contrast, keyboard order and visible focus,
+// in both languages, light and dark, with and without motion (a phone story: 360 × 560, 390 × 664 and 1440 px): no sideways scroll, no text under 12 px, 44 px targets on phones, contrast, keyboard order and visible focus,
 // nothing focusable inside closed panels, no console errors, no request to another host (the home page: only the two distance services).
 
 import { test, before, after } from 'node:test';
@@ -29,11 +29,15 @@ async function checkPage(page, width, id) {
 }
 
 const SIZES = [...WIDTHS.map((width) => [width, heightFor(width)]), [390, 664]];
+// A phone story's slides are checked one by one at its phone sizes, in both themes (story-slides.test.mjs) and its
+// motion in story.test.mjs: here the page as a whole, on the smallest and the short phone and on a laptop.
+const STORY_SIZES = [[360, 560], [390, 664], [1440, 900]];
+const isStory = (built) => built.id.startsWith('story-');
 
 for (const built of builtPages) {
-  for (const [width, height] of SIZES) {
+  for (const [width, height] of isStory(built) ? STORY_SIZES : SIZES) {
     for (const theme of ['light', 'dark']) {
-      for (const reducedMotion of [false, true]) {
+      for (const reducedMotion of isStory(built) ? [false] : [false, true]) {
         test(`${built.url} at ${width}×${height} px, ${theme}${reducedMotion ? ', reduced motion' : ''}`, { timeout: 90000 }, async () => {
           const page = await browser.open(built.url, { width, height, theme, reducedMotion });
           try {

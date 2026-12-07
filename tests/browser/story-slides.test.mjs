@@ -6,7 +6,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { contrast, keyboardWalk, noSmallText, phoneTargets, problems, startBrowser } from '../lib/browser.mjs';
-import { still, until, untilEqual } from '../lib/wait.mjs';
+import { until, untilEqual } from '../lib/wait.mjs';
 import { stories, storyTexts } from '../../src/data/stories.mjs';
 import { pagePath } from '../../build/lib/i18n.mjs';
 
@@ -15,6 +15,8 @@ before(async () => { browser = await startBrowser(); });
 after(async () => { await browser?.close(); });
 
 const SIZES = [[360, 560], [390, 664], [402, 660]];
+// The slide is past its own fade. Motion inside it may go on (the audit's dot runs in a loop).
+const ARRIVED = `document.querySelector('[data-js="story-slide"][data-current]').getAnimations().every((motion) => motion.playState !== 'running')`;
 
 // Each text, picture and drawing of the slide shown lies inside the slide's scroll box and inside every box of the
 // slide that clips; a taller slide scrolls; a picture is not stretched.
@@ -87,7 +89,7 @@ for (const story of stories) {
               const where = `slide ${index + 1}`;
               if (index > 0) await page.evaluate(`location.hash = '#${index + 1}'`);
               await untilEqual(page, `document.querySelector('[data-js="story-counter"]').textContent`, `${index + 1} / ${story.slides.length}`);
-              await until(page, still('[data-js="story-slide"][data-current]')); // past its fade
+              await until(page, ARRIVED);
               await checkNames(page, { story, slide, lang, where });
               await checkSlide(page, where);
             }

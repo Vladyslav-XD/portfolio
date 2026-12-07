@@ -191,7 +191,7 @@ test('without JavaScript: every slide one under another, readable, with the link
       links: [...document.querySelectorAll('.story-slide--end a[href]')].filter((link) => link.getClientRects().length > 0).map((link) => new URL(link.href).pathname + new URL(link.href).hash),
     };
   })()`);
-  assert.deepEqual(view, { shown: COUNT, inOrder: true, frame: 0, links: ['/pace-tape.html#case-study', '/#cta', '/mocktail-finder.html'] });
+  assert.deepEqual(view, { shown: COUNT, inOrder: true, frame: 0, links: ['/pace-tape.html#case-study', '/#cta', '/stories/mocktail-finder.html'] });
 }));
 
 test('on a laptop the story is a centred column of at most 430 px on the paper colour', options, () => withPage(STORY, { width: 1440 }, async (page) => {
