@@ -17,7 +17,8 @@ requireDist();
 
 // The only addresses a link may lead to outside the site: Vlad's contacts, the two fundraising pages (src/data) and
 // the links of the stories' slides to the products themselves.
-const productLinks = stories.flatMap((story) => story.slides.filter((slide) => slide.link).map((slide) => slide.link.href));
+const hrefsIn = (value) => (value && typeof value === 'object' ? Object.entries(value).flatMap(([key, item]) => (key === 'href' && typeof item === 'string' ? [item] : hrefsIn(item))) : []);
+const productLinks = stories.flatMap((story) => hrefsIn(story.slides).filter((href) => /^https:\/\//.test(href)));
 const OUTSIDE = new Set([`mailto:${contact.email}`, contact.whatsapp, contact.linkedin, contact.github, ...fund.links.flatMap((link) => (typeof link.href === 'string' ? [link.href] : Object.values(link.href))), ...productLinks]);
 
 const URL_ATTRIBUTES = ['href', 'src', 'poster', 'data-full', 'data-track'];

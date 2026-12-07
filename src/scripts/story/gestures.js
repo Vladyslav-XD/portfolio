@@ -9,7 +9,8 @@ const SWIPE_RATIO = 1.5;
 // A tap: the finger barely moved and was not held.
 const TAP_PX = 10;
 const TAP_MS = 500;
-const CONTROLS = 'a[href], button, input, select, textarea, label, summary, [role="button"]';
+// [data-tap]: a slide's own tap target that is no control (a CHARON raven).
+const CONTROLS = 'a[href], button, input, select, textarea, label, summary, [role="button"], [data-tap]';
 
 const isTouch = (event) => event.pointerType === 'touch' || event.pointerType === 'pen';
 

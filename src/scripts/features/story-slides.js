@@ -70,6 +70,7 @@ export function init({ signal }) {
   const go = (to, { fromKeys = false } = {}) => {
     if (to < 1 || to > count || to === at) return;
     const hadFocus = view.slides[at - 1].contains(document.activeElement);
+    const from = at;
     at = to;
     root.setAttribute('data-at', String(at));
     root.setAttribute('data-moved', '');
@@ -77,6 +78,8 @@ export function init({ signal }) {
     history.replaceState(history.state, '', `#${at}`);
     // The arrow keys move the focus with the slide, so a screen reader reads the new slide's name.
     if (fromKeys || hadFocus) view.slides[at - 1].focus({ preventScroll: true });
+    // A story's own features follow the change (the CHARON ravens fly to the new slide).
+    root.dispatchEvent(new CustomEvent('story-change', { detail: { from, to: at, count } }));
     ask();
     track('story_slide', { story, slide: at });
     if (at === count && !ended) { ended = true; track('story_end', { story }); }

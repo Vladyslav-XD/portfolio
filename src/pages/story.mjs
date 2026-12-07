@@ -16,6 +16,9 @@ const STYLES = [
 ];
 
 /** The page module of one story. Its own style sheet holds its product font and colours: stories/<id>.css. */
+// A story with motion of its own has its own entry module: the base features and its own (src/scripts/story/).
+const SCRIPTS = { charon: 'pages/story-charon.js', tverdokhlib: 'pages/story-tverdokhlib.js' };
+
 export function storyPage(story) {
   const row = rowOf(story.id);
   if (!row) throw new Error(`Story "${story.id}" has no work row with that case page`);
@@ -26,7 +29,7 @@ export function storyPage(story) {
     // The story has no site footer; its Privacy control is on the last slide.
     footer: false,
     styles: [...STYLES, `stories/${story.id}.css`],
-    script: 'pages/story.js',
+    script: SCRIPTS[story.id] || 'pages/story.js',
     render(ctx) {
       const { t } = ctx;
       const title = `${row.title} · ${t(storyTexts.title)} · ${t(storyTexts.author)}`;

@@ -2,13 +2,19 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { elements } from '../../build/lib/html-reader.mjs';
 import { builtPages, readTree, requireDist } from '../lib/site.mjs';
 
 requireDist();
 
 const allowed = JSON.parse(readFileSync(new URL('./allowed.json', import.meta.url), 'utf8'));
+// Each phone story keeps its own list next to it (tests/static/allowed/<story>.json: { dashes, latinOnUkrainianPages }).
+const storyLists = new URL('./allowed/', import.meta.url);
+for (const file of readdirSync(storyLists).filter((name) => name.endsWith('.json'))) {
+  const list = JSON.parse(readFileSync(new URL(file, storyLists), 'utf8'));
+  for (const key of ['dashes', 'latinOnUkrainianPages']) allowed[key].allowed.push(...list[key]);
+}
 const TEXT_ATTRIBUTES = /^(alt|title|content|aria-label|data-title|data-medium|data-label-.+)$/;
 
 /** Every piece of copy on a page: text nodes and the attributes that hold text. */

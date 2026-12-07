@@ -9,6 +9,16 @@ import { arrow } from '../arrow.mjs';
 import { privacyOpen } from '../privacy-open.mjs';
 import { nextOf, storyHref } from './links.mjs';
 import { paceTapeSlides } from './pace-tape.mjs';
+import { mocktailFinderSlides } from './mocktail-finder.mjs';
+import { charonSlides } from './charon.mjs';
+import { drugDozySlides } from './drug-dozy.mjs';
+import { coffeeAuditSlides } from './coffee-audit.mjs';
+import { tverdokhlibSlides } from './tverdokhlib.mjs';
+import { languageCourseSlides } from './language-course.mjs';
+import { racePlannerSlides } from './race-planner.mjs';
+import { bookwormCommunitySlides } from './bookworm-community.mjs';
+import { smartSchoolSlides } from './smart-school.mjs';
+import { myEcoPharmacySlides } from './my-eco-pharmacy.mjs';
 
 /** The <section> of a slide. */
 export function slideSection({ ctx, slide, index, kind, content }) {
@@ -60,7 +70,8 @@ function end({ ctx, story, slide }) {
   return html`${label(t, storyTexts.inFullCase)}<ul class="story-end__points">${points}</ul><a${full}><span>${t(storyTexts.readFullCase)} ${arrow('→')}</span></a><div class="story-end__actions">${label(t, storyTexts.likeIt)}${talk}${nextStory(ctx, story)}<div class="story-end__privacy">${privacyOpen({ t })}</div></div>`;
 }
 
-const KINDS = { did, screen, made, end, ...paceTapeSlides };
+// A story's own kinds carry its name (pace-tape-cover), so no two stories clash.
+const KINDS = { did, screen, made, end, ...paceTapeSlides, ...mocktailFinderSlides, ...charonSlides, ...drugDozySlides, ...coffeeAuditSlides, ...tverdokhlibSlides, ...languageCourseSlides, ...racePlannerSlides, ...bookwormCommunitySlides, ...smartSchoolSlides, ...myEcoPharmacySlides };
 
 /** One slide of a story, by its kind. */
 export function renderSlide({ ctx, story, slide, index }) {

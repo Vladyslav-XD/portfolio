@@ -5,8 +5,19 @@
 // yet keeps its case page behind "Read the story", and "Next story" leads to that case page.
 
 import { paceTape } from './stories/pace-tape.mjs';
+import { mocktailFinder } from './stories/mocktail-finder.mjs';
+import { charon } from './stories/charon.mjs';
+import { drugDozy } from './stories/drug-dozy.mjs';
+import { coffeeAudit } from './stories/coffee-audit.mjs';
+import { tverdokhlib } from './stories/tverdokhlib.mjs';
+import { languageCourse } from './stories/language-course.mjs';
+import { racePlanner } from './stories/race-planner.mjs';
+import { bookwormCommunity } from './stories/bookworm-community.mjs';
+import { smartSchool } from './stories/smart-school.mjs';
+import { myEcoPharmacy } from './stories/my-eco-pharmacy.mjs';
 
-export const stories = [paceTape];
+// A story without slides is not built yet and gets no page.
+export const stories = [paceTape, mocktailFinder, charon, drugDozy, coffeeAudit, tverdokhlib, languageCourse, racePlanner, bookwormCommunity, smartSchool, myEcoPharmacy].filter((story) => story.slides.length > 0);
 
 export const storyTexts = {
   // "<Project> · Story · Vlad Filon".
