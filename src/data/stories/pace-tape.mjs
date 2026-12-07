@@ -53,7 +53,7 @@ export const paceTape = {
       kind: 'pace-tape-does',
       name: { en: 'What it does', uk: 'Що він робить' },
       // As the boards show it: the English board dropped the number, the Ukrainian one still has it (open question).
-      label: { en: 'What it does', uk: '01 · Що він робить' },
+      label: { en: 'What it does', uk: 'Що він робить' },
       heading: { en: 'Pace, speed and finish time for swim, bike, run and triathlon.', uk: 'Темп, швидкість і фінішний час для плавання, вело, бігу й тріатлону.' },
       lead: { en: 'Set two numbers, the app gives the third. Drag a number, tap ‹ › or type it.', uk: 'Задай два числа, третє застосунок порахує сам. Тягни число, тицяй ‹ › або введи його.' },
       rows: [

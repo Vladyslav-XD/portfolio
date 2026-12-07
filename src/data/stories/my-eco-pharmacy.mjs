@@ -23,7 +23,7 @@ export const myEcoPharmacy = {
       name: { en: 'My Eco Pharmacy', uk: 'Моя Еко Аптека' },
       label: { en: 'My Eco Pharmacy · Brand identity · 2021', uk: 'Моя Еко Аптека · Бренд-айдентика · 2021' },
       logo: LOGO,
-      alt: { en: 'Моя Еко Аптека logo', uk: 'Логотип «Моя Еко Аптека»' },
+      alt: { en: 'My Eco Pharmacy logo', uk: 'Логотип «Моя Еко Аптека»' },
       title: same(['Pharmacy', 'Brand', 'System']),
       lead: { en: 'A sustainability-led identity and the campaigns that carried it, for a Ukrainian pharmacy chain.', uk: 'Айдентика на принципах сталого розвитку й кампанії, що її несли, для української аптечної мережі.' },
     },
@@ -88,8 +88,8 @@ export const myEcoPharmacy = {
       // The words of the name stay Ukrainian on both pages (marked lang="uk").
       words: [
         { word: 'Моя', colour: 'green', lead: { en: '“My”:', uk: 'Особиста причетність:' }, text: { en: 'every client can say, this is my pharmacy.', uk: 'кожен клієнт може сказати: це моя аптека.' } },
-        { word: 'Еко', colour: 'green', lead: { en: '“Eco”:', uk: 'Сталість' }, text: { en: 'sustainability in practice.', uk: 'на практиці.' } },
-        { word: 'Аптека', colour: 'orange', lead: { en: '“Pharmacy”:', uk: 'Довіра' }, text: { en: 'trust and professionalism.', uk: 'і професіоналізм.' } },
+        { word: 'Еко', colour: 'green', lead: { en: '“Eco”:', uk: 'Сталість:' }, text: { en: 'sustainability in practice.', uk: 'на практиці.' } },
+        { word: 'Аптека', colour: 'orange', lead: { en: '“Pharmacy”:', uk: 'Довіра:' }, text: { en: 'trust and professionalism.', uk: 'надійність і професіоналізм.' } },
       ],
     },
     {

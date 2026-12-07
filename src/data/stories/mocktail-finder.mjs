@@ -2,7 +2,7 @@
 // -13 and -15, and their -ua twins). Texts, hidden names and image descriptions are the boards', in both languages.
 // A slide's `kind` picks its template (src/components/story/); `name` is its hidden name.
 
-const INSIDE = { en: 'Inside the app', uk: 'Всередині застосунку' };
+const INSIDE = { en: 'Inside the app', uk: 'Усередині застосунку' };
 const MADE = { en: 'How it was made', uk: 'Як це зроблено' };
 
 /** A screenshot slide: App Store screen N of public/assets/images/stories/mocktail-finder/. */

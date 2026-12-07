@@ -1,3 +1,26 @@
+# Rebuild step 3, part 2: Vlad's answers (2026-12-07)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad answered the open questions of part 2 and part 1, and said yes to one push of rebuild. No merge into main and no release.
+
+## Answers that change nothing on the page
+- Boards against E17 and E18: the boards are right. They were copied on 30 Nov, after E17 and E18 (27 Nov) and after E25 (29 Nov), which put those points back, and each story's "What I did" matches its work row on the live home page (rows 09 and 10 have the same research lines). IT Smart School keeps "Personas", "Problem definition" and the board's research headline; Bookworm Community keeps its research point.
+- The research texts of Tverdokhlib and Pharmacy stay. Vlad confirmed them on 5 Dec, when he sent the step 3 block: their facts are his own words (E12) and his standard brand research (his rule in E23).
+- The story budgets, 48 KB HTML, 40 KB CSS and 56 KB JS, are accepted.
+
+## Motion (WCAG 2.2.2): no pause button; what moves by itself stops within 5 s
+- The audit's dot runs down the path once, in 5 s, and stays at the last stop (it looped every 7 s). With reduced motion it rests at the first stop, as before.
+- The ravens still fly to their perches on every slide change: the visitor turned the slide. After a raven lands it bobs twice (4.8 s and 4.9 s; it bobbed without end) and may hop to another free perch only if it lands there within the same 5 s; after a hop it sits still. A tap still turns a raven to ash. Reduced motion is as it was.
+- The Mocktail bubbles already rested within 5 s.
+- Tests: `story-slides` checks on every slide of every story, with motion, that nothing outside the ravens moves for longer than 5 s from its start; `story-ravens` that 5 s after landing nothing of the ravens moves and no raven hops later; the new `story-motion` that the dot runs once and stays at the last stop. Each check failed when the old loop was put back.
+
+## Texts made consistent (they now differ from the Ukrainian boards on purpose)
+- Mocktail Finder: «Усередині застосунку», as in Pace Tape (slides 4–10; 0.01 % from the boards, the first letter). The word inside the Pharmacy close-up's description stays «всередині»: it follows a vowel («листками всередині»), so Ukrainian euphony keeps «в».
+- Pharmacy: the logo's English description is "My Eco Pharmacy logo". Slide 5 in Ukrainian has the colon after the bold words, as in English: «Сталість: на практиці.» and «Довіра: надійність і професіоналізм.». A colon alone would have made «Довіра: і професіоналізм.», which is not good Ukrainian; «надійність» comes from the case page's own line about «Аптека» («символ довіри, надійності та професіоналізму»). 0.94 % from the board.
+- Pace Tape slide 3 in Ukrainian: «Що він робить», without «01 · », as in English (0.18 % from the board).
+
+## Pace Tape's Ukrainian screenshots: none has a twin
+The story shows the six screenshots of the newer App Store set: "Enter your goal time", "Quick entry", "Treadmill incline", "25 or 50", "5 A.M. alarm", "No ads". The Ukrainian files in the repo (`assets/images/pace-tape/app-store/uk/`, `store-uk-1` … `-6`) are the twins of the older set ("Pick one", "Drag it", "It talks back", "One sport", "5K to 42.195", "5 A.M. start"): other screens. So all six stay English in the Ukrainian story, as Vlad said for a screen without a Ukrainian twin. Compared by eye on one sheet and by pixel differences between the sets.
+
 # Rebuild step 3, part 2: the other ten phone stories (2026-12-07)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 3: the 11 phone stories", part 2 ("Start part 2"): the other ten stories as one batch, in both languages; push, check the preview, report. No merge into main and no release.
