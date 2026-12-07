@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { elements } from '../../build/lib/html-reader.mjs';
-import { builtPages, readTree, requireDist } from '../lib/site.mjs';
+import { builtPages, readDist, readTree, requireDist } from '../lib/site.mjs';
 
 requireDist();
 
@@ -64,3 +64,11 @@ for (const built of builtPages.filter((page) => page.lang === 'uk')) {
     }
   });
 }
+
+// Pharmacy slide 5 keeps the board's lines (E20: in Ukrainian the meaning begins the sentence, so the bold word runs
+// on with no colon). A colon was added on 7 Dec 2026 by mistake and taken out the same day (Vlad).
+test('Pharmacy slide 5 reads as on its board, in both languages', () => {
+  const lines = (file) => [...readDist(file).matchAll(/<dd class="mep-word__text">(.*?)<\/dd>/g)].map((match) => match[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+  assert.deepEqual(lines('uk/stories/my-eco-pharmacy.html'), ['Особиста причетність: кожен клієнт може сказати: це моя аптека.', 'Сталість на практиці.', 'Довіра і професіоналізм.']);
+  assert.deepEqual(lines('stories/my-eco-pharmacy.html'), ['“My”: every client can say, this is my pharmacy.', '“Eco”: sustainability in practice.', '“Pharmacy”: trust and professionalism.']);
+});

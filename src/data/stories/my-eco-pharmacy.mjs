@@ -88,8 +88,8 @@ export const myEcoPharmacy = {
       // The words of the name stay Ukrainian on both pages (marked lang="uk").
       words: [
         { word: 'Моя', colour: 'green', lead: { en: '“My”:', uk: 'Особиста причетність:' }, text: { en: 'every client can say, this is my pharmacy.', uk: 'кожен клієнт може сказати: це моя аптека.' } },
-        { word: 'Еко', colour: 'green', lead: { en: '“Eco”:', uk: 'Сталість:' }, text: { en: 'sustainability in practice.', uk: 'на практиці.' } },
-        { word: 'Аптека', colour: 'orange', lead: { en: '“Pharmacy”:', uk: 'Довіра:' }, text: { en: 'trust and professionalism.', uk: 'надійність і професіоналізм.' } },
+        { word: 'Еко', colour: 'green', lead: { en: '“Eco”:', uk: 'Сталість' }, text: { en: 'sustainability in practice.', uk: 'на практиці.' } },
+        { word: 'Аптека', colour: 'orange', lead: { en: '“Pharmacy”:', uk: 'Довіра' }, text: { en: 'trust and professionalism.', uk: 'і професіоналізм.' } },
       ],
     },
     {
