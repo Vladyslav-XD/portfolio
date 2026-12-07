@@ -1,1 +1,292 @@
-/* The Bookworm Community story: its own slides and colours. Not built yet. */
+/* The Bookworm Community story: its colours, the cover, "What I did", the research, "What it is" and the screens.
+   As on the boards, the cover, "What I did" and the screens stand on the product's cream paper in both themes (they
+   pin the light text tokens); the research and "What it is" stand on the portfolio's paper and follow the theme. */
+
+.story-slide--bookworm-community-cover,
+.story-slide--bookworm-community-did,
+.story-slide--bookworm-community-screen {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  background: var(--bw-paper);
+  color: var(--ink);
+}
+.story-slide--bookworm-community-research,
+.story-slide--bookworm-community-what {
+  padding: 20px var(--space-22);
+  background: var(--paper);
+}
+.story-slide--bookworm-community-research { gap: var(--space-12); }
+.story-slide--bookworm-community-what { gap: var(--space-14); }
+
+/* What the slides share: the marks, the small labels in capitals, the headings. */
+.bw-mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+.bw-mark--brown { background: var(--bw-brown); }
+.bw-mark--orange { background: var(--bw-orange); }
+.bw-did__key,
+.bw-person__label,
+.bw-band__label,
+.bw-what__band {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+.bw-did__heading,
+.bw-screen__heading {
+  margin: 6px 0 0;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.bw-did__heading { font-size: 26px; }
+.bw-screen__heading { font-size: 24px; }
+.bw-research__heading,
+.bw-what__heading {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+/* Cover: the illustration gives way first when the slide is short. */
+.bw-cover__head {
+  flex: none;
+  padding: var(--space-22) var(--space-22) var(--space-14);
+}
+.bw-cover__art {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule-mid) solid var(--rule);
+  border-bottom: var(--rule-mid) solid var(--rule);
+  background: var(--bw-white);
+}
+.bw-cover__image {
+  display: block;
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.bw-cover__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px var(--space-22);
+}
+.bw-cover__title {
+  margin: 0;
+  font-size: 38px;
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.025em;
+}
+.bw-cover__lead {
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-16);
+  line-height: 1.45;
+  font-weight: 600;
+}
+.bw-stripe {
+  flex: none;
+  display: flex;
+  height: 34px;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.bw-stripe__brown { flex: 3; background: var(--bw-brown); }
+.bw-stripe__orange { flex: 2; background: var(--bw-orange); }
+.bw-stripe__paper { flex: 1; background: var(--bw-paper); }
+
+/* What I did */
+.bw-did {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--space-22);
+}
+.bw-did__facts {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.bw-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.bw-did__key {
+  flex: none;
+  width: 96px;
+  padding-top: 2px;
+  color: var(--muted);
+}
+.bw-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.bw-did__points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.bw-did__point {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--hair);
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Research: what the young reader and the parent said, and what followed from it. */
+.bw-research__lead {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+}
+.bw-person {
+  padding: var(--space-12) var(--space-14);
+  border: var(--rule-mid) solid var(--rule);
+  border-left-width: 8px;
+}
+.bw-person--orange { border-left-color: var(--bw-orange); }
+.bw-person--brown { border-left-color: var(--bw-brown); }
+.bw-person__label {
+  margin: 0;
+  font-weight: 400;
+  color: var(--muted);
+}
+.bw-person__said { margin: 6px 0 0; }
+.bw-person__quote {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 700;
+}
+.bw-person__who {
+  margin-top: 6px;
+  font-size: var(--text-13);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.bw-person__need {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: var(--rule-mid) solid var(--hair);
+  font-size: var(--text-13);
+  line-height: 1.4;
+}
+.bw-band {
+  margin-top: auto;
+  padding: var(--space-12) var(--space-14) var(--space-14);
+  background: var(--bw-brown);
+  color: var(--cream);
+}
+.bw-band__label {
+  margin: 0;
+  font-weight: 700;
+}
+.bw-band__text {
+  margin: 6px 0 0;
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+/* What it is: four aims in one box, and the facts in a band. */
+.bw-what__points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--rule-mid) solid var(--rule);
+}
+.bw-what__point {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-12);
+}
+.bw-what__point + .bw-what__point { border-top: var(--rule-mid) solid var(--rule); }
+.bw-what__mark {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border: var(--rule-mid) solid var(--rule);
+}
+.bw-what__title {
+  font-size: var(--text-16);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.bw-what__text {
+  margin: 4px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+}
+.bw-what__band {
+  margin: 0;
+  padding: var(--space-10) var(--space-12);
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.6;
+}
+
+/* A screenshot: the frame takes what the heading and the caption leave, filled from the top. The caption is as tall
+   as the longest caption of the series, so every line of the five slides sits at the same height. */
+.bw-screen__head {
+  flex: none;
+  padding: 18px var(--space-22) var(--space-12);
+}
+.bw-screen__frame {
+  border-top: var(--rule-mid) solid var(--rule);
+  border-bottom: var(--rule-mid) solid var(--rule);
+  background: var(--bw-white);
+}
+.bw-screen__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.js .bw-screen__frame {
+  flex: 1;
+  min-height: 0;
+}
+.js .bw-screen__image {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.bw-screen__caption {
+  flex: none;
+  min-height: 74px;
+  padding: var(--space-14) var(--space-22);
+  border-left: 10px solid;
+}
+.bw-screen__caption--brown { border-left-color: var(--bw-brown); }
+.bw-screen__caption--orange { border-left-color: var(--bw-orange); }
+.bw-screen__text {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.45;
+}

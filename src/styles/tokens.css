@@ -117,7 +117,11 @@
   --rp-magenta: #C20092;
   --rp-ground: #1C1D1D;
 
-  /* Bookworm Community */
+  /* Bookworm Community: the product's cream paper, its brown and orange, and the white behind its pictures. */
+  --bw-paper: #FFF8DB;
+  --bw-brown: #5A2D1B;
+  --bw-orange: #E08A12;
+  --bw-white: #FCFCFC;
 
   /* IT Smart School */
 

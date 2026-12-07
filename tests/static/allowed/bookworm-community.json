@@ -1,1 +1,13 @@
-{ "dashes": [], "latinOnUkrainianPages": [] }
+{
+  "dashes": [
+    "“I want my own bookshelf with cool covers — and a badge every time I finish a book!”",
+    "«Хочу власну поличку з класними обкладинками — і бейдж щоразу, як дочитаю книжку!»"
+  ],
+  "latinOnUkrainianPages": [
+    "Bookworm",
+    "Community",
+    "Figma · Illustrator · Photoshop · Google Forms · SimilarWeb · Trello",
+    "User flows",
+    "IT Smart School"
+  ]
+}
