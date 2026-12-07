@@ -1,1 +1,306 @@
-/* The Language Course Landing story: its own slides and colours. Not built yet. */
+/* The Language Course Landing story (components/story/language-course.mjs), as on the canvas boards
+   language-course-01 … -08. Every slide but the last stands on the landing page's cloud grey and keeps the boards'
+   colours in both themes (the light text tokens are pinned); the palette is tokens (--lc-*). */
+
+.story-slide--language-course-cover,
+.story-slide--language-course-did,
+.story-slide--language-course-research,
+.story-slide--language-course-brief,
+.story-slide--language-course-kit,
+.story-slide--language-course-shots {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  background: var(--lc-cloud);
+  color: var(--ink);
+}
+.lc-heading {
+  margin: 6px 0 0;
+  font-size: 26px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.lc-lead {
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-15);
+  line-height: 1.45;
+}
+/* The navy band at the foot of the research and the brief. */
+.lc-band {
+  flex: none;
+  margin: 0;
+  padding: var(--space-16) var(--space-22);
+  border-top: var(--rule-mid) solid var(--rule);
+  background: var(--lc-navy);
+  color: var(--lc-white);
+  font-size: 20px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+/* Rows that share the height, each with a square of the palette. */
+.lc-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lc-list__item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--hair);
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.lc-list__item::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--lc-navy);
+}
+.lc-list__item--red::before { background: var(--lc-red); }
+.lc-list__item--royal::before { background: var(--lc-royal); }
+
+/* The cover: the first screen gives way first when the slide is short; it keeps its shape. */
+.lc-cover__label {
+  flex: none;
+  padding: var(--space-22) var(--space-22) var(--space-14);
+}
+.lc-cover__picture {
+  flex: 0 1 auto;
+  min-height: 120px;
+  border-top: var(--rule-mid) solid var(--rule);
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.lc-cover__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lc-cover__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-22);
+}
+.lc-cover__title {
+  margin: 0;
+  font-size: 36px;
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.025em;
+}
+.lc-cover__lead {
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-16);
+  line-height: 1.45;
+  font-weight: 600;
+}
+.lc-cover__stripe {
+  flex: none;
+  display: flex;
+  height: 34px;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.lc-cover__colour--navy { flex: 3; background: var(--lc-navy); }
+.lc-cover__colour--red { flex: 1; background: var(--lc-red); }
+.lc-cover__colour--light { flex: 2; background: var(--lc-light); }
+
+/* What I did */
+.story-slide--language-course-did { padding: 20px var(--space-22); }
+.lc-did__facts {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.lc-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.lc-did__key {
+  flex: none;
+  width: 96px;
+  padding-top: 2px;
+}
+.lc-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.story-slide--language-course-did .lc-list { border-bottom: var(--rule-mid) solid var(--hair); }
+
+/* Research and the brief: the text, then the band. */
+.lc-research,
+.lc-brief {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--space-22) 0;
+}
+.lc-research__found {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+  padding-top: var(--space-12);
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.lc-research__title {
+  margin: 0;
+  font-weight: 400;
+}
+.lc-research__found .lc-list { margin-top: var(--space-10); }
+.lc-brief .lc-lead { margin-bottom: var(--space-16); }
+.lc-goals {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lc-goal {
+  flex: 1;
+  display: flex;
+  gap: var(--space-14);
+  padding: 13px 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.lc-goal::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  background: var(--lc-navy);
+}
+.lc-goal--red::before { background: var(--lc-red); }
+.lc-goal--royal::before { background: var(--lc-royal); }
+.lc-goal__body { align-self: center; }
+.lc-goal__title {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.lc-goal__text {
+  margin: 4px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+
+/* The UI kit: six colours in a grid of three, then the wordmark. */
+.story-slide--language-course-kit { padding: 20px var(--space-22); }
+.lc-kit__swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--lc-white);
+}
+.lc-kit__swatch {
+  border-right: var(--rule-mid) solid var(--rule);
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.lc-kit__swatch:nth-child(3n) { border-right: 0; }
+.lc-kit__swatch:nth-child(n + 4) { border-bottom: 0; }
+.lc-kit__colour {
+  display: block;
+  height: 74px;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.lc-kit__colour--navy { background: var(--lc-navy); }
+.lc-kit__colour--royal { background: var(--lc-royal); }
+.lc-kit__colour--red { background: var(--lc-red); }
+.lc-kit__colour--light { background: var(--lc-light); }
+.lc-kit__colour--cloud { background: var(--lc-cloud); }
+.lc-kit__colour--white { background: var(--lc-white); }
+.lc-kit__info {
+  display: block;
+  padding: 7px 8px;
+}
+.lc-kit__name {
+  display: block;
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+.lc-kit__hex,
+.lc-kit__title {
+  display: block;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+.lc-kit__hex { margin-top: 2px; }
+.lc-kit__note {
+  margin: var(--space-14) 0 0;
+  font-size: var(--text-15);
+  line-height: 1.45;
+}
+.lc-kit__wordmark {
+  margin-top: auto;
+  padding-top: var(--space-12);
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.lc-kit__title {
+  margin: 0;
+  font-weight: 700;
+}
+.lc-kit__text {
+  margin: 4px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+
+/* The interface: two screenshots, each with its caption; they give way first when the slide is short (cropped from
+   the top, as on the boards), and never grow taller than the picture is at the slide's width (cqw), so its sides are
+   never cut. A rule closes the slide under them. */
+.story-slide--language-course-shots { container-type: inline-size; }
+.lc-shots__label {
+  flex: none;
+  padding: var(--space-16) var(--space-22) var(--space-12);
+}
+.lc-shot {
+  --shot-height: 310px;
+  flex: 0 1 auto;
+  display: grid;
+  grid-template-rows: minmax(96px, min(var(--shot-height), 100cqw * 620 / 780)) auto;
+  min-height: 0;
+  margin: 0;
+  border-top: var(--rule-mid) solid var(--rule);
+  background: var(--lc-white);
+}
+.lc-shot + .lc-shot { --shot-height: 267px; }
+.lc-shot__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.lc-shot__caption {
+  flex: none;
+  padding: 7px var(--space-22) 8px var(--space-12);
+  border-top: var(--rule-mid) solid var(--rule);
+  border-left: 10px solid var(--lc-navy);
+  background: var(--lc-cloud);
+  font-size: var(--text-14);
+  line-height: 1.35;
+}
+.lc-shot + .lc-shot .lc-shot__caption { border-left-color: var(--lc-red); }
+.story-slide--language-course-shots::after {
+  content: '';
+  flex: 1;
+  border-top: var(--rule-mid) solid var(--rule);
+}

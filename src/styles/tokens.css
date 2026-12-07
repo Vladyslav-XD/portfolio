@@ -79,7 +79,13 @@
 
   /* Tverdokhlib Running Team */
 
-  /* Language Course Landing */
+  /* Language Course Landing: the landing page's palette, as its UI kit names it. */
+  --lc-cloud: #EEF0F4;
+  --lc-navy: #122A66;
+  --lc-royal: #234299;
+  --lc-red: #E1251B;
+  --lc-light: #A9BEEF;
+  --lc-white: #FFFFFF;
 
   /* Race Planner: the app's magenta and the dark ground of its screens. */
   --rp-magenta: #C20092;
