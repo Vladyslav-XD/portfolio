@@ -1,1 +1,414 @@
-/* The Pharmacy Brand System story: its own slides and colours. Not built yet. */
+/* The Pharmacy Brand System story (My Eco Pharmacy): the brand's colours and the slides of its own
+   (components/story/my-eco-pharmacy.mjs), as on the canvas boards my-eco-pharmacy-01 … -12. Every slide but the
+   last stands on the brand's white in both themes, so it pins the light theme's text colours. The close-ups (the
+   capsule, the merch), which have no <img> of their own, are drawn here. */
+
+.story--my-eco-pharmacy .story-slide:not(.story-slide--end) {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  background: var(--mep-white);
+  color: var(--ink);
+}
+.story--my-eco-pharmacy .story-mark--green { background: var(--mep-green); }
+.story--my-eco-pharmacy .story-mark--orange { background: var(--mep-orange); }
+.story--my-eco-pharmacy .story-mark--ink { background: var(--black); }
+
+/* Labels in ink, in bold: the parts of the mark, the colour names, the typeface. */
+.mep-strong {
+  font-size: var(--text-12);
+  font-weight: 700;
+  letter-spacing: var(--track-chip);
+  text-transform: uppercase;
+}
+
+/* The body of a text slide, its heading and its first paragraph; a slide with a band has no padding under it. */
+.mep-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--space-22);
+}
+.mep-page--banded { padding-bottom: 0; }
+.mep-heading {
+  margin: 6px 0 0;
+  font-size: 26px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.mep-intro {
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-15);
+  line-height: 1.45;
+}
+.mep-intro--concept { margin-bottom: var(--space-16); }
+/* The band: cream on the brand's green (3.7:1, large text). */
+.mep-band {
+  flex: none;
+  padding: var(--space-16) var(--space-22);
+  border-top: var(--rule-mid) solid var(--black);
+  background: var(--mep-green);
+  color: var(--cream);
+}
+.mep-band__text {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+/* A group's title is set as a label. */
+.mep-research__title,
+.mep-words__title {
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Cover: the logo takes the free space and gives way first on a short screen. */
+.mep-cover {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-22);
+}
+.mep-cover__logo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mep-cover__image {
+  display: block;
+  width: 346px;
+  max-width: 100%;
+  height: auto;
+}
+/* With scripts the slide has the screen's height: the logo's box takes what the texts leave, down to a least height
+   (a basis of 0, so the logo does not count in the slide's least height); the logo keeps its shape inside it. */
+.js .mep-cover__logo {
+  flex-basis: 0;
+  min-height: 90px;
+}
+.js .mep-cover__image {
+  max-height: 100%;
+  object-fit: contain;
+}
+.mep-cover__title {
+  margin: 0;
+  font-size: 42px;
+  line-height: .92;
+  font-weight: 900;
+  letter-spacing: -.025em;
+}
+.mep-cover__lead {
+  margin: var(--space-12) 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.mep-stripe {
+  flex: none;
+  display: flex;
+  height: 34px;
+  border-top: var(--rule-mid) solid var(--black);
+}
+.mep-stripe__part--green { flex: 3; background: var(--mep-green); }
+.mep-stripe__part--orange { flex: 2; background: var(--mep-orange); }
+.mep-stripe__part--white { flex: 1; background: var(--mep-white); }
+
+/* What I did: the facts, then the points share the height down to the bar. Research uses the same points. */
+.mep-did__facts {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.mep-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.mep-did__key {
+  flex: none;
+  width: 112px;
+  padding-top: 2px;
+}
+.mep-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.mep-points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.mep-point {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--hair);
+}
+.mep-point__text {
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Research: what went into the brand, down to the band (which draws the last rule). */
+.mep-research {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+  padding-top: var(--space-12);
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.mep-points--open {
+  margin-top: var(--space-10);
+  border-bottom: 0;
+}
+
+/* The concept: three pillars, each with a bar of its colour. */
+.mep-pillars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mep-pillar {
+  display: flex;
+  gap: var(--space-14);
+  padding: var(--space-14) 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.mep-pillar__mark {
+  flex: none;
+  width: 8px;
+}
+.mep-pillar__mark--green { background: var(--mep-green); }
+.mep-pillar__mark--orange { background: var(--mep-orange); }
+.mep-pillar__title {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.mep-pillar__text {
+  margin: 4px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+
+/* The mark: the logo enlarged in a window on the capsule, its two parts, then the words of the name. */
+.mep-crop {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-14);
+  padding: var(--space-14) 0;
+  border: var(--rule-mid) solid var(--black);
+}
+.mep-crop__window {
+  position: relative;
+  width: 250px;
+  height: 97px;
+  overflow: hidden;
+}
+/* The logo at 1042 px wide, moved so that the capsule shows in the window. Its box has the logo's own shape, which
+   it fills (100% 100%), as an <img> of that size would be drawn. */
+.mep-crop__logo {
+  position: absolute;
+  top: -51px;
+  left: -191px;
+  width: 1042px;
+  aspect-ratio: 328 / 117;
+  background: url('/assets/images/stories/my-eco-pharmacy/logo.svg') center / 100% 100% no-repeat;
+}
+.mep-parts {
+  display: flex;
+  margin: 0;
+  border: var(--rule-mid) solid var(--black);
+  border-top: 0;
+}
+.mep-part {
+  flex: 1;
+  padding: 9px var(--space-12);
+  border-right: var(--rule-mid) solid var(--black);
+}
+.mep-part:last-child { border-right: 0; }
+.mep-part__text {
+  margin: 3px 0 0;
+  font-size: var(--text-15);
+}
+.mep-words__title { margin-top: 18px; }
+.mep-words {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 6px 0 0;
+  border-bottom: var(--rule-mid) solid var(--hair);
+}
+.mep-word {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: 9px 0;
+  border-top: var(--rule-mid) solid var(--hair);
+}
+/* The words in the brand's colours: large text, 4.1:1 (green) and 3.2:1 (orange) on the white. */
+.mep-word__word {
+  flex: none;
+  width: 104px;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 900;
+}
+.mep-word__word--green { color: var(--mep-green); }
+.mep-word__word--orange { color: var(--mep-orange); }
+.mep-word__text {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.35;
+}
+
+/* Colour and type: three swatches sharing the height, the typeface, and the one-colour logo on green at the bottom. */
+.mep-page--colour { gap: var(--space-14); }
+.mep-swatches {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mep-swatch {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-14);
+}
+.mep-swatch__colour {
+  flex: none;
+  width: 96px;
+  min-height: 72px;
+}
+.mep-swatch__colour--green { background: var(--mep-green); }
+.mep-swatch__colour--orange { background: var(--mep-orange); }
+.mep-swatch__colour--white {
+  border: var(--rule-mid) solid var(--hair);
+  background: var(--mep-white);
+}
+.mep-swatch__text {
+  align-self: center;
+  padding: 4px 0;
+}
+.mep-swatch__about,
+.mep-type__about {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+.mep-type {
+  padding-top: var(--space-12);
+  border-top: var(--rule-mid) solid var(--black);
+}
+.mep-type__about { margin-top: 4px; }
+.mep-logo {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding: var(--space-14);
+  background: var(--mep-green);
+}
+.mep-logo__image {
+  display: block;
+  width: 180px;
+  height: auto;
+}
+
+/* Applications: the photo takes the space above its caption and gives way first, down to a least height; the
+   caption's edge has the slide's colour. */
+.mep-application {
+  position: relative;
+  flex: 1;
+  min-height: 120px;
+  overflow: hidden;
+}
+.mep-application__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mep-application__image--landing { object-position: 92% 50%; }
+.mep-application__image--sign { object-position: 42% 50%; }
+.mep-application__image--citylight { object-position: 40% 50%; }
+/* Without scripts the slides stand one under another, with no height to share: the photo is shown whole. */
+html:not(.js) .mep-application__image {
+  position: static;
+  height: auto;
+  max-height: 80vh;
+}
+.mep-caption {
+  flex: none;
+  min-height: 126px;
+  padding: var(--space-14) var(--space-22) var(--space-16);
+  border-top: var(--rule-mid) solid var(--black);
+  border-left: 10px solid var(--mep-green);
+}
+.mep-caption--orange { border-left-color: var(--mep-orange); }
+/* The board's caption is 126 px high, with a title line of 22 × 1.05 = 23.1 px that it does not quite hold; a line
+   of 23 px keeps it at 126 px, so the photo above has the board's height. */
+.mep-caption__title {
+  margin: 6px 0 0;
+  font-size: 22px;
+  line-height: 23px;
+  font-weight: 800;
+}
+.mep-caption__text {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+
+/* The merch: three close-ups of one photo (1800 × 862), each in its own cell. A drawn picture's box has the photo's
+   own shape and the photo fills it (100% 100%), as an <img> of that size would be drawn. */
+.mep-merch {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mep-merch__item {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: var(--rule-mid) solid var(--black);
+}
+.mep-merch__item:last-child { border-bottom: 0; }
+.mep-merch__picture {
+  position: absolute;
+  width: 1170px;
+  aspect-ratio: 1800 / 862;
+  background: url('/assets/images/stories/my-eco-pharmacy/merch.jpg') center / 100% 100% no-repeat;
+}
+.mep-merch__picture--tote { top: calc(50% - 370px); left: 0; }
+.mep-merch__picture--mug { top: calc(50% - 280px); left: -390px; }
+.mep-merch__picture--bag { top: calc(50% - 392px); left: -780px; }
+/* Without scripts the cells have no height to share: each takes the height it has on the board. */
+html:not(.js) .mep-merch__item {
+  flex: none;
+  height: 190px;
+}

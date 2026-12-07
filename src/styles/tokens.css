@@ -131,7 +131,10 @@
   --ss-white: #FCFCFC;
   --ss-journal: #F1F2F6;
 
-  /* Pharmacy Brand System */
+  /* Pharmacy Brand System: the brand's clean white, living green and energetic orange. */
+  --mep-white: #FCFCFC;
+  --mep-green: #4F8A2C;
+  --mep-orange: #FB5410;
 
   /* Type: families */
   --font-display: Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif;
