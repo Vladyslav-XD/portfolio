@@ -1,1 +1,11 @@
-{ "dashes": [], "latinOnUkrainianPages": [] }
+{
+  "dashes": [],
+  "latinOnUkrainianPages": [
+    "Mocktail",
+    "Finder",
+    "iOS · Expo · React Native · TypeScript",
+    "iOS · Expo · React Native",
+    "Figma · FigJam · Claude Design + Code · Expo · React Native · TypeScript · EAS · GitHub",
+    "TestFlight · App Store Connect"
+  ]
+}
