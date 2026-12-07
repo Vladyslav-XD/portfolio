@@ -1,1 +1,392 @@
-/* The CHARON story: its own slides and colours. Not built yet. */
+/* The CHARON story: the site's serif, the cover with the emblem, "What I did", "What it is", the screenshots, and
+   the ravens (components/story/charon.mjs, scripts/story/ravens.js), as on the canvas boards charon-01 to -09.
+   The cover and the screenshots keep the site's night colours (tokens --ch-*) in both themes; "What I did" is drawn
+   on cream in both; "What it is" stands on the portfolio's paper and follows the theme, as on the board. */
+
+/* Cormorant 700 (OFL, public/assets/fonts/cormorant/OFL.txt), as Google serves it: the title and the emblem's C. */
+@font-face {
+  font-family: 'Cormorant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant/cormorant-cyrillic-ext-normal-700.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Cormorant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant/cormorant-cyrillic-normal-700.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant/cormorant-latin-ext-normal-700.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant/cormorant-latin-normal-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.story--charon { --font-charon: 'Cormorant', 'Times New Roman', serif; }
+.ch-mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+.ch-mark--violet { background: var(--ch-violet); }
+.ch-mark--black { background: var(--black); }
+
+/* Cover: the emblem gives way first when the slide is short, and keeps its shape. */
+.story-slide--charon-cover {
+  --focus-colour: var(--focus-on-dark);
+  gap: var(--space-16);
+  padding: var(--space-22);
+  background: var(--ch-night);
+  color: var(--ch-bone);
+}
+.story-slide--charon-cover .story-slide__label { color: inherit; }
+.ch-cover__emblem {
+  flex: 1 1 200px;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ch-cover__perch {
+  height: 100%;
+  max-height: 200px;
+  aspect-ratio: 1;
+}
+.ch-emblem {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ch-emblem__ring {
+  fill: none;
+  stroke: var(--ch-violet);
+}
+.ch-emblem__letter {
+  fill: var(--ch-bone);
+  font-family: var(--font-charon);
+  font-size: 46px;
+  font-weight: 700;
+}
+.ch-cover__title {
+  margin: 6px 0 0;
+  font-family: var(--font-charon);
+  font-size: 64px;
+  line-height: .92;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.ch-cover__lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.ch-cover__foot { margin-top: auto; }
+.ch-cover__meta {
+  margin-top: 4px;
+  line-height: 1.6;
+  opacity: .85;
+}
+
+/* What I did: drawn on cream in both themes. The points share the height down to the bar. */
+.story-slide--charon-did {
+  --ink: var(--black);
+  --rule: var(--black);
+  --muted: var(--fixed-muted);
+  --hair: var(--fixed-hair);
+  --focus-colour: var(--focus-on-light);
+  background: var(--cream);
+  color: var(--ink);
+}
+.ch-did {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--space-22);
+}
+.ch-did__heading {
+  margin: 6px 0 0;
+  font-size: 26px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.ch-did__facts {
+  margin: var(--space-14) 0 0;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.ch-did__fact {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--rule);
+}
+.ch-did__key {
+  flex: none;
+  width: 96px;
+  padding-top: 2px;
+}
+.ch-did__value {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.ch-did__list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-14);
+}
+.ch-did__points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ch-did__point {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: var(--rule-mid) solid var(--hair);
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 600;
+}
+/* The long point: a size smaller, only as high as its text, the mark on its first line. */
+.ch-did__point--long {
+  flex: none;
+  align-items: flex-start;
+  padding: 9px 0;
+  font-size: var(--text-15);
+}
+.ch-did__point--long .ch-mark { margin-top: var(--space-5); }
+.ch-did__end { border-top: var(--rule-mid) solid var(--hair); }
+
+/* What it is: the category, the people and the market, in a box that takes the rest of the slide. */
+.story-slide--charon-what {
+  gap: var(--space-14);
+  padding: 20px var(--space-22);
+  background: var(--paper);
+}
+.ch-what__heading {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.12;
+  font-weight: 800;
+}
+.ch-what__rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--rule-mid) solid var(--rule);
+}
+.ch-what__row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-12);
+}
+.ch-what__row + .ch-what__row { border-top: var(--rule-mid) solid var(--rule); }
+.ch-what__mark {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--ch-violet);
+}
+.ch-what__title {
+  font-size: var(--text-16);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.ch-what__text {
+  margin-top: 4px;
+  font-size: var(--text-14);
+  line-height: 1.45;
+}
+
+/* A screenshot of the site: the heading, the picture (it gives way first, cut at its foot) and the caption. */
+.story-slide--charon-screen {
+  --focus-colour: var(--focus-on-dark);
+  background: var(--ch-ground);
+  color: var(--ch-bone);
+}
+.ch-screen__head {
+  flex: none;
+  min-height: 103px;
+  padding: 18px var(--space-22) var(--space-12);
+}
+.story-slide--charon-screen .ch-screen__label { color: var(--ch-muted); }
+.ch-screen__heading {
+  margin: 6px 0 0;
+  font-size: 24px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.ch-screen__frame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ch-line);
+  border-bottom: 1px solid var(--ch-line);
+  background: var(--ch-night);
+}
+.ch-screen__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.ch-screen__caption {
+  flex: none;
+  min-height: 96px;
+  padding: var(--space-14) var(--space-22) var(--space-16);
+  border-left: 6px solid var(--ch-violet);
+}
+.ch-screen__text {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.45;
+}
+
+/* The ravens (scripts/story/ravens.js): a layer over the slides; only the ravens take a pointer. A slide names its
+   ground in --ch-raven-ground, which the script copies to the layer: on a light ground the shadow is lighter. */
+.story-slide--charon-did { --ch-raven-ground: light; }
+.story-slide--charon-what { --ch-raven-ground: paper; }
+.ch-ravens {
+  --ch-raven-drop: 0 4px 12px var(--ch-raven-shadow);
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ch-ravens[data-ground="light"],
+:root:not([data-theme="dark"]) .ch-ravens[data-ground="paper"] { --ch-raven-drop: 0 3px 6px var(--ch-raven-shadow-on-light); }
+.ch-raven {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 56px;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(var(--ch-raven-drop));
+  transition: opacity .45s, filter .45s;
+}
+.ch-raven[data-state="ash"] {
+  opacity: 0;
+  filter: blur(9px);
+}
+.ch-raven__pose { position: relative; }
+.ch-raven__pose--perch { animation: ch-raven-idle 2.4s ease-in-out infinite; }
+.ch-raven + .ch-raven .ch-raven__pose--perch { animation-duration: 2.75s; }
+.ch-raven__pose--fly {
+  display: none;
+  animation: ch-raven-bob 1.25s ease-in-out infinite;
+}
+.ch-raven[data-state="flying"] .ch-raven__pose--perch { display: none; }
+.ch-raven[data-state="flying"] .ch-raven__pose--fly { display: block; }
+.ch-raven__drawing {
+  position: relative;
+  display: block;
+}
+.ch-raven__drawing--fly { margin-left: -10px; }
+.ch-raven__body {
+  fill: var(--ch-raven);
+  stroke: var(--ch-raven-edge);
+  stroke-width: .7;
+  stroke-linejoin: round;
+}
+.ch-raven__belly { fill: var(--ch-raven-belly); }
+.ch-raven__fold {
+  fill: none;
+  stroke: var(--ch-raven-fold);
+  stroke-width: 1;
+}
+.ch-raven__glow { fill: var(--ch-raven-glow); }
+.ch-raven__eye { fill: var(--ch-raven-eye); }
+.ch-raven__legs,
+.ch-raven__toes {
+  fill: none;
+  stroke: var(--ch-raven);
+  stroke-linecap: round;
+}
+.ch-raven__legs { stroke-width: 1.8; }
+.ch-raven__toes { stroke-width: 1.4; }
+.ch-raven__wing {
+  fill: var(--ch-raven-wing);
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: ch-raven-wing .62s ease-in-out infinite;
+}
+.ch-raven__wing--far {
+  fill: var(--ch-raven-far-wing);
+  transform-origin: 0 100%;
+  animation-name: ch-raven-far-wing;
+}
+@keyframes ch-raven-idle {
+  50% { transform: translateY(-3px); }
+}
+@keyframes ch-raven-bob {
+  50% { transform: translateY(-7px); }
+}
+@keyframes ch-raven-wing {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-26deg); }
+}
+@keyframes ch-raven-far-wing {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(26deg); }
+}
+/* The ash of a tapped raven: bits in the colours of the ravens, scattered by the script. */
+.ch-ravens__bit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 10px;
+  border-radius: 40%;
+  opacity: 0;
+  background: var(--ch-ash-1);
+}
+.ch-ravens__bit:nth-child(3n + 1) {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-round);
+}
+.ch-ravens__bit:nth-child(4n + 2) { height: 7px; }
+.ch-ravens__bit:nth-child(6n + 2) { background: var(--ch-ash-2); }
+.ch-ravens__bit:nth-child(6n + 3) { background: var(--ch-violet); }
+.ch-ravens__bit:nth-child(6n + 4) { background: var(--ch-ash-3); }
+.ch-ravens__bit:nth-child(6n + 5) { background: var(--ch-ash-4); }
+.ch-ravens__bit:nth-child(6n) { background: var(--ch-ash-5); }
+@media (prefers-reduced-motion: reduce) {
+  .ch-raven__pose,
+  .ch-raven__wing { animation: none; }
+  .ch-raven { transition: none; }
+}
