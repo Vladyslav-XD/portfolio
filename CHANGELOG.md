@@ -22,7 +22,7 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 3: the
 - Tests on GitHub: the slide-by-slide check moved to `tests/stories/` and runs in four groups of stories side by side (`STORIES` in `ci.yml`), so no job comes near its time limit; `npm test` is `npm run test:site` and `npm run test:stories`. The monthly run keeps one job per Node version, now with 60 minutes.
 
 ## Tests
-- New: `tests/browser/story-ravens.test.mjs` (6) and `story-emblem.test.mjs` (6); each made to fail once on purpose (a raven on a text, a name that does not follow) to see that it can.
+- New: `tests/browser/story-ravens.test.mjs` (6) and `story-emblem.test.mjs` (6); in `story-slides`, for every story and language: with reduced motion nothing moves on any slide (22). Each was made to fail once on purpose (a raven on a text, a name that does not follow, the audit's dot without its reduced-motion rule) to see that it can.
 - Changed: `story-slides` reads every picture a slide names and every element named as a picture (`role="img"`), each checked against the slide's own texts in the page's language; `pages` checks a story's page at 360 × 560, 390 × 664 and 1440 px (its slides are checked one by one in `story-slides`) and waits only for the slide's own fade, since motion inside a slide may go on; per-story lists of allowed Latin texts and long dashes (`tests/static/allowed/<id>.json`); `workflows` checks that every story is in exactly one group of `ci.yml`.
 - Run here: the build, the fast tests (687), `story-slides` and `pages` for all ten stories, `story-ravens`, `story-emblem`, and the shared story and home files. The full suite runs on GitHub.
 

@@ -85,6 +85,12 @@ async function checkNames(page, { story, slide, lang, where }) {
   assert.deepEqual(names, expected, `${where}: hidden names (${story.id})`);
 }
 
+// The motions on the page that still run: longer than 1 ms or without end; and a raven still on its way.
+const STILL = `[
+  ...document.getAnimations().filter((motion) => motion.playState === 'running' && (motion.effect.getComputedTiming().duration > 1 || motion.effect.getComputedTiming().iterations === Infinity)).map((motion) => motion.animationName || 'a motion of ' + motion.effect.target.className),
+  ...[...document.querySelectorAll('[data-js="raven"][data-state="flying"]')].map(() => 'a raven flying'),
+]`;
+
 const frameNames = `(() => ({
   area: document.querySelector('[data-js="story-area"]').getAttribute('aria-label'),
   steps: [...document.querySelectorAll('.story__step')].map((step) => step.getAttribute('aria-label')),
@@ -112,6 +118,20 @@ for (const story of chosen) {
         });
       }
     }
+    // With reduced motion nothing moves on any slide: no motion longer than the 1 ms the site leaves, none in a loop
+    // (the audit's dot, the ravens), and a script's motion (the ravens' flight) lands at once.
+    test(`${url}: with reduced motion nothing moves on any slide`, { timeout: 180000 }, async () => {
+      const page = await browser.open(url, { width: 390, height: 664, reducedMotion: true });
+      try {
+        for (let n = 1; n <= story.slides.length; n++) {
+          if (n > 1) await page.evaluate(`location.hash = '#${n}'`);
+          await untilEqual(page, `document.querySelector('[data-js="story-counter"]').textContent`, `${n} / ${story.slides.length}`);
+          await until(page, ARRIVED);
+          assert.deepEqual(await page.evaluate(STILL), [], `slide ${n}: moving`);
+        }
+        assert.deepEqual(page.errors, [], 'console errors');
+      } finally { page.disconnect(); }
+    });
     // A new page for each slide, opened at #N: a walk starts from the top of the page, not where the last one ended.
     test(`${url}: the keyboard order on every slide, each opened at #N`, { timeout: 180000 }, async () => {
       for (let n = 1; n <= story.slides.length; n++) {
