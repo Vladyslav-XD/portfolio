@@ -5,7 +5,8 @@
 // 03: a swatch says COPIED in its place for a moment. 09: the video of the landing page plays once it is in view and
 // rests within 5 s (the legacy page looped it; WCAG 2.2.2), does not start again, and never starts with reduced
 // motion; a card lifts under the pointer. The next card's label stays readable on its green hover. Without a script
-// the logo on chalk and the video's still picture show, and the buttons and hints do not.
+// the logo on chalk and the video's still picture show, and the buttons and hints do not. The Cyrillic letters of the
+// specimen (04) are in Nunito's own Cyrillic, as on the legacy page (Vlad, 8 Dec 2026).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -141,4 +142,16 @@ test('without a script the logo on chalk and the still picture of the video show
     swatches: document.querySelectorAll('.mep-colour__swatch').length,
   }))()`);
   assert.deepEqual(state, { logos: ['logo.svg'], controls: 0, video: [true, 'mep-laptop.webp'], swatches: 3 });
+}));
+
+test('the Cyrillic letters of the specimen are in Nunito, not in the fallback face', options, () => withPage(UK, {}, async (page) => {
+  const found = await page.evaluate(`(async () => {
+    const letters = document.querySelector('.mep-font__letters');
+    letters.scrollIntoView({ block: 'center', behavior: 'instant' });
+    await document.fonts.ready;
+    await document.fonts.load(getComputedStyle(letters).font, letters.textContent);
+    const faces = [...document.fonts].filter((face) => face.family.includes('Nunito') && face.unicodeRange.includes('U+400-45F'));
+    return { family: getComputedStyle(letters).fontFamily.split(',')[0], cyrillic: /[\\u0400-\\u04FF]/.test(letters.textContent), faces: faces.map((face) => face.status) };
+  })()`);
+  assert.deepEqual(found, { family: 'Nunito', cyrillic: true, faces: ['loaded'] });
 }));

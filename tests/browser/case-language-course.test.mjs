@@ -4,7 +4,8 @@
 // their text still text (Vlad's decision 6, option A); on laptops they keep the legacy page's sizes. Their buttons, and
 // the buttons of the UI kit, are pictures of buttons: no keyboard stops. The colours changed for contrast (K5) hold in
 // both themes, and the dark theme is the legacy page's cooler one. The cursor ring grows over a pictured button.
-// Without a script every part reads top to bottom and the copy hint is gone.
+// Without a script every part reads top to bottom and the copy hint is gone. The UI kit's Ukrainian names are set in
+// Mulish's own Cyrillic, as on the legacy page (Vlad, 8 Dec 2026); the English page does not fetch that file.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -147,3 +148,24 @@ test('without a script every part shows, the swatches show their codes, and the 
   })`);
   assert.deepEqual(found, { hint: 0, codes: ['#122A66', '#234299', '#E1251B', '#A9BEEF', '#EEF0F4', '#FFFFFF'], parts: 7 });
 }));
+
+/** After the fonts settled: the Cyrillic texts set in the typeface, and which of its Cyrillic faces loaded. */
+const cyrillic = (family) => `(async () => {
+  const letters = /[\\u0400-\\u04FF]/;
+  const own = (el) => [...el.childNodes].some((node) => node.nodeType === 3 && letters.test(node.textContent));
+  const users = [...document.querySelectorAll('main *')].filter((el) => getComputedStyle(el).fontFamily.startsWith('${family}') && own(el));
+  if (users[0]) users[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+  await document.fonts.ready;
+  await Promise.all(users.slice(0, 1).map((el) => document.fonts.load(getComputedStyle(el).font, el.textContent)));
+  const faces = [...document.fonts].filter((face) => face.family.includes('${family}') && face.unicodeRange.includes('U+400-45F'));
+  return { users: users.length, faces: faces.length, loaded: faces.filter((face) => face.status === 'loaded').length };
+})()`;
+
+test('the Ukrainian names of the UI kit are in Mulish\'s Cyrillic; the English page does not fetch it', options, async () => {
+  await withPage('/uk/language-course.html', {}, async (page) => {
+    assert.deepEqual(await page.evaluate(cyrillic('Mulish')), { users: 6, faces: 2, loaded: 2 });
+  });
+  await withPage('/language-course.html', {}, async (page) => {
+    assert.deepEqual(await page.evaluate(cyrillic('Mulish')), { users: 0, faces: 2, loaded: 0 });
+  });
+});
