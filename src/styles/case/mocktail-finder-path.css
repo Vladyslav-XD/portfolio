@@ -1,0 +1,169 @@
+/* Mocktail Finder case page: section 03 (the timeline), the four numbers and section 04 (my role), in the legacy page's
+   look. K5: labels are 12 px (11 px on the legacy page); the approval's date in teal on paper is the app's dark teal. */
+
+/* Section 03: seven stages on a line; from 1100 px down the line runs down the left. */
+.mf-course {
+  --case-title-width: 820px;
+  --mf-lead-width: 640px;
+  --mf-lead-bottom: 0;
+}
+.mf-timeline {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mf-stage {
+  position: relative;
+  padding: 28px 18px 0 0;
+  border-top: 3px solid var(--rule);
+}
+.mf-stage:last-child { padding-right: 0; }
+.mf-stage__dot {
+  position: absolute;
+  left: 0;
+  top: -11px;
+  width: 19px;
+  height: 19px;
+  border: 3px solid var(--rule);
+}
+.mf-dot--red { background: var(--red); }
+.mf-dot--yellow { background: var(--yellow); }
+.mf-dot--blue { background: var(--blue); }
+.mf-dot--ink { background: var(--ink); }
+.mf-dot--teal { background: var(--mf-teal-mark); }
+.mf-dot--next {
+  border-style: dashed;
+  background: var(--paper);
+}
+.mf-stage__date {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.mf-stage__date--done {
+  font-weight: 700;
+  color: var(--mf-teal-text);
+}
+.mf-stage__title {
+  margin: var(--space-10) 0 8px;
+  font-weight: 700;
+  font-size: var(--text-16);
+  line-height: 1.15;
+}
+.mf-stage__text {
+  margin: 0;
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.mf-stage__steps {
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-12);
+  line-height: 1.7;
+}
+
+/* The four numbers, on the rule colour. */
+.mf-numbers {
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.mf-numbers__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mf-number {
+  padding: 30px var(--space-24);
+  background: var(--surface);
+}
+.mf-number--blue {
+  background: var(--blue);
+  color: var(--cream);
+}
+.mf-number--yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+.mf-number__value {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1;
+}
+.mf-number__text {
+  margin: var(--space-10) 0 0;
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.mf-number--blue .mf-number__text { color: var(--mf-blue-mist); }
+.mf-number--yellow .mf-number__text { color: inherit; }
+
+/* Section 04: two leads and four cards, each under a coloured head. */
+.mf-role-section {
+  --case-title-width: 760px;
+  --mf-lead-width: 680px;
+  --mf-lead-bottom: 14px;
+}
+.mf-role-section .mf-lead + .mf-lead {
+  --mf-lead-top: 0;
+  --mf-lead-bottom: 40px;
+}
+.mf-role {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+.mf-role__title {
+  margin: 0;
+  padding: 18px var(--space-22);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--cream);
+}
+.mf-role__title--red { background: var(--red); }
+.mf-role__title--blue { background: var(--blue); }
+.mf-role__title--yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+.mf-role__title--black { background: var(--black); }
+.mf-role__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: var(--space-20) var(--space-22);
+  list-style: none;
+  font-weight: 500;
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .mf-timeline { grid-template-columns: 1fr; }
+  .mf-stage {
+    padding: 0 0 34px 30px;
+    border-top: none;
+    border-left: 3px solid var(--rule);
+  }
+  .mf-stage:last-child { padding-bottom: 0; }
+  .mf-stage__dot {
+    left: -10px;
+    top: 2px;
+  }
+}
+@media (max-width: 900px) {
+  .mf-numbers { padding: 0 var(--space-20); }
+  .mf-numbers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .mf-numbers__grid { grid-template-columns: 1fr; }
+}

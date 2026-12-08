@@ -1,0 +1,116 @@
+/* Mocktail Finder case page: sections 08 (decisions), 09 (the stack) and 10 (the App Store listing), in the legacy
+   page's look. K5: labels are 12 px (10 and 11 px on the legacy page); the dark yellow number 03 is ink on a yellow
+   mark (the legacy #A88A00 had 3.0:1 on paper). */
+
+/* Section 08: six decisions, each with its problem, decision and reason. */
+.mf-decisions {
+  --case-title-width: 760px;
+  --case-title-gap: 40px;
+}
+.mf-call {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.mf-call__number {
+  margin: 0;
+  font-size: var(--text-12);
+}
+.mf-call__number--red { color: var(--red-text); }
+.mf-call__number--blue { color: var(--blue-text); }
+.mf-call__number--ink { color: var(--ink); }
+.mf-call__number--yellow {
+  align-self: flex-start;
+  padding: 0 .3em;
+  background: var(--yellow);
+  color: var(--black);
+}
+.mf-call__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 19px;
+}
+.mf-call__row {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+.mf-call__label {
+  display: block;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+
+/* Section 09: eight tools. */
+.mf-stack {
+  --case-title-width: 760px;
+  --case-title-gap: 40px;
+}
+.mf-tool { padding: var(--space-24); }
+.mf-tool__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-16);
+  line-height: 1.2;
+}
+.mf-tool__text {
+  margin-top: var(--space-10);
+  font-size: 13.5px;
+}
+
+/* Section 10: the seven screenshots edge to edge, one panorama; on phones it scrolls sideways. */
+.mf-store {
+  --case-title-width: 760px;
+  --case-title-gap: 12px;
+  --mf-lead-top: 0;
+  --mf-lead-bottom: 36px;
+}
+.mf-pano {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--mf-pano-ground);
+}
+.mf-pano:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset);
+}
+.mf-pano::-webkit-scrollbar { height: 8px; }
+.mf-pano::-webkit-scrollbar-thumb { background: var(--rule); }
+.mf-pano__image {
+  display: block;
+  flex: 1 1 0;
+  width: 14.2857%;
+  min-width: 0;
+  height: auto;
+}
+.mf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--space-22) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+}
+.mf-chip {
+  padding: 7px var(--space-12);
+  border: var(--rule-hair) solid var(--rule);
+}
+.mf-chip--ink {
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+}
+.mf-store__get { margin: 30px 0 0; }
+
+@media (max-width: 900px) {
+  .mf-pano__image {
+    flex: 0 0 220px;
+    width: 220px;
+    scroll-snap-align: start;
+  }
+}
