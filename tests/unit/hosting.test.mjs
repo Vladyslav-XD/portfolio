@@ -34,12 +34,17 @@ const GOOGLE_HOSTS = {
 // docs/architecture.md, "Other hosts in the policy"). Connections only: no script, image or frame of theirs.
 const DISTANCE_HOSTS = ['https://ipwho.is', 'https://get.geojs.io'];
 
-test('the Content-Security-Policy allows this site, the documented Clarity and Google Analytics hosts and the two distance services, nothing else', () => {
+// The CHARON case page shows its live concept site in a frame (rebuild step 4, Vlad's decision 7 and his answer of
+// 8 Dec 2026; docs/architecture.md, "Other hosts in the policy"). The host is in the policy of every page, so a soft
+// navigation can arrive at CHARON; tests/static/links.test.mjs keeps the frame on the CHARON page only.
+const CHARON_FRAME = 'https://charon-beta.vercel.app';
+
+test('the Content-Security-Policy allows this site, the documented Clarity and Google Analytics hosts, the two distance services and CHARON\'s live site in a frame, nothing else', () => {
   const policy = Object.fromEntries(csp.split('; ').map((directive) => { const [name, ...sources] = directive.split(' '); return [name, sources]; }));
   const expected = {
     'default-src': ["'self'"], 'script-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.script], 'style-src': ["'self'"],
     'img-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.img], 'font-src': ["'self'"], 'media-src': ["'self'"],
-    'connect-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.connect, ...DISTANCE_HOSTS], 'object-src': ["'none'"],
+    'connect-src': ["'self'", ...CLARITY_HOSTS, ...GOOGLE_HOSTS.connect, ...DISTANCE_HOSTS], 'frame-src': [CHARON_FRAME], 'object-src': ["'none'"],
     'base-uri': ["'self'"], 'form-action': ["'self'"], 'frame-ancestors': ["'self'"],
   };
   assert.deepEqual(policy, expected);

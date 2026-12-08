@@ -33,7 +33,9 @@ export function readTree(relative) {
 export const legacy = JSON.parse(readFileSync(path.join(ROOT, 'build/legacy.json'), 'utf8'));
 export const hosting = JSON.parse(readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
 
-// Hosts a page may ask besides the site and the analytics: the two IP location services of the home page's distance
-// line, which the Privacy text names (docs/architecture.md, "Other hosts in the policy").
+// Hosts a page may ask besides the site and the analytics (docs/architecture.md, "Other hosts in the policy"): the two
+// IP location services of the home page's distance line, which the Privacy text names, and the live concept site the
+// CHARON case page shows in a frame (Vlad's decision 7 of rebuild step 4).
 const LOCATION_HOSTS = ['ipwho.is', 'get.geojs.io'];
-export const mayAsk = (pageId) => (pageId === 'home' ? LOCATION_HOSTS : []);
+const FRAME_HOSTS = { charon: ['charon-beta.vercel.app'] };
+export const mayAsk = (pageId) => (pageId === 'home' ? LOCATION_HOSTS : FRAME_HOSTS[pageId] || []);

@@ -28,8 +28,8 @@ export const hero = {
   roleText: 'Design Engineer',
   live: { en: 'LIVE · SCROLL, HOVER OR TAP, ADD TO CART', uk: 'ЖИВИЙ САЙТ · СКРОЛЬ, НАВОДЬ АБО ТИЦЯЙ, ДОДАВАЙ У КОШИК' },
   open: { en: 'OPEN FULL SITE ↗', uk: 'ВІДКРИТИ САЙТ ↗' },
-  // The site's hero, where the legacy page could show its live site (its fallback). English only on the legacy page.
-  still: draft('CHARON hero: “Everyone boards the boat.” and the 1 OBOL coin', 'Hero сайту CHARON: «Everyone boards the boat.» і монета 1 OBOL'),
+  // The frame's name (its title). The legacy page had it in English only.
+  frame: draft('CHARON — live concept site', 'CHARON: живий сайт концепту'),
 };
 
 export const brief = {

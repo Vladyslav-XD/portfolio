@@ -92,6 +92,7 @@ function record(message, page) {
 
 export { NOTE_MOMENT, settle, watchMoments } from './settle.mjs';
 export { onceMoreIfStalled } from './no-answer.mjs';
+export { keyboardWalk } from './keyboard.mjs';
 
 /** Hosts a page asked for, other than the test server itself. */
 export function otherHosts(page, serverUrl) {
@@ -258,43 +259,3 @@ export const nothingFocusableWhenClosed = `() => { ${HELPERS}
   }
   return out;
 }`;
-
-/**
- * Presses Tab through the whole page. Every stop must be visible and show a focus indicator,
- * and the stops must be exactly the page's controls in document order.
- * Returns { stops, problems }.
- */
-export async function keyboardWalk(page, limit = 80) {
-  const expected = await page.evaluate(`(() => {
-    if (document.activeElement) document.activeElement.blur();
-    scrollTo(0, 0);
-    const rendered = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || e.inert) return false; } return !el.closest('dialog:not([open])'); };
-    window.__controls = [...document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')];
-    return window.__controls.map((el, index) => (el.tabIndex >= 0 && !el.disabled && rendered(el) ? index : -1)).filter((index) => index >= 0);
-  })()`);
-  const found = [];
-  const walked = [];
-  for (let i = 0; i < limit; i++) {
-    await page.press('Tab');
-    const stop = await page.evaluate(`(() => {
-      const el = document.activeElement;
-      if (!el || el === document.body || el === document.documentElement) return null;
-      const cs = getComputedStyle(el);
-      const r = el.getBoundingClientRect();
-      return {
-        name: '<' + el.tagName.toLowerCase() + '> "' + (el.getAttribute('aria-label') || el.textContent).replace(/\\s+/g, ' ').trim().slice(0, 40) + '"',
-        index: window.__controls.indexOf(el),
-        // The ring may be drawn by ::before or ::after: a link that stands for its whole row draws it around the row.
-        ring: [cs, getComputedStyle(el, '::before'), getComputedStyle(el, '::after')].some((style) => (style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0) || style.boxShadow !== 'none'),
-        onScreen: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && r.width > 0 && r.height > 0,
-      };
-    })()`);
-    if (!stop) { if (walked.length) break; continue; }
-    if (walked.includes(stop.index)) break; // back at the start
-    walked.push(stop.index);
-    if (!stop.ring) found.push(`${stop.name} shows no focus indicator`);
-    if (!stop.onScreen) found.push(`${stop.name} takes focus off screen`);
-  }
-  if (walked.join(',') !== expected.join(',')) found.push(`Tab order ${walked.join(',')} is not the document order of the visible controls ${expected.join(',')}`);
-  return { stops: walked.length, problems: found };
-}

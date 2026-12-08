@@ -1,17 +1,19 @@
 // Every address a rebuilt page points to exists in dist/, and every #anchor exists in its target page.
 // Only the contact and fundraising links of src/data, the product links of the stories (the App Store) and the links
 // of the case pages' texts (src/data/cases: the app, the competitors it was compared with) lead outside the site.
+// One page shows another site in a frame: the CHARON case page, its live concept site (Vlad's decision 7 of step 4).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { elements, find } from '../../build/lib/html-reader.mjs';
-import { builtPages, DIST, readTree, requireDist } from '../lib/site.mjs';
+import { builtPages, DIST, hosting, readTree, requireDist } from '../lib/site.mjs';
 import { site } from '../../src/data/site.mjs';
 import { contact } from '../../src/data/contact.mjs';
 import { fund } from '../../src/data/about.mjs';
 import { stories } from '../../src/data/stories.mjs';
+import { LIVE_SITE } from '../../src/data/cases/charon/intro.mjs';
 
 requireDist();
 
@@ -50,6 +52,7 @@ for (const built of builtPages) {
   test(`${built.url}: every link, script, style sheet and image resolves`, () => {
     for (const { node, attr, value } of references(readTree(built.file))) {
       if (node.tag === 'a' && attr === 'href' && OUTSIDE.has(value)) continue;
+      if (node.tag === 'iframe' && attr === 'src' && built.id === 'charon' && value === LIVE_SITE) continue;
       const target = targetFile(value, built.url);
       assert.ok(!target.external, `<${node.tag}> ${attr}="${value}" leaves the site and is not a contact or fundraising link of src/data`);
       assert.ok(existsSync(target.file), `<${node.tag}> ${attr}="${value}" points to a missing file`);
@@ -59,3 +62,21 @@ for (const built of builtPages) {
     }
   });
 }
+
+// The frame runs the live site's scripts and lets its links open a new tab; it cannot keep a cookie or storage (no
+// allow-same-origin), send a form or move this page. It loads when it nears the screen and has a name in the page's
+// language. The policy of vercel.json lets exactly this host into a frame (tests/unit/hosting.test.mjs).
+test('only the CHARON case page has a frame: its live site, sandboxed, lazy and named', () => {
+  for (const built of builtPages) {
+    const frames = elements(readTree(built.file)).filter((node) => node.tag === 'iframe');
+    if (built.id !== 'charon') { assert.equal(frames.length, 0, `${built.url} has a frame`); continue; }
+    assert.equal(frames.length, 1, built.url);
+    const [{ attrs }] = frames;
+    assert.equal(attrs.src, LIVE_SITE);
+    assert.ok(hosting.headers.some((rule) => rule.headers.some((header) => header.key === 'Content-Security-Policy' && header.value.includes(`frame-src ${new URL(LIVE_SITE).origin};`))), 'the policy names the frame\'s host');
+    assert.deepEqual(attrs.sandbox.split(' ').sort(), ['allow-popups', 'allow-popups-to-escape-sandbox', 'allow-scripts']);
+    assert.equal(attrs.loading, 'lazy');
+    assert.ok(attrs.title.trim(), 'the frame has a name');
+    assert.equal(/[А-Яа-яІіЇїЄєҐґ]/.test(attrs.title), built.lang === 'uk', `the frame's name is in the page's language: ${attrs.title}`);
+  }
+});

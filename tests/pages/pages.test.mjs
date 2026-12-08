@@ -16,7 +16,8 @@ before(async () => { browser = await startBrowser(); });
 after(async () => { await browser?.close(); });
 
 // The home page asks one of two services roughly where the visitor is, for the distance from Dublin
-// (features/distance.js; mayAsk() in tests/lib/site.mjs). No page asks any other host.
+// (features/distance.js; mayAsk() in tests/lib/site.mjs), and the CHARON case page asks for the live site in its frame.
+// No page asks any other host.
 
 async function checkPage(page, width, id) {
   await settle(page);

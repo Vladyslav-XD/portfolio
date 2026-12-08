@@ -3,16 +3,21 @@
 import { html } from '../../../../build/lib/html.mjs';
 import { caseHead, caseSection } from '../parts.mjs';
 import { LIVE_SITE, brief as BRIEF, hero as HERO } from '../../../data/cases/charon/intro.mjs';
-import { label, picture } from './common.mjs';
+import { label } from './common.mjs';
 
-/** The site's hero in the place of its live site: the legacy page's fallback, in the first screen. */
-const still = (ctx) => picture(ctx, { file: 'charon-hero.webp', alt: HERO.still, name: 'ch-live__frame ch-live__still', eager: true });
+/**
+ * The live concept site in a frame, as on the legacy page (Vlad's decision 7 of step 4). Lazy, and sandboxed to what
+ * the site needs: its scripts, and its links that open a new tab (vladfilon.com) or the phone and mail apps. Without
+ * allow-same-origin it can keep no cookie and no storage; its form is a script, so it gets no forms and no top
+ * navigation either. The site's policy lets this one host into a frame (vercel.json, frame-src).
+ */
+const frame = (ctx) => html`<iframe class="ch-live__frame" src="${LIVE_SITE}" title="${ctx.t(HERO.frame)}" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>`;
 
 function live(ctx) {
   const { t } = ctx;
   return html`<div class="ch-live">
 <div class="ch-live__bar t-label"><p class="ch-live__status"><span class="ch-live__dot" aria-hidden="true"></span><span>${t(HERO.live)}</span></p><a class="ch-live__open" href="${LIVE_SITE}">${t(HERO.open)}</a></div>
-${still(ctx)}
+${frame(ctx)}
 </div>`;
 }
 

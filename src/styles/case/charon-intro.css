@@ -152,12 +152,11 @@
   border: 0;
   background: var(--ch-night);
 }
-/* The site's hero in the frame's place, cut from its top. */
-.ch-live__still {
-  height: 0;
-  min-height: 150px;
-  object-fit: cover;
-  object-position: top;
+/* While the focus is inside the live site, the site draws the ring on its own control; this ring around the frame
+   shows in the browsers that tell the page its frame has the focus. */
+.ch-live__frame:focus {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset-inside);
 }
 
 /* 01 Brief: two paragraphs beside three signals. */
@@ -223,9 +222,5 @@
     min-height: var(--target);
   }
   .ch-live__frame { height: 520px; }
-  .ch-live__still {
-    flex: none;
-    height: 150px;
-  }
   .ch-brief__grid { grid-template-columns: 1fr; }
 }
