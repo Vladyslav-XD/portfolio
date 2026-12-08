@@ -153,6 +153,11 @@ test('with reduced motion the blue band and the call to action show whole and no
   await until(page, `document.getAnimations().every((motion) => motion.playState !== 'running')`);
 }));
 
+test('the title of the call to action is as wide as on the legacy page, 820 px', options, () => withPage('/smart-school.html', { width: 1440 }, async (page) => {
+  assert.equal(await page.evaluate(`getComputedStyle(document.querySelector('.case-cta__title')).maxWidth`), '820px');
+  assert.equal(await page.evaluate(`Math.round(document.querySelector('.case-cta__title').getBoundingClientRect().width)`), 820);
+}));
+
 test('without a script there are no tabs: every role shows under its name, each step followed by its detail', options, () => withPage('/smart-school.html', { scripts: false }, async (page) => {
   const found = await page.evaluate(`(() => {
     const shown = (selector) => [...document.querySelectorAll(selector)].filter((el) => el.getClientRects().length > 0);
