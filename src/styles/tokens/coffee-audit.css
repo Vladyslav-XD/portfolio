@@ -11,4 +11,11 @@
   --ca-mock-button: #111;
   --ca-mock-stripe: #ECEAE4;
   --ca-mock-stripe-light: #F4F2EC;
+  /* E-commerce UX Audit case page (the story's colours above serve it too): the grey behind the screenshots,
+     the shop's tag chips, scale tracks and field edges in the mocks, the amber of the Lighthouse values. */
+  --ca-shot-ground: #F5F5F3;
+  --ca-mock-chip: #EFEDE7;
+  --ca-mock-track: #E6E3DC;
+  --ca-mock-field: #D9D6CE;
+  --ca-amber: #A98700;
 }

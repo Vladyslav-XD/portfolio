@@ -1,0 +1,82 @@
+/* E-commerce UX Audit case page, sections 17 and 18: the plan in three iterations and what was learned.
+   K5: labels are 12 px (10 and 11 px on the legacy page); the labels on stone take the header's muted (4.58:1). */
+
+/* Sections whose legacy head had another width or wrapping than the page's 900 px title and 720 px lead. */
+:is(.ca-plan, .ca-trust, .ca-mobile, .ca-tech, .ca-math) .case-lead { max-width: 780px; }
+.ca-journey .case-lead { max-width: 760px; }
+:is(.ca-works, .ca-scen, .ca-journey, .ca-product) { --case-title-width: 820px; }
+:is(.ca-works, .ca-journey, .ca-product) .case-title { text-wrap: wrap; }
+:is(.ca-checkout, .ca-plan, .ca-learnings) { --case-title-width: 960px; }
+
+/* Three iterations side by side, their rows lined up across the cards. */
+.ca-iters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  margin-top: 40px;
+}
+.ca-iters > li {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  row-gap: 14px;
+  align-content: start;
+  padding: 28px;
+}
+.ca-iter__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-10);
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.ca-iter__top .ca-red { letter-spacing: var(--track-chip); }
+.ca-iter__title {
+  font-weight: 800;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.1;
+}
+.ca-iter__goal {
+  align-self: stretch;
+  padding-bottom: 14px;
+  border-bottom: var(--rule-hair) solid var(--hair);
+  font-size: var(--text-14);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ca-iter__work {
+  gap: var(--space-12);
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+.ca-iter__work dt { font-weight: 700; }
+.ca-iter__work dd {
+  color: var(--muted);
+}
+
+/* 18 · What was learned: three cells on stone. */
+.ca-learned {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 40px;
+}
+.ca-learned .ca-cell {
+  padding: 26px;
+  background: var(--stone);
+}
+.ca-learned .ca-k {
+  margin-bottom: var(--space-12);
+  letter-spacing: var(--track-chip);
+  color: var(--header-muted);
+}
+.ca-learned p:not(.ca-k) {
+  font-size: var(--text-15);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .ca-iters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ca-iters { grid-template-columns: 1fr; }
+}

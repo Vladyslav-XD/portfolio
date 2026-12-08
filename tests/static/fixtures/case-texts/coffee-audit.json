@@ -1,0 +1,2853 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+ "texts": [
+  {
+   "en": "UX AUDIT · E-COMMERCE · 2025 · SPECIALTY COFFEE",
+   "uk": "UX-АУДИТ · E-COMMERCE · 2025 · SPECIALTY-КАВА"
+  },
+  {
+   "en": "E-commerce UX Audit",
+   "uk": "UX-аудит e-commerce"
+  },
+  {
+   "en": "One of Ukraine’s leading specialty roasters — roastery, café and barista school in Dnipro, a business that has kept roasting and shipping through Russia’s full-scale war. The owner asked for an audit of the online shop: find what to improve, so that buying the coffee feels as good as the coffee itself.",
+   "uk": "Одна з провідних specialty-обсмажувалень України — обсмажувальня, кав’ярня та школа бариста у Дніпрі; бізнес, що не зупинив обсмаження й відправки під час повномасштабної війни росії проти України. Власник звернувся за аудитом сайту: знайти, що покращити, щоб якість взаємодії з продуктом відповідала якості кави."
+  },
+  {
+   "en": "CLIENT",
+   "uk": "КЛІЄНТ"
+  },
+  {
+   "en": "Specialty roaster, Dnipro",
+   "uk": "Specialty-обсмажувальня, Дніпро"
+  },
+  {
+   "en": "ROLE",
+   "uk": "РОЛЬ"
+  },
+  {
+   "both": "Experience Designer"
+  },
+  {
+   "en": "FORMAT",
+   "uk": "ФОРМАТ"
+  },
+  {
+   "en": "Audit report + plan · UA",
+   "uk": "Звіт з аудиту + план"
+  },
+  {
+   "en": "TOOLS",
+   "uk": "ІНСТРУМЕНТИ"
+  },
+  {
+   "both": "Lighthouse, GA4 / GTM, Figma"
+  },
+  {
+   "both": "22.9 s"
+  },
+  {
+   "en": "until the product image appears on mobile · norm ≤ 2.5 s",
+   "uk": "до появи фото товару на мобільному · норма ≤ 2,5 с"
+  },
+  {
+   "both": "0"
+  },
+  {
+   "en": "address or parcel-branch fields in the order form",
+   "uk": "полів адреси чи відділення у формі замовлення"
+  },
+  {
+   "both": "3 / 6"
+  },
+  {
+   "en": "buyer scenarios with no path on the site at all",
+   "uk": "сценаріїв покупця без власного шляху на сайті"
+  },
+  {
+   "both": "2 / 10"
+  },
+  {
+   "en": "repeat-purchase score — the most expensive line of the report",
+   "uk": "оцінка повторних покупок — найдорожчий рядок звіту"
+  },
+  {
+   "en": "FILTER FINDINGS",
+   "uk": "ФІЛЬТР ЗНАХІДОК"
+  },
+  {
+   "en": "ALL",
+   "uk": "УСІ"
+  },
+  {
+   "en": "CRITICAL",
+   "uk": "КРИТИЧНО"
+  },
+  {
+   "en": "IMPORTANT",
+   "uk": "ВАЖЛИВО"
+  },
+  {
+   "en": "MINOR",
+   "uk": "ДРІБНЕ"
+  },
+  {
+   "en": "GOOD",
+   "uk": "ДОБРЕ"
+  },
+  {
+   "en": "73 tagged findings",
+   "uk": "73 позначених знахідок"
+  },
+  {
+   "en": "01 / CONTEXT",
+   "uk": "01 / КОНТЕКСТ"
+  },
+  {
+   "en": "A site that shows coffee — and barely helps to choose it.",
+   "uk": "Сайт показує каву — і майже не допомагає її обрати."
+  },
+  {
+   "en": "THE BRAND",
+   "uk": "БРЕНД"
+  },
+  {
+   "en": "One of Ukraine’s leading specialty roasters. A roastery, a café and a barista school in Dnipro whose graduates have opened cafés of their own; wholesale to coffee shops across the country; beans, drip bags and merch online. Through Russia’s full-scale war — in a city under regular missile attacks — the business has kept roasting, teaching and shipping. That resilience is the brand’s strongest story; the site is where it is least visible.",
+   "uk": "Одна з провідних specialty-обсмажувалень України. Обсмажувальня, кав’ярня та школа бариста у Дніпрі, випускники якої відкрили власні кав’ярні; опт для кав’ярень по всій країні; кава, дрипи й мерч онлайн. Під час повномасштабної війни росії проти України — у місті, яке регулярно обстрілюють, — бізнес не зупинив обсмаження, навчання й відправки. Ця стійкість — найсильніша історія бренду; на сайті її видно найменше."
+  },
+  {
+   "en": "THE BRIEF",
+   "uk": "ЗАПИТ"
+  },
+  {
+   "en": "The owner came with one request: audit the site and find what to improve — where buyers get lost, what stops them from ordering — so that the quality of interaction with the product matches the quality of the coffee. Traffic comes from Instagram; the site is custom-built on React.",
+   "uk": "Власник прийшов з одним запитом: провести аудит сайту і знайти, що покращити — де губляться покупці, що заважає їм замовити, — щоб якість взаємодії з продуктом відповідала якості кави. Трафік — з Instagram; сайт власної розробки на React."
+  },
+  {
+   "en": "WHAT’S NOT HERE",
+   "uk": "ЧОГО ТУТ НЕМАЄ"
+  },
+  {
+   "en": "No analytics data and no tests with real buyers were available. Impact estimates are reasoned hypotheses — the report names no expected conversion figure. The first step of the engagement is to wire up measurement so changes can be measured, not felt.",
+   "uk": "Даних аналітики й тестів із покупцями не було. Оцінки впливу — обґрунтовані гіпотези; звіт ніде не називає очікуваний відсоток конверсії. Перший крок співпраці — підключити вимірювання, щоб зміни можна було виміряти, а не відчувати."
+  },
+  {
+   "en": "HOW FINDINGS ARE TAGGED",
+   "uk": "ЯК ПОЗНАЧЕНО ЗНАХІДКИ"
+  },
+  {
+   "en": "affects orders today",
+   "uk": "впливає на замовлення сьогодні"
+  },
+  {
+   "en": "affects confidence in the choice",
+   "uk": "впливає на впевненість вибору"
+  },
+  {
+   "en": "the feel of quality, the details",
+   "uk": "відчуття якості й деталі"
+  },
+  {
+   "en": "works — keep it",
+   "uk": "працює — варто зберегти"
+  },
+  {
+   "en": "WHAT WAS CHECKED",
+   "uk": "ЩО ПЕРЕВІРЕНО"
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "Heuristic evaluation of every desktop page: home, catalogue, product, cart, checkout, school, accessories, contacts",
+   "uk": "Евристична оцінка усіх сторінок на десктопі: головна, каталог, товар, кошик, оформлення, школа, аксесуари, контакти"
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "Six buyer scenarios and how complete each path is",
+   "uk": "Шість типів покупця й повнота шляху кожного"
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "Purchase funnel : catalogue → card → cart → checkout → payment",
+   "uk": "Воронка покупки : каталог → картка → кошик → оформлення → оплата"
+  },
+  {
+   "both": "04"
+  },
+  {
+   "en": "End-to-end mobile walkthrough of the same path on a phone",
+   "uk": "Наскрізний мобільний прохід того самого шляху на телефоні"
+  },
+  {
+   "both": "05"
+  },
+  {
+   "en": "Order-form usability : fields, labels, states, validation, microcopy",
+   "uk": "Юзабіліті форми : поля, підписи, стани, валідація, мікротексти"
+  },
+  {
+   "both": "06"
+  },
+  {
+   "en": "Performance : Lighthouse in mobile mode, LCP and CLS",
+   "uk": "Продуктивність : Lighthouse у мобільному режимі, LCP і CLS"
+  },
+  {
+   "both": "07"
+  },
+  {
+   "en": "Accessibility heuristics : contrast, field labels, selection states, tap targets",
+   "uk": "Евристики доступності : контраст, підписи полів, стани вибору, зони натискання"
+  },
+  {
+   "both": "08"
+  },
+  {
+   "en": "Measurability : GTM and GA4, e-commerce events, Meta pixel",
+   "uk": "Вимірюваність : GTM і GA4, події e-commerce, піксель Meta"
+  },
+  {
+   "both": "09"
+  },
+  {
+   "en": "Technical SEO : structured data, URLs, risks of restructuring",
+   "uk": "Технічне SEO : структуровані дані, адреси сторінок, ризики зміни структури"
+  },
+  {
+   "both": "10"
+  },
+  {
+   "en": "Information architecture and navigation",
+   "uk": "Інформаційна архітектура й навігація"
+  },
+  {
+   "both": "11"
+  },
+  {
+   "en": "Data consistency across sections: countries, prices, terms, company details",
+   "uk": "Консистентність даних між розділами: країни, ціни, умови, реквізити"
+  },
+  {
+   "both": "12"
+  },
+  {
+   "en": "Benchmark against standard specialty-coffee retail patterns",
+   "uk": "Бенчмаркінг зі стандартними рішеннями specialty-рітейлу"
+  },
+  {
+   "en": "The client is not named in the copy. Screenshots are from the site as it was during the audit (August 2025); every number is from the report.",
+   "uk": "У тексті клієнт не називається. Скриншоти — з сайту на момент аудиту (серпень 2025); усі цифри — зі звіту."
+  },
+  {
+   "en": "02 / OVERALL ASSESSMENT",
+   "uk": "02 / ЗАГАЛЬНА ОЦІНКА"
+  },
+  {
+   "en": "The problem isn’t the visual design.",
+   "uk": "Проблема не у візуальному дизайні."
+  },
+  {
+   "en": "The site is not template-built: strong identity, quality product photography, clean typography. It looks more expensive than most Ukrainian coffee shops.",
+   "uk": "Сайт зроблений не за шаблоном: сильна айдентика, якісна предметна фотографія, чиста типографіка. Він виглядає дорожче за більшість українських магазинів кави."
+  },
+  {
+   "en": "The problem is that the site shows the product while barely helping to choose it. Tasting notes exist on the product page — but not in the catalogue, where the choice actually happens.",
+   "uk": "Проблема в тому, що сайт показує продукцію, майже не допомагаючи обрати. Смакові ноти є на сторінці товару — але не в каталозі, де вибір і відбувається."
+  },
+  {
+   "en": "The second half of the path is weaker than the first: the order form has no address or parcel-branch field at all, and the delivery cost is shown nowhere before the end.",
+   "uk": "Друга половина шляху слабша за першу: у формі замовлення немає жодного поля адреси чи відділення, а вартість доставки не показана ніде до кінця."
+  },
+  {
+   "en": "The stack itself is modern and fit to build on — but on mobile the product page’s main content appears after 22.9 seconds, losing buyers before they ever see the coffee.",
+   "uk": "Сама технологічна основа сучасна й придатна до розвитку — але на мобільному головний вміст сторінки товару з’являється через 22,9 секунди, і це втрачає покупців ще до того, як вони побачать каву."
+  },
+  {
+   "en": "So a full redesign isn’t needed. The choosing and buying scenarios need to be built onto an already strong foundation.",
+   "uk": "Тому повний редизайн не потрібен. Потрібно добудувати сценарії вибору й покупки на вже сильному фундаменті."
+  },
+  {
+   "en": "STATE BY AREA",
+   "uk": "СТАН ПО НАПРЯМКАХ"
+  },
+  {
+   "en": "tap a bar → jump to the finding",
+   "uk": "натисніть → перейти до знахідки"
+  },
+  {
+   "en": "Not a benchmark — the report’s findings on one scale: 9–10 nothing to fix, 6–8 the buyer lacks what they need to decide, 4–5 loses some buyers, 3 and below breaks orders or data.",
+   "uk": "Не бенчмарк, а знахідки звіту за однією шкалою: 9–10 — виправляти нічого, 6–8 — покупець не отримує потрібного для рішення, 4–5 — втрачає частину покупців, 3 і нижче — ламає замовлення або дані."
+  },
+  {
+   "en": "Identity & photography",
+   "uk": "Айдентика та фотографія"
+  },
+  {
+   "both": "9/10"
+  },
+  {
+   "en": "Product page",
+   "uk": "Сторінка товару"
+  },
+  {
+   "both": "6/10"
+  },
+  {
+   "en": "Site structure",
+   "uk": "Структура сайту"
+  },
+  {
+   "both": "5/10"
+  },
+  {
+   "en": "Catalogue cards",
+   "uk": "Картки в каталозі"
+  },
+  {
+   "both": "4/10"
+  },
+  {
+   "en": "Data & copy accuracy",
+   "uk": "Точність даних і текстів"
+  },
+  {
+   "both": "3/10"
+  },
+  {
+   "en": "Checkout",
+   "uk": "Оформлення замовлення"
+  },
+  {
+   "en": "Mobile speed",
+   "uk": "Швидкість на мобільному"
+  },
+  {
+   "en": "Repeat purchases",
+   "uk": "Повторні покупки"
+  },
+  {
+   "both": "2/10"
+  },
+  {
+   "en": "03 / WHAT ALREADY WORKS",
+   "uk": "03 / ЩО ВЖЕ ЗРОБЛЕНО ДОБРЕ"
+  },
+  {
+   "en": "The foundation to keep.",
+   "uk": "Фундамент, який варто зберегти."
+  },
+  {
+   "en": "This is what holds the brand’s positioning — none of it should be touched during the changes.",
+   "uk": "Саме це тримає позиціювання бренду — його не варто чіпати під час змін."
+  },
+  {
+   "en": "Strong identity and product photography",
+   "uk": "Сильна айдентика й предметна фотографія"
+  },
+  {
+   "en": "4 photos per product",
+   "uk": "4 фото на товар"
+  },
+  {
+   "en": "Tasting notes on the product page",
+   "uk": "Смакові ноти на сторінці товару"
+  },
+  {
+   "en": "Grind options for every brew method",
+   "uk": "Вибір помелу під усі способи приготування"
+  },
+  {
+   "en": "250 g / 1 kg weight options",
+   "uk": "Вибір ваги 250 г / 1 кг"
+  },
+  {
+   "en": "Detailed origin and fermentation story",
+   "uk": "Детальний опис походження й ферментації"
+  },
+  {
+   "en": "Specs: roast, process, variety",
+   "uk": "Характеристики: обсмаження, обробка, сорт"
+  },
+  {
+   "en": "Four delivery methods, including marketplace delivery",
+   "uk": "Чотири способи доставки, включно з маркетплейсом"
+  },
+  {
+   "en": "Card payment with Apple / Google Pay",
+   "uk": "Оплата картою з Apple / Google Pay"
+  },
+  {
+   "en": "Promo codes and “often bought together”",
+   "uk": "Промокоди й «часто беруть разом»"
+  },
+  {
+   "en": "Wholesale price list from 3 kg",
+   "uk": "Оптовий прайс від 3 кг"
+  },
+  {
+   "en": "Map with a route to the roastery",
+   "uk": "Мапа з маршрутом до обсмажувальні"
+  },
+  {
+   "en": "School: 5 courses, duration, trainer, application form",
+   "uk": "Школа: 5 курсів, тривалість, тренер, форма заявки"
+  },
+  {
+   "en": "“You don’t have to call me” option at checkout",
+   "uk": "«Можете мені не дзвонити» в оформленні"
+  },
+  {
+   "en": "04 / SIX BUYER SCENARIOS",
+   "uk": "04 / ШІСТЬ СЦЕНАРІЇВ ПОКУПЦЯ"
+  },
+  {
+   "en": "Four menu items. Six real reasons to come.",
+   "uk": "Чотири пункти меню. Шість реальних сценаріїв."
+  },
+  {
+   "en": "The menu has Coffee, Accessories, Barista School and Contacts. Every second real scenario has no path of its own.",
+   "uk": "У меню чотири пункти: Кава, Аксесуари, Школа бариста, Контакти. Реальних сценаріїв — шість, і кожен другий не має свого шляху."
+  },
+  {
+   "en": "“I buy coffee for home but don’t know much about it”",
+   "uk": "«Купую каву для дому, але не розбираюсь»"
+  },
+  {
+   "en": "WHERE IT BREAKS",
+   "uk": "ДЕ ЛАМАЄТЬСЯ"
+  },
+  {
+   "en": "Under each coffee in the catalogue: only “100% arabica, Honduras”. Tasting notes exist — but only inside the product. Comparing six lots is impossible, so the choice goes by price.",
+   "uk": "У каталозі під кожною кавою лише «100% арабіка, Гондурас». Ноти є, але тільки всередині товару. Порівняти шість позицій неможливо — вибір іде за ціною."
+  },
+  {
+   "en": "FIX",
+   "uk": "РІШЕННЯ"
+  },
+  {
+   "en": "A three-question picker: how you brew, what taste, whether you want acidity. Notes and acidity straight on the card.",
+   "uk": "Підбір із трьох питань: у чому готуєте, який смак, чи потрібна кислотність. Ноти й кислотність — одразу на картці."
+  },
+  {
+   "en": "“I know what I want: Ethiopia, natural, for filter”",
+   "uk": "«Знаю, що хочу: Ефіопія, натуральна, під фільтр»"
+  },
+  {
+   "en": "No filters, no sorting, no search in the top bar. Process and roast level sit at the bottom of the product page — to compare, you open every coffee.",
+   "uk": "Ні фільтрів, ні сортування, ні пошуку у верхній панелі. Обробка й обсмаження — лише в кінці сторінки товару: щоб порівняти, треба відкрити кожну каву."
+  },
+  {
+   "en": "Filters: brew method, country, process, notes, acidity, roast, decaf. Search in the top bar. Roast date on the card.",
+   "uk": "Фільтри: спосіб приготування, країна, обробка, ноти, кислотність, обсмаження, без кофеїну. Пошук у верхній панелі. Дата обсмаження на картці."
+  },
+  {
+   "en": "“I’m looking for a gift”",
+   "uk": "«Шукаю подарунок»"
+  },
+  {
+   "en": "The scenario doesn’t exist: no sets, no gift wrap, no voucher. “Mix your flavours” is the closest thing — but it’s framed as a bulk discount.",
+   "uk": "Сценарію немає: ні наборів, ні подарункової упаковки, ні сертифіката. «Комбінуй смаки» найближче до нього, але подано як оптову знижку."
+  },
+  {
+   "en": "A set of three lots or drip bags, gift wrap as a cart option, a signed card, a voucher for an amount.",
+   "uk": "Набір із трьох сортів або дрипів, подарункова упаковка як опція в кошику, листівка з підписом, сертифікат на суму."
+  },
+  {
+   "en": "“I run a café and need wholesale”",
+   "uk": "«Я власник кав’ярні, потрібен опт»"
+  },
+  {
+   "en": "A wholesale price sits in every card, yet there is no business section: no terms, no samples, no request form, no café cases. Meanwhile the retail buyer keeps seeing “Wholesale: 308 ₴”.",
+   "uk": "Оптова ціна є в кожній картці, а окремого розділу для бізнесу немає: ні умов, ні зразків, ні заявки, ні кейсів кав’ярень. При цьому роздрібний покупець постійно бачить «Оптова ціна: 308 ₴»."
+  },
+  {
+   "en": "A “For cafés” page: volume discounts, free samples, equipment and training support, a request form with a “monthly volume” field.",
+   "uk": "Сторінка «Для кав’ярень»: знижки за обсягом, безкоштовні зразки, підтримка з обладнанням і навчанням, заявка з полем «обсяг на місяць»."
+  },
+  {
+   "en": "“I want to join a barista course”",
+   "uk": "«Хочу на курс бариста»"
+  },
+  {
+   "en": "The page is strong: five courses with duration (8–30 h) and group size, a trainer, stats, a call to action and a labelled form. Missing the two things that decide: the price of any course and the dates of the next groups.",
+   "uk": "Сторінка зроблена сильно: п’ять курсів із тривалістю (8–30 годин) і розміром групи, тренер, статистика, кнопка дії й форма з підписами полів. Немає головного для рішення — ціни жодного курсу й дат найближчих груп."
+  },
+  {
+   "en": "Price next to duration, a calendar of groups with seats left, what’s included, booking with a deposit.",
+   "uk": "Ціна поруч із тривалістю, календар груп із кількістю місць, що входить у курс, запис із передоплатою."
+  },
+  {
+   "en": "“I bought a month ago and want more”",
+   "uk": "«Купував місяць тому, хочу ще»"
+  },
+  {
+   "en": "No account, no order history, no subscription. The cheapest kind of sale walks the whole path again — including typing in all the details.",
+   "uk": "Кабінету немає, історії замовлень немає, підписки немає. Найдешевший тип продажу щоразу проходить весь шлях заново — включно з ручним введенням даних."
+  },
+  {
+   "en": "A “running low?” email on day 21, one-tap reorder, a subscription with a skip-a-month option.",
+   "uk": "Лист «кава закінчується?» через 21 день, «купити знову» в один клік, підписка з можливістю пропустити місяць."
+  },
+  {
+   "en": "Three of six scenarios have no path at all: gift, wholesale, repeat purchase.",
+   "uk": "Три сценарії з шести не мають власного шляху взагалі: подарунок, опт і повторна покупка."
+  },
+  {
+   "en": "Each has its own upside: wholesale grows the size of one order, gift sets lift the average basket, a repeat purchase needs no re-acquisition. Today the site serves only the buyer who already knows which coffee they want — and doesn’t let even them compare.",
+   "uk": "У кожного свій потенціал: опт збільшує обсяг одного замовлення, набори підіймають середній чек, повторна покупка не потребує повторного залучення. Зараз сайт обслуговує лише того, хто вже знає, яку каву хоче, — і навіть йому не дає порівняти."
+  },
+  {
+   "en": "05 / BUYER JOURNEY · INTERACTIVE",
+   "uk": "05 / ШЛЯХ ПОКУПЦЯ · ІНТЕРАКТИВ"
+  },
+  {
+   "en": "Where the buyer loses heart.",
+   "uk": "Де покупець втрачає настрій."
+  },
+  {
+   "en": "The retail buyer’s path from an Instagram post to payment. The curve is reconstructed from the report’s findings, not from interviews — every drop matches a concrete obstacle. Tap a stage.",
+   "uk": "Шлях роздрібного покупця від поста в Instagram до оплати. Крива зібрана зі знахідок звіту, а не з опитувань — кожне падіння відповідає конкретній перешкоді. Натисніть на етап."
+  },
+  {
+   "en": "CALM",
+   "uk": "СПОКІЙНО"
+  },
+  {
+   "en": "READY TO LEAVE",
+   "uk": "ГОТОВИЙ ПІТИ"
+  },
+  {
+   "both": "Instagram"
+  },
+  {
+   "en": "Home",
+   "uk": "Головна"
+  },
+  {
+   "en": "Catalogue",
+   "uk": "Каталог"
+  },
+  {
+   "en": "Cart",
+   "uk": "Кошик"
+  },
+  {
+   "en": "Order form",
+   "uk": "Форма"
+  },
+  {
+   "en": "After the order",
+   "uk": "Після замовлення"
+  },
+  {
+   "en": "STAGE 1 OF 7 · MOOD",
+   "uk": "ЕТАП 1 З 7 · НАСТРІЙ"
+  },
+  {
+   "en": "Curious",
+   "uk": "Цікаво"
+  },
+  {
+   "en": "Sees a post, taps the link; the site opens in the in-app browser.",
+   "uk": "Бачить пост, натискає посилання; сайт відкривається у вбудованому браузері."
+  },
+  {
+   "en": "THE OBSTACLE",
+   "uk": "ПЕРЕШКОДА"
+  },
+  {
+   "en": "The brand looks premium in the feed. The wait starts here: on mobile the page’s main image arrives after 13.5 s on the catalogue and 22.9 s on the product page — the norm is 2.5.",
+   "uk": "У стрічці бренд виглядає дорого. Очікування починається тут: на мобільному головне зображення з’являється через 13,5 с у каталозі й 22,9 с на товарі — норма 2,5."
+  },
+  {
+   "en": "STAGE 2 OF 7 · MOOD",
+   "uk": "ЕТАП 2 З 7 · НАСТРІЙ"
+  },
+  {
+   "en": "Likes the brand — but where next?",
+   "uk": "Бренд подобається — але куди далі?"
+  },
+  {
+   "en": "Scrolls the home page: hero photo, brand name, a carousel.",
+   "uk": "Гортає головну: фото, назва бренду, карусель."
+  },
+  {
+   "en": "No primary action on the first screen. The catalogue, drip bags, wholesale pitch, merch, subscription, map and contacts all sit on one page — a coffee buyer scrolls past wholesale and merch, a café owner scrolls past retail cards.",
+   "uk": "На першому екрані немає головної дії. Каталог, дріп, оптова знижка, мерч, підписка, мапа й контакти — усе на одній сторінці: покупець кави гортає рекламу опту й мерчу, власник кав’ярні — роздрібні картки."
+  },
+  {
+   "en": "STAGE 3 OF 7 · MOOD",
+   "uk": "ЕТАП 3 З 7 · НАСТРІЙ"
+  },
+  {
+   "en": "Choosing blind",
+   "uk": "Обирає наосліп"
+  },
+  {
+   "en": "Tries to compare six coffees.",
+   "uk": "Намагається порівняти шість позицій."
+  },
+  {
+   "en": "THE OBSTACLE · DROP 1",
+   "uk": "ПЕРЕШКОДА · ПАДІННЯ 1"
+  },
+  {
+   "en": "Cards show a name, a photo, a price and the same line “100% arabica” — no tasting notes, acidity or roast; no filter by brew method, no search. Tasting notes exist, but only after the choice, on the product page. The choice falls back to price.",
+   "uk": "На картці лише назва, фото, ціна й однаковий рядок «100% арабіка» — ні нот, ні кислотності, ні обсмаження; ні фільтра за способом приготування, ні пошуку. Ноти є, але вже після вибору — на сторінці товару. Вибір іде за ціною."
+  },
+  {
+   "en": "STAGE 4 OF 7 · MOOD",
+   "uk": "ЕТАП 4 З 7 · НАСТРІЙ"
+  },
+  {
+   "en": "Waiting, then a wall of text",
+   "uk": "Очікування, потім стіна тексту"
+  },
+  {
+   "en": "Reads about the lot, picks grind and weight.",
+   "uk": "Читає про сорт, обирає помел і вагу."
+  },
+  {
+   "en": "THE OBSTACLE · DROP 2",
+   "uk": "ПЕРЕШКОДА · ПАДІННЯ 2"
+  },
+  {
+   "en": "22.9 s to the main image; the layout shifts while loading (CLS 0.72) — people aim at a button and miss. Two prices at the same size, an unlabelled grind select, a small buy button glued to the quantity field, a 15-line paragraph.",
+   "uk": "22,9 с до головного зображення; вміст стрибає під час завантаження (CLS 0,72) — людина цілиться в кнопку й промахується. Дві ціни поруч однаковим кеглем, помел без підпису, дрібна кнопка, злита з полем кількості, абзац на 15 рядків."
+  },
+  {
+   "en": "STAGE 5 OF 7 · MOOD",
+   "uk": "ЕТАП 5 З 7 · НАСТРІЙ"
+  },
+  {
+   "en": "Counting a sum that isn’t final",
+   "uk": "Рахує суму, яка не остаточна"
+  },
+  {
+   "en": "Checks the total before committing.",
+   "uk": "Перевіряє суму перед оформленням."
+  },
+  {
+   "en": "“Total” and “To pay” are identical lines — the delivery cost appears nowhere, although the product page promises 100 ₴ under 2 kg. Two black buttons compete; “often bought together” shows no prices and no buttons.",
+   "uk": "«Загалом» і «до оплати» — однакові рядки: вартості доставки немає ніде, хоча на товарі обіцяно 100 ₴ до 2 кг. Дві чорні кнопки конкурують; «часто беруть разом» — без цін і кнопок."
+  },
+  {
+   "en": "STAGE 6 OF 7 · MOOD",
+   "uk": "ЕТАП 6 З 7 · НАСТРІЙ"
+  },
+  {
+   "en": "Nowhere to type the address",
+   "uk": "Немає куди вписати адресу"
+  },
+  {
+   "en": "Enters name, phone, email; picks delivery and payment.",
+   "uk": "Вводить ім’я, телефон, email; обирає доставку й оплату."
+  },
+  {
+   "en": "THE OBSTACLE · DEEPEST DROP",
+   "uk": "ПЕРЕШКОДА · НАЙГЛИБШЕ ПАДІННЯ"
+  },
+  {
+   "en": "The parcel network is selected, yet there is no city or branch field. Pickup in Dnipro is preselected. Selection markers read backwards. “Don’t call me” sits under the button — where nobody sees it before pressing.",
+   "uk": "Обрано Нову Пошту, а полів міста й відділення немає. Самовивіз у Дніпрі — за замовчуванням. Позначки вибору читаються навпаки. «Можете мені не дзвонити» стоїть під кнопкою — де його не бачать до натискання."
+  },
+  {
+   "en": "STAGE 7 OF 7 · MOOD",
+   "uk": "ЕТАП 7 З 7 · НАСТРІЙ"
+  },
+  {
+   "en": "Waiting for a call",
+   "uk": "Чекає дзвінка"
+  },
+  {
+   "en": "Waits for a call or an email.",
+   "uk": "Чекає дзвінка або листа."
+  },
+  {
+   "en": "No order number, no dispatch date, no tracking number — the order is completed by a manager’s phone call. And nothing brings the person back in three weeks, when the bag runs out.",
+   "uk": "Ні номера замовлення, ні терміну відправки, ні ТТН — замовлення добирається дзвінком менеджера. І ніщо не повертає людину через три тижні, коли пачка закінчиться."
+  },
+  {
+   "en": "06 / CATALOGUE CARD · INTERACTIVE",
+   "uk": "06 / КАРТКА В КАТАЛОЗІ · ІНТЕРАКТИВ"
+  },
+  {
+   "en": "The choice happens on the card, not on the product page.",
+   "uk": "Вибір відбувається на картці, а не на сторінці товару."
+  },
+  {
+   "both": "1"
+  },
+  {
+   "both": "2"
+  },
+  {
+   "both": "3"
+  },
+  {
+   "en": "WHAT THE MARKS POINT TO",
+   "uk": "НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ"
+  },
+  {
+   "en": "“565 ₴” — the retail price, set above the name",
+   "uk": "«565 ₴» — роздрібна ціна, над назвою"
+  },
+  {
+   "en": "“Wholesale order: 452 ₴” — a line the retail buyer doesn’t need",
+   "uk": "«Оптове замовлення: 452 ₴» — рядок, не потрібний роздрібному покупцю"
+  },
+  {
+   "en": "“100% arabica, Honduras” — the same line on every card; the button reads “Add to cart”",
+   "uk": "«100% арабіка, Гондурас» — однаковий рядок на всіх картках; кнопка — «Додати у кошик»"
+  },
+  {
+   "en": "PRODUCT PHOTO",
+   "uk": "ФОТО ТОВАРУ"
+  },
+  {
+   "en": "ROASTED 05.08",
+   "uk": "ОБСМАЖЕНО 05.08"
+  },
+  {
+   "en": "Honduras La Paz",
+   "uk": "Гондурас Ла-Пас"
+  },
+  {
+   "en": "Sweet, with pear and jasmine — for those who don’t like acidity",
+   "uk": "Солодка кава з грушею та жасмином — для тих, хто не любить кислотність"
+  },
+  {
+   "en": "pear",
+   "uk": "груша"
+  },
+  {
+   "en": "jasmine",
+   "uk": "жасмин"
+  },
+  {
+   "en": "sea buckthorn",
+   "uk": "обліпиха"
+  },
+  {
+   "en": "Acidity",
+   "uk": "Кислотність"
+  },
+  {
+   "en": "low",
+   "uk": "низька"
+  },
+  {
+   "en": "Roast",
+   "uk": "Обсмаження"
+  },
+  {
+   "en": "for filter",
+   "uk": "під фільтр"
+  },
+  {
+   "en": "Best in V60 · Chemex · Aeropress",
+   "uk": "Найкраще у V60 · Chemex · Aeropress"
+  },
+  {
+   "both": "565 ₴"
+  },
+  {
+   "en": "250 g · ≈ 35–40 ₴ per cup",
+   "uk": "250 г · ≈ 35–40 ₴ за чашку"
+  },
+  {
+   "en": "Add to cart",
+   "uk": "Додати у кошик"
+  },
+  {
+   "en": "NOW — AS ON THE SITE",
+   "uk": "ЗАРАЗ — ЯК НА САЙТІ"
+  },
+  {
+   "en": "SHOULD BE — DECIDE WITHOUT OPENING",
+   "uk": "ЯК ТРЕБА — РІШЕННЯ БЕЗ ПЕРЕХОДУ"
+  },
+  {
+   "en": "One of the main points of loss",
+   "uk": "Одна з головних точок втрати"
+  },
+  {
+   "en": "The price sits above the name — the eye reads the number first, not the coffee.",
+   "uk": "Ціна стоїть вище назви — око спершу читає цифру, а не каву."
+  },
+  {
+   "en": "The second line is a wholesale price the retail buyer doesn’t need.",
+   "uk": "Другий рядок — оптова ціна, яка роздрібному покупцю не потрібна."
+  },
+  {
+   "en": "“100% arabica, Honduras” is identical on every card. No notes, acidity, roast, brew method or roast date.",
+   "uk": "«100% арабіка, Гондурас» однаковий у всіх позицій. Немає нот, кислотності, обсмаження, способу приготування, дати обсмаження."
+  },
+  {
+   "en": "A decision without opening the product",
+   "uk": "Рішення без переходу на товар"
+  },
+  {
+   "en": "One line of “who it’s for” — instead of guessing from the name.",
+   "uk": "Один рядок «кому підійде» — замість здогадок за назвою."
+  },
+  {
+   "en": "Notes, acidity and roast compare at a glance between cards.",
+   "uk": "Ноти, кислотність, обсмаження порівнюються поглядом між картками."
+  },
+  {
+   "en": "Roast date and price per cup justify the price.",
+   "uk": "Дата обсмаження й ціна за чашку виправдовують ціну."
+  },
+  {
+   "en": "Left: the card exactly as it was on the site (August 2025); the numbers point to the findings. “Should be” is a schematic of the proposed card.",
+   "uk": "Зліва — картка точно як на сайті (серпень 2025); цифри вказують на знахідки. «Як треба» — схема запропонованої картки."
+  },
+  {
+   "en": "07 / ERRORS IN DATA & COPY",
+   "uk": "07 / ПОМИЛКИ В ДАНИХ І ТЕКСТАХ"
+  },
+  {
+   "en": "The cheapest work — and the fastest effect on perceived quality.",
+   "uk": "Найдешевша частина роботи — і найшвидший ефект на відчуття якості."
+  },
+  {
+   "en": "FROM THE SITE · 08.2025",
+   "uk": "З САЙТУ · 08.2025"
+  },
+  {
+   "en": "“Mix your flavours”: two Honduras lots and one Colombian — all three captioned “100% arabica, Colombia”.",
+   "uk": "«Комбінуй смаки»: два гондураські лоти й один колумбійський — усі три підписані «100% арабіка, Колумбія»."
+  },
+  {
+   "en": "Honduras San Marcos — the caption reads “100% arabica, Colombia”",
+   "uk": "Гондурас Сан Маркос — підпис «100% арабіка, Колумбія»"
+  },
+  {
+   "en": "Honduras La Paz — the same “Colombia” caption",
+   "uk": "Гондурас Ла-Пас — той самий підпис «Колумбія»"
+  },
+  {
+   "en": "Colombia El Diviso — the only card where the caption is right",
+   "uk": "Колумбія Ель Дівісо — єдина картка з правильним підписом"
+  },
+  {
+   "en": "SHOULD BE",
+   "uk": "ЯК МАЄ БУТИ"
+  },
+  {
+   "en": "Origin comes from one place",
+   "uk": "Походження — з одного джерела"
+  },
+  {
+   "en": "Honduras San Marcos",
+   "uk": "Гондурас Сан Маркос"
+  },
+  {
+   "en": "100% arabica, Honduras",
+   "uk": "100% арабіка, Гондурас"
+  },
+  {
+   "both": "1 530 ₴"
+  },
+  {
+   "both": "/ 1 kg"
+  },
+  {
+   "both": "2 160 ₴"
+  },
+  {
+   "en": "Colombia El Diviso",
+   "uk": "Колумбія Ель Дівісо"
+  },
+  {
+   "en": "100% arabica, Colombia",
+   "uk": "100% арабіка, Колумбія"
+  },
+  {
+   "both": "4 200 ₴"
+  },
+  {
+   "en": "The origin line is generated from the product record — typed once, shown everywhere.",
+   "uk": "Рядок походження береться з картки товару — вводиться раз, показується всюди."
+  },
+  {
+   "en": "Where two lots share a country, the card shows what differs: region, process, notes.",
+   "uk": "Де два лоти з однієї країни, картка показує відмінність: регіон, обробку, ноти."
+  },
+  {
+   "en": "Wrong country of origin",
+   "uk": "Країна вказана невірно"
+  },
+  {
+   "en": "Two Honduras lots in the “Mix your flavours” block are captioned “100% arabica, Colombia”. Same on the drip bags: a Kenyan and a Rwandan coffee — also “Colombia”.",
+   "uk": "Два гондураські лоти в секції «Комбінуй смаки» підписані «100% арабіка, Колумбія». Те саме на дрипах: кенійська й руандійська кава — теж Колумбія."
+  },
+  {
+   "en": "Why this one is expensive",
+   "uk": "Чому це дорого коштує"
+  },
+  {
+   "en": "For specialty coffee, origin is the main argument for the price. A buyer who knows coffee reads “Honduras — Colombia” as carelessness in everything else: roasting, freshness, logistics.",
+   "uk": "Для specialty походження — головний аргумент ціни. Покупець, який розбирається, читає «Гондурас — Колумбія» як недбалість у всьому іншому: в обсмаженні, у свіжості, у логістиці."
+  },
+  {
+   "en": "Delivery terms contradict each other",
+   "uk": "Умови доставки суперечать одна одній"
+  },
+  {
+   "en": "Home page: “free delivery from 6 kg”. Product page: “free from 2 kg for retail buyers, otherwise 100 ₴”. The buyer doesn’t know which to believe.",
+   "uk": "На головній: «безкоштовна доставка від 6 кілограм». На товарі: «для роздрібного покупця від 2 кг, інакше 100 ₴». Покупець не знає, у що вірити."
+  },
+  {
+   "en": "Russian calques in one sentence",
+   "uk": "Русизми в одному реченні"
+  },
+  {
+   "en": "Three non-Ukrainian word forms in a single delivery note — on a brand built on Ukrainian craft. And the terms themselves are two list items instead of a block with icons.",
+   "uk": "«розничного» → роздрібного, «заказ» → замовлення, «меньше» → менше. Плюс сама інформація подана двома пунктами списку, а не блоком з іконками."
+  },
+  {
+   "en": "Wholesale price duplicates retail",
+   "uk": "Оптова ціна дублює роздрібну"
+  },
+  {
+   "en": "On accessories: “400 ₴” and “Wholesale order: 400 ₴”. The line adds nothing, eats space in every card and undermines the very idea of a wholesale price.",
+   "uk": "На аксесуарах «400 ₴» і «Оптове замовлення: 400 ₴» — рядок нічого не додає, з’їдає місце в кожній картці й підриває довіру до самої ідеї оптової ціни."
+  },
+  {
+   "en": "Accessories and merch in one list",
+   "uk": "Аксесуари й мерч в одному списку"
+  },
+  {
+   "en": "Pour-overs, filters, jars and a T-shirt sit side by side without categories; the T-shirt is set in lowercase among uppercase names — with a typo in its own name.",
+   "uk": "Пуровери, фільтри, банки й футболка лежать поруч без категорій; футболка набрана малими літерами серед назв великими — та ще й з помилкою у власній назві."
+  },
+  {
+   "en": "Terms of sale can’t be reached",
+   "uk": "Умови продажу недоступні"
+  },
+  {
+   "en": "The footer’s “Terms and condotions” link (sic) opens nothing. The copyright line reads “© 2022 – Form | All right”: an old year, the starter template’s name and an unfinished phrase.",
+   "uk": "Посилання «Terms and condotions» не відкривається. У футері «© 2022 – Form | All right»: застарілий рік, назва стартового шаблону сайту й незавершена фраза."
+  },
+  {
+   "en": "Terminology isn’t unified",
+   "uk": "Термінологія не уніфікована"
+  },
+  {
+   "en": "“Clear basket” under the heading “Cart”; “roast type” next to “roasting”; a space before a colon; “E-MAIL” misspelt on the contacts page; an unexplained “UA|18+” element in the top bar.",
+   "uk": "«Очистити корзину» при заголовку «Кошик»; «Тип обсмажки» замість «обсмаження» і пробіл перед двокрапкою; «ЕЛЕКТРОНА ПОШТА» на контактах; незрозумілий елемент «UA|18+» у верхній панелі."
+  },
+  {
+   "en": "Three different postal codes",
+   "uk": "Три різні поштові індекси"
+  },
+  {
+   "en": "Company details, footer and contacts page each show a different postal code. A small thing — but exactly the kind a buyer reads as “nobody checks details here” and carries over to roasting and freshness.",
+   "uk": "У реквізитах, футері й на сторінці контактів — три різні індекси. Дрібниця, але саме такі дрібниці людина читає як «тут за деталями не дивляться» — і переносить це відчуття на обсмаження й свіжість."
+  },
+  {
+   "en": "08 / PRODUCT PAGE",
+   "uk": "08 / СТОРІНКА ТОВАРУ"
+  },
+  {
+   "en": "Strong base, weak accents.",
+   "uk": "Сильна база, слабкі акценти."
+  },
+  {
+   "both": "4"
+  },
+  {
+   "both": "5"
+  },
+  {
+   "en": "Buy box: two prices of equal weight, a grind select with no label, “Add to cart” merged with the quantity field.",
+   "uk": "Блок покупки: дві однаково великі ціни, вибір помелу без підпису, «Додати у кошик» злита з полем кількості."
+  },
+  {
+   "en": "Tasting notes “Pear, jasmine, sea buckthorn”; below — “100% arabica, Honduras”",
+   "uk": "«Груша, жасмин, обліпиха»; нижче — «100% арабіка, Гондурас»"
+  },
+  {
+   "en": "“Regular price 565 ₴” next to “Wholesale price (from 3 kg) 452 ₴” — equal size",
+   "uk": "«Звичайна ціна 565 ₴» поруч із «Оптова ціна (від 3 кг) 452 ₴» — однакового розміру"
+  },
+  {
+   "en": "“Whole bean” — the grind select, no field label",
+   "uk": "«У зерні» — вибір помелу без підпису поля"
+  },
+  {
+   "en": "“250 g” / “1 kg” — weight; the filled chip is the chosen one",
+   "uk": "«250 гр» / «1 кг» — вага; залита плашка — обрана"
+  },
+  {
+   "en": "“Add to cart” and “− 1 +” in one capsule",
+   "uk": "«Додати у кошик» і «− 1 +» в одній капсулі"
+  },
+  {
+   "en": "One price, a labelled grind, a button that stands alone",
+   "uk": "Одна ціна, підписаний помел, окрема кнопка"
+  },
+  {
+   "en": "Sweet, with pear and jasmine — for those who don’t like acidity",
+   "uk": "Солодка, з грушею та жасмином — для тих, хто не любить кислотність"
+  },
+  {
+   "en": "Honduras · La Paz",
+   "uk": "Гондурас · Ла-Пас"
+  },
+  {
+   "en": "roasted 05.08",
+   "uk": "обсмажено 05.08"
+  },
+  {
+   "en": "250 g ≈ 15 cups · ≈ 38 ₴ a cup",
+   "uk": "250 г ≈ 15 чашок · ≈ 38 ₴ за чашку"
+  },
+  {
+   "en": "For cafés: from 3 kg — 452 ₴ per 250 g →",
+   "uk": "Для кав’ярень: від 3 кг — 452 ₴ за 250 г →"
+  },
+  {
+   "en": "Grind",
+   "uk": "Помел"
+  },
+  {
+   "en": "Whole bean ▾",
+   "uk": "У зерні ▾"
+  },
+  {
+   "en": "Not sure? Pick the device you brew with.",
+   "uk": "Не знаєте? Оберіть пристрій, у якому готуєте."
+  },
+  {
+   "en": "Weight",
+   "uk": "Вага"
+  },
+  {
+   "en": "250 g",
+   "uk": "250 г"
+  },
+  {
+   "en": "1 kg ≈ 58 cups",
+   "uk": "1 кг ≈ 58 чашок"
+  },
+  {
+   "en": "Add to cart · 565 ₴",
+   "uk": "Додати у кошик · 565 ₴"
+  },
+  {
+   "en": "The retail price is the only big number; wholesale becomes a link to the B2B page.",
+   "uk": "Роздрібна ціна — єдина велика цифра; опт стає посиланням на сторінку для бізнесу."
+  },
+  {
+   "en": "Every control has a name; the grind gets a one-line hint.",
+   "uk": "Кожен контрол підписаний; помел має підказку в один рядок."
+  },
+  {
+   "en": "Quantity and the button are two elements with a gap; the button carries the total.",
+   "uk": "Кількість і кнопка — два елементи з відступом; кнопка показує суму."
+  },
+  {
+   "en": "The buy button is weaker than the toggles",
+   "uk": "Кнопка покупки слабша за перемикачі"
+  },
+  {
+   "en": "“Add to cart” is set small, with a lock icon, and visually merges with the quantity field. The page’s main action should be its most visible element — right now that’s the price.",
+   "uk": "«Додати у кошик» набрана дрібним шрифтом із замком і візуально злита з полем кількості. Головна дія на сторінці має бути найпомітнішим елементом — зараз нею виглядає ціна."
+  },
+  {
+   "en": "Two prices compete",
+   "uk": "Дві ціни конкурують"
+  },
+  {
+   "en": "“Regular price” and “Wholesale price (from 3 kg)” are set equally large. The retail buyer reads the smaller number first — then learns it isn’t for them.",
+   "uk": "«Звичайна ціна» і «Оптова ціна (від 3 кг)» подані однаково великим шрифтом. Роздрібний покупець спершу читає меншу цифру, а потім розуміє, що вона не для нього."
+  },
+  {
+   "en": "Grind without a label or a hint",
+   "uk": "Помел без підпису й підказки"
+  },
+  {
+   "en": "The select shows “Whole bean” with no field name. Ten options — a newcomer can’t tell “Filter” from “V60”, and “Home coffee maker” is ambiguous. Needs a “Grind” label and one line: “Not sure? Pick the device you brew with.”",
+   "uk": "Список вибору показує «У зерні» без назви поля. 10 варіантів: новачок не відрізнить «Фільтр» від «V-60», а «Домашня кавоварка» неоднозначна. Потрібен підпис «Помел» і рядок: «Не знаєте, який обрати? Виберіть пристрій, у якому готуєте каву»."
+  },
+  {
+   "en": "Weight without cups",
+   "uk": "Вага без переведення в чашки"
+  },
+  {
+   "en": "“250 g / 1 kg” works, but doesn’t answer “how much should I take”. Add: 250 g ≈ 14–16 cups, 1 kg ≈ 55–60 cups.",
+   "uk": "«250 гр / 1 кг» працює, але не знімає питання «скільки мені брати». Додати: 250 г ≈ 14–16 чашок, 1 кг ≈ 55–60 чашок."
+  },
+  {
+   "en": "Specs below the wall of text",
+   "uk": "Характеристики нижче стіни тексту"
+  },
+  {
+   "en": "Roast level, process and variety sit under the description — where nobody gets to. These are the key facts for choosing; their place is next to price and grind.",
+   "uk": "Тип обсмаження, обробка й сорт лежать під описом — там, куди не доходять. Це найважливіші дані для вибору: їх місце поруч із ціною й помелом."
+  },
+  {
+   "en": "What’s missing entirely",
+   "uk": "Чого немає зовсім"
+  },
+  {
+   "en": "Roast date, a brew recommendation, similar coffees, reviews, return terms. “For filter” needs one line: “espresso works too, but it opens up best in V60, Chemex, Aeropress”.",
+   "uk": "Дати обсмаження, рекомендації способу приготування, схожої кави, відгуків і умов повернення. «Під фільтр» варто пояснити: «в еспресо теж можна, але найкраще розкривається у V60, Chemex, Aeropress»."
+  },
+  {
+   "en": "The most valuable material in the worst shape",
+   "uk": "Найцінніший матеріал у найгіршій формі"
+  },
+  {
+   "en": "“More about the coffee”: one paragraph fifteen lines long — on a phone, the same paragraph has no end. The material is genuinely valuable — the farm, the region, 120 hours of dry fermentation, drying to 10–12% moisture. It’s what justifies a price above the supermarket. In this shape nobody reads it.",
+   "uk": "«Більше про каву»: один абзац на 15 рядків — на телефоні той самий абзац не має кінця. Матеріал справді цінний — ферма, регіон, суха ферментація 120 годин, сушіння до 10–12% вологості. Саме це виправдовує ціну вищу за супермаркет. Але в такому вигляді його не читають."
+  },
+  {
+   "en": "“More about the coffee” — the farm Las Delicias in Montecillos, La Paz; cherry flotation; 120 hours of dry fermentation; drying to 10–12% moisture — one heading, one paragraph",
+   "uk": "«Більше про каву» — ферма Las Delicias у Montecillos, Ла-Пас; флотація вишень; 120 годин сухої ферментації; сушіння до 10–12% — один заголовок, один абзац"
+  },
+  {
+   "en": "The same amount of text — but the person reads what they need and doesn’t have to fight through the rest.",
+   "uk": "Той самий обсяг тексту, але людина читає те, що їй потрібно, і не мусить долати все інше."
+  },
+  {
+   "en": "HOW THE SAME TEXT SHOULD LOOK",
+   "uk": "ЯК ЦЕЙ САМИЙ ТЕКСТ МАЄ ВИГЛЯДАТИ"
+  },
+  {
+   "en": "Who will like it",
+   "uk": "Кому сподобається"
+  },
+  {
+   "en": "One line: “sweet, with pear and jasmine — for those who don’t like acidity”.",
+   "uk": "Один рядок: «солодка, з грушею та жасмином — для тих, хто не любить кислотність»."
+  },
+  {
+   "en": "About the region",
+   "uk": "Про регіон"
+  },
+  {
+   "en": "Farm, altitude, soils — what justifies a price above the supermarket.",
+   "uk": "Ферма, висота, ґрунти. Те, що виправдовує ціну вищу за супермаркет."
+  },
+  {
+   "en": "About fermentation",
+   "uk": "Про ферментацію"
+  },
+  {
+   "en": "120 hours of dry fermentation, dried to 10–12% moisture.",
+   "uk": "120 годин сухої ферментації, сушіння до 10–12% вологості."
+  },
+  {
+   "en": "How to brew",
+   "uk": "Як готувати"
+  },
+  {
+   "en": "Grind, temperature, ratio — and where this coffee opens up best.",
+   "uk": "Помел, температура, пропорція — і в чому ця кава розкривається найкраще."
+  },
+  {
+   "en": "Farm and region name, fermentation method and duration, moisture after drying, the history of the region’s cooperatives — it’s all already there. Ready material for four blocks; nothing to invent or negotiate.",
+   "uk": "Назва ферми й регіону, спосіб і тривалість ферментації, вологість після сушіння, історія кооперативів регіону — усе вже є. Готовий матеріал для чотирьох блоків: нічого не треба вигадувати чи домовляти."
+  },
+  {
+   "en": "09 / CART & ORDER FORM",
+   "uk": "09 / КОШИК І ФОРМА ЗАМОВЛЕННЯ"
+  },
+  {
+   "en": "The buyer has decided to buy — and this is where the losses cost most.",
+   "uk": "Людина вже вирішила купити — і саме тут найдорожчі втрати."
+  },
+  {
+   "en": "The weakest part of the site — weaker than the catalogue. Numbers on the reconstruction point to the four critical findings.",
+   "uk": "Найслабша частина сайту — слабша за каталог. Цифри на реконструкції вказують на чотири критичні знахідки."
+  },
+  {
+   "en": "Cart: “Total” equals “To pay” — no delivery line; the second button says “basket”.",
+   "uk": "Кошик: «Загалом» дорівнює «до оплати» — рядка доставки немає; друга кнопка каже «корзину»."
+  },
+  {
+   "en": "“Total: 565 ₴ / To pay: 565 ₴” — identical",
+   "uk": "«Загалом: 565 ₴ / до оплати: 565 ₴» — однакові"
+  },
+  {
+   "en": "“Often bought together” — cards with no price or button",
+   "uk": "«Часто беруть разом» — картки без ціни й кнопки"
+  },
+  {
+   "en": "“Place order” / “Clear basket” — under a heading that says “Cart”",
+   "uk": "«Оформити замовлення» / «Очистити корзину» — під заголовком «Кошик»"
+  },
+  {
+   "en": "The cart tells the real total",
+   "uk": "Кошик показує справжню суму"
+  },
+  {
+   "en": "Whole bean · 250 g · 1 pc",
+   "uk": "У зерні · 250 г · 1 шт"
+  },
+  {
+   "en": "Coffee",
+   "uk": "Кава"
+  },
+  {
+   "en": "Delivery · Nova Poshta",
+   "uk": "Доставка · Нова Пошта"
+  },
+  {
+   "both": "100 ₴"
+  },
+  {
+   "en": "To pay",
+   "uk": "До оплати"
+  },
+  {
+   "both": "665 ₴"
+  },
+  {
+   "en": "Free delivery from 2 kg — 1.75 kg to go",
+   "uk": "Безкоштовна доставка від 2 кг — лишилось 1,75 кг"
+  },
+  {
+   "en": "Often bought together",
+   "uk": "Часто беруть разом"
+  },
+  {
+   "en": "Rwanda Kayumbu · 250 g — 385 ₴",
+   "uk": "Руанда Каюмбу · 250 г — 385 ₴"
+  },
+  {
+   "en": "+ Add",
+   "uk": "+ Додати"
+  },
+  {
+   "en": "Place order",
+   "uk": "Оформити замовлення"
+  },
+  {
+   "en": "Have a promo code?",
+   "uk": "Є промокод?"
+  },
+  {
+   "en": "Delivery cost is shown before the form, and the total matches what gets paid.",
+   "uk": "Вартість доставки видно до форми, і сума збігається з тим, що людина заплатить."
+  },
+  {
+   "en": "One primary button; promo and “clear cart” are text links.",
+   "uk": "Одна головна кнопка; промокод і «очистити кошик» — текстові посилання."
+  },
+  {
+   "en": "Delivery and payment: pickup in Dnipro and cash preselected; the filled circles are the unselected ones.",
+   "uk": "Доставка й оплата: самовивіз у Дніпрі й готівка обрані за замовчуванням; залиті кола — це невибрані варіанти."
+  },
+  {
+   "en": "“Pickup (Dnipro, Hrushevskoho St 50, Mon–Fri 9:00–17:00)” — preselected",
+   "uk": "«Самовивіз (м. Дніпро, вул. Грушевського 50…)» — обрано за замовчуванням"
+  },
+  {
+   "en": "Filled circles = NOT selected; the ring with a dot is the choice",
+   "uk": "Залиті кола — НЕ вибрані; вибір — кільце з точкою"
+  },
+  {
+   "en": "“Nova Poshta” — the parcel network most of Ukraine orders through",
+   "uk": "«Нова Пошта» — служба, якою замовляє більшість країни"
+  },
+  {
+   "en": "“Cash on delivery” — first and preselected; card and Apple / Google Pay last",
+   "uk": "«Готівка при отриманні» — перша й обрана; картка та Apple / Google Pay — останні"
+  },
+  {
+   "en": "Parcel network by default, filled means chosen",
+   "uk": "Нова Пошта за замовчуванням, залите — вибране"
+  },
+  {
+   "en": "DELIVERY",
+   "uk": "ДОСТАВКА"
+  },
+  {
+   "en": "Nova Poshta — 100 ₴, free from 2 kg",
+   "uk": "Нова Пошта — 100 ₴, безкоштовно від 2 кг"
+  },
+  {
+   "en": "City",
+   "uk": "Місто"
+  },
+  {
+   "en": "Kyiv",
+   "uk": "Київ"
+  },
+  {
+   "en": "Branch or parcel locker",
+   "uk": "Відділення або поштомат"
+  },
+  {
+   "en": "Search by number or street…",
+   "uk": "Пошук за номером чи вулицею…"
+  },
+  {
+   "en": "Courier — Dnipro only",
+   "uk": "Кур’єр — тільки Дніпро"
+  },
+  {
+   "en": "Pickup — Dnipro, Hrushevskoho St 50, Mon–Fri 9–17",
+   "uk": "Самовивіз — Дніпро, Грушевського 50, пн–пт 9–17"
+  },
+  {
+   "en": "PAYMENT",
+   "uk": "ОПЛАТА"
+  },
+  {
+   "en": "Card online — Apple Pay, Google Pay",
+   "uk": "Картка онлайн — Apple Pay, Google Pay"
+  },
+  {
+   "en": "Cash on delivery",
+   "uk": "Готівка при отриманні"
+  },
+  {
+   "en": "The default is what most buyers need; pickup is last and names the city.",
+   "uk": "За замовчуванням — те, що потрібно більшості; самовивіз останній і називає місто."
+  },
+  {
+   "en": "Selected = filled, everywhere on the site. Bank transfer moves to the B2B section.",
+   "uk": "Вибране = залите, скрізь на сайті. Оплата на рахунок — у розділ для бізнесу."
+  },
+  {
+   "en": "The whole form: first name, last name, phone, email, a note — no city, no parcel branch.",
+   "uk": "Уся форма: ім’я, прізвище, телефон, email, примітка — ні міста, ні відділення."
+  },
+  {
+   "en": "“First name*”, “Last name*”, “Phone*”, “Email*” — labels only as placeholders",
+   "uk": "«Ім’я*», «Прізвище*», «Номер телефону*», «Email*» — підписи лише як плейсхолдери"
+  },
+  {
+   "en": "“Additional information” — the only place to type a city and a branch",
+   "uk": "«Додаткова інформація» — єдине місце, куди можна вписати місто й відділення"
+  },
+  {
+   "en": "“Place order” — and nothing else: no consent, no “we’ll call to confirm”",
+   "uk": "«Оформити замовлення» — і більше нічого: ні згоди, ні «передзвонимо»"
+  },
+  {
+   "en": "Labels stay visible, choices come before the button",
+   "uk": "Підписи видно завжди, вибір — до кнопки"
+  },
+  {
+   "en": "Name",
+   "uk": "Ім’я"
+  },
+  {
+   "en": "Olena",
+   "uk": "Олена"
+  },
+  {
+   "en": "Phone",
+   "uk": "Телефон"
+  },
+  {
+   "both": "+380 __ ___ __ __"
+  },
+  {
+   "en": "Email — for the order confirmation",
+   "uk": "Email — для підтвердження замовлення"
+  },
+  {
+   "both": "olena@…"
+  },
+  {
+   "en": "Confirmation call",
+   "uk": "Дзвінок для підтвердження"
+  },
+  {
+   "en": "Call me",
+   "uk": "Зателефонуйте"
+  },
+  {
+   "en": "No need — I’ll get an email",
+   "uk": "Не треба — чекаю лист"
+  },
+  {
+   "en": "I agree to the terms of sale and the privacy policy",
+   "uk": "Погоджуюсь з умовами продажу та політикою конфіденційності"
+  },
+  {
+   "en": "Place order · 665 ₴",
+   "uk": "Оформити замовлення · 665 ₴"
+  },
+  {
+   "en": "Ships in 1–2 days · tracking number by email",
+   "uk": "Відправка за 1–2 дні · ТТН листом"
+  },
+  {
+   "en": "Labels sit above the fields and never disappear; one name field instead of two.",
+   "uk": "Підписи над полями й не зникають; одне поле імені замість двох."
+  },
+  {
+   "en": "Everything that affects the order — call or not, consent — comes before the button.",
+   "uk": "Усе, що впливає на замовлення — дзвінок, згода — стоїть до кнопки."
+  },
+  {
+   "en": "ORDER FORM · RECONSTRUCTION",
+   "uk": "ФОРМА ЗАМОВЛЕННЯ · РЕКОНСТРУКЦІЯ"
+  },
+  {
+   "en": "delivery:",
+   "uk": "доставка:"
+  },
+  {
+   "en": "Pickup, Dnipro",
+   "uk": "Самовивіз, Дніпро"
+  },
+  {
+   "en": "Nova Poshta (parcel network)",
+   "uk": "Нова Пошта"
+  },
+  {
+   "en": "Courier",
+   "uk": "Кур’єр"
+  },
+  {
+   "en": "City — no field",
+   "uk": "Місто — поля немає"
+  },
+  {
+   "en": "Parcel branch — no field",
+   "uk": "Відділення — поля немає"
+  },
+  {
+   "en": "payment:",
+   "uk": "оплата:"
+  },
+  {
+   "en": "Card online",
+   "uk": "Онлайн оплата(LiqPay)"
+  },
+  {
+   "en": "First name*",
+   "uk": "Ім’я*"
+  },
+  {
+   "en": "Last name*",
+   "uk": "Прізвище*"
+  },
+  {
+   "en": "Phone*",
+   "uk": "Номер телефону*"
+  },
+  {
+   "both": "Email*"
+  },
+  {
+   "en": "Total:",
+   "uk": "Загалом:"
+  },
+  {
+   "both": "770 ₴"
+  },
+  {
+   "en": "To pay:",
+   "uk": "До оплати:"
+  },
+  {
+   "en": "Delivery:",
+   "uk": "Доставка:"
+  },
+  {
+   "en": "Check promo",
+   "uk": "Перевірка Промо"
+  },
+  {
+   "en": "○ Call me after ordering",
+   "uk": "○ Зателефонувати після замовлення"
+  },
+  {
+   "en": "● You don’t have to call me",
+   "uk": "● Можете мені не дзвонити"
+  },
+  {
+   "en": "No address or branch field",
+   "uk": "Немає поля адреси й відділення"
+  },
+  {
+   "en": "The form has first name, last name, phone, email and “additional information”. Having chosen the parcel network, the buyer has nowhere to type the city and branch. Either a lost order or a manager’s call for every one.",
+   "uk": "У формі лише ім’я, прізвище, телефон, email і «додаткова інформація». Обравши Нову Пошту, покупець не має куди вписати місто й відділення. Це або втрачене замовлення, або дзвінок менеджера на кожне."
+  },
+  {
+   "en": "Delivery cost appears nowhere",
+   "uk": "Вартості доставки немає ніде"
+  },
+  {
+   "en": "“Total” and “To pay” are two identical lines without delivery, although the product page says it costs 100 ₴ under 2 kg. The cart total doesn’t match what the person will actually pay.",
+   "uk": "«Загалом» і «до оплати» — два однакові рядки без доставки, хоча на товарі написано, що до 2 кг вона коштує 100 ₴. Сума в кошику не збігається з тим, що людина заплатить."
+  },
+  {
+   "en": "Pickup in Dnipro is the default",
+   "uk": "Самовивіз у Дніпрі — за замовчуванням"
+  },
+  {
+   "en": "The first option is preselected. A buyer from Kyiv who doesn’t change it orders pickup from a street in another city. The default should be the parcel network — or nothing.",
+   "uk": "Перший варіант обраний автоматично. Покупець з Києва, який не змінить його, оформить замовлення на самовивіз з іншого міста. За замовчуванням має бути Нова Пошта або нічого."
+  },
+  {
+   "en": "Selection markers read backwards",
+   "uk": "Позначки вибору читаються навпаки"
+  },
+  {
+   "en": "Unselected options are filled dark; the selected one has a white dot inside. The eye reads filled as active — the person isn’t sure what they chose. On the product page, by contrast, the selected weight is the filled one: two opposite logics in one purchase.",
+   "uk": "Невибрані варіанти залиті темним, а вибраний — з білою точкою всередині. Око читає залите як активне: людина не впевнена, що саме обрала. На сторінці товару навпаки — вибрана вага залита: дві протилежні логіки в одному шляху покупки."
+  },
+  {
+   "en": "Two black buttons compete",
+   "uk": "Дві чорні кнопки конкурують"
+  },
+  {
+   "en": "“Check promo” looks as important as “Place order” and sits above it. There should be one primary button; the rest in a secondary style. Cash on delivery is also listed first and preselected — so money arrives later, and some parcels are never collected.",
+   "uk": "«Перевірка Промо» виглядає так само важливо, як «Оформити замовлення», і стоїть вище за неї. Головна кнопка має бути одна — решта другорядним стилем. Готівка при отриманні теж стоїть першою й обрана — гроші приходять пізніше, і частина посилок не забирається."
+  },
+  {
+   "en": "“Often bought together” doesn’t work",
+   "uk": "«Часто беруть разом» не працює"
+  },
+  {
+   "en": "Cards have only a name and a photo — no price, no button, the third one is cut by the screen edge. This is the simplest place to lift the basket: filters for the Aeropress, or a second coffee with a price and “+ add”. Field labels exist only as placeholders; no consent checkbox; no “we’ll call to confirm” promise.",
+   "uk": "Картки мають лише назву й фото — без ціни, без кнопки, третя обрізана краєм екрана. Це місце для найпростішого підняття чека: фільтри до Aeropress або друга кава з ціною і кнопкою «+ додати». Підписи полів існують лише як підказка; немає чекбокса згоди з офертою й обіцянки «передзвонимо для підтвердження»."
+  },
+  {
+   "en": "HOW THE PATH SHOULD LOOK",
+   "uk": "ЯК МАЄ ВИГЛЯДАТИ ШЛЯХ"
+  },
+  {
+   "en": "A cart that shows the delivery cost right away",
+   "uk": "Кошик, у якому одразу видно вартість доставки"
+  },
+  {
+   "en": "Step 1: contact and parcel branch — search by city, not a long list",
+   "uk": "Крок 1: контакт і відділення — пошук за містом, а не довгий список"
+  },
+  {
+   "en": "Step 2: payment — card first, with what was typed kept",
+   "uk": "Крок 2: оплата — картка першою, введене збережено"
+  },
+  {
+   "en": "Order number, dispatch date and tracking number by email",
+   "uk": "Номер замовлення, термін відправки, ТТН у листі"
+  },
+  {
+   "en": "10 / TRUST & REPEAT PURCHASES",
+   "uk": "10 / ДОВІРА І ПОВТОРНІ ПОКУПКИ"
+  },
+  {
+   "en": "Coffee runs out. The site doesn’t use that.",
+   "uk": "Кава закінчується. Сайт цим не користується."
+  },
+  {
+   "en": "A 250 g bag is roughly 14–16 cups — a natural repurchase cycle every 2–4 weeks. The site does nothing with it. And before the first purchase it offers no proof that an unfamiliar brand deserves 385 ₴ (≈ 8 €) for a bag.",
+   "uk": "Пачка 250 г — це приблизно 14–16 чашок, тобто природний цикл повторної покупки раз на 2–4 тижні. Цей цикл сайт не використовує ніяк. А до першої покупки не дає доказів, що незнайомому бренду можна віддати 385 ₴ за пачку."
+  },
+  {
+   "en": "BEFORE THE FIRST PURCHASE",
+   "uk": "ПЕРЕД ПЕРШОЮ ПОКУПКОЮ"
+  },
+  {
+   "en": "SECOND PURCHASE AND ON",
+   "uk": "ДРУГА ПОКУПКА І ДАЛІ"
+  },
+  {
+   "en": "Not a single review",
+   "uk": "Немає жодного відгуку"
+  },
+  {
+   "en": "No ratings, no reviews, no buyer mentions — at a price above the supermarket. Someone seeing the brand for the first time has no confirmation but your own words. 5–10 real quotes from Instagram messages would be enough.",
+   "uk": "Ні оцінок, ні відгуків, ні згадок покупців — при ціні вищій за супермаркет. Людина, яка вперше бачить бренд, не має підтвердження, крім ваших слів. Достатньо 5–10 справжніх відгуків із Direct."
+  },
+  {
+   "en": "Nothing to come back to",
+   "uk": "Повернутись нічим"
+  },
+  {
+   "en": "No account, no order history, no subscription, no reminder email. Someone who has already paid walks the whole path again — including typing in all the details.",
+   "uk": "Кабінету немає, історії замовлень немає, підписки немає, листа-нагадування немає. Людина, яка вже заплатила, проходить весь шлях заново — включно з ручним введенням даних."
+  },
+  {
+   "en": "No return or guarantee terms",
+   "uk": "Немає умов повернення й гарантії"
+  },
+  {
+   "en": "What happens if the coffee disappoints or arrives damaged is written nowhere. Clear terms for quality or damage problems lower the risk of a first purchase.",
+   "uk": "Що робити, якщо кава не сподобалась або приїхала пошкодженою — не написано ніде. Чіткі умови дій у разі проблем із якістю або пошкодженням зменшують ризик першої покупки."
+  },
+  {
+   "en": "Email is collected only at checkout",
+   "uk": "Email збирається тільки при замовленні"
+  },
+  {
+   "en": "Whoever didn’t buy disappears for good. Instagram brings traffic but gives no list you can return to without an advertising budget.",
+   "uk": "Хто не купив — зникає назавжди. Instagram дає трафік, але не дає списку, до якого можна повернутись без бюджету на рекламу."
+  },
+  {
+   "en": "Freshness is claimed, not proven",
+   "uk": "Свіжість заявлена, але не доведена"
+  },
+  {
+   "en": "Roasting in-house is the main edge over the supermarket. But there is no roast date, no dispatch time, no “roasted to order”.",
+   "uk": "Ви обсмажуєте самі — головна перевага перед супермаркетом. Але немає ні дати обсмаження, ні терміну відправки, ні слів «обсмажуємо після замовлення»."
+  },
+  {
+   "en": "Subscription — the biggest unused lever",
+   "uk": "Підписка — найбільший невикористаний важіль"
+  },
+  {
+   "en": "The cheapest sale: one decision by the buyer instead of twelve. The minimum: one-tap reorder, an email on day 21, a subscription with a skip-a-month option.",
+   "uk": "Найдешевший продаж: одне рішення покупця замість дванадцяти. Мінімум — «купити знову» одним дотиком, лист на 21-й день і підписка з пропуском місяця."
+  },
+  {
+   "both": "×4"
+  },
+  {
+   "en": "The same buyer returning four times a year instead of once brings €32 instead of €8 (1 540 ₴ vs 385 ₴) — with no repeat acquisition cost. I count with the cheapest bag so the numbers don’t look inflated.",
+   "uk": "Той самий покупець, який повертається чотири рази на рік замість одного, приносить 1 540 ₴ замість 385 ₴ — без повторних витрат на залучення. Рахую за найдешевшою пачкою, щоб цифри не виглядали накрученими."
+  },
+  {
+   "en": "That’s why “repeat purchases — 2/10” in the scorecard is the most expensive line of the whole report, if not the most visible.",
+   "uk": "Тому оцінка «повторні покупки — 2/10» у таблиці на початку — найдорожчий рядок у всьому звіті, хоч і не найпомітніший."
+  },
+  {
+   "en": "11 / FIRST SCREEN & STRUCTURE",
+   "uk": "11 / ПЕРШИЙ ЕКРАН І СТРУКТУРА"
+  },
+  {
+   "en": "A hero without an action, a catalogue without a page.",
+   "uk": "Перший екран без дії, каталог без сторінки."
+  },
+  {
+   "en": "FROM THE SITE · CURRENT",
+   "uk": "З САЙТУ · ЗАРАЗ"
+  },
+  {
+   "en": "The first screen: brand name, a tagline, a carousel — and nothing to press.",
+   "uk": "Перший екран: назва бренду, підзаголовок, карусель — і нічого натиснути."
+  },
+  {
+   "en": "Menu: “Coffee ▾ · Accessories · Barista school · Contacts” — no search, no “For cafés”",
+   "uk": "Меню: «Кава ▾ · Аксесуари · Школа бариста · Контакти» — без пошуку й «Для кав’ярень»"
+  },
+  {
+   "en": "“UA ▾” — a language switch with no second language, where the eye looks for search and account",
+   "uk": "«UA ▾» — перемикач мови без другої мови, там, де око шукає пошук і кабінет"
+  },
+  {
+   "en": "“Roasting and selling quality coffee in Ukraine” — a description, not a reason to buy; no button",
+   "uk": "«Виробництво і продаж якісної кави в Україні» — опис, а не причина купити; кнопки немає"
+  },
+  {
+   "en": "“Peru Cajamarca” — the carousel, the only thing that looks tappable",
+   "uk": "«Перу Кахамарка» — карусель, єдине, що схоже на дію"
+  },
+  {
+   "en": "A value and one action above the fold",
+   "uk": "Цінність і одна дія на першому екрані"
+  },
+  {
+   "en": "Coffee · Drip · For cafés · School · Contacts",
+   "uk": "Кава · Дрип · Для кав’ярень · Школа · Контакти"
+  },
+  {
+   "en": "Search · Cart",
+   "uk": "Пошук · Кошик"
+  },
+  {
+   "en": "Freshly roasted specialty coffee, delivered across Ukraine",
+   "uk": "Свіжообсмажена specialty-кава з доставкою по Україні"
+  },
+  {
+   "en": "Roasted in Dnipro, shipped within 1–2 days · free delivery from 2 kg",
+   "uk": "Обсмажуємо у Дніпрі, відправляємо за 1–2 дні · безкоштовна доставка від 2 кг"
+  },
+  {
+   "en": "Choose coffee",
+   "uk": "Обрати каву"
+  },
+  {
+   "en": "Pick a coffee for me",
+   "uk": "Підібрати каву"
+  },
+  {
+   "en": "Own roastery in Dnipro",
+   "uk": "Власна обсмажувальня у Дніпрі"
+  },
+  {
+   "en": "Wholesale to cafés across Ukraine",
+   "uk": "Опт для кав’ярень по Україні"
+  },
+  {
+   "en": "Barista school",
+   "uk": "Школа бариста"
+  },
+  {
+   "en": "The headline says what and for whom; the button says what to do.",
+   "uk": "Заголовок каже що і для кого; кнопка — що робити."
+  },
+  {
+   "en": "Search and cart where the eye expects them; “For cafés” and “Pick a coffee” in the first-level menu.",
+   "uk": "Пошук і кошик там, де їх шукає око; «Для кав’ярень» і «Підібрати каву» — у першому рівні меню."
+  },
+  {
+   "en": "A first screen with no primary action",
+   "uk": "Перший екран без головної дії"
+  },
+  {
+   "en": "The photo is strong, but the brand name and “Roasting and selling quality coffee in Ukraine” don’t say what to do next. The carousel is the only element that resembles an action, and it doesn’t read as a button.",
+   "uk": "Фото сильне, але назва бренду й «Виробництво і продаж якісної кави в Україні» не кажуть, що робити далі. Карусель — єдиний елемент, схожий на дію, і він не читається як кнопка."
+  },
+  {
+   "en": "Needs a “Choose coffee” button and a concrete value: “Freshly roasted specialty coffee, delivered across Ukraine”.",
+   "uk": "Потрібна кнопка «Обрати каву» і конкретна цінність: «Свіжообсмажена specialty-кава з доставкою по Україні»."
+  },
+  {
+   "en": "The catalogue needs its own page",
+   "uk": "Каталогу потрібна власна сторінка"
+  },
+  {
+   "en": "Everything sits on the home page at once: catalogue, drip bags, bulk discount, B2B text, merch, subscription, map, contacts. While the catalogue is part of the home page it can’t grow into a real choosing tool — with filters, sorting, search and its own URL to run ads to, share on Instagram and rank in Google.",
+   "uk": "Зараз на головній стоїть усе одразу: каталог кави, дріп, оптова знижка, текст про бізнес, мерч, підписка, мапа, контакти. Поки каталог є частиною головної, його складніше масштабувати як повноцінний інструмент вибору — з фільтрами, сортуванням, пошуком і власною адресою для реклами, Instagram і Google."
+  },
+  {
+   "en": "Leave the home page a short road to purchase: hero with a button → 6 popular lots → coffee picker → drip → “For cafés” → about roasting → contacts.",
+   "uk": "На головній лишити коротку дорогу до покупки: перший екран з кнопкою → 6 популярних позицій → підбір кави → дріп → «Для кав’ярень» → про обсмаження → контакти."
+  },
+  {
+   "en": "The top bar’s right side goes to the wrong thing",
+   "uk": "Права частина верхньої панелі віддана не тому"
+  },
+  {
+   "en": "Where the eye looks for search and account sits “UA|18+”. If there is no second language, the “UA” switch is dead — the space should go to search.",
+   "uk": "Місце, де око шукає пошук і кабінет, займає «UA|18+». Якщо другої мови немає, перемикач «UA» мертвий — місце варто віддати пошуку."
+  },
+  {
+   "en": "The menu doesn’t cover the scenarios",
+   "uk": "Меню не покриває сценарії"
+  },
+  {
+   "en": "No search in the top bar; drip bags and wholesale have no pages of their own although they sell on the home page. Lift the “Coffee” submenu categories to the first level, together with “For cafés” and “Pick a coffee”.",
+   "uk": "У верхній панелі немає пошуку, а дріп і опт не мають власних сторінок — хоча продаються на головній. Категорії з підменю «Кава» варто підняти в перший рівень разом із «Для кав’ярень» і «Підібрати каву»."
+  },
+  {
+   "en": "12 / TONE SWITCH 18+ & MUSIC",
+   "uk": "12 / ПЕРЕМИКАЧ ТОНУ 18+ І МУЗИКА"
+  },
+  {
+   "en": "The site’s strongest idea — under-delivered.",
+   "uk": "Найсильніша ідея сайту — не додавлена."
+  },
+  {
+   "en": "18+ mode, the school page: the button promises details and makes a joke in the same breath.",
+   "uk": "Режим 18+, сторінка школи: кнопка одночасно обіцяє деталі й жартує."
+  },
+  {
+   "en": "Headline: “We train coffee pros in Dnipro — and anyone who wants to manage more than pouring boiling water into a 3-in-1.” The 18+ tone",
+   "uk": "Заголовок у режимі 18+: «Навчаємо кавових профі у Дніпрі і тих, хто хоче вміти бодай щось, крім налити кип’ятка в 3в1»"
+  },
+  {
+   "en": "Button: “More about the course — down there, don’t be a wimp” — a promise and a joke in one",
+   "uk": "Кнопка: «Детальніше про курс — унизу, не фільоньси» — обіцянка і жарт в одному"
+  },
+  {
+   "en": "The button names one action; the joke gets its own line",
+   "uk": "Кнопка називає одну дію; жарт — окремим рядком"
+  },
+  {
+   "en": "Tone: calm / unfiltered",
+   "uk": "Тон: спокійний / без фільтра"
+  },
+  {
+   "en": "We train coffee pros in Dnipro — and anyone who wants to manage more than pouring boiling water into a 3-in-1.",
+   "uk": "Навчаємо кавових профі у Дніпрі і тих, хто хоче вміти бодай щось, крім налити кип’ятка в 3в1."
+  },
+  {
+   "en": "Open courses",
+   "uk": "Відкрити курси"
+  },
+  {
+   "en": "They’re down there. Don’t be a wimp.",
+   "uk": "Вони внизу. Не фільоньси."
+  },
+  {
+   "en": "The switch says what it does and stays visible; the choice is remembered.",
+   "uk": "Перемикач каже, що робить, і завжди видимий; вибір запам’ятовується."
+  },
+  {
+   "en": "Character lives in subheads and asides — never in buttons, prices or field names.",
+   "uk": "Характер — у підзаголовках і ремарках, ніколи в кнопках, цінах і назвах полів."
+  },
+  {
+   "en": "A switch in the top bar turns the tone of the whole site direct and conversational. Very untypical for Ukrainian roasters’ sites.",
+   "uk": "Перемикач у верхній панелі змінює тон усього сайту на прямий і розмовний. Це дуже нетипове рішення для сайтів українських обсмажувачів."
+  },
+  {
+   "en": "A blunt tone across a whole site is always a risk: a café owner looking for a supplier, or someone choosing a gift, walk away from it. The switch removes that risk — everyone sees the calm version by default, and the sharp one is turned on by those who like it.",
+   "uk": "Різкий тон на весь сайт — завжди ризик: власник кав’ярні, який шукає постачальника, і людина, що обирає подарунок, від такого тону відходять. Перемикач знімає цей ризик: за замовчуванням усі бачать спокійну версію, а різку вмикає той, кому вона зайшла."
+  },
+  {
+   "en": "And the copy itself is good — it sounds like a person, not a shop. The one problem: the idea wasn’t pushed through. Nobody can discover it, and the tone crept into places where it does harm.",
+   "uk": "І сам текст добрий — звучить як людина, а не як магазин. Проблема одна: ідею не додавили. Про неї неможливо дізнатися, а сам тон заліз туди, де він шкодить."
+  },
+  {
+   "en": "THE IDEA",
+   "uk": "ІДЕЯ"
+  },
+  {
+   "both": "8/10"
+  },
+  {
+   "en": "THE EXECUTION",
+   "uk": "РЕАЛІЗАЦІЯ"
+  },
+  {
+   "en": "The feature can’t be discovered",
+   "uk": "Про можливість неможливо дізнатися"
+  },
+  {
+   "en": "“UA|18+” reads as a language plus an age mark. Nothing says it switches the site’s style, and “18+” hints at adult content that isn’t there. Call it what it is — “Tone: calm / unfiltered” — plus a one-time hint on the first visit.",
+   "uk": "«UA|18+» читається як мова плюс вікова позначка. Ніщо не підказує, що це перемикач стилю сайту, а «18+» ще й натякає на дорослий контент, якого тут немає. Назвати те, чим воно є: «Тон: спокійний / без фільтра». Плюс одноразова підказка при першому візиті."
+  },
+  {
+   "en": "The tone crept into a button",
+   "uk": "Тон заліз у кнопку"
+  },
+  {
+   "en": "In 18+ mode the course button carries two things at once: a promise to show details and a joke. A button names one action — “Open courses”; the joke moves to a line beneath it.",
+   "uk": "У режимі 18+ на кнопці курсу — і обіцянка показати деталі, і жарт. Кнопка має називати одну дію — «Відкрити курси»; жарт переїжджає рядком під неї."
+  },
+  {
+   "en": "Character set in the smallest type",
+   "uk": "Характер набраний найдрібнішим"
+  },
+  {
+   "en": "The 18+ course descriptions carry the whole character of the brand, yet they’re set small and grey under the key facts. These are the lines people remember — they need body-text size.",
+   "uk": "Описи курсів у режимі 18+ несуть весь характер бренду, а подані дрібним сірим під основними даними. Це рядки, за які запам’ятовують — їм потрібен розмір основного тексту."
+  },
+  {
+   "en": "Jokes in brackets, keywords in headings",
+   "uk": "Жарти в дужках і ключі в заголовках"
+  },
+  {
+   "en": "Half the lines arrive as bracketed asides — the rhythm breaks. And a joke in a heading removes the search query from it. Give the lines their own row; keep keyword headings calm and put the character into subheadings.",
+   "uk": "Половина реплік іде припискою в дужках — ритм збивається. А жарт у заголовку більше не містить пошукового запиту. Реплікам — власний рядок. Заголовки з ключами лишити спокійними, характер віддати підзаголовкам."
+  },
+  {
+   "en": "The calm version is weaker than 18+",
+   "uk": "Спокійна версія слабша за 18+"
+  },
+  {
+   "en": "“10+ cafés opened” is ambiguous — whose? The 18+ copy is precise: “cafés opened by our graduates”. Pull the calm version up to the same precision.",
+   "uk": "«10+ відкритих кав’ярень» двозначно — чиїх. У 18+ сказано точно: «кав’ярень відкрили наші випускники». Спокійну версію варто підтягнути до тієї ж конкретності."
+  },
+  {
+   "en": "WHAT TO DO NEXT",
+   "uk": "ЩО ЗРОБИТИ ДАЛІ"
+  },
+  {
+   "en": "Rename the switch and make it visible",
+   "uk": "Перейменувати перемикач і зробити помітним"
+  },
+  {
+   "en": "Remember the choice between visits",
+   "uk": "Запам’ятовувати вибір між візитами"
+  },
+  {
+   "en": "Never send paid traffic to 18+ by default",
+   "uk": "Не вести платний трафік на 18+ за замовчуванням"
+  },
+  {
+   "en": "WHAT CAN SWITCH",
+   "uk": "ЩО МОЖНА ПЕРЕМИКАТИ"
+  },
+  {
+   "en": "Subheads and course descriptions",
+   "uk": "Підзаголовки й описи курсів"
+  },
+  {
+   "en": "Taste descriptions and “who it’s for”",
+   "uk": "Опис смаку кави й «кому підійде»"
+  },
+  {
+   "en": "Set names, package inserts",
+   "uk": "Назви наборів, вкладиші в упаковку"
+  },
+  {
+   "en": "Emails, social media, the 404",
+   "uk": "Листи, соцмережі, 404"
+  },
+  {
+   "en": "Empty cart and the thank-you page",
+   "uk": "Порожній кошик і подяку за замовлення"
+  },
+  {
+   "en": "WHAT NEVER SWITCHES",
+   "uk": "ЩО НЕ ПЕРЕМИКАТИ НІКОЛИ"
+  },
+  {
+   "en": "Buttons and field names",
+   "uk": "Кнопки й назви полів"
+  },
+  {
+   "en": "Prices, weight, delivery cost",
+   "uk": "Ціни, вагу, вартість доставки"
+  },
+  {
+   "en": "Cart, checkout, payment",
+   "uk": "Кошик, оформлення, оплату"
+  },
+  {
+   "en": "Validation errors and order statuses",
+   "uk": "Помилки валідації й статуси замовлення"
+  },
+  {
+   "en": "B2B section, offer, legal texts",
+   "uk": "Розділ для бізнесу, оферту, юридичні тексти"
+  },
+  {
+   "en": "Music — the same case.",
+   "uk": "Музика — той самий випадок."
+  },
+  {
+   "en": "A second attempt at what the tone switch does — conveying the brand’s atmosphere. Right for a roaster with its own café, but the two tools live apart and neither is framed as part of the experience.",
+   "uk": "Друга спроба зробити те саме, що робить перемикач тону: передати атмосферу бренду. Ідея доречна для обсмажувача з власною кав’ярнею — але обидва інструменти живуть окремо, і жоден не оформлений як частина досвіду."
+  },
+  {
+   "en": "Doesn’t autoplay",
+   "uk": "Не грає само"
+  },
+  {
+   "en": "Sound is manual only — the right call. Autoplay on a commercial site means an instantly closed tab, especially on a phone.",
+   "uk": "Звук увімкнений тільки вручну — це правильне рішення. Автоплей на комерційному сайті дає негайне закриття вкладки, особливо з телефона."
+  },
+  {
+   "en": "Nobody knows what it is or why",
+   "uk": "Ніхто не знає, що це і навіщо"
+  },
+  {
+   "en": "An icon without a label or a promise. People don’t press an unknown sound on a work laptop. Give it a reason — “Our café’s playlist” — and it becomes brand, not a surprise.",
+   "uk": "Іконка без підпису й без обіцянки. Людина не натискає невідомий звук на робочому ноутбуці. Потрібна причина: «Плейлист нашої кав’ярні» — тоді це вже частина бренду, а не сюрприз."
+  },
+  {
+   "en": "The player works but says nothing about itself",
+   "uk": "Плеєр працює, але мовчить про себе"
+  },
+  {
+   "en": "Playback survives page changes and tracks can be skipped — the mechanics are good. Missing: a volume control and the name of what’s playing. The playlist keeps one mood — that’s worth a caption.",
+   "uk": "Відтворення не переривається між сторінками, треки можна перемикати — механіка зроблена добре. Не вистачає гучності й назви того, що грає: плейлист витриманий в одному настрої, і саме це варто підписати."
+  },
+  {
+   "en": "Rights to the tracks",
+   "uk": "Права на трек"
+  },
+  {
+   "en": "Make sure the music is licensed for a commercial site. Rarely checked — and the reason music sometimes has to be removed after launch.",
+   "uk": "Варто переконатися, що музика ліцензована для комерційного сайту. Це рідко перевіряють — і саме тому іноді доводиться прибирати вже після запуску."
+  },
+  {
+   "en": "What I propose: merge music and tone into one labelled “atmosphere” block instead of two nameless icons in a corner. One gesture — and the site sounds and speaks like your café.",
+   "uk": "Що я пропоную: звести музику й тон в один блок «атмосфера» з підписами, а не два безіменні значки в кутку. Один жест — і сайт звучить і говорить як ваша кав’ярня."
+  },
+  {
+   "en": "Music must never be on in the cart or at checkout — there people count money and type details. And the player weighs 1.25 MB, loading for every visitor even if nobody presses play (more in the technical section).",
+   "uk": "При цьому музика ніколи не має бути ввімкненою в кошику й на оформленні: там людина рахує гроші й вводить дані. А плеєр важить 1,25 МБ і вантажиться в кожного відвідувача, навіть якщо музику ніхто не ввімкнув (докладніше в технічному розділі)."
+  },
+  {
+   "en": "13 / MOBILE WALKTHROUGH · 10 SCREENS",
+   "uk": "13 / МОБІЛЬНИЙ ПРОХІД · 10 ЕКРАНІВ"
+  },
+  {
+   "en": "Mobile is the main sales screen.",
+   "uk": "Мобільна версія — головний екран продажів."
+  },
+  {
+   "en": "Coffee is bought from a phone: someone sees an Instagram post and opens the site right there. I walked the whole path — from the home page to the “Place order” button. Below are the actual screenshots from that walkthrough. Switch to the schematic view to see each issue marked in red — and to “Should be” for the minimal fix of every screen.",
+   "uk": "Каву купують з телефона: людина бачить пост в Instagram і одразу переходить на сайт. Я пройшов цей шлях повністю — від головної до кнопки «Оформити замовлення». Нижче — справжні скриншоти з цього проходу. Перемкніть на схему, щоб побачити кожну проблему червоним, — і на «Як має бути», щоб побачити мінімальне виправлення кожного екрана."
+  },
+  {
+   "en": "SCREENSHOTS — AS SEEN",
+   "uk": "СКРИНШОТИ — ЯК Є"
+  },
+  {
+   "en": "SCHEMATIC — ISSUES IN RED",
+   "uk": "СХЕМА — ПРОБЛЕМИ ЧЕРВОНИМ"
+  },
+  {
+   "en": "SHOULD BE — MINIMAL FIX",
+   "uk": "ЯК МАЄ БУТИ — МІНІМАЛЬНЕ ВИПРАВЛЕННЯ"
+  },
+  {
+   "en": "01 Home",
+   "uk": "01 Головна"
+  },
+  {
+   "en": "The floating player covers the start of the product name",
+   "uk": "Плеєр перекриває початок назви кави"
+  },
+  {
+   "en": "READS: The dark circle bottom-left is the music player; it sits on a coffee name",
+   "uk": "НА ЕКРАНІ: Темне коло внизу зліва — плеєр; він стоїть на назві кави"
+  },
+  {
+   "en": "02 Product top",
+   "uk": "02 Верх товару"
+  },
+  {
+   "en": "Half a screen of emptiness between the header and the name",
+   "uk": "Пів екрана пустоти між шапкою і назвою"
+  },
+  {
+   "en": "READS: “HOME ‹ COFFEE ‹” breadcrumbs, then blank space, then the name",
+   "uk": "НА ЕКРАНІ: «ГОЛОВНА ‹ КАВА ‹», далі порожнє місце, далі назва"
+  },
+  {
+   "en": "03 Buy box",
+   "uk": "03 Блок покупки"
+  },
+  {
+   "en": "Two equal prices, an unlabelled grind select, the button glued to the quantity",
+   "uk": "Дві однакові ціни, помел без підпису, кнопка злита з кількістю"
+  },
+  {
+   "en": "READS: “Rwanda Kayumbu · Honey, jasmine, bergamot · Regular price 385 ₴ / Wholesale price (from 3 kg) 308 ₴ · Whole bean · 250 g / 1 kg · Add to cart”",
+   "uk": "НА ЕКРАНІ: «Руанда Каюмбу · Мед, жасмин, бергамот · Звичайна ціна 385 ₴ / Оптова ціна (від 3 кг) 308 ₴ · У зерні · 250 гр / 1 кг · Додати у кошик»"
+  },
+  {
+   "en": "04 Description",
+   "uk": "04 Опис"
+  },
+  {
+   "en": "One paragraph with no end",
+   "uk": "Один абзац без кінця"
+  },
+  {
+   "en": "READS: “More about the coffee” — one paragraph about the farm, fermentation and drying",
+   "uk": "НА ЕКРАНІ: «Більше про каву» — один абзац про ферму, ферментацію і сушіння"
+  },
+  {
+   "en": "05 Specs",
+   "uk": "05 Характеристики"
+  },
+  {
+   "en": "Roast, process and variety only at the very bottom, before the footer",
+   "uk": "Обсмаження, обробка й сорт — лише в самому кінці, перед футером"
+  },
+  {
+   "en": "READS: “Roast type · Process · Variety” — the specs table, right above the footer",
+   "uk": "НА ЕКРАНІ: «Тип обсмажки · Обробка · Сорт» — таблиця характеристик над футером"
+  },
+  {
+   "en": "06 Cart",
+   "uk": "06 Кошик"
+  },
+  {
+   "en": "“Check promo” as heavy as “Place order” — and above it",
+   "uk": "«Перевірка Промо» така ж важка, як «Оформити замовлення», і стоїть вище"
+  },
+  {
+   "en": "READS: “Check promo” above “Place order” — both black",
+   "uk": "НА ЕКРАНІ: «Перевірка Промо» над «Оформити замовлення» — обидві чорні"
+  },
+  {
+   "en": "07 Cart total",
+   "uk": "07 Сума"
+  },
+  {
+   "en": "“Total” equals “To pay” — the delivery line doesn’t exist",
+   "uk": "«Загалом» дорівнює «до оплати» — рядка доставки не існує"
+  },
+  {
+   "en": "READS: “Total” and “To pay” — identical amounts, no delivery line",
+   "uk": "НА ЕКРАНІ: «Загалом» і «до оплати» — однакові суми, рядка доставки немає"
+  },
+  {
+   "en": "08 Delivery",
+   "uk": "08 Доставка"
+  },
+  {
+   "en": "Pickup preselected; solid circles read as chosen",
+   "uk": "Самовивіз за замовчуванням; залиті кола читаються як обрані"
+  },
+  {
+   "en": "READS: “Delivery: Pickup (Dnipro…) · Courier (Dnipro only) · Nova Poshta · Rozetka Delivery”",
+   "uk": "НА ЕКРАНІ: «Доставка: Самовивіз (м. Дніпро…) · Кур’єр (тільки по Дніпру) · Нова Пошта · Rozetka Delivery»"
+  },
+  {
+   "en": "09 Form",
+   "uk": "09 Поля"
+  },
+  {
+   "en": "Labels only as placeholders; the player sits on the phone field",
+   "uk": "Підписи лише як підказки в полі; плеєр — поверх поля телефону"
+  },
+  {
+   "en": "READS: “First name* · Last name* · Phone* · Email*” — written inside the fields",
+   "uk": "НА ЕКРАНІ: «Ім’я* · Прізвище* · Номер телефону* · Email*» — всередині полів"
+  },
+  {
+   "en": "10 Submit",
+   "uk": "10 Кінець форми"
+  },
+  {
+   "en": "No address fields; “don’t call me” only under the button",
+   "uk": "Немає полів адреси; «не дзвонити» — лише під кнопкою"
+  },
+  {
+   "en": "READS: “Place order”, then below it: “Call me after ordering / You don’t have to call me”",
+   "uk": "НА ЕКРАНІ: «Оформити замовлення», а під нею: «Зателефонувати після замовлення / Можете мені не дзвонити»"
+  },
+  {
+   "en": "Player docked in the header; a “Choose coffee” button; the product name uncovered",
+   "uk": "Плеєр у шапці; кнопка «Обрати каву»; назва кави відкрита"
+  },
+  {
+   "en": "Gallery right under the header; the name right under the gallery",
+   "uk": "Галерея одразу під шапкою; назва — під галереєю"
+  },
+  {
+   "en": "One price; a labelled grind; quantity and button apart, the button carries the total",
+   "uk": "Одна ціна; підписаний помел; кількість і кнопка окремо, кнопка показує суму"
+  },
+  {
+   "en": "Four short blocks with headings — read what you need",
+   "uk": "Чотири короткі блоки із заголовками — читаєш те, що потрібно"
+  },
+  {
+   "en": "Roast, process, variety next to the price — not under the essay",
+   "uk": "Обсмаження, обробка, сорт — поруч із ціною, а не під есе"
+  },
+  {
+   "en": "Delivery inside the total; one primary button; promo and “clear” are text links",
+   "uk": "Доставка в сумі; одна головна кнопка; промокод і «очистити» — посилання"
+  },
+  {
+   "en": "“Coffee 565 · Delivery 100 · To pay 665” — the delivery line exists",
+   "uk": "«Кава 565 · Доставка 100 · До оплати 665» — рядок доставки існує"
+  },
+  {
+   "en": "Nova Poshta selected by default with city and branch under it; hollow = not chosen",
+   "uk": "Нова Пошта за замовчуванням, під нею місто й відділення; порожнє = не вибрано"
+  },
+  {
+   "en": "Labels above the fields, always visible; nothing floats over them",
+   "uk": "Підписи над полями, завжди видимі; ніщо не плаває поверх"
+  },
+  {
+   "en": "Call preference and consent above the button; the button shows the total",
+   "uk": "Дзвінок і згода — над кнопкою; кнопка показує суму"
+  },
+  {
+   "en": "The music player covers content — including a form field",
+   "uk": "Плеєр перекриває вміст — включно з полем форми"
+  },
+  {
+   "en": "A round vinyl icon hangs in the bottom-left corner and overlaps text on every screen: it eats the start of the coffee name on the home page, the delivery terms on the product page — and in the order form it sits right on top of the required “Phone” field. The person can’t tap the field they must fill in. Fixed with a single offset.",
+   "uk": "Кругла іконка з платівкою висить у лівому нижньому куті й накладається на текст на кожному екрані: з’їдає початок назви кави на головній, умови доставки на товарі, а у формі замовлення стоїть просто поверх обов’язкового поля «Номер телефону». Людина не може натиснути поле, яке треба заповнити. Виправляється одним відступом."
+  },
+  {
+   "en": "Order controls sit UNDER the “Place order” button",
+   "uk": "Керування замовленням стоїть ПІД кнопкою «Оформити»"
+  },
+  {
+   "en": "The “Call me after ordering / You don’t have to call me” switch is placed below the main button. People press the button before they see the options — the choice exists, but nobody uses it. The form itself ends without an address: name, surname, phone, email — and the button.",
+   "uk": "Перемикач «Зателефонувати після замовлення» / «Можете мені не дзвонити» розташований нижче головної кнопки. Людина натискає кнопку раніше, ніж бачить ці варіанти — вибір існує, але ним ніхто не користується. Сама форма справді закінчується без адреси: ім’я, прізвище, телефон, email — і кнопка."
+  },
+  {
+   "en": "Button and quantity glued into one element",
+   "uk": "Кнопка й кількість зліплені в один елемент"
+  },
+  {
+   "en": "The black button and “— 1 +” sit in one white capsule, flush, with no gap — so they read as one control, not an action and a field. “Add to cart” is smaller than “250 g” and wraps under the icon: the page’s main action looks like a caption inside the quantity field.",
+   "uk": "Чорна кнопка й «— 1 +» лежать в одній білій капсулі, впритул, без відступу — тому читаються як один контрол, а не як дія і поле. Напис «Додати у кошик» дрібніший за «250 гр» і переноситься під іконку: головна дія сторінки виглядає підписом усередині поля кількості."
+  },
+  {
+   "en": "The first product screen is almost empty",
+   "uk": "Перший екран товару майже порожній"
+  },
+  {
+   "en": "About half a screen of emptiness between the header and the coffee name. Plus breadcrumbs “HOME ‹ COFFEE ‹” with arrows pointing backwards and a stray separator at the end. On the screen that decides whether the person stays, nothing is shown.",
+   "uk": "Між шапкою і назвою кави — приблизно пів екрана пустоти. Плюс хлібні крихти «ГОЛОВНА ‹ КАВА ‹» зі стрілками, що вказують назад, і зайвим розділювачем у кінці. На екрані, який визначає, чи людина лишиться, не показано нічого."
+  },
+  {
+   "en": "Labels exist only as placeholders",
+   "uk": "Підписи полів існують лише як підказка"
+  },
+  {
+   "en": "“First name*”, “Last name*”, “Phone*” are written inside the fields and vanish on input. On a phone, with the keyboard covering the screen, the person forgets what they’re filling in. A bank-transfer option is also offered to retail buyers — it lengthens the list and raises questions; explain it or move it to B2B.",
+   "uk": "«Ім’я*», «Прізвище*», «Номер телефону*» написані всередині полів і зникають при введенні. На телефоні, де екран перекритий клавіатурою, людина забуває, що саме заповнює. Роздрібному покупцю ще й пропонують оплату на розрахунковий рахунок — це подовжує список і викликає питання; пояснити або винести в B2B."
+  },
+  {
+   "en": "“You don’t have to call me” — a strong detail",
+   "uk": "«Можете мені не дзвонити» — сильна деталь"
+  },
+  {
+   "en": "Almost nobody offers this option, and it says more about respect for the buyer than any service copy. The only problem is that it sits under the button. Move it up — and it becomes an advantage people notice.",
+   "uk": "Такої опції немає майже ні в кого, і вона говорить про повагу до покупця більше, ніж будь-який текст про сервіс. Проблема тільки в тому, що вона стоїть під кнопкою. Підняти вище — і це стає перевагою, яку помічають."
+  },
+  {
+   "en": "HOW MOBILE SCREENS SHOULD WORK",
+   "uk": "ЯК МОБІЛЬНІ ЕКРАНИ МАЮТЬ ПРАЦЮВАТИ"
+  },
+  {
+   "en": "Filters as a half-screen bottom sheet with a “show 12 items” counter",
+   "uk": "Фільтри — нижньою панеллю на пів екрана, з лічильником «показати 12 позицій»"
+  },
+  {
+   "en": "Description: first three lines and “read more”; specs as separate rows",
+   "uk": "Опис — перші три рядки й «читати далі», характеристики окремими рядками"
+  },
+  {
+   "en": "Parcel branch found by city name, not a long list",
+   "uk": "Відділення — пошук за назвою міста, а не довгий список"
+  },
+  {
+   "en": "Two-step checkout that keeps what was typed",
+   "uk": "Оформлення у два кроки зі збереженням введеного"
+  },
+  {
+   "en": "“Add to cart” with the price stays pinned at the bottom while scrolling the product",
+   "uk": "Кнопка «Додати у кошик» із ціною лишається внизу екрана, поки гортаєш сторінку товару"
+  },
+  {
+   "en": "RULES THAT REMOVE HALF THE FINDINGS",
+   "uk": "ПРАВИЛА, ЯКІ ЗНІМАЮТЬ ПОЛОВИНУ ЗНАХІДОК"
+  },
+  {
+   "en": "One primary element per screen: the price and the button don’t compete with a second price",
+   "uk": "Один головний елемент на екран: ціна й кнопка не конкурують з другою ціною"
+  },
+  {
+   "en": "Selection looks the same everywhere — filled means chosen",
+   "uk": "Вибране позначається однаково на всьому сайті — залито означає вибрано"
+  },
+  {
+   "en": "Nothing floats over text or fields: the player gets its own place",
+   "uk": "Ніщо не плаває поверх тексту й полів: плеєр має власне місце"
+  },
+  {
+   "en": "Everything that affects the order comes before the button, never after",
+   "uk": "Усе, що впливає на замовлення, стоїть до кнопки, а не після неї"
+  },
+  {
+   "en": "Tap targets large enough and far enough apart",
+   "uk": "Зони натискання достатнього розміру й з достатньою відстанню між ними"
+  },
+  {
+   "en": "WHY MOBILE IS DESIGNED FIRST",
+   "uk": "ЧОМУ МОБІЛЬНА ВЕРСІЯ ПРОЄКТУЄТЬСЯ ПЕРШОЮ"
+  },
+  {
+   "en": "Not “responsive at the end” but the order of work: first the screen people buy from, then the desktop derived from it. Every finding above hits harder on a phone — less space, more scrolling, no way to “look side by side”. Mobile is part of every iteration’s scope and is never priced separately.",
+   "uk": "Це не «адаптив у кінці», а порядок роботи: спершу той екран, з якого купують, потім десктоп, виведений з нього. Кожна знахідка вище відчувається на телефоні сильніше: там менше місця, більше прокрутки й немає можливості «подивитись поруч». Мобільна версія входить у кожну ітерацію й не оцінюється окремо."
+  },
+  {
+   "en": "14 / TECHNICAL STATE",
+   "uk": "14 / ТЕХНІЧНИЙ СТАН"
+  },
+  {
+   "en": "22.9 seconds to the product image.",
+   "uk": "22,9 секунди до головного зображення товару."
+  },
+  {
+   "en": "Lighthouse in mobile mode. A person from Instagram opens the link on a phone and looks at an empty screen longer than they’re willing to wait — worst of all on the very page where the purchase decision is made.",
+   "uk": "Заміри Lighthouse у мобільному режимі. Людина з Instagram відкриває посилання на телефоні й бачить порожній екран довше, ніж готова чекати. Найгірше — саме на сторінці товару, де ухвалюють рішення про покупку."
+  },
+  {
+   "en": "MOBILE METRIC",
+   "uk": "ПОКАЗНИК НА МОБІЛЬНОМУ"
+  },
+  {
+   "en": "CATALOGUE",
+   "uk": "КАТАЛОГ"
+  },
+  {
+   "en": "PRODUCT",
+   "uk": "ТОВАР"
+  },
+  {
+   "en": "Until the main image appears (LCP)",
+   "uk": "Поки з’явиться головне зображення (LCP)"
+  },
+  {
+   "en": "norm — up to 2.5 s",
+   "uk": "норма — до 2,5 с"
+  },
+  {
+   "both": "13.5 s"
+  },
+  {
+   "en": "Layout shift while loading (CLS)",
+   "uk": "Зсув верстки під час завантаження (CLS)"
+  },
+  {
+   "en": "norm — up to 0.1",
+   "uk": "норма — до 0,1"
+  },
+  {
+   "both": "0.155"
+  },
+  {
+   "both": "0.72"
+  },
+  {
+   "en": "Overall performance score",
+   "uk": "Загальна оцінка швидкості"
+  },
+  {
+   "en": "of 100",
+   "uk": "зі 100"
+  },
+  {
+   "both": "54"
+  },
+  {
+   "both": "36"
+  },
+  {
+   "en": "A shift of 0.72 is a very high level of layout instability: elements visibly move while loading, and mis-taps rise. The product page makes 107 requests , loads for 10.5 seconds and weighs 7.2 MB .",
+   "uk": "Зсув 0,72 — дуже високий рівень нестабільності верстки: під час завантаження елементи помітно змінюють положення, і зростає ризик помилкового натискання. Сторінка робить 107 запитів , вантажиться 10,5 секунди й віддає 7,2 МБ ."
+  },
+  {
+   "en": "WHAT EATS THE SECONDS",
+   "uk": "ЩО ЗАЙМАЄ ЦІ СЕКУНДИ"
+  },
+  {
+   "en": "Images: 814 kB of excess weight — heavy formats, no sizes per screen",
+   "uk": "Зображення: 814 кБ зайвої ваги — важкі формати, без версій під розмір екрана"
+  },
+  {
+   "en": "The embedded music player: 1.25 MB — twice the site’s own code (611 kB), loaded for every visitor without a tap",
+   "uk": "Вбудований плеєр: 1,25 МБ — удвічі більше за основний код сайту (611 кБ), вантажиться в кожного без натискання"
+  },
+  {
+   "en": "Unused JavaScript: 733 kB; caching not configured — 2.5 MB downloaded anew every visit",
+   "uk": "Невикористаний JavaScript: 733 кБ; кешування не налаштоване — 2,5 МБ щоразу завантажуються заново"
+  },
+  {
+   "en": "Render-blocking scripts: 2.7 seconds of pure waiting",
+   "uk": "Скрипти, які блокують показ: 2,7 секунди чистого очікування"
+  },
+  {
+   "en": "WHAT TO DO",
+   "uk": "ЩО З ЦИМ РОБИТИ"
+  },
+  {
+   "en": "Convert photos to WebP, serve different sizes for different screens",
+   "uk": "Перевести фото у WebP, віддавати різні розміри під різні екрани"
+  },
+  {
+   "en": "Load the player only after the button is tapped",
+   "uk": "Підключати плеєр тільки після натискання кнопки"
+  },
+  {
+   "en": "Configure caching of static files",
+   "uk": "Налаштувати кешування статичних файлів"
+  },
+  {
+   "en": "Reserve dimensions for blocks that load late",
+   "uk": "Задати розміри блокам, які підвантажуються"
+  },
+  {
+   "en": "I write the technical requirements and check the result. These look like local changes that don’t need a rebuild; the exact scope is set after a technical estimate.",
+   "uk": "Я складаю технічні вимоги й перевіряю результат. Попередньо це локальні зміни, які не потребують перебудови сайту; точний обсяг визначається після технічної оцінки."
+  },
+  {
+   "en": "WHAT IS",
+   "uk": "ЩО Є"
+  },
+  {
+   "en": "What the site runs on",
+   "uk": "На чому працює сайт"
+  },
+  {
+   "en": "A custom build, not a site builder: a React front end, Node.js and Express on the server, MongoDB judging by the shape of the requests, Nginx in front. Good news for the first iteration — no platform change is needed to integrate parcel-branch selection.",
+   "uk": "Це індивідуальна розробка, а не конструктор: інтерфейс на React, серверна частина на Node.js та Express, дані — судячи зі структури запитів, у MongoDB, попереду Nginx. Для першої ітерації це хороша новина: інтеграція вибору відділення не потребує зміни платформи."
+  },
+  {
+   "en": "Accessibility: spot-checked, already visible",
+   "uk": "Доступність: перевірено вибірково, і вже видно"
+  },
+  {
+   "en": "Light-grey service text on white fails minimum contrast — some people simply don’t read it. Field labels exist only as placeholders. Selection markers are inverted. Not a full accessibility audit, but these three are cheap — fix them first.",
+   "uk": "Службові тексти світло-сірим по білому не проходять мінімальний контраст — частина людей просто не читає їх. Підписи полів існують лише як підказка. Позначки вибору залиті навпаки. Повного аудиту доступності не було, але ці три речі дешеві — виправити першими."
+  },
+  {
+   "en": "SEO 100/100 means less than it seems",
+   "uk": "Оцінка SEO 100 зі 100 означає менше, ніж здається"
+  },
+  {
+   "en": "The only green Lighthouse score — but it checks basic hygiene only: a meta description, crawlable links, readable type. It doesn’t check what sells: no Product structured data (price and stock right in search results), and the catalogue lives on the home page with no URLs to rank.",
+   "uk": "Єдина зелена оцінка Lighthouse — але вона перевіряє лише базову гігієну: meta-опис, посилання, розмір тексту. Вона не перевіряє того, що приносить продажі: у товарів немає структурованих даних Product (ціна й наявність прямо в результатах пошуку), а каталог живе на головній і не має власних адрес, під які можна ранжуватись."
+  },
+  {
+   "en": "Analytics installed — order events unverified",
+   "uk": "Аналітика підключена — події замовлення треба перевірити"
+  },
+  {
+   "en": "Google Tag Manager and Analytics are on the site. Whether “added to cart”, “began checkout” and “paid” are sent is visible only from the owner’s account. Without them no change can be verified — there will only be a feeling of “seems better”.",
+   "uk": "Google Tag Manager і Google Analytics на сайті є. Чи передаються події «додав у кошик», «почав оформлення», «оплатив» — видно лише з акаунта власника. Без них жодна зміна не піддається перевірці: буде тільки відчуття «начебто краще»."
+  },
+  {
+   "en": "Instagram traffic that can’t be re-reached",
+   "uk": "Instagram дає трафік, який нічим не наздогнати"
+  },
+  {
+   "en": "Visitors come from Instagram, yet I saw no Meta pixel on the site — to be confirmed on the live site together with the events. Without it there is no retargeting: showing the very coffee a person looked at.",
+   "uk": "Люди приходять із Instagram, а пікселя Meta на сайті я не побачив — перевірити на живому сайті разом із подіями. Без нього втрачається ретаргетинг у Meta — показ саме того товару, який людина дивилась."
+  },
+  {
+   "en": "Legal pages: one dead, one missing",
+   "uk": "Юридичні сторінки: одна не відкривається, іншої немає"
+  },
+  {
+   "en": "“Terms” in the footer leads nowhere; I found no privacy policy. For a shop taking card payments both need to be in order, with the exact list of documents checked against the payment provider’s requirements. Company details in the footer are present — good, and rare. Moving the catalogue to its own page also needs redirects and an updated sitemap prepared in advance.",
+   "uk": "«Terms» у футері веде в нікуди, політики конфіденційності я не знайшов. Умови продажу й обробку персональних даних варто привести до ладу, а перелік документів звірити з вимогами платіжного сервісу. Реквізити у футері вказані — це добре й трапляється рідко. Винесення каталогу на окрему сторінку теж потребує заздалегідь підготованих редиректів і оновленої карти сайту."
+  },
+  {
+   "en": "What gets done first. Analytics events — I set them up myself, because without data no change can be verified; if products, sums or the completed order aren’t passed from the site, individual events will need a developer. Then contrast, field labels and the player’s weight — local changes, no rebuild.",
+   "uk": "Що з цього робиться в першу чергу. Налаштування аналітики веду сам — без цих даних жодну зміну неможливо перевірити; якщо дані про товари, суми чи завершене замовлення не передаються із сайту, для окремих подій знадобиться програміст. Далі — контраст, підписи полів і оптимізація плеєра: локальні зміни без перебудови сайту."
+  },
+  {
+   "en": "Structured data for products, catalogue redirects and the legal pages go on a separate list for the second iteration — so that restructuring doesn’t cost positions in Google.",
+   "uk": "Структуровані дані для товарів, редиректи каталогу й юридичні сторінки — окремим списком до другої ітерації, щоб зміна структури не коштувала позицій у Google."
+  },
+  {
+   "en": "15 / HOW OTHER ROASTERS SOLVE IT",
+   "uk": "15 / ЯК ЦЕ ВИРІШУЮТЬ ІНШІ ОБСМАЖУВАЧІ"
+  },
+  {
+   "en": "Patterns buyers already expect.",
+   "uk": "Рішення, яких покупець уже очікує."
+  },
+  {
+   "en": "Solutions that have become so common in coffee retail that the buyer takes them for granted.",
+   "uk": "Рішення, які в торгівлі кавою стали звичними настільки, що покупець їх уже очікує."
+  },
+  {
+   "en": "COMMON SOLUTION",
+   "uk": "ПОШИРЕНЕ РІШЕННЯ"
+  },
+  {
+   "en": "WHY IT WORKS",
+   "uk": "ЧОМУ ЦЕ ПРАЦЮЄ"
+  },
+  {
+   "en": "ON THIS SITE",
+   "uk": "НА ЦЬОМУ САЙТІ"
+  },
+  {
+   "en": "Filter by brew method",
+   "uk": "Фільтр за способом приготування"
+  },
+  {
+   "en": "People know their brewer, not the region name — one of the clearest filters for a buyer.",
+   "uk": "Людина знає свою кавоварку, а не назву регіону. Це один із найзрозуміліших фільтрів для покупця."
+  },
+  {
+   "en": "No filter, no search",
+   "uk": "Немає ні фільтра, ні пошуку"
+  },
+  {
+   "en": "Tasting notes and acidity on the card",
+   "uk": "Смакові ноти й кислотність на картці"
+  },
+  {
+   "en": "Comparison happens at a glance between cards, without page changes.",
+   "uk": "Порівняння відбувається поглядом між картками, без переходів."
+  },
+  {
+   "en": "On the product, not in the catalogue",
+   "uk": "Є на товарі, немає в каталозі"
+  },
+  {
+   "en": "Roast date on the bag and on the site",
+   "uk": "Дата обсмаження на пачці й на сайті"
+  },
+  {
+   "en": "The main proof of freshness and the main justification of the price.",
+   "uk": "Головний доказ свіжості й головне виправдання ціни."
+  },
+  {
+   "en": "Nowhere",
+   "uk": "Немає ніде"
+  },
+  {
+   "en": "A 2–3-question picker for newcomers",
+   "uk": "Підбір за 2–3 питаннями для новачків"
+  },
+  {
+   "en": "Removes the typical fear of picking the wrong one.",
+   "uk": "Знімає типовий страх обрати не те."
+  },
+  {
+   "en": "None",
+   "uk": "Немає"
+  },
+  {
+   "en": "Subscription with pause and skip-a-month",
+   "uk": "Підписка з паузою й пропуском місяця"
+  },
+  {
+   "en": "Creates a regular repurchase rhythm and helps forecast roasting volumes.",
+   "uk": "Створює регулярний сценарій повторної покупки й допомагає прогнозувати обсяги обсмаження."
+  },
+  {
+   "en": "A separate entrance for cafés",
+   "uk": "Окремий вхід для кав’ярень"
+  },
+  {
+   "en": "Wholesale and retail are different people with different questions and different baskets.",
+   "uk": "Опт і роздріб — різні люди з різними питаннями й різним чеком."
+  },
+  {
+   "en": "Wholesale price shown to retail buyers",
+   "uk": "Оптова ціна показана роздрібному покупцю"
+  },
+  {
+   "en": "Parcel-branch selection in the form",
+   "uk": "Вибір відділення Нової Пошти у формі"
+  },
+  {
+   "en": "The standard of Ukrainian e-commerce; without it the order is completed by phone.",
+   "uk": "Стандарт українського e-commerce; без нього замовлення добирається дзвінком."
+  },
+  {
+   "en": "No address field at all",
+   "uk": "Немає поля адреси взагалі"
+  },
+  {
+   "en": "16 / AUDIT SUMMARY & THE MATH",
+   "uk": "16 / ПІДСУМОК АУДИТУ І МАТЕМАТИКА"
+  },
+  {
+   "en": "Not a new design — a finished buying experience.",
+   "uk": "Не новий дизайн — добудований досвід покупки."
+  },
+  {
+   "en": "The brand and the product are already strong. The next step is helping to choose the coffee, letting people order without a phone call, and giving them a reason to return. The most expensive things right now are the simple ones: a missing address field, an unknown delivery cost, a wrong country in captions. Days to fix, not months.",
+   "uk": "Бренд і продукт уже сильні. Наступний крок — не новий дизайн, а користувацький досвід: допомогти обрати каву, дати оформити замовлення без дзвінка й повернутися знову. Найдорожче зараз коштують не складні речі, а прості: відсутнє поле адреси, невідома вартість доставки й невірна країна в описах. Це виправляється за дні, а не за місяці."
+  },
+  {
+   "en": "WHAT IT COSTS EVERY MONTH",
+   "uk": "СКІЛЬКИ ЦЕ КОШТУЄ ЩОМІСЯЦЯ"
+  },
+  {
+   "en": "≈ €240",
+   "uk": "≈ 11 500 ₴"
+  },
+  {
+   "en": "≈ 11 500 ₴ · per month",
+   "uk": "≈ 240 € · на місяць"
+  },
+  {
+   "en": "If the address-less form, the unknown delivery cost and the 22.9-second wait cost one order a day — €8 × 30, counted at the cheapest bag (385 ₴). The sum repeats every month while the path stays as it is; the fix is made once.",
+   "uk": "Якщо через форму без адреси, невідому доставку й 22,9 секунди до головного вмісту втрачається одне замовлення на день — 385 ₴ × 30, за найдешевшою пачкою. Ця сума повторюється кожного місяця, поки шлях покупки лишається таким; виправлення — один раз."
+  },
+  {
+   "en": "A SCENARIO FOR ONE HUNDRED BUYERS",
+   "uk": "СЦЕНАРІЙ ДЛЯ СТА ПОКУПЦІВ"
+  },
+  {
+   "en": "Buy once",
+   "uk": "Купують один раз"
+  },
+  {
+   "en": "€800",
+   "uk": "38 500 ₴"
+  },
+  {
+   "en": "Buy four times a year",
+   "uk": "Купують чотири рази на рік"
+  },
+  {
+   "en": "€3 200",
+   "uk": "154 000 ₴"
+  },
+  {
+   "en": "DIFFERENCE PER YEAR",
+   "uk": "РІЗНИЦЯ ЗА РІК"
+  },
+  {
+   "en": "+ €2 400",
+   "uk": "+115 500 ₴"
+  },
+  {
+   "en": "≈ 115 500 ₴",
+   "uk": "≈ 2 400 €"
+  },
+  {
+   "en": "What the same hundred buyers add if they return four times a year instead of once. Not a sales forecast — an illustration of repeat-purchase economics at the current bag price. How many orders it really is, the analytics funnel will show; that’s why it is the first work item, not the last.",
+   "uk": "Стільки додають ті самі сто покупців, якщо повертаються чотири рази на рік замість одного. Це не прогноз продажів, а ілюстрація економіки повторної покупки на поточній ціні пачки. Скільком саме замовленням це відповідає — покаже налаштований шлях до замовлення в аналітиці. Тому він і стоїть першим пунктом роботи, а не наприкінці."
+  },
+  {
+   "en": "I don’t forecast conversion — there is no data, and any figure would be invented. But multiplication on the client’s own prices shows the scale. Euro figures at ≈ 48 ₴ / €, the rate at the time of the audit.",
+   "uk": "Я не прогнозую конверсію — для цього немає даних, і будь-яка цифра була б вигаданою. Але множення робиться на власних цінах клієнта, і воно показує масштаб."
+  },
+  {
+   "en": "17 / THE PLAN · THREE ITERATIONS",
+   "uk": "17 / ПЛАН · ТРИ ІТЕРАЦІЇ"
+  },
+  {
+   "en": "Three steps. Nothing has to launch at once.",
+   "uk": "Три кроки. Не потрібно запускати все одразу."
+  },
+  {
+   "en": "Three iterations were proposed — each a complete stage with a result ready for implementation, so the owner can start with any one and stop after any one. The order is a recommendation: if wholesale for cafés matters more than the catalogue right now, that goes first.",
+   "uk": "Запропоновано три ітерації — кожна є завершеним етапом із готовим до впровадження результатом, тож власник може почати з будь-якої і зупинитись після будь-якої. Порядок — рекомендація: якщо опт для кав’ярень зараз важливіший за каталог, він іде першим."
+  },
+  {
+   "en": "ITERATION 1",
+   "uk": "ІТЕРАЦІЯ 1"
+  },
+  {
+   "en": "up to 2 weeks",
+   "uk": "до 2 тижнів"
+  },
+  {
+   "en": "Stop losing orders",
+   "uk": "Зупинка втрати замовлень"
+  },
+  {
+   "en": "Remove the barriers where the buyer has already decided to buy.",
+   "uk": "Прибрати бар’єри там, де покупець уже вирішив купити."
+  },
+  {
+   "en": "Checkout UX and logic",
+   "uk": "UX і логіка оформлення"
+  },
+  {
+   "en": "The cart-to-payment path built on usability and error-prevention principles: city and branch, delivery cost, sane defaults.",
+   "uk": "Шлях від кошика до оплати за принципами usability й запобігання помилкам: місто й відділення, вартість доставки, розумні значення за замовчуванням."
+  },
+  {
+   "en": "Visual hierarchy and typography",
+   "uk": "Візуальна ієрархія й типографіка"
+  },
+  {
+   "en": "Readability, contrast and states — the interface itself shows what to do next.",
+   "uk": "Читабельність, контраст і стани: інтерфейс сам показує, що робити далі."
+  },
+  {
+   "en": "Accessibility",
+   "uk": "Доступність"
+  },
+  {
+   "en": "Key screens against WCAG 2.2 AA: contrast, keyboard, field labels, tap targets.",
+   "uk": "Ключові екрани за критеріями WCAG 2.2 AA: контраст, клавіатура, підписи полів, зони натискання."
+  },
+  {
+   "en": "Responsive consistency",
+   "uk": "Адаптивність і консистентність"
+  },
+  {
+   "en": "The same behaviour on the phone and on the desktop.",
+   "uk": "Однакова поведінка інтерфейсу на телефоні й десктопі."
+  },
+  {
+   "en": "Measurability",
+   "uk": "Вимірюваність результату"
+  },
+  {
+   "en": "An analytics event structure that shows exactly where people leave the checkout.",
+   "uk": "Структура подій аналітики, щоб бачити, де саме люди залишають оформлення."
+  },
+  {
+   "en": "ITERATION 2",
+   "uk": "ІТЕРАЦІЯ 2"
+  },
+  {
+   "en": "3–4 weeks",
+   "uk": "3–4 тижні"
+  },
+  {
+   "en": "Optimise the coffee choice",
+   "uk": "Оптимізація вибору кави"
+  },
+  {
+   "en": "Help the buyer pick their lot with confidence — in ten seconds.",
+   "uk": "Допомогти покупцеві впевнено обрати свій сорт — за десять секунд."
+  },
+  {
+   "en": "Information architecture",
+   "uk": "Інформаційна архітектура"
+  },
+  {
+   "en": "The difference between lots is visible already in the catalogue, without page changes.",
+   "uk": "Різницю між сортами видно вже в каталозі, без переходів між сторінками."
+  },
+  {
+   "en": "Search and navigation",
+   "uk": "Пошук і навігація"
+  },
+  {
+   "en": "Paths for the expert and for the newcomer who doesn’t know coffee.",
+   "uk": "Сценарії і для знавця, і для новачка, який у каві не розбирається."
+  },
+  {
+   "en": "Behavioural psychology of choice",
+   "uk": "Поведінкова психологія вибору"
+  },
+  {
+   "en": "Less cognitive load and less fear of “picking the wrong one”.",
+   "uk": "Менше когнітивного навантаження й страху «обрати не те»."
+  },
+  {
+   "en": "Product visual system",
+   "uk": "Візуальна система продукту"
+  },
+  {
+   "en": "One hierarchy for specs, price and the primary action — built for fast scanning.",
+   "uk": "Єдина ієрархія характеристик, ціни й основної дії — під швидке сканування."
+  },
+  {
+   "en": "Mobile-first UX",
+   "uk": "Адаптивний UX"
+  },
+  {
+   "en": "Key scenarios designed for the phone first, fully adapted for the desktop.",
+   "uk": "Ключові сценарії насамперед для телефона, з повною адаптацією для десктопа."
+  },
+  {
+   "en": "ITERATION 3",
+   "uk": "ІТЕРАЦІЯ 3"
+  },
+  {
+   "en": "Repeat purchases and new revenue",
+   "uk": "Повторні покупки й новий дохід"
+  },
+  {
+   "en": "Turn the site into a system that brings the customer back.",
+   "uk": "Перетворити сайт у систему, яка повертає клієнта."
+  },
+  {
+   "en": "Retention and reorder",
+   "uk": "Утримання й повторна покупка"
+  },
+  {
+   "en": "Return scenarios, one-tap reorder, a future subscription.",
+   "uk": "Сценарії повернення, повторного замовлення й майбутньої підписки."
+  },
+  {
+   "en": "Order value",
+   "uk": "Збільшення цінності замовлення"
+  },
+  {
+   "en": "Relevant recommendations without aggressive selling or an overloaded path.",
+   "uk": "Релевантні рекомендації без агресивного продажу й перевантаження шляху."
+  },
+  {
+   "en": "New user scenarios",
+   "uk": "Нові користувацькі сценарії"
+  },
+  {
+   "en": "Separate paths for cafés, gifts and the Barista School.",
+   "uk": "Окремі шляхи для кав’ярень, подарунків і Школи бариста."
+  },
+  {
+   "en": "Behavioural design",
+   "uk": "Поведінковий дизайн"
+  },
+  {
+   "en": "Trust, social proof and lower risk of the first purchase.",
+   "uk": "Довіра, соціальне підтвердження й зниження ризику першої покупки."
+  },
+  {
+   "en": "Systemness",
+   "uk": "Системність"
+  },
+  {
+   "en": "Shared components and rules so the site doesn’t fall apart into different logics.",
+   "uk": "Спільні компоненти й правила, щоб сайт не розпадався на різні логіки."
+  },
+  {
+   "en": "WHY NOT A FULL REDESIGN",
+   "uk": "ЧОМУ НЕ ПОВНИЙ РЕДИЗАЙН"
+  },
+  {
+   "en": "By the site’s current state I don’t recommend it. It makes sense only if the brand separately decides to change its positioning, packaging or the whole visual system — then one coherent project beats redoing the same thing three times. The iterations aren’t lost in that case: the work carries over into the new project.",
+   "uk": "За поточним станом сайту я цей сценарій не рекомендую. Він має сенс лише якщо бренд окремо вирішить змінювати позиціювання, упаковку чи всю візуальну систему — тоді один цілісний проєкт дешевший, ніж тричі переробляти те саме. Ітерації при цьому не пропадають — зроблене входить у новий проєкт."
+  },
+  {
+   "en": "18 / DELIVERABLE & LEARNINGS",
+   "uk": "18 / РЕЗУЛЬТАТ І ВИСНОВКИ"
+  },
+  {
+   "en": "A report the owner can act on one step at a time.",
+   "uk": "Звіт, з яким власник може працювати покроково."
+  },
+  {
+   "en": "LEARNED · 01",
+   "uk": "ВИСНОВОК · 01"
+  },
+  {
+   "en": "An audit that gets acted on is an audit that prioritises. The critical / important / minor tag turned out to be the most useful thing on every page — the owner reads the red first and knows where the money leaks.",
+   "uk": "Аудит, за яким діють, — це аудит, який пріоритезує. Позначки критично / важливо / дрібне виявились найкориснішим елементом кожної сторінки: власник спершу читає червоне і знає, де витікають гроші."
+  },
+  {
+   "en": "LEARNED · 02",
+   "uk": "ВИСНОВОК · 02"
+  },
+  {
+   "en": "Cheap fixes first. A wrong country in a caption and a missing address field cost more than any redesign — and are fixed in days. Leading with them made the plan credible.",
+   "uk": "Спершу дешеві виправлення. Невірна країна в описі й відсутнє поле адреси коштують більше за будь-який редизайн — і виправляються за дні. Саме з них починається довіра до плану."
+  },
+  {
+   "en": "LEARNED · 03",
+   "uk": "ВИСНОВОК · 03"
+  },
+  {
+   "en": "Measure before promising. I named no conversion figure anywhere and made analytics the first work item — the only honest way to show the effect of a change to a small business.",
+   "uk": "Вимірювати, перш ніж обіцяти. Я ніде не назвав відсоток конверсії й поставив аналітику першим пунктом роботи — єдиний чесний спосіб показати малому бізнесу ефект від змін."
+  },
+  {
+   "en": "SELLING ONLINE?",
+   "uk": "ПРОДАЄТЕ ОНЛАЙН?"
+  },
+  {
+   "en": "Let’s find where your buyers leave.",
+   "uk": "Знайдімо, де йдуть ваші покупці."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "IT Smart School"
+  }
+ ],
+ "alts": [
+  "Catalogue card as it was on the site: price above the name, a wholesale line, the generic caption 100% arabica, Honduras",
+  "Three catalogue cards, all captioned 100% arabica, Colombia",
+  "Desktop buy box: two equal prices, an unlabelled grind select, Add to cart merged with the quantity control",
+  "More about the coffee: a single fifteen-line paragraph",
+  "Cart drawer: Total and To pay identical, Often bought together cards without prices, Place order and Clear basket buttons",
+  "Delivery and payment radio lists: pickup in Dnipro and cash on delivery preselected; unselected options drawn as filled circles",
+  "Order form: first name, last name, phone, email, additional information, Place order — no address fields",
+  "Home page first screen: brand name, tagline, a product carousel — no button",
+  "Barista school hero in 18+ mode: a blunt headline and a button that both promises details and jokes",
+  "01 Home — The floating player covers the start of the product name",
+  "02 Product top — Half a screen of emptiness between the header and the name",
+  "03 Buy box — Two equal prices, an unlabelled grind select, the button glued to the quantity",
+  "04 Description — One paragraph with no end",
+  "05 Specs — Roast, process and variety only at the very bottom, before the footer",
+  "06 Cart — “Check promo” as heavy as “Place order” — and above it",
+  "07 Cart total — “Total” equals “To pay” — the delivery line doesn’t exist",
+  "08 Delivery — Pickup preselected; solid circles read as chosen",
+  "09 Form — Labels only as placeholders; the player sits on the phone field",
+  "10 Submit — No address fields; “don’t call me” only under the button"
+ ]
+}

@@ -1,0 +1,222 @@
+/* E-commerce UX Audit case page, sections 14 to 16: the Lighthouse table, what to do, the benchmark of patterns and
+   the math. K5: labels are 12 px (10 px on the legacy page); heads on stone take the header's muted, and the red head
+   "On this site" is cream on a red mark in the light theme (red on stone is 3.72:1). The amber values are large bold
+   text (3.02:1 on paper, 5.35:1 in the dark theme). */
+
+/* 14 · Lighthouse in mobile mode. */
+.ca-lh {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 2px;
+  margin-top: 40px;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.ca-lh p {
+  padding: 18px 20px;
+  background: var(--surface);
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+.ca-lh .ca-k,
+.ca-bm .ca-k:nth-child(n) {
+  padding: 14px 20px;
+  background: var(--stone);
+  font-weight: 400;
+  font-size: var(--text-12);
+  line-height: 1.5;
+  letter-spacing: var(--track-chip);
+  color: var(--header-muted);
+}
+.ca-lh small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--text-13);
+  color: var(--muted);
+}
+.ca-lh p:nth-child(n+4):not(:nth-child(3n+1)) {
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: clamp(22px, 2.2vw, 30px);
+  color: var(--red-text);
+}
+.ca-lh p.ca-amber:nth-child(n) { color: var(--ca-amber); }
+.ca-lh .ca-lh__note {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  font-size: var(--text-14);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ca-tech__lists .ca-cell { padding: 26px; }
+.ca-tech__lists .ca-k {
+  margin-bottom: 14px;
+  letter-spacing: var(--track-chip);
+  color: var(--red-text);
+}
+.ca-tech__lists .ca-cell:first-child .ca-dots { color: var(--muted); }
+.ca-tech__lists .ca-cell + .ca-cell {
+  --dot: var(--ink);
+}
+.ca-tech__lists .ca-cell + .ca-cell .ca-k { color: var(--ink); }
+.ca-tech__lists .ca-cell > p:last-child {
+  margin: 16px 0 0;
+  font-weight: 600;
+  font-size: var(--text-14);
+  line-height: 1.55;
+}
+.ca-tech__cards { margin-top: 44px; }
+.ca-sev--is {
+  border: var(--rule-hair) solid var(--rule);
+  background: none;
+  color: var(--ink);
+}
+
+/* 15 · The benchmark: three columns; on a phone, a card per row. */
+.ca-bm {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 2px;
+  margin-top: 40px;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.ca-bm p {
+  padding: 16px 20px;
+  background: var(--surface);
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+.ca-bm p:nth-child(3n+1) {
+  font-weight: 600;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+.ca-bm p:nth-child(3n+2) { color: var(--muted); }
+.ca-bm p:nth-child(3n) {
+  font-weight: 600;
+  color: var(--red-text);
+}
+.ca-bm .ca-k:nth-child(3) { color: var(--red-text); }
+:root:not([data-theme="dark"]) .ca-bm .ca-k span {
+  padding: 2px 6px;
+  background: var(--red);
+  color: var(--cream);
+}
+
+/* 16 · What it costs every month, and what repeat purchases add. */
+.ca-math__grid { grid-template-columns: 1fr 1.5fr; }
+.ca-math__cost,
+.ca-math__scenario {
+  gap: 22px;
+}
+.ca-math__cost {
+  justify-content: space-between;
+  gap: var(--space-20);
+  padding: 30px;
+  background: var(--red);
+  color: var(--cream);
+}
+.ca-math__grid p:not(.ca-k) {
+  font-size: var(--text-15);
+  line-height: 1.6;
+}
+.ca-math .ca-math__cost .ca-k { color: inherit; }
+.ca-math p.ca-math__sum {
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+.ca-math__sum b {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 800;
+  font-size: clamp(36px, 4vw, 60px);
+  line-height: .95;
+  letter-spacing: -.03em;
+}
+.ca-math__scenario .ca-k { color: var(--muted); }
+.ca-math__bars {
+  gap: var(--space-16);
+}
+.ca-math__bars p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.ca-math__bars div:first-child p { color: var(--muted); }
+.ca-math__bars b {
+  font-family: var(--font-label);
+  color: var(--ink);
+}
+.ca-math__bars i {
+  display: block;
+  height: 16px;
+  background: var(--ink);
+}
+.ca-math__bars [data-width="25"] { background: linear-gradient(var(--muted) 0 0) 0 0 / 25% 100% no-repeat var(--hair); }
+.ca-math__diff {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 20px 22px;
+  border: var(--rule-mid) solid var(--rule);
+}
+.ca-math__diff .ca-math__sum {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.ca-math__diff b {
+  margin-bottom: 6px;
+  font-size: clamp(26px, 2.8vw, 40px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.ca-math .ca-math__diff > p,
+.ca-math__scenario > p:last-child {
+  font-size: var(--text-14);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ca-math .ca-math__scenario > p:last-child { font-size: var(--text-13); }
+
+@media (max-width: 900px) {
+  .ca-lh { grid-template-columns: 1.4fr 1fr 1fr; }
+  .ca-lh p,
+  .ca-lh .ca-k,
+  .ca-lh .ca-lh__note { padding: 12px 10px; }
+  .ca-lh p:nth-child(n+4):not(:nth-child(3n+1)) {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  .ca-bm,
+  .ca-math__diff { grid-template-columns: 1fr; }
+  .ca-bm .ca-k:nth-child(n) { display: none; }
+  .ca-bm p:nth-child(3n+1) {
+    position: relative;
+    z-index: 1;
+    margin: 3px 0 -2px;
+    padding-bottom: 4px;
+  }
+  .ca-bm p:nth-child(3n+2) {
+    margin-bottom: -2px;
+    padding-top: 0;
+    padding-bottom: 10px;
+  }
+  .ca-bm p:nth-child(3n) { padding-top: 0; }
+  .ca-bm p:nth-child(3n)::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-label);
+    font-weight: 400;
+    font-size: var(--text-12);
+    letter-spacing: var(--track-chip);
+    color: var(--muted);
+  }
+}
