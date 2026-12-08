@@ -1,0 +1,61 @@
+/* The app pages (privacy and support of the iOS apps): a hero with the page's name, then the text in one column. */
+
+.app-hero {
+  padding: 64px var(--app-side);
+  background: var(--surface);
+  border-bottom: var(--rule-thick) solid var(--rule);
+}
+.app-page {
+  /* The legacy pages' sides: 48 px, 20 px on phones and tablets. */
+  --app-side: 48px;
+  --app-column: 760px;
+}
+@media (max-width: 900px) {
+  .app-page { --app-side: var(--space-20); }
+}
+.app-hero__inner,
+.app-text__inner { max-width: var(--app-column); }
+.app-hero__kicker {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.app-hero__title {
+  margin: var(--space-20) 0 0;
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: .92;
+  letter-spacing: -.03em;
+}
+.app-hero__note {
+  margin: var(--space-22) 0 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  color: var(--muted);
+}
+
+.app-text {
+  padding: 56px var(--app-side) 80px;
+  background: var(--paper);
+}
+.app-text__para,
+.app-text__list {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.app-text__list { padding-left: var(--space-22); }
+.app-text__item { margin: 0 0 8px; }
+.app-text__heading {
+  margin: 40px 0 var(--space-14);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -.01em;
+}
+.app-text__question {
+  margin: 28px 0 8px;
+  font-weight: 700;
+  font-size: 18px;
+}
+.app-text__link { border-bottom: var(--rule-mid) solid var(--red); }

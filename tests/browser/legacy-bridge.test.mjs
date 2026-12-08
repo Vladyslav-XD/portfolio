@@ -1,5 +1,6 @@
-// Between the case pages (legacy, not rebuilt yet) and the rebuilt pages: a normal page load each way, and Back
-// works. Delete this file with the last legacy page (rebuild step 4).
+// Between the case pages not rebuilt yet (legacy) and the rebuilt pages: a normal page load each way, and Back
+// works. Mocktail Finder and Race Planner stand for the legacy case pages; Pace Tape, rebuilt in step 4, for the
+// rebuilt ones. Delete this file with the last legacy page (rebuild step 4).
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,11 +12,11 @@ let browser;
 before(async () => { browser = await startBrowser(); });
 after(async () => { await browser?.close(); });
 
-const options = { timeout: 90000, skip: !legacy.pages.some((page) => page.file === 'pace-tape.html') };
+const options = { timeout: 90000, skip: !['mocktail-finder.html', 'race-planner.html'].every((file) => legacy.pages.some((page) => page.file === file)) };
 // Runs before the page's own scripts: marks the document, so a real page load shows as a new mark.
 const PROBE = 'window.__mark = Math.random();';
 const HOME = `document.querySelector('[data-js="work"]') !== null && document.querySelector('.site-header') !== null`;
-const CASE = `location.pathname === '/pace-tape.html' && document.querySelector('[id$="-root"]') !== null`;
+const CASE = `location.pathname === '/mocktail-finder.html' && document.querySelector('[id$="-root"]') !== null`;
 const PAINTINGS = `location.pathname === '/art.html' && document.querySelector('.art-hero') !== null`;
 const first = (href) => `document.querySelector('a[href="${href}"]')`;
 /**
@@ -32,7 +33,7 @@ test('the home page and a case page: a normal page load each way, and Back works
   try {
     await until(page, HOME);
     const mark = await page.evaluate('window.__mark');
-    await clickOn(page, '[data-js="work-read"][href="/pace-tape.html"]');
+    await clickOn(page, '[data-js="work-read"][href="/mocktail-finder.html"]');
     await until(page, CASE);
     const caseMark = await page.evaluate('window.__mark');
     assert.notEqual(caseMark, mark, 'the case page is a new document');
@@ -49,7 +50,7 @@ test('the home page and a case page: a normal page load each way, and Back works
 });
 
 test('a case page links to the sections of the rebuilt home page: Work, About and Let’s Talk arrive where they should', options, async () => {
-  const page = await browser.open('/pace-tape.html', { width: 1280, inject: PROBE });
+  const page = await browser.open('/mocktail-finder.html', { width: 1280, inject: PROBE });
   try {
     await until(page, CASE);
     await follow(page, first('index.html#about'));
@@ -67,7 +68,7 @@ test('a case page links to the sections of the rebuilt home page: Work, About an
 });
 
 test('a case page and Paintings: a normal page load, and Back shows the case page again', options, async () => {
-  const page = await browser.open('/pace-tape.html', { width: 1280, inject: PROBE });
+  const page = await browser.open('/mocktail-finder.html', { width: 1280, inject: PROBE });
   try {
     await until(page, CASE);
     const mark = await page.evaluate('window.__mark');
@@ -80,17 +81,38 @@ test('a case page and Paintings: a normal page load, and Back shows the case pag
 });
 
 test('two case pages still swap in place (the legacy soft navigation), and Back returns to where the first was scrolled', options, async () => {
-  const page = await browser.open('/pace-tape.html', { width: 1280, inject: PROBE });
+  const page = await browser.open('/mocktail-finder.html', { width: 1280, inject: PROBE });
   const shown = (file, title) => `location.pathname === '/${file}' && document.title.startsWith('${title}') && document.querySelector('[id$="-root"]') !== null`;
   try {
     await until(page, CASE);
     const mark = await page.evaluate('window.__mark');
     await page.evaluate('scrollTo(0, 600)');
-    await follow(page, `[...document.querySelectorAll('a[href="mocktail-finder.html"]')].find((link) => link.getClientRects().length)`);
-    await until(page, shown('mocktail-finder.html', 'Mocktail Finder'));
+    await follow(page, `[...document.querySelectorAll('a[href="race-planner.html"]')].find((link) => link.getClientRects().length)`);
+    await until(page, shown('race-planner.html', 'Race Planner'));
     assert.deepEqual(await page.evaluate('[window.__mark, Math.round(scrollY)]'), [mark, 0], 'the same document, the new page at its top');
     await page.evaluate('history.back()');
-    await until(page, `${shown('pace-tape.html', 'Pace Tape')} && Math.round(scrollY) === 600`);
+    await until(page, `${shown('mocktail-finder.html', 'Mocktail Finder')} && Math.round(scrollY) === 600`);
     assert.equal(await page.evaluate('window.__mark'), mark);
+  } finally { page.disconnect(); }
+});
+
+test('the rebuilt Pace Tape page and the legacy pages: its next card and the legacy page\'s privacy link are normal page loads, and Back works', options, async () => {
+  const page = await browser.open('/pace-tape.html', { width: 1280, inject: PROBE });
+  const PACE = `location.pathname === '/pace-tape.html' && document.querySelector('.pt-hero') !== null`;
+  const PRIVACY = `location.pathname === '/mocktail-finder-privacy.html' && document.querySelector('meta[name="vf-pages"]') !== null`;
+  try {
+    await until(page, PACE);
+    const mark = await page.evaluate('window.__mark');
+    await follow(page, `document.querySelector('.case-next__card[href="/mocktail-finder.html"]')`);
+    await until(page, CASE);
+    const caseMark = await page.evaluate('window.__mark');
+    assert.notEqual(caseMark, mark, 'the legacy page is a new document');
+    await follow(page, first('mocktail-finder-privacy.html'));
+    await until(page, PRIVACY);
+    assert.notEqual(await page.evaluate('window.__mark'), caseMark, 'the rebuilt app page is a new document');
+    await page.evaluate('history.back()');
+    await until(page, CASE);
+    await page.evaluate('history.back()');
+    await until(page, PACE);
   } finally { page.disconnect(); }
 });

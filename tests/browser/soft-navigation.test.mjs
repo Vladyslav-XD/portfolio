@@ -261,9 +261,9 @@ test('legacy pages, new tabs, modified clicks and anchors are left to the browse
   await page.press('Enter');
   await untilEqual(page, '[location.pathname, location.hash, window.__mark, window.__pushed.length]', ['/art.html', '#main', mark, 0], 'the skip link is an anchor on this page');
   // Paintings links to no legacy page itself; the home page does (its case pages), so one of those links is borrowed.
-  await page.evaluate(`document.querySelector('.site-footer__home').setAttribute('href', '/pace-tape.html')`);
+  await page.evaluate(`document.querySelector('.site-footer__home').setAttribute('href', '/mocktail-finder.html')`);
   await clickOn(page, '.site-footer__home');
-  assert.ok(await until(page, `location.pathname === '/pace-tape.html' && window.__mark !== ${mark}`), 'a link to a legacy page is a normal load');
+  assert.ok(await until(page, `location.pathname === '/mocktail-finder.html' && window.__mark !== ${mark}`), 'a link to a legacy page is a normal load');
 }));
 
 test('without JavaScript the language link loads the other page', options, () => withPage('/art.html', { width: 1280, scripts: false, inject: '' }, async (page) => {

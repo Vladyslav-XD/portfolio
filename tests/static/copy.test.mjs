@@ -9,7 +9,9 @@ import { builtPages, readDist, readTree, requireDist } from '../lib/site.mjs';
 requireDist();
 
 const allowed = JSON.parse(readFileSync(new URL('./allowed.json', import.meta.url), 'utf8'));
-// Each phone story keeps its own list next to it (tests/static/allowed/<story>.json: { dashes, latinOnUkrainianPages }).
+// Each project keeps its own list next to it, for its phone story and its case page, and so does each app page
+// (tests/static/allowed/<id>.json: { dashes, latinOnUkrainianPages }). The case pages and the app pages keep the legacy
+// pages' texts word for word, long dashes and English names included (rebuild step 4).
 const storyLists = new URL('./allowed/', import.meta.url);
 for (const file of readdirSync(storyLists).filter((name) => name.endsWith('.json'))) {
   const list = JSON.parse(readFileSync(new URL(file, storyLists), 'utf8'));

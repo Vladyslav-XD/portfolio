@@ -1,0 +1,203 @@
+/* Pace Tape case page, section 07: the TestFlight round, in the legacy page's look. Its calls reuse the frame of
+   section 06 (pace-tape-decisions.css); what stands beside them is on the app's paper in both themes.
+   K5: labels are 12 px (10 and 11 px on the legacy page); the red "rejected" label on the app's paper is cream on a
+   red mark (red on that paper had 4.3:1). */
+
+.pt-testflight { --case-title-width: 900px; }
+
+/* What the test found, and how each fix was made. */
+.pt-grid--found { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.pt-found {
+  padding: 26px var(--space-24);
+  background: var(--surface);
+}
+.pt-found__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  font-weight: 700;
+}
+.pt-found__label--red { color: var(--red-text); }
+.pt-found__label--blue { color: var(--blue-text); }
+.pt-found__list {
+  margin: var(--space-10) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-found__item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-10);
+  padding: 9px 0;
+  border-bottom: 1.5px solid var(--hair);
+  line-height: 1.45;
+}
+.pt-found__number,
+.pt-process__number {
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.pt-process {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: var(--rule-thick) solid var(--rule);
+  border-top: 0;
+  background: var(--rule);
+  list-style: none;
+}
+.pt-process__step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px var(--space-16);
+  background: var(--stone);
+}
+.pt-process__text {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.pt-testflight .case-subtitle { margin-bottom: 18px; }
+
+/* Build 1 and after, side by side on the app's paper. */
+.pt-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.pt-pairs__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: 18px;
+  background: var(--pt-paper);
+  color: var(--pt-ink);
+}
+.pt-pairs__shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.pt-shot {
+  position: relative;
+  margin: 0;
+}
+.pt-shot__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 270 / 584;
+  object-fit: cover;
+  border: var(--rule-mid) solid var(--pt-ink);
+}
+.pt-shot__image--after { object-position: top; }
+.pt-shot__tag {
+  position: absolute;
+  top: 6px;
+  padding: 3px 6px;
+  font-size: var(--text-12);
+}
+.pt-shot__tag--build {
+  left: 6px;
+  background: var(--pt-ink);
+  color: var(--pt-paper);
+}
+.pt-shot__tag--after {
+  right: 6px;
+  background: var(--pt-run);
+  color: var(--pt-ink);
+}
+.pt-pairs__caption {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--text-15);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: pretty;
+}
+.pt-pairs__note { margin-top: var(--space-12); line-height: 1.6; }
+
+/* The calls of the round. */
+.pt-testflight .pt-testflight__calls { margin-bottom: 6px; }
+.pt-testflight__hint { margin: 0 0 18px; }
+.pt-round { background: var(--surface); }
+.pt-round__pair {
+  display: grid;
+  gap: var(--space-5);
+}
+.pt-badge--blue { background: var(--blue); }
+.pt-options {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-15);
+  line-height: 1.5;
+}
+.pt-option {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: var(--space-10);
+  align-items: baseline;
+}
+.pt-option__label {
+  justify-self: start;
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  font-weight: 700;
+  color: var(--red-text);
+}
+.pt-option__text { color: var(--muted); }
+.pt-option--chosen .pt-option__label {
+  padding: 2px 6px;
+  background: var(--pt-run);
+  color: var(--pt-ink);
+}
+.pt-option--chosen .pt-option__text {
+  font-weight: 600;
+  color: inherit;
+}
+.pt-round__block {
+  padding-top: var(--space-12);
+  border-top: 1.5px solid var(--hair);
+}
+.pt-call__title + .pt-round__block {
+  padding-top: 0;
+  border-top: 0;
+}
+.pt-small--blue { color: var(--blue-text); }
+.pt-round__text,
+.pt-round__list {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.55;
+}
+.pt-round__list {
+  padding-left: 18px;
+  line-height: 1.6;
+  list-style-type: disc; /* inside the list of rounds it would get circles */
+}
+.pt-limits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-limit {
+  padding: 5px 8px;
+  border: 1.5px solid var(--rule);
+  font-size: var(--text-12);
+}

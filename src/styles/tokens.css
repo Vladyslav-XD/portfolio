@@ -55,6 +55,21 @@
   --pt-swim: #00C8FF;
   --pt-bike: #B6FF00;
   --pt-run: #FF3EA5;
+  /* Pace Tape case page, the demos of section 06: white cards, the soft shadow it said no to, the note under the
+     type demo, a struck-out line; the grey iOS form it said no to, with greys and a blue that pass 4.5:1 (K5). */
+  --pt-white: #FFFFFF;
+  --pt-soft-edge: #d9d6cc;
+  --pt-soft-shadow: rgba(10, 10, 10, .28);
+  --pt-note: #45433D;
+  --pt-struck: #8a877e;
+  --pt-mock-ground: #F2F2F7;
+  --pt-mock-ink: #1c1c1e;
+  --pt-mock-muted: #6e6e73;
+  --pt-mock-blue: #0071E3;
+  --pt-mock-ad: #d1d1d6;
+  --pt-mock-ad-text: #48484a;
+  /* Figma's canvas grey, around the final screens of section 07. */
+  --pt-figma: #3a3a3a;
 
   /* Mocktail Finder: the app's paper, its teal and mint, and the white glass of the cover. */
   --mf-paper: #EDEBE4;

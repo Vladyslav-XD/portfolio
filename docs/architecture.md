@@ -19,13 +19,15 @@ build/            the build script and its helpers (Node, standard library only)
   legacy.json     pages and folders still copied unchanged (empty at the end of step 4)
   lib/            html tag, i18n, image sizes, fingerprints, sitemap, HTML reader, static server, legacy kit
 src/
-  pages/          one module per page: metadata + a render function
-  components/     functions (props) → HTML string (the banner, Privacy panel and Privacy control render in the browser too)
-  data/           all copy as { en, uk }, plus lists (paintings, work rows, navigation); stories/ (one file per phone story)
+  pages/          one module per page: metadata + a render function; cases/ (one module per case page)
+  components/     functions (props) → HTML string (the banner, Privacy panel and Privacy control render in the browser too);
+                  case/ (the parts every case page shares, and <id>/ for each case)
+  data/           all copy as { en, uk }, plus lists (paintings, work rows, navigation); stories/ (one file per phone story),
+                  cases/<id>/ (the texts of a case page), apps/ (the four app pages)
   styles/         tokens.css, fonts.css, base.css, components/*.css, pages/*.css, home/*.css (the sections of the home page),
-                  stories/*.css (the frame, the shared slides, one file per story)
+                  stories/*.css (the frame, the shared slides, one file per story), case/*.css (the case pages)
   scripts/        browser code: boot.js, app.js, analytics.js, page-events.js, pages/*.js (one entry per page), features/*.js,
-                  navigation/*.js, consent/*.js (answer, banner, Privacy panel), story/ (touch on a slide), hero/, about/, talk/ (arithmetic and texts
+                  navigation/*.js, consent/*.js (answer, banner, Privacy panel), story/ (touch on a slide), case/ (a case page's demos), hero/, about/, talk/ (arithmetic and texts
                   without DOM, unit-tested), legacy/*.js (the legacy pages' share, until step 4)
 public/           static files copied as they are (fonts, images, audio, favicon)
 tests/            quality/, unit/, static/, browser/, legacy/, lib/
@@ -216,7 +218,7 @@ Every page measures with three services, the rebuilt pages and the legacy pages 
 
 An event goes to Vercel as `va('event', { name, data })`, to Clarity as `clarity('event', name)` and to Google Analytics as `gtag('event', name, data)`, the same names and data; the last two only after "Allow".
 
-The click and pointer events of the rebuilt pages are in `src/scripts/page-events.js` (`CLICKS`: a selector, the event name, how its data is read from the element); `app.js` starts it for every page view. When a control is added or rebuilt, add its event there. The legacy pages (the case pages) send theirs through `src/scripts/legacy/events.js`: `theme_toggle`, `lang_toggle`, `privacy_open` and the link events (`cv_download`, `contact_click`, `outbound_click`), which it takes from `page-events.js`.
+The click and pointer events of the rebuilt pages are in `src/scripts/page-events.js` (`CLICKS`: a selector, the event name, how its data is read from the element); `app.js` starts it for every page view. When a control is added or rebuilt, add its event there. The legacy pages (the case pages not rebuilt yet) send theirs through `src/scripts/legacy/events.js`: `theme_toggle`, `lang_toggle`, `privacy_open` and the link events (`cv_download`, `contact_click`, `outbound_click`), which it takes from `page-events.js`.
 
 `privacy_open` was sent by the home page only, for its own Privacy link; the shared Privacy control now sends it on every page that has one. Three differences from the legacy script, all on purpose: a Ukrainian page reports the same `page` as the English one (the language is in `lang`, as before, when both languages shared one address); `lang_toggle` is sent on the click, before the other page arrives; the 404 page reports its real theme (the legacy one always said `light`). A fourth, a fix: a legacy page keeps its theme on its own root (`#vf-root`, `#pt-root` …); the legacy runtime's `#dc-root` comes first in the page and has no theme, so the old script reported `light` on dark case pages. `themeRoot()` takes the root that has a `data-theme`.
 
@@ -289,6 +291,21 @@ A story is a short phone version of a case: slides in the product's own colours 
 - **Small phones.** A slide is designed at 390 × 844 and holds at 360 × 560, 390 × 664 and 402 × 660: pictures give way first (flexible boxes, `min-height: 0`, the picture keeps its shape), then the slide scrolls. Nothing is cut, no text is under 12 px. `tests/browser/story-slides.test.mjs` checks every slide so.
 - **Without JavaScript** every slide stands one under another with the links of the last slide; the progress, the bar and the Privacy control (it needs a script) are hidden.
 - **Pictures and fonts** are self-hosted: screenshots in `public/assets/images/stories/<id>/`, loaded lazily (the current and the next slide's `<img>` load at once; a picture a style sheet draws loads when its slide shows); a product font in `public/assets/fonts/<font>/` with its licence (Pace Tape: Sofia Sans Extra Condensed, SIL OFL).
+
+## Case pages
+
+A case page is the long version of a project, rebuilt in step 4 from the legacy page with its look, its texts and its behaviour: `/<id>.html` in English (the legacy address) and `/uk/<id>.html` in Ukrainian. Pace Tape came first (step 4, part 1); the other ten follow.
+
+- **The page.** `src/pages/case.mjs` (`casePage`) makes the page module from `src/pages/cases/<id>.mjs`: the shared header with "← All work" (to `/#works`), the case's sections, the shared footer with Privacy, and the cursor ring of the legacy case pages, which grows over links and buttons (`data-grow`). The title is the legacy page's. The description is the legacy page's, or else the work row's lead line and description; the Ukrainian page always takes the row's Ukrainian texts.
+- **Shared parts** (`src/components/case/parts.mjs`, `src/styles/case/case.css`): a section with its kicker, its title (it rises into place, not with reduced motion and not when the language switch keeps the place) and its lead; the numbered list; the red call to action, which wipes in; the card of the next project.
+- **A case's own parts.** Templates in `src/components/case/<id>/`; texts in `src/data/cases/<id>/`, word for word the legacy page's (a text the legacy page had in English only, such as an image description, gets new Ukrainian marked `draft()` for Vlad's OK); styles in `src/styles/case/<id>-*.css` with the product's colours as tokens with its prefix; the script `src/scripts/pages/case-<id>.js`, its features in `src/scripts/case/`. The hero is `.case-hero`: its pictures load at once, all others lazily.
+- **Pace Tape**, twelve sections. Section 06 has seven demos: two buttons switch a demo between the option it said no to and the chosen one (`data-choice` on the demo, `aria-pressed` on the buttons); a slider cuts between before and after (`--split`); the type demo's digits count for 5 s at most while it is in view, and stand at 4:41 with reduced motion; the ticker's joke follows a pace slider and plays again with Replay. Section 07's pace is a slider (a drag of 6 px is one second; the arrow keys, Home and End). Without a script each demo shows its chosen option and the buttons and sliders are hidden. The app's faces, Sofia Sans Extra Condensed and Fixel Text Medium, are in `fonts-pace-tape.css` (shared with the story). A table and the timeline (from 1100 px down) scroll sideways inside their own box, which takes the keyboard's focus.
+- **K5** (rebuild step 4): no text under 12 px (the legacy 10 and 11 px labels are 12 px); a red label on the app's paper is cream on a red mark; the yellow letter is ink on a yellow mark; the greys and the blue of the grey form are darker. Each change is listed in the CHANGELOG.
+- **Tests.** `case-texts` (static) keeps every text and image description of the legacy page on the rebuilt one (`tests/static/fixtures/case-texts/<id>.json`, taken from the legacy page); `case-pace-tape` (browser) the demos; `pages` the usual checks at every size, in both languages and themes.
+
+## App pages
+
+The privacy and support pages of Pace Tape and Mocktail Finder, which the App Store links to: `src/pages/app-page.mjs`, their texts in `src/data/apps/<id>.mjs`. They answer at their legacy addresses (`/<id>.html`), the Ukrainian ones at `/uk/<id>.html`, and are not in the sitemap. No word of their texts changed: `tests/static/app-pages.test.mjs` compares every word with `tests/static/fixtures/app-texts.json`, taken from the legacy pages. A text the legacy page had in English only stays English on the Ukrainian page, marked `lang="en"`. Their header leads to Work and Paintings only.
 
 ## 404
 
@@ -375,12 +392,16 @@ Uncompressed bytes, checked by `tests/static/budgets.test.mjs`. A budget is a ce
 | Paintings | 22 KB | 30 KB | 40 KB |
 | 404 | 5 KB | 16 KB | 30 KB |
 | Each phone story | 48 KB | 40 KB | 56 KB |
+| Each app page | 32 KB | 28 KB | 40 KB |
+| Each case page | 120 KB | 72 KB | 48 KB |
 
 After rebuild step 2 the pages weigh: home 121.5 KB HTML (142.7 KB in Ukrainian), 76.5 KB CSS, 87.4 KB JS in 38 files; Paintings 17.9 KB HTML (19.6 KB in Ukrainian), 25.9 KB CSS, 36.5 KB JS; 404 3.5 KB HTML (2.9 KB in Ukrainian), 13.6 KB CSS, 26.6 KB JS. About 9 KB of each style sheet is the `@font-face` list. About 23 KB of the JS is the shared part every page loads (page life, soft navigation with the language switch that keeps the place, analytics with the events of all pages and the consent gate); it is cached once for the whole site. The banner and the Privacy panel load only when needed and are not counted.
 
 The home page's HTML is large because nothing is fetched later: every project with its details, More about me, ten answers and five recommendations are in the page, in one language (Ukrainian text takes two bytes a letter). The 52 principles of the hero are a data module (6.6 KB of the JS). For comparison, the legacy home page was one file of 575 KB (both languages, styles and scripts inline) and loaded React (139 KB) and the Claude Design runtime (57 KB) on top.
 
 The phone stories (rebuild step 3): Pace Tape, 13 slides, weighs 27.0 KB HTML (30.6 KB in Ukrainian), 30.3 KB CSS (1.6 KB of it the product font's `@font-face`), 38.8 KB JS in 19 files; its six screenshots are 540 KB of JPEG and load one slide ahead. The budget leaves room for the longer stories (up to 14 slides) and their own slides and motion. With all eleven (part 2): HTML 18.3–31.3 KB (Drug Dozy, 6 slides, to Mocktail Finder, 14; 20.9–35.1 KB in Ukrainian), CSS 31.0–37.9 KB, JS 38.3 KB (CHARON 47.1 KB with the ravens, Tverdokhlib 39.2 KB with the emblem); pictures from none (Drug Dozy) to 1.8 MB (Tverdokhlib), the boards' own files.
+
+The app pages (step 4) weigh 12.9–22.9 KB HTML (the Ukrainian privacy text of Pace Tape is the longest), 21.0 KB CSS, 33.9 KB JS. The Pace Tape case page, the longest case with seven demos, weighs 76.4 KB HTML (94.2 KB in Ukrainian), 59.7 KB CSS and 40.2 KB JS; its pictures load lazily, apart from the icon and the three screens of its hero.
 
 History of the JS budgets: +6 KB with consent and +2 KB with the reload after a new deployment (step 1); Paintings 32 → 40 KB and 404 22 → 30 KB in step 2, when the events of all pages moved into one shared module and the language switch learned to keep the place (see the CHANGELOG). The 404 HTML budget went from 4 to 5 KB in step 3: every page lists the addresses soft navigation may swap in, two more for each story.
 
@@ -389,6 +410,8 @@ History of the JS budgets: +6 KB with consent and +2 KB with the reload after a 
 **Add a page.** Create `src/data/<page>.mjs` (copy, with a title and a description), `src/pages/<page>.mjs` (metadata + `render`), `src/styles/pages/<page>.css`, and `src/scripts/pages/<page>.js` (it exports `features` and calls `mount(features)`). Add the page to `src/pages/index.mjs`; soft navigation then handles links to it (set `soft: false` on a page that must always be a real load). Add budgets in `tests/static/budgets.test.mjs`. If it replaces a legacy page, remove that page from `build/legacy.json` and from the exclusion list in `vercel.json`, and delete the old file.
 
 **Add a story.** Write `src/data/stories/<id>.mjs` from the boards (the kinds of slide in `components/story/slides.mjs`; a slide of its own goes into `components/story/<id>.mjs` and is added to `KINDS`), put its pictures into `public/assets/images/stories/<id>/`, add it to `stories` in `src/data/stories.mjs` and add `styles/stories/<id>.css` (its colours as tokens in `tokens.css`). The page, the phone link of its work row, "Next story" of the story before it, the sitemap and the tests follow.
+
+**Rebuild a case page.** Put its texts into `src/data/cases/<id>/` (word for word from the legacy page; new Ukrainian as `draft()`), its templates into `src/components/case/<id>/` (the shared parts first), its styles into `src/styles/case/` and its pictures into `public/assets/images/<id>/`; write `src/pages/cases/<id>.mjs` with `casePage` and add it to `src/pages/index.mjs`. Take its texts for `tests/static/fixtures/case-texts/<id>.json` from the legacy page, add its allowed dashes and English names to `tests/static/allowed/<id>.json`, remove it from `build/legacy.json`, `LEGACY_PAGES` in `src/data/site.mjs` and the CSP rule in `vercel.json`, and regenerate `tests/static/unreferenced-legacy.json`.
 
 **Add a painting.** Put the WebP into `public/assets/images/art/`, add one entry to `src/data/paintings.mjs`. Sizes, the counter and both languages follow.
 

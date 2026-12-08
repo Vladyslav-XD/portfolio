@@ -24,8 +24,15 @@ const BUDGETS = {
   // 30.3 KB CSS, 38.8 KB JS. Headroom for the longer stories and their special slides; pictures load lazily.
   // JS 48 → 56 KB in part 2: CHARON's ravens bring the story's JS to 47.8 KB.
   story: { html: 48 * KB, css: 40 * KB, js: 56 * KB },
+  // The four app pages (privacy and support of Pace Tape and Mocktail Finder), rebuild step 4: 22.9 KB HTML at most
+  // (the Ukrainian privacy text of Pace Tape), 21.0 KB CSS, 33.9 KB JS.
+  app: { html: 32 * KB, css: 28 * KB, js: 40 * KB },
+  // Every case page, rebuild step 4. Pace Tape, the longest case with seven demos: 76.4 KB HTML (94.2 KB in
+  // Ukrainian), 59.7 KB CSS, 40.2 KB JS. Pictures load lazily.
+  case: { html: 120 * KB, css: 72 * KB, js: 48 * KB },
 };
-const budgetOf = (id) => BUDGETS[id] || (id.startsWith('story-') ? BUDGETS.story : undefined);
+/** A page's own budget, else the one of its kind (case, app) or of the stories. */
+const budgetOf = ({ id, page }) => BUDGETS[id] || BUDGETS[page.kind] || (id.startsWith('story-') ? BUDGETS.story : undefined);
 
 // A script the page loads; structured data (JSON-LD) is a block of the page itself and counts as HTML.
 const isScriptFile = (node) => node.tag === 'script' && node.attrs.type !== 'application/ld+json';
@@ -43,7 +50,7 @@ function weigh(built) {
 
 for (const built of builtPages) {
   test(`${built.url}: HTML, CSS and JS are within budget`, () => {
-    const budget = budgetOf(built.id);
+    const budget = budgetOf(built);
     assert.ok(budget, `no budget for page "${built.id}": add one to tests/static/budgets.test.mjs`);
     const actual = weigh(built);
     for (const kind of ['html', 'css', 'js']) {

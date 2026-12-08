@@ -1,5 +1,7 @@
 // Each English page has a Ukrainian twin with the same structure: same elements, classes and attributes.
-// Only texts and addresses differ, and which language the switch marks as current.
+// Only texts and addresses differ, which language the switch marks as current, and which passages carry a lang of
+// their own (a passage in the other language: an English name on a Ukrainian page, the app's Ukrainian heading on an
+// English one).
 // The copy and the title in the other language on the 404 page are left out.
 
 import { test } from 'node:test';
@@ -14,7 +16,7 @@ requireDist();
 function outline(node, depth = 0, out = []) {
   for (const child of node.children) {
     if (child.type !== 'element' || 'data-alternate' in child.attrs) continue;
-    const names = Object.keys(child.attrs).filter((name) => name !== 'data-alternate-lang' && !name.startsWith('data-title-')).sort().join(' ');
+    const names = Object.keys(child.attrs).filter((name) => name !== 'data-alternate-lang' && name !== 'lang' && !name.startsWith('data-title-')).sort().join(' ');
     const classes = (child.attrs.class || '').split(/\s+/).filter((name) => !name.endsWith('--current')).join(' ');
     out.push(`${'  '.repeat(depth)}<${child.tag} class="${classes}" [${names}]>`);
     outline(child, depth + 1, out);

@@ -1,3 +1,84 @@
+# Rebuild step 4, part 1: shared case-page parts, the four app pages and Pace Tape (2026-12-08)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 4", part 1: the parts every case page shares, the Pace Tape case page and the four app pages, in English and Ukrainian; push, check the preview, report. Vlad's yes covers every push of rebuild until the end of step 4; no merge into main and no release without his separate yes.
+
+## What a visitor gets
+- `/pace-tape.html` and `/uk/pace-tape.html`: the case page with the legacy page's look, texts and behaviour, built from `src/` (no React, no Claude Design runtime): the hero, sections 01 to 12, the call to action and the next project. The seven decision demos work as before (buttons, before / after sliders, the counting digits, the ticker), and the pace of section 07 can be dragged or stepped with the keys. Without JavaScript the chosen option of each demo shows and the page reads top to bottom.
+- The four app pages, `/pace-tape-privacy.html`, `/pace-tape-support.html`, `/mocktail-finder-privacy.html`, `/mocktail-finder-support.html`, at exactly the same addresses (the App Store links to them), and their Ukrainian twins under `/uk/`. The words of each page are the legacy page's, word for word, in both languages. The header leads to Work and Paintings only.
+- The shared parts of a case page (`src/components/case/`): the header with "← All work", the section frame, heads, labels, numbered lists, the call to action, the next-project card, the footer with Privacy, consent and analytics with the legacy events. The language switch keeps the reader's place.
+- Pages: Pace Tape 76.5 KB HTML in English (94.4 in Ukrainian), 60.1 KB CSS, 40.3 KB JS; the legacy page was 202 KB of HTML and 91 KB of scripts plus React. An app page: 13 to 23 KB HTML, 21 KB CSS, 34 KB JS.
+
+## K5 on Pace Tape (decision 5)
+- Every label of 10 or 11 px is 12 px now (about 170 on the page).
+- The two red labels on stone, "PROPORTIONAL DIGITS — JITTERS (REJECTED)" in the type demo of section 06 and "REJECTED" over the old tip in section 07 (red #D6231A on #EDEBE4, 4.3:1), are cream on a red label (4.5:1): the brand red stays, as the shape around the text. Before / after pictures were sent with the report.
+- The grey texts of the calculator mocks are darker (#6E6E73, was #8E8E93: 5.1:1 on white, was 3.3:1) and so is "AD BANNER" (#48484A, was #6E6E73); the blue Calculate button is #0071E3 (was #0A84FF): white on it is 4.7:1, was 3.7:1.
+
+## Against the legacy page
+- Every text block of the legacy page and of the rebuilt one measured and matched by its text (size, weight, font, colour, background, place), at 360 × 560, 390 × 664, 402 × 660, 1280 × 800 and 1440 × 900, in English and Ukrainian, light and dark: 20 screens of Pace Tape and 80 of the app pages. Apart from the K5 changes: on laptops no text moves more than 19 px against the one before it in English, 44 px in Ukrainian (a 12 px chip that now wraps onto a second line); on phones up to 51 px, from the 12 px labels and tags and the 44 px targets. The pages are 99 to 114 px longer on laptops and 376 to 502 px longer on phones (of 25 000 and 45 000). The app pages differ only in the shared header and footer of step 3 and in its darker muted grey; they are 7 to 28 px longer.
+- Side by side, section by section, with the keyboard focus drawn: Pace Tape at 1280 px (English, light) and 390 × 664 (Ukrainian, dark), Mocktail Finder support at 1440 px (Ukrainian, dark) and Pace Tape privacy at 360 px (English, light).
+- Found and fixed this way: the "WHY" and "REJECTED" labels of section 06 were not in the label font; the reasons of a TestFlight round had hollow bullets (a list inside a list); the Figma caption was #0A0A0A instead of the legacy ink #14110B.
+
+## Decided here (Vlad may change any of them)
+- The legacy call to action stayed hidden with reduced motion (its reveal never ran); it shows now. The type demo counts for 5 s at most (WCAG 2.2.2), and the pace of section 07 also takes Up, Down, Home and End.
+- On phones the table's app links and the "Section 07 ↑" link are 44 px targets, so their table row and timeline card are a little taller. The research table, the timeline and the strip of App Store screenshots scroll sideways on phones: each is a stop of Tab with a name.
+- The type demo's UI line uses Fixel Text Medium (SIL OFL), as the legacy page did; the file moved into `public/assets/fonts/fixel/`.
+- The legacy files of the rebuilt pages stay in the repo, no longer published, until the clean-up of part 3.
+- Budgets: an app page 32 KB HTML, 28 KB CSS, 40 KB JS; a case page 120 / 72 / 48 KB. Written into `docs/architecture.md`.
+
+## New words for Vlad's OK
+- Ukrainian titles: «Pace Tape · Влад Філон», «Політика приватності · Pace Tape · Влад Філон», «Підтримка · Pace Tape · Влад Філон», «Політика конфіденційності · Mocktail Finder · Влад Філон», «Підтримка · Mocktail Finder · Влад Філон». The English titles are the legacy ones.
+- Ukrainian descriptions of the four app pages (their English ones are the legacy ones), in `src/data/apps/`. Pace Tape's Ukrainian description is its work row's Ukrainian lead line and description (decision 4).
+- Image descriptions and hidden names the legacy page had in English only; the Ukrainian is new, and "App Store screenshots" is new in both languages:
+
+- Pace Tape app icon → Іконка застосунку Pace Tape
+- App Store screenshots → Скриншоти з App Store
+- Pace Tape pool screen: the times for 25 and 50 m under the swim pace → Екран басейну Pace Tape: час для 25 і 50 м під темпом плавання
+- Pace Tape triathlon screen: enter your goal time, get your pace → Екран тріатлону Pace Tape: введи цільовий час, отримай темп
+- Pace Tape treadmill screen: belt speed and incline compared to the road → Екран бігової доріжки Pace Tape: швидкість стрічки й нахил порівняно з дорогою
+- Before / after → До / після
+- Chosen version → Обрана версія
+- Run pace → Темп бігу
+- Before → До
+- Seven final run screens in Figma: ticker, onboarding 1/2 and 2/2, keypad, ticker again, idle nudge, rest state → Сім фінальних екранів бігу у Figma: стрічка, онбординг 1/2 і 2/2, клавіатура, знову стрічка, підказка в простої, стан спокою
+- Figma board: build 2 fixes — three chevron options and three onboarding finger options, B and C marked chosen → Дошка у Figma з виправленнями збірки 2: три варіанти шевронів і три варіанти пальця в онбордингу, B і C позначено як обрані
+- Run screen with the pink demo finger beside the pace, on a dashed track → Екран бігу з рожевим демо-пальцем поруч із темпом, на пунктирній доріжці
+- Run screen with the ticker band passing above the cards → Екран бігу зі стрічкою, що проходить над картками
+- iPhone SE run screen with a permanent ticker slot → Екран бігу на iPhone SE з постійним місцем для стрічки
+- Pace, drag left or right → Темп, тягни вліво чи вправо
+- per km → на км
+- Build 1: the swim result overlaps its unit → Збірка 1: результат плавання налазить на одиницю виміру
+- After: the result fits, chevrons on the input numbers → Після: результат уміщається, шеврони на числах, що вводяться
+- Build 1: the ticker pushes the cards down → Збірка 1: стрічка зсуває картки вниз
+- After: the band arrives together with the screen → Після: стрічка з’являється разом з екраном
+- Build 1: the onboarding demo circle covers the digits → Збірка 1: демо-коло онбордингу закриває цифри
+- After: the demo finger sits beside the digits on a dashed track → Після: демо-палець поруч із цифрами на пунктирній доріжці
+- Build 1: a scrim over the card being edited → Збірка 1: затемнення над карткою, яку редагуєш
+- After: keypad with the replace state and a typing hint → Після: клавіатура зі станом заміни й підказкою введення
+- Store screenshot: run — pick one, we do the rest → Скриншот для App Store, біг: обери одне, решту зробимо ми
+- Store screenshot: swim — drag it, second by second → Скриншот для App Store, плавання: тягни, посекундно
+- Store screenshot: bike — the ticker talks back → Скриншот для App Store, вело: стрічка відповідає
+- Store screenshot: Σ triathlon with T1 and T2 → Скриншот для App Store: Σ тріатлон з T1 і T2
+- Store screenshot: keypad and race distances → Скриншот для App Store: клавіатура й дистанції стартів
+- Store screenshot: dark theme → Скриншот для App Store: темна тема
+- Value card with the drag hint tag → Картка значення з позначкою підказки перетягування
+- Ticker band with a running joke → Стрічка з жартом, що біжить
+- Launch intro with the tape → Інтро при запуску зі стрічкою
+- Onboarding step 1 of 2: this is your result → Онбординг, крок 1 з 2: це твій результат
+- Onboarding step 2 of 2: drag it or tap it, demo finger beside the pace → Онбординг, крок 2 з 2: тягни або торкнись, демо-палець поруч із темпом
+- Decimal keypad for bike speed → Десяткова клавіатура для швидкості на велосипеді
+- Distance chips on an input card and on the result card → Чипи дистанцій на картці вводу й на картці результату
+- Dark theme → Темна тема
+- Figma value card component states: with chevrons, replace state, dimmed, result in three sport colours → Стани компонента картки значення у Figma: із шевронами, стан заміни, приглушена, результат у трьох кольорах видів спорту
+
+## Tests
+- New: `app-pages` (static: the four addresses, the words word for word, the header), `case-texts` (static: every legacy text of Pace Tape is on the page in its language, every legacy alt text on the English page), `case-pace-tape` (browser, 11).
+- Test library: the sideways check measured against the window's `innerWidth`, which Chrome's touch emulation widens to a page that is too wide (900 px in a 390 px window), so on phones it could not see a page that was too wide. It now measures against the layout width, and text may run past the window only inside a box that scrolls or clips sideways and fits in the window (a table, the timeline, the moving ticker band). All 38 rebuilt pages pass it at every size. Test (`test-library`): it failed with the old check.
+- The tests that used Pace Tape as the legacy case page (`legacy-bridge`, `soft-navigation`, `consent-choice`, `new-deployment`) use Mocktail Finder now; `legacy-bridge` also walks from the rebuilt Pace Tape page to a legacy page and on to a rebuilt app page.
+- Run here: the build, the fast tests (895) and the browser files this step touches. The full suite runs on GitHub.
+
+## The stall
+No stall in 8 jobs after the recording; the debugger setting of cc78689 is gone (entry below); 41a6512 is green on GitHub.
+
 # Step 4, before part 1: the stall time box (2026-12-08)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's rule: after two more monthly checks, fix the cause if the recording names it; if not, drop the debugger setting of cc78689 and keep tab closing and the new recording.

@@ -1,0 +1,262 @@
+/* Pace Tape case page, section 06: the seven calls and the frame of their demos (the toggles, the platform diagram,
+   the before / after sliders and the grey form it said no to). The demos stand on the app's paper in both themes.
+   K5: every label is 12 px (10 and 11 px on the legacy page); a label too long for half the picture wraps. */
+
+.pt-decisions { --case-title-gap: 16px; }
+.pt-decisions__hint {
+  margin: 0 0 36px;
+  line-height: 1.6;
+}
+.pt-decisions__list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.pt-decision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-5);
+}
+
+/* The call: number, badge, title, why and what it said no to. */
+.pt-call {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  padding: 28px 26px;
+  background: var(--paper);
+}
+.pt-call__head {
+  display: flex;
+  gap: var(--space-10);
+  align-items: center;
+  margin: 0;
+}
+.pt-call__number {
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.pt-badge {
+  padding: 4px 8px;
+  background: var(--red);
+  color: var(--cream);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  font-weight: 700;
+}
+.pt-call__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.15;
+}
+.pt-call__text {
+  margin: 6px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.55;
+}
+.pt-call__text--muted { color: var(--muted); }
+.pt-call__rejected {
+  padding-top: var(--space-12);
+  border-top: var(--rule-hair) solid var(--hair);
+}
+.pt-small--red { color: var(--red-text); }
+
+/* A demo: the app's paper and ink, whatever the theme. */
+.pt-demo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-16);
+  min-height: 320px;
+  padding: var(--space-22);
+  background: var(--pt-paper);
+  color: var(--pt-ink);
+  --focus-colour: var(--focus-on-light);
+}
+.pt-demo p { margin: 0; }
+.pt-demo[data-choice="a"] .pt-show-b,
+.pt-demo[data-choice="b"] .pt-show-a { display: none; }
+.pt-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pt-toggle__button {
+  padding: 9px var(--space-12);
+  border: var(--rule-mid) solid var(--pt-ink);
+  background: var(--pt-white);
+  color: var(--pt-ink);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  cursor: pointer;
+}
+.pt-toggle__button[aria-pressed="true"] {
+  background: var(--pt-ink);
+  color: var(--pt-paper);
+}
+
+/* Platform: two codebases, or one to both stores. */
+.pt-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+  gap: var(--space-10);
+  align-items: center;
+}
+.pt-flow__source,
+.pt-arrow--tall { grid-row: span 2; }
+.pt-node {
+  padding: var(--space-10) var(--space-12);
+  border: 2.5px solid var(--pt-ink);
+  background: var(--pt-white);
+  color: var(--pt-ink);
+  box-shadow: 4px 4px 0 var(--pt-ink);
+}
+.pt-node--ink {
+  background: var(--pt-ink);
+  color: var(--pt-paper);
+}
+.pt-node__name {
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+}
+.pt-demo .pt-node__note {
+  margin-top: 4px;
+  font-size: var(--text-12);
+  opacity: .75;
+}
+.pt-arrow {
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Before / after: the earlier version lies over the chosen one, cut at the slider (--split, set by the script). */
+.pt-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.pt-compare__frame {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  aspect-ratio: 540 / 1173;
+  overflow: hidden;
+  border: 2.5px solid var(--pt-ink);
+  background: var(--pt-white);
+}
+.pt-compare__image,
+.pt-compare__before {
+  position: absolute;
+  inset: 0;
+}
+.pt-compare__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pt-compare__before { clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+.pt-compare__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--pt-run);
+}
+.pt-compare__tag {
+  position: absolute;
+  top: 8px;
+  max-width: calc(50% - 12px);
+  padding: 3px 6px;
+  font-size: var(--text-12);
+}
+.pt-compare__tag--before {
+  left: 8px;
+  background: var(--pt-ink);
+  color: var(--pt-paper);
+}
+.pt-compare__tag--after {
+  right: 8px;
+  background: var(--pt-run);
+  color: var(--pt-ink);
+  text-align: right;
+}
+.pt-compare__range,
+.pt-voice__range {
+  width: 100%;
+  accent-color: var(--pt-ink);
+}
+.pt-compare__range {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* The grey form calculator it said no to (an illustration). */
+.pt-mock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: 18% 8% 0;
+  background: var(--pt-mock-ground);
+  color: var(--pt-mock-ink);
+  font-family: -apple-system, var(--font-body);
+}
+.pt-mock__title {
+  font-weight: 700;
+  font-size: 20px;
+}
+.pt-demo .pt-mock__label {
+  margin-bottom: 4px;
+  font-size: var(--text-12);
+  color: var(--pt-mock-muted);
+}
+.pt-mock__field,
+.pt-mock__button {
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--space-10);
+  font-size: var(--text-14);
+}
+.pt-mock__field {
+  background: var(--pt-white);
+  color: var(--pt-mock-muted);
+}
+.pt-mock__button {
+  padding: 11px;
+  background: var(--pt-mock-blue);
+  color: var(--pt-white);
+  text-align: center;
+  font-weight: 600;
+}
+.pt-demo .pt-mock__ad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--target);
+  margin: auto 0 var(--space-10);
+  border-radius: 6px;
+  background: var(--pt-mock-ad);
+  color: var(--pt-mock-ad-text);
+  font-size: var(--text-12);
+}
+
+@media (max-width: 900px) {
+  .pt-decision { grid-template-columns: 1fr; }
+  .pt-toggle__button,
+  .pt-compare__range,
+  .pt-voice__range,
+  .pt-voice__replay { min-height: var(--target); }
+}

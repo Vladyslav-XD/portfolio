@@ -18,6 +18,13 @@
   transition: width .2s, height .2s, margin .2s, opacity .3s;
 }
 .cursor-ring[data-state="on"] { opacity: 1; }
+/* Over a link or a button on a case page. */
+.cursor-ring[data-over] {
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+}
 @media (hover: hover) and (pointer: fine) {
   .cursor-ring { display: block; }
 }

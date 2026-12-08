@@ -1,0 +1,197 @@
+/* Pace Tape case page, section 06: the demos of colour, shadows, type and voice, in the legacy page's look.
+   K5: labels are 12 px; the red "rejected" label of the type demo is cream on a red mark (red on the app's paper
+   had 4.3:1). The ticker moves only once per screen, and not at all with reduced motion. */
+
+/* Colour: the accent on every card, or on the result only (tilted). */
+.pt-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 320px;
+}
+.pt-card {
+  padding: var(--space-10) var(--space-14);
+  border: 2.5px solid var(--pt-ink);
+  background: var(--pt-white);
+  box-shadow: 5px 5px 0 var(--pt-ink);
+  transition: background-color .3s, transform .3s, box-shadow .3s;
+}
+.pt-card--result,
+.pt-colour[data-choice="a"] .pt-card--input { background: var(--pt-run); }
+.pt-colour[data-choice="b"] .pt-card--result { transform: rotate(-1.2deg); }
+.pt-card__label {
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+}
+.pt-card__value {
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1;
+}
+
+/* Shadows: soft and blurred, or hard. */
+.pt-card--shadow {
+  width: 100%;
+  max-width: 320px;
+  margin: var(--space-14) 0;
+  padding: var(--space-14) var(--space-16);
+  border-radius: 4px;
+}
+.pt-shadow[data-choice="a"] .pt-card--shadow {
+  border: 1px solid var(--pt-soft-edge);
+  border-radius: var(--space-14);
+  box-shadow: 0 8px 16px var(--pt-soft-shadow);
+}
+.pt-card__value--big { font-size: 44px; }
+.pt-card__unit { font-size: 20px; }
+
+/* Type: proportional and tabular digits, then the app's heading in its two languages. */
+.pt-type__digits {
+  display: grid;
+  gap: var(--space-10);
+}
+.pt-type__label {
+  justify-self: start;
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+}
+.pt-type__label--rejected {
+  padding: 3px 6px;
+  background: var(--red);
+  color: var(--cream);
+}
+.pt-digits {
+  padding: 6px var(--space-12);
+  border: var(--rule-mid) solid var(--pt-ink);
+  background: var(--pt-white);
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1;
+}
+.pt-digits--proportional { font-variant-numeric: proportional-nums; }
+.pt-digits--tabular {
+  border-width: 2.5px;
+  box-shadow: 5px 5px 0 var(--pt-ink);
+  font-variant-numeric: tabular-nums;
+}
+.pt-digits__unit {
+  margin-left: 6px;
+  font-size: 22px;
+}
+.pt-type__languages {
+  display: grid;
+  gap: var(--space-10);
+  padding-top: var(--space-14);
+  border-top: var(--rule-mid) solid var(--pt-ink);
+}
+.pt-type__head {
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1;
+}
+.pt-type__text {
+  display: grid;
+  gap: var(--space-10);
+}
+.pt-type__ui {
+  font-family: 'Fixel', var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-15);
+}
+.pt-type__fonts {
+  font-size: var(--text-12);
+  color: var(--pt-note);
+}
+
+/* Voice: the ticker band. */
+.pt-ticker {
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+}
+.pt-band {
+  width: 100%;
+  overflow: hidden;
+  background: var(--pt-ink);
+  color: var(--pt-run);
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 52px;
+  white-space: nowrap;
+  transform: rotate(-1.2deg);
+}
+.pt-band__loop {
+  display: inline-block;
+  animation: pt-marquee 6s linear infinite;
+}
+.pt-band--once { animation: pt-collapse 5.4s ease forwards; }
+.pt-band__once {
+  display: inline-block;
+  animation: pt-once 4.6s linear forwards;
+}
+.pt-band[data-fast] .pt-band__slogan,
+.pt-band:not([data-fast]) .pt-band__fast { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pt-band,
+  .pt-band * { animation: none; }
+  .pt-band__once { padding-left: var(--space-12); }
+}
+@keyframes pt-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pt-once {
+  from { transform: translateX(105%); }
+  to { transform: translateX(-105%); }
+}
+@keyframes pt-collapse {
+  0%, 86% { max-height: 64px; opacity: 1; }
+  100% { max-height: 0; opacity: 0; }
+}
+.pt-voice__controls {
+  display: grid;
+  gap: 6px;
+}
+.pt-voice__pace {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-12);
+}
+.pt-voice__value { font-weight: 700; }
+.pt-voice__replay {
+  padding: 7px var(--space-10);
+  border: var(--rule-mid) solid var(--pt-ink);
+  background: var(--pt-white);
+  color: var(--pt-ink);
+  font-size: var(--text-12);
+  cursor: pointer;
+}
+.pt-voice__written {
+  display: grid;
+  gap: 6px;
+  padding-top: var(--space-12);
+  border-top: var(--rule-mid) solid var(--pt-ink);
+  font-size: var(--text-13);
+}
+.pt-voice__label {
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+}
+.pt-voice__line {
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 19px;
+}
+.pt-voice__line--struck {
+  color: var(--pt-struck);
+  text-decoration: line-through;
+}
+.pt-voice__mark {
+  padding: 0 6px;
+  background: var(--pt-run);
+}

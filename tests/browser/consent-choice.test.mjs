@@ -241,22 +241,22 @@ test('legacy pages: a Privacy control in the footer, the banner on the first scr
   }
 });
 
-test('a legacy case page: the control follows the language switch, opens the shared panel in its theme; "Allow" starts both', { ...options, skip: !legacyWithAnalytics.some((item) => item.file === 'pace-tape.html') }, async () => {
-  const page = await visit('/pace-tape.html', { consent: 'denied', theme: 'dark' });
+test('a legacy case page: the control follows the language switch, opens the shared panel in its theme; "Allow" starts both', { ...options, skip: !legacyWithAnalytics.some((item) => item.file === 'mocktail-finder.html') }, async () => {
+  const page = await visit('/mocktail-finder.html', { consent: 'denied', theme: 'dark' });
   await until(page, `${LEGACY_CONTROL} === 1`);
   await clickOn(page, '[id$="-lang"]');
   await untilEqual(page, 'document.querySelector("footer [data-js=\\"privacy-open\\"]").textContent', privacy.open.uk, 'the control follows the language');
   await clickOn(page, 'footer [data-js="privacy-open"]');
   await until(page, PANEL_OPEN);
   assert.equal(await page.evaluate('document.getElementById("privacy-title").textContent'), privacy.title.uk);
-  // The legacy runtime's own #dc-root comes first and has no theme; the page's #pt-root has it.
+  // The legacy runtime's own #dc-root comes first and has no theme; the page's #mf-root has it.
   assert.equal(await page.evaluate('document.querySelector("dialog.privacy").dataset.theme'), 'dark', 'the panel takes the page\'s dark theme');
   await clickOn(page, 'dialog.privacy [data-choice="granted"]');
-  await tagsAsked(page, 'pace-tape.html, "Allow"');
+  await tagsAsked(page, 'mocktail-finder.html, "Allow"');
   assert.deepEqual(asked(page), [CLARITY_TAG, GOOGLE_TAG].sort());
   page.disconnect();
 
-  const first = await visit('/pace-tape.html', { theme: 'dark' });
+  const first = await visit('/mocktail-finder.html', { theme: 'dark' });
   await until(first, `${LEGACY_CONTROL} === 1`); // the kit has run: the banner waits for the first scroll from here
   await wheel(first);
   await until(first, BANNER_OPEN);

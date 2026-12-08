@@ -13,8 +13,8 @@ function navLink(ctx, item, current) {
   return html`<a class="site-nav__link" href="${ctx.href(item.page, item.hash)}">${label}</a>`;
 }
 
-function siteNav(ctx, current) {
-  return html`<nav class="site-nav" aria-label="${ctx.t(labels.menu)}">${navigation.map((item) => navLink(ctx, item, current))}<div class="site-nav__cell u-js-only">${musicToggle({ ctx })}</div>${themeToggle({ ctx })}${langSwitch({ ctx })}<a class="site-nav__talk" href="${ctx.href(letsTalk.page, letsTalk.hash)}">${ctx.t(letsTalk.label)}</a></nav>`;
+function siteNav(ctx, current, items) {
+  return html`<nav class="site-nav" aria-label="${ctx.t(labels.menu)}">${items.map((item) => navLink(ctx, item, current))}<div class="site-nav__cell u-js-only">${musicToggle({ ctx })}</div>${themeToggle({ ctx })}${langSwitch({ ctx })}<a class="site-nav__talk" href="${ctx.href(letsTalk.page, letsTalk.hash)}">${ctx.t(letsTalk.label)}</a></nav>`;
 }
 
 function menuButton(ctx) {
@@ -31,8 +31,8 @@ function menuButton(ctx) {
   return html`<button${button}><span data-js="menu-button-open">${ctx.t(labels.menuOpen)}</span><span class="menu-button__close" data-js="menu-button-close" hidden>${ctx.t(labels.menuClose)} ${arrow('✕')}</span></button>`;
 }
 
-function phoneMenu(ctx, current) {
-  const links = navigation.map((item) => html`<a class="phone-menu__link" href="${ctx.href(item.page, item.hash)}"${attrs({ 'aria-current': item.id === current ? 'page' : null })}>${ctx.t(item.label)}</a>`);
+function phoneMenu(ctx, current, items) {
+  const links = items.map((item) => html`<a class="phone-menu__link" href="${ctx.href(item.page, item.hash)}"${attrs({ 'aria-current': item.id === current ? 'page' : null })}>${ctx.t(item.label)}</a>`);
   return html`<nav class="phone-menu" id="phone-menu" aria-label="${ctx.t(labels.menu)}" data-js="phone-menu">${links}<div class="phone-menu__controls">${themeControl({ ctx })}${langControl({ ctx })}</div><a class="phone-menu__talk" href="${ctx.href(letsTalk.page, letsTalk.hash)}">${ctx.t(letsTalk.label)} ${arrow('→')}</a></nav>`;
 }
 
@@ -45,12 +45,13 @@ function backLink(ctx, back, home) {
 
 /**
  * props: ctx, current (id of the navigation item of this page), back (false on the home page: no Back link;
- * { label, href } for a link of the page's own).
+ * { label, href } for a link of the page's own), items (the navigation items to show: all of them, unless the
+ * page has fewer, as the app pages' Work · Paintings).
  */
-export function siteHeader({ ctx, current, back = true }) {
+export function siteHeader({ ctx, current, back = true, items = navigation }) {
   const home = ctx.href('home');
   return html`<header class="site-header">
-<div class="site-header__bar"><a class="site-header__home" href="${home}"><span class="logo-mark t-display">${site.logo}</span><span class="u-sr-only">, ${ctx.t(labels.home)}</span></a>${backLink(ctx, back, home)}${siteNav(ctx, current)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
-${phoneMenu(ctx, current)}
+<div class="site-header__bar"><a class="site-header__home" href="${home}"><span class="logo-mark t-display">${site.logo}</span><span class="u-sr-only">, ${ctx.t(labels.home)}</span></a>${backLink(ctx, back, home)}${siteNav(ctx, current, items)}<div class="site-header__music u-js-only">${musicToggle({ ctx, phone: true })}</div>${menuButton(ctx)}</div>
+${phoneMenu(ctx, current, items)}
 </header>`;
 }

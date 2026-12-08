@@ -1,0 +1,259 @@
+/* Pace Tape case page: the hero and the opening of the case study, in the legacy page's look.
+   K5: labels are 12 px (11 px on the legacy page). */
+
+/* The app's display face, for the demos and the ticker. */
+.case-page--pace-tape { --font-pt: 'Sofia Sans Extra Condensed', Archivo, sans-serif; }
+
+.pt-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-5);
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.pt-hero__main {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 64px 48px 40px;
+  background: var(--surface);
+}
+.pt-hero__status,
+.pt-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  align-items: center;
+}
+.pt-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 11px;
+  border: var(--rule-mid) solid var(--rule);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  font-weight: 700;
+}
+.pt-status__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-round);
+  background: var(--pt-run);
+}
+.pt-hero__version,
+.pt-hero__facts {
+  margin: 0;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.pt-hero__facts { line-height: 1.6; }
+.pt-hero__name {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.pt-hero__icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border: 2.5px solid var(--rule);
+  border-radius: 16px;
+}
+.pt-hero__title {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: .92;
+  letter-spacing: -.03em;
+}
+.pt-hero__tagline {
+  margin: 0 0 var(--space-14);
+  font-weight: 800;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.pt-hero__lead {
+  max-width: 560px;
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.pt-promises {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px var(--space-24);
+  margin: 0;
+  padding: var(--space-22) 0 0;
+  border-top: 2.5px solid var(--rule);
+  list-style: none;
+}
+.pt-promise__word {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  font-weight: 700;
+}
+.pt-promise__text {
+  margin: 6px 0 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pt-mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+.pt-mark--red { background: var(--red); }
+.pt-mark--blue { background: var(--blue); }
+.pt-mark--yellow { background: var(--yellow); }
+.pt-mark--ink { background: var(--ink); }
+.pt-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.pt-hero__more {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 2.5px solid var(--rule);
+  transition: color var(--time-hover);
+}
+.pt-hero__more-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pt-hero__more-label {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.pt-hero__more-title {
+  font-weight: 700;
+  font-size: 18px;
+}
+.pt-hero__arrow {
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+}
+@media (hover: hover) {
+  .pt-hero__more:hover { color: var(--blue-text); }
+}
+
+/* The three App Store screens, fanned out on the app's paper. */
+.pt-shots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+  padding: 48px var(--space-24);
+  overflow: hidden;
+  background: var(--pt-paper);
+}
+.pt-shots__image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(31%, 230px);
+  height: auto;
+  border: 2.5px solid var(--pt-ink);
+  box-shadow: 6px 6px 0 var(--pt-ink);
+}
+.pt-shots__image:nth-child(1) { margin-right: -14px; transform: rotate(-3deg) translateY(20px); }
+.pt-shots__image:nth-child(2) { z-index: 2; width: min(34%, 250px); transform: translateY(-14px); }
+.pt-shots__image:nth-child(3) { margin-left: -14px; transform: rotate(3deg) translateY(20px); }
+
+/* The opening of the case study. */
+.pt-overview {
+  --case-title-width: 900px;
+  --case-title-gap: 16px;
+  --case-lead-gap: 40px;
+  scroll-margin-top: 76px;
+}
+.pt-overview__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10) var(--space-16);
+  align-items: center;
+  margin-bottom: 18px;
+}
+.pt-overview__head .case-kicker { margin: 0; }
+.pt-tag {
+  margin: 0;
+  padding: 5px var(--space-10);
+  border: var(--rule-hair) solid var(--rule);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+}
+.pt-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  border: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.pt-fact {
+  padding: var(--space-22) var(--space-20);
+  background: var(--paper);
+}
+.pt-fact__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.pt-fact__text {
+  margin: 6px 0 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pt-fact__note {
+  margin: 6px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.pt-overview__catalog { margin: var(--space-22) 0 0; }
+@media (hover: hover) {
+  .pt-pill--paper:hover { background: var(--paper); }
+}
+
+@media (max-width: 900px) {
+  .pt-hero { grid-template-columns: 1fr; }
+  .pt-hero__main { padding: 44px var(--space-20); }
+  .pt-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-shots {
+    justify-content: flex-start;
+    gap: var(--space-16);
+    min-height: 0;
+    padding: 36px var(--space-20) 40px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .pt-shots .pt-shots__image {
+    flex: 0 0 64%;
+    width: 64%;
+    max-width: 280px;
+    margin: 0;
+    transform: none;
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 520px) {
+  .pt-promises,
+  .pt-facts { grid-template-columns: 1fr; }
+}

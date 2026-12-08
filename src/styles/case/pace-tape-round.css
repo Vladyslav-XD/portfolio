@@ -1,0 +1,180 @@
+/* Pace Tape case page, section 07: what stands beside the calls of the TestFlight round (the Figma board, the idle
+   nudge, the band's copy, two phones, the pace to drag), the final screens in Figma and the launch. */
+
+.pt-figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-12);
+  margin: 0;
+  padding: var(--space-22);
+  background: var(--pt-paper);
+  color: var(--pt-ink);
+  --focus-colour: var(--focus-on-light);
+}
+.pt-figure p { margin: 0; }
+.pt-figure__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--rule-mid) solid var(--pt-ink);
+}
+.pt-figure__caption { font-size: var(--text-12); }
+.pt-figure--phone {
+  align-items: center;
+  min-height: 320px;
+}
+.pt-figure--phone .pt-figure__image { max-width: 240px; }
+
+/* The band's copy: the tip it said no to, and the coach's line in both of the app's languages. */
+.pt-figure--copy {
+  gap: var(--space-14);
+  min-height: 260px;
+}
+.pt-figure__rejected,
+.pt-figure__chosen {
+  align-self: flex-start;
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+}
+.pt-figure__rejected {
+  padding: 3px 6px;
+  background: var(--red);
+  color: var(--cream);
+}
+.pt-figure .pt-figure__chosen { margin-top: 6px; }
+.pt-tape {
+  padding: var(--space-10) var(--space-14);
+  background: var(--pt-ink);
+  color: var(--pt-run);
+  font-family: var(--font-pt);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.1;
+  transform: rotate(-1deg);
+}
+.pt-tape--struck {
+  color: var(--pt-struck);
+  font-size: 26px;
+  text-decoration: line-through;
+}
+
+/* Two phones: the band passing, and the permanent slot of the iPhone SE. */
+.pt-figure--two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-14);
+  align-content: center;
+  align-items: start;
+}
+.pt-figure--small {
+  display: block;
+  padding: 0;
+}
+.pt-figure--small .pt-figure__caption { margin-top: 8px; }
+
+/* A pace to drag left or right (a slider once the page's script runs). */
+.pt-figure--scrub {
+  align-items: center;
+  gap: var(--space-14);
+  min-height: 320px;
+}
+.pt-scrub__hint,
+.pt-scrub__ends {
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+}
+.pt-scrub {
+  width: 100%;
+  max-width: 340px;
+  padding: var(--space-14) 18px;
+  border: 2.5px solid var(--pt-ink);
+  background: var(--pt-white);
+  box-shadow: 5px 5px 0 var(--pt-ink);
+  touch-action: pan-y;
+  user-select: none;
+}
+.pt-scrub[role="slider"] { cursor: ew-resize; }
+.pt-scrub__label {
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+}
+.pt-figure .pt-scrub__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-family: var(--font-pt);
+  font-weight: 800;
+}
+.pt-scrub__chevron {
+  font-size: 30px;
+  opacity: .45;
+}
+.pt-scrub__value {
+  font-size: 56px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.pt-scrub__unit {
+  margin-left: 4px;
+  font-size: 22px;
+}
+.pt-figure .pt-scrub__ends {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 340px;
+}
+
+/* The final screens in Figma, on Figma's grey, and the launch. */
+.pt-screens {
+  margin: 0;
+  border: var(--rule-thick) solid var(--rule);
+  background: var(--pt-figma);
+}
+.pt-screens__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pt-launch {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.pt-launch__step {
+  padding: 20px 18px;
+  background: var(--surface);
+}
+.pt-launch__date {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.pt-launch__text {
+  margin: 8px 0 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .pt-grid--found,
+  .pt-pairs { grid-template-columns: 1fr; }
+  .pt-process,
+  .pt-launch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .pt-process,
+  .pt-launch { grid-template-columns: 1fr; }
+  .pt-pairs__shots {
+    grid-template-columns: minmax(0, 240px);
+    justify-content: center;
+  }
+}

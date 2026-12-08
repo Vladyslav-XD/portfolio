@@ -88,12 +88,12 @@ test('the first scroll on a page of the old build, with no answer yet: the page 
 });
 
 test('a legacy page of the old build: Privacy loads the page again once, and the Privacy panel opens', options, async () => {
-  const { page, build, loads, go } = await openThenDeploy('/pace-tape.html', { consent: 'denied' });
+  const { page, build, loads, go } = await openThenDeploy('/mocktail-finder.html', { consent: 'denied' });
   await until(page, `${LEGACY_CONTROL} === 1`);
   go();
   await clickOn(page, FOOTER_PRIVACY);
   await until(page, PANEL_OPEN);
-  assert.deepEqual(loads, ['/pace-tape.html'], 'loaded once more');
+  assert.deepEqual(loads, ['/mocktail-finder.html'], 'loaded once more');
   assert.deepEqual((await modules(page, build)).old, [], 'the fresh page runs the next build');
   onlyOldFilesMissing(page, build, 'Privacy on a legacy page');
 });

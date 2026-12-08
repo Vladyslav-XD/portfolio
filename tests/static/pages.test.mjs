@@ -85,8 +85,9 @@ for (const built of builtPages) {
       assert.ok('alt' in img.attrs, `${img.attrs.src} has no alt`);
       assert.match(img.attrs.width || '', /^\d+$/, `${img.attrs.src} has no width`);
       assert.match(img.attrs.height || '', /^\d+$/, `${img.attrs.src} has no height`);
-      // The first screen: the painting of the Paintings hero, and the portrait of the home hero in the light theme.
-      const firstScreen = closest(img, (node) => hasClass(node, 'painting-card--hero')) || img === find(body, (node) => hasClass(node, 'hero-portrait__image'));
+      // The first screen: the painting of the Paintings hero, the portrait of the home hero in the light theme, and
+      // the hero of a case page (.case-hero).
+      const firstScreen = closest(img, (node) => hasClass(node, 'painting-card--hero') || hasClass(node, 'case-hero')) || img === find(body, (node) => hasClass(node, 'hero-portrait__image'));
       if (!firstScreen) assert.deepEqual([img.attrs.loading, img.attrs.decoding], ['lazy', 'async'], `${img.attrs.src} must load lazily`);
     }
   });

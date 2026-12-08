@@ -18,6 +18,8 @@ const STYLES = [
 /** The page module of one story. Its own style sheet holds its product font and colours: stories/<id>.css. */
 // A story with motion of its own has its own entry module: the base features and its own (src/scripts/story/).
 const SCRIPTS = { charon: 'pages/story-charon.js', tverdokhlib: 'pages/story-tverdokhlib.js' };
+// A product face that its case page uses too lives in a style sheet of its own.
+const FONTS = { 'pace-tape': ['fonts-pace-tape.css'] };
 
 export function storyPage(story) {
   const row = rowOf(story.id);
@@ -28,7 +30,7 @@ export function storyPage(story) {
     sitemap: true,
     // The story has no site footer; its Privacy control is on the last slide.
     footer: false,
-    styles: [...STYLES, `stories/${story.id}.css`],
+    styles: [...STYLES, ...(FONTS[story.id] || []), `stories/${story.id}.css`],
     script: SCRIPTS[story.id] || 'pages/story.js',
     render(ctx) {
       const { t } = ctx;

@@ -1,0 +1,224 @@
+/* Case pages: the parts every case shares (src/components/case/parts.mjs), in the legacy case pages' look.
+   K5 (rebuild step 4): no text under 12 px; the legacy pages' 10 and 11 px labels are 12 px here. */
+
+.case-section {
+  padding: 78px 48px;
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--paper);
+}
+.case-section--surface { background: var(--surface); }
+.case-section--stone { background: var(--stone); }
+
+.case-kicker {
+  margin: 0 0 18px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--blue-text);
+}
+/* A section sets --case-title-width and --case-title-gap where its legacy title had another width or gap. */
+.case-title {
+  max-width: var(--case-title-width, 860px);
+  margin: 0 0 var(--case-title-gap, 18px);
+  font-weight: 800;
+  font-size: clamp(28px, 4.4vw, 56px);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.case-lead {
+  max-width: 720px;
+  margin: 0 0 var(--case-lead-gap, 36px);
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+/* A heading inside a section (A · Competitor analysis, Key decisions…). */
+.case-subtitle {
+  margin: 56px 0 14px;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  font-size: 20px;
+}
+.case-label {
+  margin: 0 0 4px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  font-weight: 700;
+}
+/* A note in the label face under a block. */
+.case-note {
+  margin: 14px 0 0;
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* The numbered list: 01, 02… beside a title and a line. */
+.case-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.case-list__item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: var(--space-10);
+  padding: var(--space-16) 0;
+  border-top: var(--rule-hair) solid var(--hair);
+}
+.case-list__number {
+  padding-top: 3px;
+  font-size: var(--text-12);
+  font-weight: 700;
+  color: var(--red-text);
+}
+.case-list--plain .case-list__number { color: var(--ink); }
+.case-list__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.case-list__text {
+  margin: 4px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Pills: a dark button and outlined ones. */
+.case-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-14) 26px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: var(--text-16);
+  transition: filter var(--time-hover), transform .14s;
+}
+.case-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 11px 18px;
+  border: var(--rule-mid) solid var(--rule);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: var(--text-14);
+}
+@media (hover: hover) {
+  .case-button:hover { filter: brightness(.93); transform: translateY(-1px); }
+  .case-pill:hover { background: var(--stone); }
+}
+
+/* The call to action: a red band that wipes in from the left when the page opens. */
+.case-cta {
+  padding: 78px 48px;
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--red);
+  color: var(--cream);
+  text-align: center;
+  --focus-colour: var(--focus-on-red);
+  animation: case-wipe .9s var(--ease-settle) both;
+}
+.case-cta__kicker {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+}
+.case-cta__title {
+  max-width: 760px;
+  margin: 18px auto 0;
+  font-weight: 900;
+  font-size: clamp(30px, 5vw, 68px);
+  line-height: .96;
+  letter-spacing: -.02em;
+}
+.case-cta__start {
+  display: inline-block;
+  margin-top: 32px;
+  padding: var(--space-14) 28px;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  color: var(--black);
+  font-weight: 700;
+  font-size: clamp(16px, 1.8vw, 20px);
+  transition: filter var(--time-hover), transform .14s;
+}
+.case-cta__more { margin-top: var(--space-16); }
+.case-cta__second {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: var(--space-10) var(--space-20);
+  border: var(--rule-mid) solid var(--cream);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: var(--text-15);
+}
+@media (hover: hover) {
+  .case-cta__start:hover { filter: brightness(.93); transform: translateY(-1px); }
+}
+
+/* The next project. */
+.case-next {
+  padding: 64px 48px;
+  background: var(--paper);
+}
+.case-next__card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 34px 30px;
+  border: 2.5px solid var(--rule);
+}
+.case-next__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.case-next__name {
+  margin: 8px 0 0;
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 40px);
+}
+.case-next__arrow {
+  font-weight: 800;
+  font-size: 32px;
+}
+
+@media (max-width: 900px) {
+  .case-section,
+  .case-cta,
+  .case-next { padding-left: var(--space-20); padding-right: var(--space-20); }
+  .case-list:not(.case-list--keep) { grid-template-columns: 1fr; }
+}
+@media (max-width: 1100px) {
+  .case-list--keep { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .case-list--keep { grid-template-columns: 1fr; }
+}
+
+/* Titles rise into place when the page opens. Not with reduced motion (base.css ends every animation at once) and
+   not when the page only changed its language in place. */
+.case-page [data-reveal] { animation: case-rise .7s var(--ease-out) both; }
+html[data-kept] .case-page [data-reveal],
+html[data-kept] .case-cta { animation: none; }
+@keyframes case-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes case-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}

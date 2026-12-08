@@ -17,6 +17,7 @@ import { talk } from '../../src/data/talk.mjs';
 import { recommendations } from '../../src/data/recommendations.mjs';
 import { hasStory } from '../../src/components/story/links.mjs';
 import { pagePath } from '../../build/lib/i18n.mjs';
+import { pages } from '../../src/pages/index.mjs';
 
 requireDist();
 
@@ -83,10 +84,12 @@ for (const { lang, file } of PAGES) {
     for (const row of withStory) {
       const read = find(row, js('work-read'));
       const story = find(row, js('work-story'));
-      // READ (laptops) opens the case page; "Read the story" (phones) the story, or the case page while it is not built.
+      // READ (laptops) opens the case page, in the page's language once the case is rebuilt (step 4); "Read the
+      // story" (phones) the story, or the case page while it is not built.
       const page = story.attrs['data-project'].replace(/\.html$/, '');
-      assert.equal(read.attrs.href, `/${page}.html`, 'READ leads to the case page');
-      assert.equal(story.attrs.href, hasStory(page) ? pagePath(`stories/${page}.html`, lang) : `/${page}.html`, '"Read the story" leads to the story');
+      const casePage = pages.some((entry) => entry.id === page) ? pagePath(`${page}.html`, lang) : `/${page}.html`;
+      assert.equal(read.attrs.href, casePage, 'READ leads to the case page');
+      assert.equal(story.attrs.href, hasStory(page) ? pagePath(`stories/${page}.html`, lang) : casePage, '"Read the story" leads to the story');
       assert.ok(story.attrs['aria-label'].startsWith(lang === 'uk' ? 'Читати історію: ' : 'Read the story: '), story.attrs['aria-label']);
       assert.ok(story.attrs['aria-label'].endsWith(row.attrs['data-project']));
     }

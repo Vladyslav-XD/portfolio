@@ -1,0 +1,208 @@
+/* Pace Tape case page, sections 10 to 12: how it was built, the results and the updates after the launch, in the
+   legacy page's look. K5: labels are 12 px (10 and 11 px on the legacy page). */
+
+/* 10 · How it was built: the way to the release, then ten key decisions. */
+.pt-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.pt-step {
+  padding: var(--space-24) var(--space-22);
+  background: var(--paper);
+  scroll-snap-align: start;
+}
+.pt-step__label {
+  margin: 0;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.pt-step__title {
+  margin: 8px 0;
+  font-weight: 700;
+  font-size: 17px;
+}
+.pt-step__text {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.55;
+}
+.pt-step__link {
+  display: inline-block;
+  margin-top: 8px;
+  border-bottom: var(--rule-hair) solid var(--rule);
+  font-size: var(--text-12);
+}
+.pt-step--released {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.pt-step__date {
+  margin: 0;
+  font-size: var(--text-13);
+  letter-spacing: .08em;
+  font-weight: 700;
+}
+.pt-step__released {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.1;
+}
+.pt-build .pt-build__title {
+  margin: 48px 0 6px;
+}
+.pt-build__note { margin: 0 0 var(--space-16); }
+.pt-keys {
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule-thick) solid var(--rule);
+  list-style: none;
+}
+.pt-key {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: var(--space-14);
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: var(--rule-hair) solid var(--hair);
+}
+.pt-key__number {
+  padding-top: 2px;
+  font-size: var(--text-13);
+  font-weight: 700;
+  color: var(--red-text);
+}
+.pt-key__text {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.pt-key__why {
+  margin: 4px 0 0;
+  font-size: var(--text-15);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.pt-key__tag {
+  padding: 4px 7px;
+  border: var(--rule-hair) solid var(--rule);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  white-space: nowrap;
+}
+
+/* 11 · Results: the head, four numbers and what I took away, between 5 px rules. */
+.pt-results {
+  display: grid;
+  gap: var(--space-5);
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+  --case-title-width: 820px;
+  --case-title-gap: 0;
+}
+.pt-results__head {
+  padding: 78px 48px 48px;
+  background: var(--paper);
+}
+.pt-results__facts {
+  margin-top: var(--space-12);
+  line-height: 1.6;
+}
+.pt-results__ask {
+  max-width: 640px;
+  margin: var(--space-22) 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.pt-results__store { margin-top: 26px; }
+.pt-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-stat {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-10);
+  align-content: start;
+  padding: 30px var(--space-24);
+}
+.pt-stat p { margin: 0; }
+.pt-stat__value {
+  font-weight: 900;
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1;
+}
+.pt-stat__unit {
+  font-weight: 800;
+  font-size: .42em;
+  letter-spacing: 0;
+}
+.pt-stat__text {
+  font-weight: 700;
+  font-size: var(--text-16);
+  line-height: 1.4;
+}
+.pt-stat__note {
+  align-self: start;
+  padding-top: var(--space-12);
+  border-top: var(--rule-hair) solid currentColor;
+  font-size: var(--text-12);
+  line-height: 1.55;
+}
+.pt-results__away {
+  padding: 34px 48px 30px;
+  background: var(--paper);
+}
+.pt-results .pt-results__label { margin-bottom: var(--space-12); }
+
+/* 12 · After launch: two releases, newest first, and the backlog. */
+.pt-after__rule {
+  height: var(--rule-thick);
+  margin: 56px 0;
+  background: var(--rule);
+}
+.pt-after .pt-after__backlog { margin-top: 40px; }
+
+@media (max-width: 900px) {
+  .pt-step__link {
+    display: inline-flex;
+    align-items: flex-end;
+    min-height: var(--target);
+  }
+}
+@media (max-width: 1100px) {
+  .pt-timeline {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(240px, 72%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+}
+@media (max-width: 900px) {
+  .pt-results__head,
+  .pt-results__away {
+    padding-left: var(--space-20);
+    padding-right: var(--space-20);
+  }
+  .pt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .pt-stats { grid-template-columns: 1fr; }
+}
