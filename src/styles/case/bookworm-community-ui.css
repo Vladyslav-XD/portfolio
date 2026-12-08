@@ -67,8 +67,10 @@
   border: var(--rule-mid) solid var(--rule);
   background: var(--bw-paper);
 }
+/* The marks of ✱ and of Button reach past the text's place, so the texts keep the legacy places (K5). */
 .bw-why__mark {
   flex: none;
+  margin: 0 -2px;
   padding: 1px 2px;
   background: var(--bw-orange);
   color: var(--bw-brown);
@@ -154,6 +156,7 @@
   color: var(--bw-brown-deep);
 }
 .bw-scale__name--button {
+  margin-left: -.3em;
   padding: 0 .3em;
   background: var(--bw-orange);
   color: var(--black);

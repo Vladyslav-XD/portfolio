@@ -4,7 +4,8 @@
 // once when it comes into view (the legacy avatars pulsed without end); with reduced motion nothing moves, the bars
 // are full and the bands show (the legacy page left them hidden). The journey map is a named Tab stop that the arrow
 // keys scroll, and outlines the stage under the mouse; its hint shows only while it scrolls. The homepage in the hero
-// leans towards the mouse, not with reduced motion. A flow under the mouse comes forward and the others fade.
+// leans towards the mouse, not with reduced motion; the address in its browser bar stays inside the bar on a 360 px
+// phone. A flow under the mouse comes forward and the others fade.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -116,6 +117,14 @@ test('on a wide screen the journey map fits, its hint is gone, and the stage und
   await page.mouseMove(left, top);
   await until(page, `${outlined}.length === 0`);
 }, { width: 1440 }));
+
+const ADDRESS = `(() => { const bar = document.querySelector('.bw-hero__bar').getBoundingClientRect(); const url = document.querySelector('.bw-hero__url').getBoundingClientRect(); return Math.round(bar.right - parseFloat(getComputedStyle(document.querySelector('.bw-hero__bar')).paddingRight) - url.right); })()`;
+
+for (const width of [360, 1280]) {
+  test(`the address in the hero's browser bar stays inside the bar at ${width} px`, slow, () => inPage(async (page) => {
+    assert.ok(await page.evaluate(ADDRESS) >= 0);
+  }, { width }));
+}
 
 const TILT = `getComputedStyle(document.querySelector('[data-js="bw-tilt"]')).transform`;
 

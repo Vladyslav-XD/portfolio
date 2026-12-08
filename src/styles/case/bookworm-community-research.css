@@ -341,7 +341,9 @@
   font-weight: 900;
   font-size: 20px;
 }
+/* The mark reaches into the gap and past the column's edge, so the digit and the text keep the legacy places. */
 .bw-hypothesis__number--red {
+  margin: 0 -6px;
   padding: 0 6px;
   background: var(--red);
   color: var(--cream);
@@ -373,9 +375,10 @@
 .bw-safety .bw-lead { color: var(--bw-on-ink-lead); }
 html[data-kept] .bw-jobs,
 html[data-kept] .bw-safety { animation: none; }
+/* 1fr, not minmax(0, 1fr): a long title widens its column, as on the legacy page. */
 .bw-pillars {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-5);
   margin: 0;
   padding: 0;
@@ -423,8 +426,8 @@ html[data-kept] .bw-safety { animation: none; }
 @media (max-width: 900px) {
   .bw-charts,
   .bw-jobs__cells,
-  .bw-hypotheses,
-  .bw-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bw-hypotheses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bw-pillars { grid-template-columns: repeat(2, 1fr); }
   .bw-quotes,
   .bw-personas__grid,
   .bw-persona__lists,

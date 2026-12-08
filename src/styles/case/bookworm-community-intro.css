@@ -123,10 +123,16 @@
   padding: var(--space-10) var(--space-14);
   background: var(--bw-window-bar);
 }
+/* At 12 px the address no longer fits a 360 px phone: it ends in "…" there, as a browser's would (the legacy page
+   squeezed the three dots into ovals to fit its 11 px address). */
 .bw-hero__url {
+  min-width: 0;
   margin-left: var(--space-12);
+  overflow: hidden;
   font-size: var(--text-12);
   color: var(--muted-on-black);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .bw-hero__image {
   display: block;
