@@ -1,0 +1,307 @@
+/* IT Smart School case page: the parts its sections share, the hero, 01 About the project, 02 Design process,
+   03 User personas and the blue band of 04 Problem definition, in the legacy page's look.
+   K5: labels are 12 px (10 and 11 px on the legacy page); the dark yellow number 03 and the GOAL labels (2.1:1 on the
+   paper) are ink on a yellow mark. */
+
+/* A grid of cells with the rule colour between them. */
+.ss-grid {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ss-cell { background: var(--surface); }
+
+/* A label in the label face, in the colour of its part. */
+.ss-label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+}
+.ss-label--muted { color: var(--muted); }
+.ss-label--red { color: var(--red-text); }
+.ss-label--blue { color: var(--blue-text); }
+.ss-label--yellow,
+.ss-process__number--yellow {
+  width: fit-content;
+  padding: 0 .3em;
+  background: var(--yellow);
+  color: var(--black);
+}
+/* The squares of the page's three colours. */
+.ss-tone--red { background: var(--red); }
+.ss-tone--blue { background: var(--blue); }
+.ss-tone--yellow { background: var(--yellow); }
+/* The line under the title of 05 and 06. */
+.ss-lead {
+  max-width: 640px;
+  margin: 0 0 var(--ss-lead-gap, 34px);
+  font-weight: 500;
+  font-size: var(--text-16);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* The hero: the name and its facts beside the dashboard on blue. */
+.ss-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.ss-hero__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 560px;
+  padding: 64px 48px;
+  background: var(--surface);
+}
+.ss-hero__kicker {
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.ss-hero__title {
+  margin: 24px 0 0;
+  font-weight: 900;
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: .86;
+  letter-spacing: -.03em;
+}
+.ss-hero__lead {
+  max-width: 460px;
+  margin: 24px 0 0;
+  font-weight: 500;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.45;
+}
+.ss-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin: 36px 0 0;
+  font-size: var(--text-12);
+}
+.ss-hero__key {
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.ss-hero__value { margin: 5px 0 0; }
+.ss-hero__panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+  padding: 40px;
+  overflow: hidden;
+  background: var(--blue);
+}
+.ss-hero__image {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border: var(--rule-mid) solid var(--rule);
+  box-shadow: 16px 16px 0 var(--ss-shade-28);
+}
+
+/* 01: the overview beside the three objectives. */
+.ss-about {
+  --case-title-width: 820px;
+  --case-title-gap: 44px;
+}
+.ss-about__grid { grid-template-columns: 1.1fr 1fr; }
+.ss-about__cell { padding: 30px; }
+.ss-about__text {
+  margin: var(--space-16) 0 0;
+  font-weight: 500;
+  font-size: var(--text-16);
+  line-height: 1.6;
+}
+.ss-objectives {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-objective {
+  display: flex;
+  gap: var(--space-12);
+}
+.ss-objective__square {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+}
+.ss-objective__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-15);
+}
+.ss-objective__text {
+  margin: 3px 0 0;
+  font-weight: 500;
+  font-size: var(--text-14);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* 02: four steps, each with its number. */
+.ss-process {
+  --case-title-width: 680px;
+  --case-title-gap: 40px;
+}
+.ss-process__steps { grid-template-columns: repeat(4, 1fr); }
+.ss-process__step {
+  min-height: 210px;
+  padding: 26px;
+}
+.ss-process__number {
+  margin: 0;
+  font-size: var(--text-12);
+}
+.ss-process__number--red { color: var(--red-text); }
+.ss-process__number--blue { color: var(--blue-text); }
+.ss-process__number--ink { color: var(--ink); }
+.ss-process__title {
+  margin: var(--space-10) 0 8px;
+  font-weight: 700;
+  font-size: 18px;
+}
+.ss-process__text {
+  margin: 0;
+  font-weight: 500;
+  font-size: var(--text-13);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* 03: the two personas. */
+.ss-users {
+  --case-title-width: 680px;
+  --case-title-gap: 44px;
+}
+.ss-users__grid { grid-template-columns: 1fr 1fr; }
+.ss-user { padding: 30px; }
+.ss-user__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding-bottom: var(--space-20);
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.ss-user__initials {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  color: var(--cream);
+  font-weight: 800;
+  font-size: 22px;
+}
+.ss-user__name {
+  margin: 0;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+}
+.ss-user__about {
+  margin: 6px 0 0;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.ss-user__pain { margin-top: var(--space-20); }
+.ss-user__goal {
+  margin-top: var(--space-20);
+  padding: 18px;
+  border: var(--rule-mid) solid var(--yellow);
+}
+.ss-user__text {
+  margin: var(--space-10) 0 0;
+  font-weight: 500;
+  font-size: var(--text-14);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ss-user__text--goal { color: var(--ink); }
+
+/* 04: the four frictions on a blue band, which wipes in as the call to action does. */
+.ss-problem {
+  padding: 80px 48px;
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--blue);
+  color: var(--cream);
+  animation: case-wipe .9s var(--ease-settle) both;
+}
+html[data-kept] .ss-problem { animation: none; }
+.ss-problem__kicker {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+  color: var(--ss-blue-pale);
+}
+.ss-problem__title {
+  max-width: 820px;
+  margin: 18px 0 0;
+  font-weight: 900;
+  font-size: clamp(28px, 4.6vw, 60px);
+  line-height: .98;
+  letter-spacing: -.02em;
+}
+.ss-problem__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+  margin: 44px 0 0;
+  padding: 0;
+  border: var(--rule-mid) solid var(--ss-cream-35);
+  background: var(--ss-cream-35);
+  list-style: none;
+}
+.ss-problem__cell {
+  padding: 28px;
+  background: var(--blue);
+}
+.ss-problem__name {
+  margin: 0;
+  font-weight: 800;
+  font-size: 20px;
+}
+.ss-problem__text {
+  margin: var(--space-12) 0 0;
+  font-weight: 500;
+  font-size: var(--text-14);
+  line-height: 1.55;
+  color: var(--ss-blue-mist);
+}
+
+/* Below 900 px the hero keeps the legacy page's 20 px of the rule colour on its sides. */
+@media (max-width: 900px) {
+  .ss-hero { padding: 0 var(--space-20); }
+  .ss-hero__main,
+  .ss-problem { padding-left: var(--space-20); padding-right: var(--space-20); }
+  .ss-about__grid,
+  .ss-users__grid { grid-template-columns: 1fr; }
+  .ss-process__steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .ss-hero,
+  .ss-process__steps,
+  .ss-problem__grid { grid-template-columns: 1fr; }
+  .ss-hero__main,
+  .ss-hero__panel {
+    min-height: 0;
+    padding: 40px var(--space-24);
+  }
+  .ss-hero__panel { min-height: 320px; }
+}

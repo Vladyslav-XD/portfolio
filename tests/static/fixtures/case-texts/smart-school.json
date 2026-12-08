@@ -1,0 +1,712 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+ "texts": [
+  {
+   "both": "EDUCATIONAL SAAS · 2024"
+  },
+  {
+   "both": "IT Smart"
+  },
+  {
+   "both": "School"
+  },
+  {
+   "en": "A high-density SaaS platform for AI & IT education — a modular dashboard and a centralised calendar hub that turn complex academic data into one clear, scalable interface.",
+   "uk": "Високощільна SaaS-платформа для AI та IT-освіти — модульний дашборд і централізований календар, що перетворюють складні навчальні дані на єдиний зрозумілий, масштабований інтерфейс."
+  },
+  {
+   "both": "ROLE"
+  },
+  {
+   "both": "UX / UI Design"
+  },
+  {
+   "both": "PLATFORM"
+  },
+  {
+   "both": "Web · SaaS"
+  },
+  {
+   "both": "TOOLS"
+  },
+  {
+   "both": "Figma"
+  },
+  {
+   "both": "01 / ABOUT THE PROJECT"
+  },
+  {
+   "en": "Engineering order out of academic overload.",
+   "uk": "Порядок замість навчального перевантаження."
+  },
+  {
+   "both": "PROJECT OVERVIEW"
+  },
+  {
+   "en": "Smart School is a technical UI/UX project focused on designing a high-density SaaS platform for AI and IT education. My task was to engineer a modular dashboard system that organises complex academic data, grading matrices and intensive schedules into a clear, scalable interface.",
+   "uk": "Smart School — технічний UI/UX-проєкт зі створення високощільної SaaS-платформи для AI та IT-освіти. Моїм завданням було спроєктувати модульну дашборд-систему, що впорядковує складні навчальні дані, матриці оцінок та інтенсивні розклади в зрозумілий масштабований інтерфейс."
+  },
+  {
+   "both": "KEY OBJECTIVES"
+  },
+  {
+   "en": "Student Hub",
+   "uk": "Хаб студента"
+  },
+  {
+   "en": "Performance, attendance and scheduling in one view.",
+   "uk": "Успішність, відвідуваність і розклад в одному екрані."
+  },
+  {
+   "en": "Teacher Suite",
+   "uk": "Набір для викладача"
+  },
+  {
+   "en": "Sorting, search and grade management at scale.",
+   "uk": "Сортування, пошук та керування оцінками у масштабі."
+  },
+  {
+   "en": "Data Visualisation",
+   "uk": "Візуалізація даних"
+  },
+  {
+   "en": "Progress milestones and structured, readable tables.",
+   "uk": "Віхи прогресу та структуровані, читабельні таблиці."
+  },
+  {
+   "both": "02 / DESIGN PROCESS"
+  },
+  {
+   "en": "A full cycle — from empathy to execution.",
+   "uk": "Повний цикл — від емпатії до реалізації."
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "Empathy & Discovery",
+   "uk": "Емпатія та дослідження"
+  },
+  {
+   "en": "Immersed in the user journey to understand the emotional and technical friction inside students’ and tutors’ daily academic routines.",
+   "uk": "Занурення в користувацький шлях, щоб зрозуміти емоційне й технічне тертя в щоденних навчальних рутинах студентів і викладачів."
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "Problem Definition",
+   "uk": "Визначення проблеми"
+  },
+  {
+   "en": "Synthesised research into four core challenges: cognitive overload, data fragmentation, scheduling friction and a lack of visual hierarchy.",
+   "uk": "Синтез досліджень у чотири ключові виклики: когнітивне перевантаження, фрагментація даних, тертя розкладу та брак візуальної ієрархії."
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "System Development",
+   "uk": "Розробка системи"
+  },
+  {
+   "en": "Crafted a robust style guide — a strict modular grid, a screen-optimised typeface and a functional colour palette — to ensure interface scalability.",
+   "uk": "Створення надійного стайл-гайду — суворої модульної сітки, оптимізованого для екрана шрифту та функціональної палітри — задля масштабованості інтерфейсу."
+  },
+  {
+   "both": "04"
+  },
+  {
+   "en": "Interface Execution",
+   "uk": "Реалізація інтерфейсу"
+  },
+  {
+   "en": "Engineered a high-fidelity dashboard and a centralised calendar hub to deliver a seamless, unified experience for every platform user.",
+   "uk": "Побудова високодеталізованого дашборда та централізованого календаря для безшовного, єдиного досвіду кожного користувача платформи."
+  },
+  {
+   "both": "03 / USER PERSONAS"
+  },
+  {
+   "en": "Two users. Two very different jobs.",
+   "uk": "Двоє користувачів. Дві різні задачі."
+  },
+  {
+   "both": "AM"
+  },
+  {
+   "both": "Alex May"
+  },
+  {
+   "both": "42 ·"
+  },
+  {
+   "en": "Teacher",
+   "uk": "Викладач"
+  },
+  {
+   "both": "· Kyiv"
+  },
+  {
+   "both": "PAIN POINT"
+  },
+  {
+   "en": "Managing vast amounts of academic data for complex AI projects leads to administrative burnout. Manual grading and attendance for large groups is slow and error-prone.",
+   "uk": "Керування величезними обсягами навчальних даних для складних AI-проєктів веде до адміністративного вигорання. Ручне оцінювання й облік відвідуваності великих груп — повільні та схильні до помилок."
+  },
+  {
+   "both": "GOAL"
+  },
+  {
+   "en": "A data-dense “Teacher’s Journal” for rapid sorting, automated grade management and clear visualisation of student motivation.",
+   "uk": "Щільний «Журнал викладача» для швидкого сортування, автоматизованого керування оцінками та наочної візуалізації мотивації студентів."
+  },
+  {
+   "both": "MF"
+  },
+  {
+   "both": "Martin Finnan"
+  },
+  {
+   "both": "32 ·"
+  },
+  {
+   "en": "Student",
+   "uk": "Студент"
+  },
+  {
+   "both": "· Orlando"
+  },
+  {
+   "en": "Overwhelmed by the high-intensity schedule and technical demands of the AI curriculum. Hard to track progress across homework, expertise and upcoming live-coding sessions.",
+   "uk": "Перевантажений інтенсивним розкладом і технічними вимогами AI-програми. Важко відстежувати прогрес по домашніх завданнях, експертизі та майбутніх live-coding сесіях."
+  },
+  {
+   "en": "A centralised dashboard to watch milestones in real time, see the day at a glance and reach mentor support to close knowledge gaps.",
+   "uk": "Централізований дашборд, щоб бачити віхи в реальному часі, оглядати день одним поглядом і отримувати менторську підтримку для закриття прогалин."
+  },
+  {
+   "both": "04 / PROBLEM DEFINITION"
+  },
+  {
+   "en": "Four frictions standing between users and their goals.",
+   "uk": "Чотири тертя між користувачами та їхніми цілями."
+  },
+  {
+   "en": "Cognitive Overload",
+   "uk": "Когнітивне перевантаження"
+  },
+  {
+   "en": "Students and teachers struggle with the massive volume of complex AI curriculum data and fragmented educational metrics.",
+   "uk": "Студенти й викладачі тонуть у великому обсязі складних даних AI-програми та розрізнених навчальних метриках."
+  },
+  {
+   "en": "Data Fragmentation",
+   "uk": "Фрагментація даних"
+  },
+  {
+   "en": "Grades, attendance and schedules are scattered across different tools, leading to poor academic management.",
+   "uk": "Оцінки, відвідуваність і розклади розкидані по різних інструментах, що погіршує керування навчанням."
+  },
+  {
+   "en": "Lack of Hierarchy",
+   "uk": "Брак ієрархії"
+  },
+  {
+   "en": "Existing interfaces fail to prioritise critical alerts and milestones, making it hard to focus on what matters most.",
+   "uk": "Наявні інтерфейси не пріоритезують важливі сповіщення й віхи, тож важко зосередитись на головному."
+  },
+  {
+   "en": "Scheduling Friction",
+   "uk": "Тертя розкладу"
+  },
+  {
+   "en": "Managing high-intensity IT course timelines is hard without a centralised, visual hub that updates in real time.",
+   "uk": "Керувати інтенсивними таймлайнами IT-курсів важко без централізованого візуального хабу з оновленнями в реальному часі."
+  },
+  {
+   "both": "05 / USER FLOW"
+  },
+  {
+   "en": "Every path a user can take.",
+   "uk": "Кожен шлях, який може обрати користувач."
+  },
+  {
+   "en": "Three roles, one platform. Switch role, then tap any step to see where it leads and the edge cases it handles.",
+   "uk": "Три ролі, одна платформа. Переключи роль і торкнись будь-якого кроку, щоб побачити, куди він веде та які граничні випадки покриває."
+  },
+  {
+   "en": "Mentor",
+   "uk": "Ментор"
+  },
+  {
+   "en": "Log in",
+   "uk": "Вхід"
+  },
+  {
+   "en": "Student Dashboard",
+   "uk": "Дашборд студента"
+  },
+  {
+   "en": "the student can…",
+   "uk": "студент може…"
+  },
+  {
+   "en": "Track progress",
+   "uk": "Дивитись прогрес"
+  },
+  {
+   "both": "→ OVERVIEW"
+  },
+  {
+   "en": "Plan the week",
+   "uk": "Планувати тиждень"
+  },
+  {
+   "both": "→ CALENDAR"
+  },
+  {
+   "en": "Join next event",
+   "uk": "Приєднатись до події"
+  },
+  {
+   "both": "→ SESSION"
+  },
+  {
+   "en": "Ask a mentor",
+   "uk": "Спитати ментора"
+  },
+  {
+   "both": "→ MESSENGER"
+  },
+  {
+   "en": "Manage tasks",
+   "uk": "Керувати задачами"
+  },
+  {
+   "both": "→ TASKS · 35"
+  },
+  {
+   "en": "Reads performance at a glance",
+   "uk": "Оцінює успішність одним поглядом"
+  },
+  {
+   "en": "Opens Overview to see attendance, homework and project bars plus a star rating — the gamified feedback that keeps motivation visible.",
+   "uk": "Відкриває Overview: шкали відвідуваності, домашніх і проєктів та зіркова оцінка — гейміфікований фідбек, що тримає мотивацію на видноті."
+  },
+  {
+   "en": "Edge · new student, low scores",
+   "uk": "Кейс · новачок, низькі бали"
+  },
+  {
+   "en": "Scans the week in colour",
+   "uk": "Оглядає тиждень у кольорі"
+  },
+  {
+   "en": "Opens the Calendar in Week view — lectures, live coding, reviews and breaks are colour-coded so the day parses instantly.",
+   "uk": "Відкриває Календар (тиждень) — лекції, live-coding, рев’ю та перерви позначені кольором, тож день читається миттєво."
+  },
+  {
+   "en": "Switch Day / Month / Year",
+   "uk": "Перемк. День / Місяць / Рік"
+  },
+  {
+   "en": "Search events",
+   "uk": "Пошук подій"
+  },
+  {
+   "en": "Jumps into the next session",
+   "uk": "Переходить до наступної сесії"
+  },
+  {
+   "en": "From Next Events, opens a session card and joins live coding or a webinar — the chronological markers keep the order clear.",
+   "uk": "З Next Events відкриває картку сесії й приєднується до live-coding чи вебінару — хронологічні маркери тримають порядок зрозумілим."
+  },
+  {
+   "en": "Edge · nothing upcoming → empty state",
+   "uk": "Кейс · немає подій → порожній стан"
+  },
+  {
+   "en": "Reaches a mentor directly",
+   "uk": "Звертається до ментора напряму"
+  },
+  {
+   "en": "Opens Messenger, searches a conversation, sends a message or starts a call to close a knowledge gap — resolving Data Fragmentation.",
+   "uk": "Відкриває Месенджер, шукає розмову, надсилає повідомлення або дзвонить, щоб закрити прогалину — усуваючи фрагментацію даних."
+  },
+  {
+   "en": "Unread badges",
+   "uk": "Бейджі непрочитаних"
+  },
+  {
+   "en": "Light / dark thread",
+   "uk": "Світлий / темний чат"
+  },
+  {
+   "en": "Works through assignments",
+   "uk": "Опрацьовує завдання"
+  },
+  {
+   "en": "Opens the Tasks queue (badge count 35), reviews what is due and marks items complete — the live counter keeps focus on what is left.",
+   "uk": "Відкриває чергу Tasks (лічильник 35), переглядає дедлайни й позначає виконане — живий лічильник тримає фокус на залишку."
+  },
+  {
+   "en": "Edge · zero tasks → inbox-zero state",
+   "uk": "Кейс · 0 задач → чистий стан"
+  },
+  {
+   "en": "ANY SCREEN:",
+   "uk": "БУДЬ-ЯКИЙ ЕКРАН:"
+  },
+  {
+   "en": "Toggle light / dark",
+   "uk": "Світла / темна тема"
+  },
+  {
+   "en": "Switch course",
+   "uk": "Змінити курс"
+  },
+  {
+   "en": "Log out",
+   "uk": "Вийти"
+  },
+  {
+   "en": "Teacher Dashboard",
+   "uk": "Дашборд викладача"
+  },
+  {
+   "en": "the teacher can…",
+   "uk": "викладач може…"
+  },
+  {
+   "en": "Open the Journal",
+   "uk": "Відкрити журнал"
+  },
+  {
+   "both": "→ JOURNAL"
+  },
+  {
+   "en": "Grade & attendance",
+   "uk": "Оцінки й відвідуваність"
+  },
+  {
+   "both": "→ EDIT ROWS"
+  },
+  {
+   "en": "Schedule sessions",
+   "uk": "Планувати сесії"
+  },
+  {
+   "en": "Message students",
+   "uk": "Писати студентам"
+  },
+  {
+   "en": "Opens the full cohort table",
+   "uk": "Відкриває таблицю всієї групи"
+  },
+  {
+   "en": "The Teacher’s Journal lists every student with group, HW, attendance, projects and mark — sortable and searchable for scanning large groups fast.",
+   "uk": "Журнал викладача показує кожного студента з групою, ДЗ, відвідуваністю, проєктами й оцінкою — із сортуванням і пошуком для швидкого сканування великих груп."
+  },
+  {
+   "en": "Sort by name / mark",
+   "uk": "Сорт. за іменем / оцінкою"
+  },
+  {
+   "en": "Filter by group",
+   "uk": "Фільтр за групою"
+  },
+  {
+   "en": "Paginate · 10/page",
+   "uk": "Пагінація · 10/стор."
+  },
+  {
+   "en": "Edits grades and attendance",
+   "uk": "Редагує оцінки й відвідуваність"
+  },
+  {
+   "en": "Updates HW, attendance, project and mark inline — the data-dense layout keeps the edited row anchored, directly answering Alex’s goal.",
+   "uk": "Оновлює ДЗ, відвідуваність, проєкт та оцінку inline — щільний макет утримує редагований рядок, прямо відповідаючи цілі Алекса."
+  },
+  {
+   "en": "Bulk-select rows",
+   "uk": "Масовий вибір рядків"
+  },
+  {
+   "en": "Edge · missing submission",
+   "uk": "Кейс · немає роботи"
+  },
+  {
+   "en": "Lays out the teaching week",
+   "uk": "Складає навчальний тиждень"
+  },
+  {
+   "en": "Places lectures, reviews and live-coding blocks across the Calendar — colour keeps each session type legible at a glance.",
+   "uk": "Розставляє лекції, рев’ю та блоки live-coding у Календарі — колір тримає кожен тип сесії розбірливим."
+  },
+  {
+   "en": "Day / Week / Month / Year",
+   "uk": "День / Тиждень / Місяць / Рік"
+  },
+  {
+   "en": "Replies to students & colleagues",
+   "uk": "Відповідає студентам і колегам"
+  },
+  {
+   "en": "Opens Messenger to answer a student, a colleague or the Course Bot — unread counts flag what needs attention first.",
+   "uk": "Відкриває Месенджер, щоб відповісти студенту, колезі чи Course Bot — лічильники непрочитаних показують, що першочергове."
+  },
+  {
+   "en": "Start audio / video call",
+   "uk": "Аудіо / відео дзвінок"
+  },
+  {
+   "en": "Mentor Dashboard",
+   "uk": "Дашборд ментора"
+  },
+  {
+   "en": "the mentor can…",
+   "uk": "ментор може…"
+  },
+  {
+   "en": "Review mentees",
+   "uk": "Оцінити менті"
+  },
+  {
+   "en": "Reply in chat",
+   "uk": "Відповісти в чаті"
+  },
+  {
+   "en": "Book a 1-on-1",
+   "uk": "Призначити 1-on-1"
+  },
+  {
+   "en": "Checks mentee performance",
+   "uk": "Перевіряє прогрес менті"
+  },
+  {
+   "en": "Reads the mentor card — industry expertise, encouraging growth and hands-on support — to decide where to step in next.",
+   "uk": "Читає картку ментора — експертиза, зростання та практична підтримка — щоб вирішити, де долучитися далі."
+  },
+  {
+   "en": "Progress bars & ratings",
+   "uk": "Шкали й рейтинги"
+  },
+  {
+   "en": "Answers a mentee thread",
+   "uk": "Відповідає в гілці менті"
+  },
+  {
+   "en": "Opens Messenger and replies on a project module — the same thread the student sees, in light or dark.",
+   "uk": "Відкриває Месенджер і відповідає щодо модуля проєкту — та сама гілка, яку бачить студент, у світлій чи темній темі."
+  },
+  {
+   "en": "Online status",
+   "uk": "Статус онлайн"
+  },
+  {
+   "en": "Schedules a mentoring slot",
+   "uk": "Бронює менторський слот"
+  },
+  {
+   "en": "Books a one-on-one in the Calendar so the mentee sees it in their own Next Events feed.",
+   "uk": "Бронює 1-on-1 у Календарі, щоб менті побачив його у власній стрічці Next Events."
+  },
+  {
+   "en": "Reappears in student flow",
+   "uk": "З’являється у флоу студента"
+  },
+  {
+   "both": "06 / THE SOLUTION"
+  },
+  {
+   "en": "One hub. Every metric where you expect it.",
+   "uk": "Один хаб. Кожна метрика там, де ти її очікуєш."
+  },
+  {
+   "en": "A unified sidebar, a personalised dashboard, a colour-blocked calendar, a data-dense journal and an in-app messenger — one system that resolves the four frictions and gives every role a single source of truth.",
+   "uk": "Уніфікований сайдбар, персоналізований дашборд, кольоровий календар, щільний журнал та вбудований месенджер — одна система, що усуває чотири тертя й дає кожній ролі єдине джерело правди."
+  },
+  {
+   "both": "A · THE DASHBOARD"
+  },
+  {
+   "en": "Student · Teacher · Mentor overview — every metric in one glance.",
+   "uk": "Огляд Студент · Викладач · Ментор — усі метрики одним поглядом."
+  },
+  {
+   "en": "Unified navigation",
+   "uk": "Уніфікована навігація"
+  },
+  {
+   "en": "One sidebar folds projects, messaging and schedules together — resolving Data Fragmentation.",
+   "uk": "Один сайдбар об’єднує проєкти, повідомлення й розклади — усуваючи фрагментацію даних."
+  },
+  {
+   "en": "Personalised greeting",
+   "uk": "Персональне привітання"
+  },
+  {
+   "en": "Profile-specific metrics and a direct greeting make a dense tool feel human.",
+   "uk": "Метрики профілю й пряме привітання роблять щільний інструмент людяним."
+  },
+  {
+   "en": "Gamified progress",
+   "uk": "Гейміфікований прогрес"
+  },
+  {
+   "en": "Star ratings and high-contrast bars give instant feedback on performance.",
+   "uk": "Зіркові рейтинги й контрастні шкали дають миттєвий фідбек про успішність."
+  },
+  {
+   "both": "B · CENTRALISED CALENDAR HUB"
+  },
+  {
+   "en": "Colour tells you the session at a glance",
+   "uk": "Колір одразу підказує тип сесії"
+  },
+  {
+   "en": "Distinct visual time-blocks let users recognise different session types instantly — lectures, live coding, reviews and breaks — removing Scheduling Friction. Day / Week / Month / Year views keep the whole timeline one click away.",
+   "uk": "Виразні кольорові часові блоки дають миттєво впізнавати типи сесій — лекції, live-coding, рев’ю, перерви — усуваючи тертя розкладу. Види День / Тиждень / Місяць / Рік тримають увесь таймлайн за один клік."
+  },
+  {
+   "en": "Colour-coded blocks",
+   "uk": "Кольорові блоки"
+  },
+  {
+   "en": "4 time scales",
+   "uk": "4 масштаби часу"
+  },
+  {
+   "en": "Contextual event markers",
+   "uk": "Контекстні маркери подій"
+  },
+  {
+   "both": "C · TEACHER’S JOURNAL"
+  },
+  {
+   "en": "A data-dense table that stays readable",
+   "uk": "Щільна таблиця, що лишається читабельною"
+  },
+  {
+   "en": "The journal answers Alex’s goal directly: rapid sorting and search, grouped cohorts, and grade / attendance columns tuned for scanning large groups without losing the row you care about.",
+   "uk": "Журнал прямо відповідає цілі Алекса: швидке сортування й пошук, згруповані потоки та колонки оцінок / відвідуваності, налаштовані для сканування великих груп без втрати потрібного рядка."
+  },
+  {
+   "en": "Sort & search",
+   "uk": "Сортування й пошук"
+  },
+  {
+   "en": "Grade management",
+   "uk": "Керування оцінками"
+  },
+  {
+   "en": "Pagination",
+   "uk": "Пагінація"
+  },
+  {
+   "both": "D · MESSENGER · ONE SYSTEM, TWO THEMES"
+  },
+  {
+   "en": "Built for light and dark from the same components",
+   "uk": "Світла й темна теми з одних компонентів"
+  },
+  {
+   "en": "A token-driven theme lets the in-app messenger — and every surface — switch between light and dark without a redesign, cutting eye-strain for long study sessions and meeting accessibility expectations.",
+   "uk": "Тема на токенах дозволяє месенджеру — і кожному екрану — перемикатися між світлою й темною без редизайну, зменшуючи втому очей у довгих сесіях і відповідаючи вимогам доступності."
+  },
+  {
+   "both": "LIGHT"
+  },
+  {
+   "both": "DARK"
+  },
+  {
+   "both": "07 / COLOURS & TYPEFACE"
+  },
+  {
+   "en": "For this SaaS product, I chose Inter.",
+   "uk": "Для цього SaaS-продукту я обрав Inter."
+  },
+  {
+   "en": "Inter was designed for screens. It balances technical precision with high readability — essential when the interface is dense with grading matrices and schedules.",
+   "uk": "Inter створений для екранів. Він поєднує технічну точність із високою читабельністю — критично, коли інтерфейс насичений матрицями оцінок і розкладами."
+  },
+  {
+   "both": "Aa"
+  },
+  {
+   "both": "REGULAR"
+  },
+  {
+   "both": "MEDIUM"
+  },
+  {
+   "both": "BOLD"
+  },
+  {
+   "both": "BLACK"
+  },
+  {
+   "both": "PRODUCT PALETTE"
+  },
+  {
+   "both": "#0177FD"
+  },
+  {
+   "both": "#1071A5"
+  },
+  {
+   "both": "#7838DC"
+  },
+  {
+   "both": "#BE123C"
+  },
+  {
+   "both": "#FF6E2B"
+  },
+  {
+   "both": "#FCC63A"
+  },
+  {
+   "both": "#0A7C5B"
+  },
+  {
+   "both": "#E7F8F2"
+  },
+  {
+   "both": "#EFF6FF"
+  },
+  {
+   "en": "A functional palette: blues carry the core UI, warm accents flag status and progress, soft tints hold dense data blocks apart.",
+   "uk": "Функціональна палітра: сині несуть основний UI, теплі акценти позначають статус і прогрес, м’які відтінки розділяють щільні блоки даних."
+  },
+  {
+   "en": "LIKE WHAT YOU SEE?",
+   "uk": "СПОДОБАЛОСЬ?"
+  },
+  {
+   "en": "Let’s design your platform next.",
+   "uk": "Спроєктуймо твою платформу наступною."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "Mocktail Finder"
+  }
+ ],
+ "alts": [
+  "Smart School dashboard — student, teacher and mentor profiles with schedule",
+  "Smart School dashboard — student, teacher and mentor cards with progress bars, today's schedule and next events",
+  "Week calendar with colour-coded time blocks for different session types",
+  "Teacher's journal — sortable table of students with group, homework, attendance, projects and mark columns",
+  "Messenger in light theme — conversation list and thread",
+  "Messenger in dark theme — conversation list and thread"
+ ]
+}

@@ -1,0 +1,206 @@
+/* IT Smart School case page: 06 The solution (the dashboard with its three features, the calendar and the journal
+   each beside its text, the messenger in its two themes) and 07 Colours and typeface.
+   K5: the labels are 12 px (10 and 11 px on the legacy page); the codes on the product's blue and orange are black
+   (white holds 4.15:1 and 2.79:1 there, black 4.54:1 and 6.74:1). */
+
+.ss-solution {
+  --case-title-width: 720px;
+  --case-title-gap: 12px;
+  --ss-lead-gap: 44px;
+}
+
+/* A: the dashboard, the centrepiece, with its caption; the three features hang under it. */
+.ss-shot {
+  margin: 0;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  box-shadow: 18px 18px 0 var(--ss-shade-20);
+}
+.ss-shot__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 2.5px solid var(--rule);
+}
+.ss-shot__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-22);
+  font-size: var(--text-12);
+  letter-spacing: .04em;
+}
+.ss-shot__label {
+  color: var(--blue-text);
+  font-weight: 700;
+}
+.ss-shot__text { color: var(--muted); }
+.ss-features {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: var(--space-16);
+  border-top: 0;
+}
+.ss-feature { padding: var(--space-20); }
+.ss-feature__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-15);
+}
+.ss-feature__text {
+  margin: 8px 0 0;
+  font-weight: 500;
+  font-size: var(--text-13);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* B and C: a text beside a screen in its frame. */
+.ss-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+  margin-top: 56px;
+}
+.ss-row__title {
+  margin: var(--space-14) 0 var(--space-12);
+  font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.05;
+}
+.ss-row__text {
+  margin: 0 0 18px;
+  font-weight: 500;
+  font-size: var(--text-15);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ss-row__frame {
+  padding: var(--space-16);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--paper);
+  box-shadow: 12px 12px 0 var(--ss-shade-16);
+}
+.ss-row__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* D: the messenger in the light theme and in the dark one; the dark one keeps its black in both themes of the site. */
+.ss-themes { margin-top: 64px; }
+.ss-themes__title {
+  max-width: 720px;
+  margin: var(--space-14) 0 var(--space-10);
+  font-weight: 800;
+  font-size: clamp(22px, 2.8vw, 34px);
+  line-height: 1.05;
+}
+.ss-themes__text {
+  max-width: 660px;
+  margin: 0 0 28px;
+  font-weight: 500;
+  font-size: var(--text-15);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ss-themes__grid { grid-template-columns: 1fr 1fr; }
+.ss-theme {
+  margin: 0;
+  background: var(--paper);
+}
+.ss-theme--dark { background: var(--black); }
+.ss-theme__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: var(--rule-mid) solid var(--rule);
+}
+.ss-theme__caption {
+  padding: var(--space-12) var(--space-16);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  color: var(--muted);
+}
+.ss-theme--dark .ss-theme__caption { color: var(--cream); }
+
+/* 07: the typeface with its four weights beside the product's palette. */
+.ss-type__grid { grid-template-columns: 1.15fr 1fr; }
+.ss-type__cell { padding: 32px; }
+.ss-type__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+.ss-type__text {
+  max-width: 520px;
+  margin: 18px 0 26px;
+  font-weight: 500;
+  font-size: var(--text-15);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ss-weights { grid-template-columns: repeat(4, 1fr); }
+.ss-weight { padding: var(--space-16); }
+.ss-weight__sample {
+  display: block;
+  font-size: 26px;
+}
+.ss-weight__sample--regular { font-weight: 400; }
+.ss-weight__sample--medium { font-weight: 500; }
+.ss-weight__sample--bold { font-weight: 700; }
+.ss-weight__sample--black { font-weight: 900; }
+.ss-weight__name {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.ss-palette {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: var(--space-16);
+}
+.ss-swatch {
+  display: flex;
+  align-items: flex-end;
+  min-height: 74px;
+  padding: var(--space-14) var(--space-12);
+  font-size: var(--text-12);
+  color: var(--ss-code);
+}
+.ss-swatch--blue { background: var(--ss-blue); color: var(--black); }
+.ss-swatch--ocean { background: var(--ss-ocean); }
+.ss-swatch--violet { background: var(--ss-violet); }
+.ss-swatch--crimson { background: var(--ss-crimson); }
+.ss-swatch--orange { background: var(--ss-orange); color: var(--black); }
+.ss-swatch--amber { background: var(--ss-amber); color: var(--black); }
+.ss-swatch--green { background: var(--ss-green); }
+.ss-swatch--mint { background: var(--ss-mint); color: var(--black); }
+.ss-swatch--ice { background: var(--ss-ice); color: var(--black); }
+.ss-type__note {
+  margin: 18px 0 0;
+  font-weight: 500;
+  font-size: var(--text-13);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* The call to action: its title is wider here than on the other case pages, as on the legacy page. */
+.case-page--smart-school .case-cta__title { max-width: 820px; }
+
+@media (max-width: 900px) {
+  .ss-row,
+  .ss-type__grid { grid-template-columns: 1fr; }
+  .ss-weights,
+  .ss-palette { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .ss-features,
+  .ss-themes__grid,
+  .ss-weights,
+  .ss-palette { grid-template-columns: 1fr; }
+}

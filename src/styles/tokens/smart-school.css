@@ -5,4 +5,22 @@
   --ss-paper: #F3F4F7;
   --ss-white: #FCFCFC;
   --ss-journal: #F1F2F6;
+  /* IT Smart School case page: the pale kicker and the misty text on the blue band, and the band's grid lines; the
+     shadows under its screens; the product's palette (07) and the white of the codes on its darker colours. */
+  --ss-blue-pale: #C5CFFB;
+  --ss-blue-mist: #DBE2FC;
+  --ss-cream-35: rgba(244, 241, 232, .35);
+  --ss-shade-28: rgba(20, 17, 11, .28);
+  --ss-shade-20: rgba(20, 17, 11, .2);
+  --ss-shade-16: rgba(20, 17, 11, .16);
+  --ss-blue: #0177FD;
+  --ss-ocean: #1071A5;
+  --ss-violet: #7838DC;
+  --ss-crimson: #BE123C;
+  --ss-orange: #FF6E2B;
+  --ss-amber: #FCC63A;
+  --ss-green: #0A7C5B;
+  --ss-mint: #E7F8F2;
+  --ss-ice: #EFF6FF;
+  --ss-code: #FFFFFF;
 }
