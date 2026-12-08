@@ -61,7 +61,7 @@ export const visual = {
     image: 'charon-hero.webp',
     alt: draft(
       'CHARON hero section: headline “Everyone boards the boat.”, the floating 1 OBOL coin and three metrics — 15 ways to go, 24/7, ∞ silence guaranteed',
-      'Hero сайту CHARON: заголовок «Everyone boards the boat.», монета 1 OBOL, що плаває, і три цифри: 15 ways to go, 24/7, ∞ silence guaranteed',
+      'Hero сайту CHARON: заголовок «Everyone boards the boat.», монета 1 OBOL, що ширяє, і три цифри: 15 ways to go, 24/7, ∞ silence guaranteed',
     ),
     caption: { en: 'HERO · THE OBOL — FARE FOR THE FERRYMAN — FLOATS INSIDE A SLOW-SPINNING DASHED ORBIT', uk: 'HERO · ОБОЛ — ПЛАТА ПЕРЕВІЗНИКУ — ПЛАВАЄ В ПОВІЛЬНІЙ ПУНКТИРНІЙ ОРБІТІ' },
   },
@@ -102,7 +102,7 @@ export const atmosphere = {
     image: 'charon-horizon.webp',
     alt: draft(
       'Cemetery horizon: a full-bleed SVG skyline of gravestones, a bare tree, a chapel and an iron fence under a violet moon, with fog drifting across the ground',
-      'Цвинтарний горизонт: SVG на всю ширину з надгробками, голим деревом, каплицею й залізною огорожею під фіолетовим місяцем, по землі дрейфує туман',
+      'Цвинтарний горизонт: SVG на всю ширину з надгробками, голим деревом, каплицею й залізною огорожею під фіолетовим місяцем, по землі стелиться туман',
     ),
     caption: { en: 'CEMETERY HORIZON · ONE HAND-DRAWN SVG, 1440×240, BETWEEN THE HERO AND THE MANIFESTO — THE ONLY “ILLUSTRATION” ON THE SITE', uk: 'ЦВИНТАРНИЙ ГОРИЗОНТ · ОДИН НАМАЛЬОВАНИЙ ВРУЧНУ SVG 1440×240 МІЖ HERO І МАНІФЕСТОМ — ЄДИНА «ІЛЮСТРАЦІЯ» НА САЙТІ' },
   },
