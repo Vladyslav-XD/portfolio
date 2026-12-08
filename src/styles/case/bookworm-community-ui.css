@@ -1,0 +1,417 @@
+/* Bookworm Community case page: 09 (the style guide, in the product's own colours in both themes), 10 (user testing),
+   11 (the key screens in browser windows) and the card of the next project, in the legacy page's look.
+   K5: the style guide's orange did not pass as text on its cream or white (2.5:1 to 2.7:1): the ✱ is brown on an
+   orange mark, the Button specimen black on an orange mark, the primary button black on orange (white had 2.7:1), the
+   search icon and the stars brown; the hex codes and sizes are .7 of the brown (.6 had 3.5:1), the disabled button
+   brown on .4 of the brown (white on it had 3.2:1), the placeholder .7 of the brown (.55 had 3.2:1). The amber, green
+   and magenta labels of 11 are ink with a thick line of their colour under them. */
+
+/* 09: the style guide. */
+.bw-style {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  --bw-title-size: clamp(26px, 4.4vw, 56px);
+  --case-title-width: 720px;
+  --case-title-gap: 16px;
+  --bw-lead-top: 0;
+  --bw-lead-bottom: 44px;
+}
+.bw-style .case-kicker,
+.bw-screens .case-kicker { margin-bottom: 8px; }
+.bw-colours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.bw-colour { background: var(--bw-paper); }
+.bw-colour__swatch {
+  display: block;
+  height: 120px;
+  background: var(--bw-brown);
+}
+.bw-colour__swatch--orange { background: var(--bw-orange); }
+.bw-colour__swatch--cream {
+  border-bottom: var(--rule-hair) solid var(--bw-sand);
+  background: var(--bw-paper);
+}
+.bw-colour__body { padding: 18px var(--space-20); }
+.bw-colour__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-15);
+  color: var(--bw-brown);
+}
+.bw-colour__hex {
+  margin: 4px 0 var(--space-10);
+  font-size: var(--text-12);
+  color: var(--bw-brown-70);
+}
+.bw-colour__text {
+  margin: 0;
+  font-weight: 500;
+  font-size: var(--text-13);
+  line-height: 1.5;
+  color: var(--bw-brown-deep);
+}
+.bw-why {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  margin-bottom: 40px;
+  padding: var(--space-22) var(--space-24);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--bw-paper);
+}
+/* The marks of ✱ and of Button reach past the text's place, so the texts keep the legacy places (K5). */
+.bw-why__mark {
+  flex: none;
+  margin: 0 -2px;
+  padding: 1px 2px;
+  background: var(--bw-orange);
+  color: var(--bw-brown);
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1;
+}
+.bw-why__text {
+  max-width: 860px;
+  margin: 0;
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--bw-brown-deep);
+}
+.bw-kit {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.bw-kit__cell {
+  padding: 30px;
+  background: var(--bw-paper);
+}
+.bw-kit__label {
+  margin: 0 0 var(--space-14);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--bw-brown-70);
+}
+.bw-kit__label--wide { margin-bottom: 18px; }
+.bw-type__sample {
+  margin: 0;
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--bw-brown);
+}
+.bw-type__face {
+  margin: 8px 0 4px;
+  font-weight: 600;
+  font-size: var(--text-15);
+  color: var(--bw-brown-deep);
+}
+.bw-type__about {
+  margin: 0;
+  font-weight: 500;
+  font-size: var(--text-13);
+  color: var(--bw-brown-deep);
+  opacity: .8;
+}
+.bw-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: var(--space-22) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bw-scale__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-10);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--bw-sand);
+}
+.bw-scale__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.bw-scale__name {
+  font-weight: 700;
+  color: var(--bw-brown);
+}
+.bw-scale__name--h1 { font-size: 24px; }
+.bw-scale__name--h2 { font-size: 20px; }
+.bw-scale__name--body {
+  font-weight: 500;
+  font-size: var(--text-16);
+  color: var(--bw-brown-deep);
+}
+.bw-scale__name--button {
+  margin-left: -.3em;
+  padding: 0 .3em;
+  background: var(--bw-orange);
+  color: var(--black);
+  font-weight: 600;
+  font-size: var(--text-16);
+}
+.bw-scale__size {
+  font-size: var(--text-12);
+  color: var(--bw-brown-70);
+}
+.bw-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  margin: 0 0 var(--space-20);
+}
+.bw-button,
+.bw-search__text,
+.bw-tag {
+  font-family: var(--font-plain);
+}
+.bw-button {
+  padding: var(--space-12) var(--space-22);
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: var(--text-15);
+}
+.bw-button--primary {
+  background: var(--bw-orange);
+  color: var(--black);
+}
+.bw-button--outline {
+  padding: var(--space-10) var(--space-20);
+  border: var(--rule-mid) solid var(--bw-brown);
+  color: var(--bw-brown);
+}
+.bw-button--disabled {
+  background: var(--bw-brown-40);
+  color: var(--bw-brown);
+}
+.bw-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  max-width: 360px;
+  margin: 0 0 var(--space-20);
+  padding: var(--space-12) var(--space-16);
+  border: var(--rule-mid) solid var(--bw-sand);
+  border-radius: 14px;
+  background: var(--bw-white);
+}
+.bw-search__icon {
+  font-size: var(--text-16);
+  color: var(--bw-brown);
+}
+.bw-search__text {
+  font-size: var(--text-15);
+  color: var(--bw-brown-70);
+}
+.bw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 var(--space-22);
+  padding: 0;
+  list-style: none;
+}
+.bw-tag {
+  padding: 6px var(--space-14);
+  border-radius: var(--space-20);
+  background: var(--bw-tag-fantasy);
+  color: var(--bw-brown);
+  font-weight: 600;
+  font-size: var(--text-13);
+}
+.bw-tag--animals { background: var(--bw-tag-animals); color: var(--bw-tag-animals-text); }
+.bw-tag--adventure { background: var(--bw-tag-adventure); color: var(--bw-tag-adventure-text); }
+.bw-tag--mystery { background: var(--bw-tag-mystery); color: var(--bw-tag-mystery-text); }
+.bw-book {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  max-width: 380px;
+  padding: var(--space-16);
+  border: var(--rule-hair) solid var(--bw-sand);
+  border-radius: var(--space-16);
+  background: var(--bw-white);
+}
+.bw-book__cover {
+  flex: none;
+  width: 66px;
+  height: 92px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, var(--bw-orange), var(--bw-brown));
+  box-shadow: 0 4px 10px var(--bw-cover-shadow);
+}
+.bw-book__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-16);
+  line-height: 1.1;
+  color: var(--bw-brown);
+}
+.bw-book__by {
+  margin: 3px 0 8px;
+  font-weight: 500;
+  font-size: var(--text-13);
+  color: var(--bw-brown-deep);
+  opacity: .7;
+}
+.bw-book__stars {
+  margin: 0;
+  font-size: var(--text-15);
+  letter-spacing: 2px;
+  color: var(--bw-brown);
+}
+
+/* 10: what testing found, and the fix for each. */
+.bw-tests {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.bw-test {
+  display: grid;
+  grid-template-columns: 120px 1fr 1fr;
+  gap: var(--space-24);
+  padding: 18px var(--space-22);
+  background: var(--surface);
+}
+.bw-test p {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: 1.45;
+}
+.bw-test .bw-test__page {
+  font-weight: 700;
+  font-size: var(--text-15);
+  line-height: normal;
+}
+.bw-test__problem {
+  font-weight: 500;
+  color: var(--muted);
+}
+.bw-test__fix { font-weight: 600; }
+
+/* 11: the key screens, each in a browser window. */
+.bw-screens {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  --bw-title-size: clamp(26px, 4.4vw, 56px);
+  --case-title-width: 680px;
+  --case-title-gap: 36px;
+}
+.bw-screens__list {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.bw-key { margin: 0; }
+.bw-key__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-20);
+  margin-bottom: var(--space-14);
+}
+.bw-key__label {
+  flex: none;
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+}
+.bw-key__label--red { color: var(--red-text); }
+.bw-key__label--blue { color: var(--blue-text); }
+.bw-key__label--amber,
+.bw-key__label--green,
+.bw-key__label--magenta {
+  text-decoration: underline 3px var(--bw-amber);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+.bw-key__label--green { text-decoration-color: var(--bw-green); }
+.bw-key__label--magenta { text-decoration-color: var(--bw-magenta); }
+.bw-key__text {
+  flex: 1;
+  min-width: 240px;
+  max-width: 560px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: right;
+}
+.bw-key__frame {
+  overflow: hidden;
+  border: var(--rule-mid) solid var(--ink);
+  border-radius: 13px;
+  background: var(--bw-frame);
+  box-shadow: 0 26px 54px var(--bw-frame-shadow);
+}
+.bw-key__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  margin: 0;
+  padding: 11px var(--space-16);
+  border-bottom: var(--rule-mid) solid var(--ink);
+  background: var(--stone);
+}
+.bw-dots--brand > span {
+  width: 12px;
+  height: 12px;
+}
+.bw-dots--brand > span:nth-child(1) { background: var(--red); }
+.bw-dots--brand > span:nth-child(2) { background: var(--yellow); }
+.bw-dots--brand > span:nth-child(3) { background: var(--blue); }
+.bw-key__url {
+  flex: 1;
+  max-width: 440px;
+  overflow: hidden;
+  padding: 5px var(--space-16);
+  border: var(--rule-hair) solid var(--ink);
+  border-radius: 40px;
+  background: var(--paper);
+  font-size: var(--text-12);
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bw-key__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The next project: under the mouse the card turns ink, as on the legacy page. */
+.case-page--bookworm-community .case-next__card { transition: background-color .18s, color .18s; }
+@media (hover: hover) {
+  .case-page--bookworm-community .case-next__card:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .case-page--bookworm-community .case-next__card:hover .case-next__label { color: inherit; }
+}
+
+@media (max-width: 900px) {
+  .bw-colours,
+  .bw-kit,
+  .bw-test { grid-template-columns: 1fr; }
+}

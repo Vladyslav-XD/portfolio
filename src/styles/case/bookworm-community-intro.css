@@ -1,0 +1,272 @@
+/* Bookworm Community case page: what its sections share (red kickers, the titles' sizes, the leads, the notes), the
+   hero with the homepage in a browser window, 00 (the product overview) and 01 (the problem beside the blue goals), in
+   the legacy page's look. K5: labels are 12 px (10 and 11 px on the legacy page); muted text is the site's muted
+   (the legacy #8a8576 had 3.3:1). */
+
+.case-page--bookworm-community {
+  --case-title-width: 760px;
+  --case-title-gap: 0;
+}
+.case-page--bookworm-community .case-kicker { color: var(--red-text); }
+/* A section sets --bw-title-size where its legacy title had another size. */
+.case-page--bookworm-community .case-title { font-size: var(--bw-title-size, clamp(26px, 4vw, 50px)); }
+
+/* A section sets --bw-lead-width, --bw-lead-top and --bw-lead-bottom where its legacy lead had others. */
+.bw-lead {
+  max-width: var(--bw-lead-width, 680px);
+  margin: var(--bw-lead-top, 22px) 0 var(--bw-lead-bottom, 40px);
+  font-weight: 500;
+  font-size: var(--text-16);
+  line-height: 1.6;
+  color: var(--muted);
+}
+/* The line under the kicker of 09 and 11. */
+.bw-note {
+  margin: 0 0 22px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  color: var(--muted);
+}
+
+/* The hero: the project on the left, the homepage in a browser window on a blue panel on the right. */
+.bw-hero {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: var(--space-5);
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.bw-hero__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 640px;
+  padding: 60px 48px;
+  background: var(--surface);
+}
+.bw-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.bw-hero__mark {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--red);
+}
+.bw-hero__title {
+  margin: var(--space-24) 0 0;
+  font-weight: 900;
+  font-size: clamp(40px, 5.4vw, 84px);
+  line-height: .84;
+  letter-spacing: -.03em;
+}
+.bw-hero__lead {
+  max-width: 500px;
+  margin: 26px 0 0;
+  font-weight: 500;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.45;
+}
+.bw-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  margin: 36px 0 0;
+  font-size: var(--text-12);
+}
+.bw-hero__fact-label {
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.bw-hero__fact-text { margin: 5px 0 0; }
+.bw-hero__panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 640px;
+  padding: 40px;
+  overflow: hidden;
+  background: var(--blue);
+  perspective: 1100px;
+}
+/* Thin cream stripes across the panel. */
+.bw-hero__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .16;
+  background: repeating-linear-gradient(135deg, transparent 0 26px, var(--cream) 26px 28px);
+}
+.bw-hero__window {
+  position: relative;
+  width: min(92%, 520px);
+  overflow: hidden;
+  border: 1px solid var(--cream-40);
+  border-radius: 10px;
+  box-shadow: 0 30px 60px var(--bw-window-shadow);
+  transform-style: preserve-3d;
+  transition: transform .25s ease-out;
+  will-change: transform;
+}
+.bw-hero__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: var(--space-10) var(--space-14);
+  background: var(--bw-window-bar);
+}
+/* At 12 px the address no longer fits a 360 px phone: it ends in "…" there, as a browser's would (the legacy page
+   squeezed the three dots into ovals to fit its 11 px address). */
+.bw-hero__url {
+  min-width: 0;
+  margin-left: var(--space-12);
+  overflow: hidden;
+  font-size: var(--text-12);
+  color: var(--muted-on-black);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bw-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Three dots of a browser's bar: a Mac's colours over the hero, the site's over the key screens. */
+.bw-dots {
+  display: flex;
+  flex: none;
+  gap: 7px;
+}
+.bw-dots > span {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-round);
+}
+.bw-dots--mac > span:nth-child(1) { background: var(--bw-dot-red); }
+.bw-dots--mac > span:nth-child(2) { background: var(--bw-dot-yellow); }
+.bw-dots--mac > span:nth-child(3) { background: var(--bw-dot-green); }
+
+/* 00: the title on the left, the overview and the tools on the right. */
+.bw-overview {
+  --bw-title-size: clamp(28px, 3.6vw, 46px);
+  --case-title-width: 420px;
+}
+.bw-overview__grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 48px;
+  align-items: start;
+}
+.bw-overview__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-22);
+  max-width: 620px;
+}
+.bw-overview__lead {
+  margin: 0;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.bw-overview__lead--muted { color: var(--muted); }
+.bw-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-12);
+}
+.bw-tools__item {
+  padding: 7px var(--space-12);
+  border: var(--rule-hair) solid var(--rule);
+}
+
+/* 01: the problem on the left, the goals on a blue panel on the right. */
+.bw-problem {
+  padding: 0;
+  --bw-title-size: clamp(26px, 3.4vw, 44px);
+  --case-title-width: 460px;
+  --case-title-gap: 24px;
+}
+.bw-problem__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  background: var(--rule);
+}
+.bw-problem__panel {
+  padding: 64px 48px;
+  background: var(--surface);
+}
+.bw-problem__text {
+  margin: 0;
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.bw-problem__goals {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 48px;
+  background: var(--blue);
+  color: var(--cream);
+}
+.bw-problem__label {
+  margin: 0 0 18px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--bw-blue-pale);
+}
+.bw-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: var(--rule-mid) solid var(--bw-cream-28);
+  background: var(--bw-cream-28);
+  list-style: none;
+}
+.bw-goal {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-16);
+  padding: 18px var(--space-20);
+  background: var(--blue);
+}
+.bw-goal__number {
+  min-width: 24px;
+  font-weight: 800;
+  font-size: var(--text-15);
+  color: var(--bw-blue-pale);
+}
+.bw-goal__text {
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  /* As on the legacy page, the hero and 01 keep 20 px of their ground at the sides. */
+  .bw-hero,
+  .bw-problem__grid,
+  .bw-overview__grid { grid-template-columns: 1fr; }
+  .bw-hero,
+  .bw-problem { padding: 0 var(--space-20); }
+  .bw-hero__main,
+  .bw-problem__panel,
+  .bw-problem__goals { padding-left: var(--space-20); padding-right: var(--space-20); }
+}

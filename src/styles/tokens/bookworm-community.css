@@ -6,4 +6,52 @@
   --bw-brown: #5A2D1B;
   --bw-orange: #E08A12;
   --bw-white: #FCFCFC;
+  /* Bookworm Community case page: the legacy page's green, amber and magenta (as text only where they pass, else as a
+     mark beside ink text; K5); the hero's browser window (its bar, a Mac's three dots, its shadow); the pale blue, the
+     mist and the peach on the blue goals and the child's card, and their lines; the jobs band's olive text and pale
+     cells; the greys and lines on the ink band (cream in the dark theme, where the greys take the light theme's muted
+     text; K5); the style guide's deep brown, its sand lines, white cards, the brown of the hex codes and of the
+     disabled button (K5: .7 and .4 of the brown, the legacy .6 had 3.5:1), the genre tags, the book's shadow; the frame
+     behind the key screens; the shadows of the cards; the avatars' pulse. */
+  --bw-green: #1F8A5B;
+  --bw-amber: #D99000;
+  --bw-magenta: #E5009C;
+  --bw-window-bar: #2a2622;
+  --bw-dot-red: #ff5f57;
+  --bw-dot-yellow: #febc2e;
+  --bw-dot-green: #28c840;
+  --bw-window-shadow: rgba(0, 0, 0, .32);
+  --bw-blue-pale: #C5CFFB;
+  --bw-blue-mist: #EEF1FF;
+  --bw-peach: #FFD0A8;
+  --bw-cream-28: rgba(244, 241, 232, .28);
+  --bw-cream-25: rgba(244, 241, 232, .25);
+  --bw-olive: #5a4a10;
+  --bw-yellow-pale: #fff5cf;
+  --bw-on-ink: #b9b2a6;
+  --bw-on-ink-lead: #c9c2b6;
+  --bw-ink-rule: #2a2620;
+  --bw-brown-deep: #3a2417;
+  --bw-brown-70: rgba(90, 45, 27, .7);
+  --bw-brown-40: rgba(90, 45, 27, .4);
+  --bw-sand: #e7dcb0;
+  --bw-tag-fantasy: #f3d9a0;
+  --bw-tag-animals: #d7e6c8;
+  --bw-tag-animals-text: #3c5a2e;
+  --bw-tag-adventure: #f6cdbf;
+  --bw-tag-adventure-text: #8a3a26;
+  --bw-tag-mystery: #cdd9ee;
+  --bw-tag-mystery-text: #2f4a7a;
+  --bw-cover-shadow: rgba(90, 45, 27, .25);
+  --bw-frame: #FBF6E3;
+  --bw-frame-shadow: rgba(20, 17, 11, .2);
+  --bw-card-shadow: rgba(20, 17, 11, .16);
+  --bw-pulse-red: rgba(214, 35, 26, .35);
+  --bw-pulse-yellow: rgba(242, 194, 0, .4);
+}
+
+:root[data-theme="dark"] {
+  /* Bookworm Community case page: the ink band is cream here; its greys take the light theme's muted text (K5). */
+  --bw-on-ink: var(--fixed-muted);
+  --bw-on-ink-lead: var(--fixed-muted);
 }

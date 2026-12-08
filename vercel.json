@@ -22,7 +22,7 @@
       ]
     },
     {
-      "source": "/((?!bookworm-community\\.html|coffee-audit\\.html|my-eco-pharmacy\\.html|smart-school\\.html|My.{1,3}Eco.{1,3}Logo\\.dc\\.html|assets/|pace-tape/).*)",
+      "source": "/((?!coffee-audit\\.html|my-eco-pharmacy\\.html|smart-school\\.html|My.{1,3}Eco.{1,3}Logo\\.dc\\.html|assets/|pace-tape/).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
