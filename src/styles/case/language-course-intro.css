@@ -10,6 +10,8 @@
   --surface: var(--lc-night-surface);
   --rule: var(--lc-night-rule);
   --muted: var(--lc-night-muted);
+  --hair: var(--lc-night-hair);
+  --stone: var(--lc-night-stone);
 }
 
 /* A section, and the column of at most 1320 px inside it. */

@@ -69,3 +69,6 @@
   }
   .case-page--language-course .case-next__card:hover .case-next__label { color: var(--cream); }
 }
+
+/* The footer's Privacy control keeps the site's warm grey in the dark theme, as on the legacy page. */
+:root[data-theme="dark"] .case-page--language-course .privacy-open:not(:hover) { color: var(--muted-on-black); }

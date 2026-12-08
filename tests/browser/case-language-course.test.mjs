@@ -108,6 +108,8 @@ const LOOK = `(() => {
   const look = (el) => getComputedStyle(el).fontSize + ' ' + getComputedStyle(el).color;
   return {
     paper: getComputedStyle(document.querySelector('.case-page')).backgroundColor,
+    header: getComputedStyle(document.querySelector('.site-header__bar')).backgroundColor,
+    privacy: colour('.privacy-open'),
     labels: [...new Set([...document.querySelectorAll('.lc-card__label, .lc-card__hint')].map(look))],
     copy: look(document.querySelector('.lc-card__copy')),
     red: [colour('.lc-swatch--red .lc-swatch__name'), colour('.lc-swatch--red .lc-swatch__hex')],
@@ -115,11 +117,15 @@ const LOOK = `(() => {
 })()`;
 
 test('in both themes the kit labels, the red swatch and the paper look as K5 and the legacy page say', options, async () => {
-  const paper = { light: 'rgb(244, 241, 232)', dark: 'rgb(11, 12, 16)' };
+  // The legacy page's dark paper and header are cool; its Privacy control kept the site's warm grey.
+  const expected = {
+    light: { paper: 'rgb(244, 241, 232)', header: 'rgb(222, 220, 214)', privacy: 'rgb(111, 106, 89)' },
+    dark: { paper: 'rgb(11, 12, 16)', header: 'rgb(27, 29, 39)', privacy: 'rgb(154, 146, 130)' },
+  };
   for (const theme of ['light', 'dark']) {
     await withPage('/language-course.html', { theme }, async (page) => {
       assert.deepEqual(await page.evaluate(LOOK), {
-        paper: paper[theme],
+        ...expected[theme],
         labels: ['12px rgb(111, 106, 89)'],
         copy: '12px rgb(30, 63, 207)',
         red: ['rgb(255, 255, 255)', 'rgb(255, 255, 255)'],
