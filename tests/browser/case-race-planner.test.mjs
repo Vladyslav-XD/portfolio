@@ -198,3 +198,35 @@ test('without a script the first slide, the registration steps and the first scr
   assert.deepEqual(found, { captions: ['Welcome aboard'], controls: 0, steps: ['signin', 'create', 'phone', 'code', 'codeerr', 'success'], screens: ['signin'] });
   assert.deepEqual(await page.evaluate(CAROUSEL), slide(0));
 }));
+
+/** The four cards of 05: how many columns they stand in, and the title words that are broken or wider than their card. */
+const PILLARS = `(() => {
+  const cards = [...document.querySelectorAll('.rp-pillar')];
+  const broken = [];
+  for (const title of document.querySelectorAll('.rp-pillar__title')) {
+    const node = title.firstChild;
+    for (const match of node.textContent.matchAll(/\\S+/g)) {
+      const range = document.createRange();
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      const fits = range.getBoundingClientRect().right <= title.getBoundingClientRect().right + 1;
+      if (range.getClientRects().length !== 1 || !fits) broken.push(match[0]);
+    }
+  }
+  return {
+    cards: cards.length,
+    columns: new Set(cards.map((card) => Math.round(card.getBoundingClientRect().left))).size,
+    hyphens: [...new Set([...document.querySelectorAll('.rp-pillar__title')].map((title) => getComputedStyle(title).hyphens))],
+    broken,
+  };
+})()`;
+
+for (const path of ['/race-planner.html', '/uk/race-planner.html']) {
+  test(`${path}: on phones the four cards of 05 stand in one column, and no title word is hyphenated or broken`, options, async () => {
+    for (const [width, columns] of [[360, 1], [390, 1], [430, 1], [520, 1], [521, 2], [600, 2], [1280, 4]]) {
+      await withPage(path, { width }, async (page) => {
+        assert.deepEqual(await page.evaluate(PILLARS), { cards: 4, columns, hyphens: ['manual'], broken: [] }, `${width} px`);
+      });
+    }
+  });
+}

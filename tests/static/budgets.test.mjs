@@ -71,3 +71,19 @@ test('style sheets and scripts have a content hash in their name', () => {
     for (const href of hrefs) assert.match(href, /^\/assets\/site\/(js\/)?[\w-]+\.[0-9a-f]{10}\.(css|js)$/, href);
   }
 });
+
+// A video is fetched whole once it plays, so each has a ceiling too. My Eco Pharmacy's landing video was 18 MB; it was
+// re-encoded to 4.9 MB on 8 Dec 2026 (Vlad: about 5 MB or less, same size and length).
+const VIDEO_BYTES = 5 * 1000 * 1000;
+
+test('no video of a page is heavier than 5 MB', () => {
+  const heavy = [];
+  for (const built of builtPages) {
+    for (const node of findAll(readTree(built.file), (found) => found.tag === 'video' || found.tag === 'source')) {
+      const src = node.attrs.src || node.attrs['data-src'];
+      if (src && size(src) > VIDEO_BYTES) heavy.push(`${built.url}: ${src} is ${size(src)} bytes`);
+    }
+  }
+  assert.deepEqual([...new Set(heavy)], []);
+});
+
