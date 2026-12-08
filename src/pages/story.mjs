@@ -19,7 +19,7 @@ const STYLES = [
 // A story with motion of its own has its own entry module: the base features and its own (src/scripts/story/).
 const SCRIPTS = { charon: 'pages/story-charon.js', tverdokhlib: 'pages/story-tverdokhlib.js' };
 // A product face that its case page uses too lives in a style sheet of its own.
-const FONTS = { 'pace-tape': ['fonts-pace-tape.css'] };
+const FONTS = { 'pace-tape': ['fonts-pace-tape.css'], charon: ['fonts-charon.css'] };
 
 export function storyPage(story) {
   const row = rowOf(story.id);

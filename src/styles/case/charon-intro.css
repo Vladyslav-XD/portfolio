@@ -1,0 +1,231 @@
+/* CHARON case page: what the whole page shares, the hero with the live concept site, and section 01, the brief, in
+   the legacy page's look. K5: labels are 12 px (10 to 11 px on the legacy page); violet text is --ch-accent, the
+   deep violet on the light theme and the pale violet on the dark one (the site's violet gave 4.1:1 and 4.3:1). */
+
+.case-page--charon {
+  --ch-accent: var(--ch-violet-deep);
+  --ch-serif: 'Cormorant', 'Times New Roman', serif;
+  --ch-mono: 'IBM Plex Mono', monospace;
+  /* The legacy titles were 920 px wide, with the lead 22 px and the content 44 px below them. */
+  --case-title-width: 920px;
+  --case-title-gap: 0;
+  --case-lead-gap: 0;
+}
+:root[data-theme="dark"] .case-page--charon { --ch-accent: var(--ch-violet-pale); }
+.case-page--charon ::selection { background: var(--ch-violet); color: var(--ch-black); }
+.case-page--charon .case-kicker { color: var(--ch-accent); }
+.case-page--charon .case-lead {
+  max-width: 700px;
+  margin-top: 22px;
+  text-wrap: wrap;
+}
+
+/* The violet number beside a title (1 Land, 3 Review…): 28 px and more, so the site's violet passes 3:1. */
+.ch-numbered {
+  display: flex;
+  gap: var(--space-14);
+  align-items: baseline;
+  margin: 0;
+}
+.ch-numbered__n {
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ch-violet);
+}
+.ch-numbered__title {
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+/* Chips in the label face (Desk research, Price ranges…). */
+.ch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ch-chip {
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+/* The hero: the project on the left, the live concept site on its night on the right. */
+.ch-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: var(--space-5);
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.ch-hero__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 640px;
+  padding: 64px 48px;
+  background: var(--surface);
+}
+.ch-hero__kind {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.ch-hero__name {
+  margin: 24px 0 0;
+  font-weight: 900;
+  font-size: clamp(46px, 6.4vw, 100px);
+  line-height: .86;
+  letter-spacing: -.03em;
+}
+.ch-hero__lead {
+  max-width: 480px;
+  margin: 24px 0 0;
+  font-weight: 500;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.45;
+}
+.ch-hero__role {
+  margin-top: 36px;
+  font-size: var(--text-12);
+}
+.ch-hero__role-label {
+  margin: 0;
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.ch-hero__role-text { margin: 5px 0 0; }
+
+.ch-live {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+  background: var(--ch-night);
+  --focus-colour: var(--focus-on-dark);
+}
+.ch-live__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-14) 18px;
+  border-bottom: 1px solid var(--ch-edge-12);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--ch-muted);
+}
+.ch-live__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin: 0;
+}
+.ch-live__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--ch-violet);
+  box-shadow: 0 0 10px var(--ch-violet);
+}
+.ch-live__open {
+  padding: 5px var(--space-10);
+  border: 1px solid var(--ch-violet-deep);
+  border-radius: 2px;
+  color: var(--ch-violet-pale);
+}
+/* The frame fills the night below the bar: 583 px on a laptop. On a phone the legacy page asked for 520 px, but its
+   flex: 1 let the frame shrink to its own 150 px; kept as drawn. */
+.ch-live__frame {
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 640px;
+  border: 0;
+  background: var(--ch-night);
+}
+/* The site's hero in the frame's place, cut from its top. */
+.ch-live__still {
+  height: 0;
+  min-height: 150px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* 01 Brief: two paragraphs beside three signals. */
+.ch-brief__grid,
+.ch-cart__grid,
+.ch-outcomes__grid,
+.ch-visual__grid {
+  display: grid;
+  gap: 48px;
+  align-items: start;
+  margin-top: 44px;
+}
+.ch-brief__grid > *,
+.ch-cart__grid > *,
+.ch-outcomes__grid > *,
+.ch-visual__grid > * { min-width: 0; }
+.ch-brief__grid { grid-template-columns: 1.1fr 1fr; }
+.ch-brief__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.ch-brief__text p { margin: 0; }
+.ch-signals {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ch-signal {
+  padding: var(--space-22) var(--space-24);
+  background: var(--surface);
+}
+.ch-signal__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--ch-accent);
+}
+.ch-signal__text {
+  margin: 8px 0 0;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .ch-hero { grid-template-columns: 1fr; }
+  .ch-hero__main {
+    min-height: 520px;
+    padding: 48px var(--space-20);
+  }
+  .ch-live { min-height: 0; }
+  .ch-live__open {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+  .ch-live__frame { height: 520px; }
+  .ch-live__still {
+    flex: none;
+    height: 150px;
+  }
+  .ch-brief__grid { grid-template-columns: 1fr; }
+}

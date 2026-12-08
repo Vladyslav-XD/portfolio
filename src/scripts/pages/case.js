@@ -1,4 +1,5 @@
-// The Mocktail Finder case page. Its own motion (the launch screen of the hero, the blue band) is CSS only.
+// A case page with the shared features only: what moves on it is CSS (Mocktail Finder's launch screen, CHARON's candle).
+// A page with behaviour of its own has its own entry, case-<id>.js.
 
 import { mount } from '../app.js';
 import { init as theme } from '../features/theme.js';

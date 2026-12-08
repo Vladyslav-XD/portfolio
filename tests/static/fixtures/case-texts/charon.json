@@ -1,0 +1,910 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+ "texts": [
+  {
+   "en": "WEBSITE · 2026",
+   "uk": "ВЕБСАЙТ · 2026"
+  },
+  {
+   "both": "CHARON"
+  },
+  {
+   "en": "A concept funeral agency for people who want their final farewell to feel personal, not predictable. Unconventional send-offs, bold art direction and dark humour turn a difficult subject into an experience that feels human, memorable and easier to approach.",
+   "uk": "Концепт похоронної агенції для людей, які хочуть, щоб останнє прощання було особистим, а не передбачуваним. Нестандартні проводи, смілива арт-дирекція та темний гумор перетворюють важку тему на досвід, що відчувається людяним, пам’ятним і легшим для сприйняття."
+  },
+  {
+   "en": "ROLE",
+   "uk": "РОЛЬ"
+  },
+  {
+   "both": "Design Engineer"
+  },
+  {
+   "en": "LIVE · SCROLL, HOVER OR TAP, ADD TO CART",
+   "uk": "ЖИВИЙ САЙТ · СКРОЛЬ, НАВОДЬ АБО ТИЦЯЙ, ДОДАВАЙ У КОШИК"
+  },
+  {
+   "en": "OPEN FULL SITE ↗",
+   "uk": "ВІДКРИТИ САЙТ ↗"
+  },
+  {
+   "en": "01 / BRIEF",
+   "uk": "01 / БРИФ"
+  },
+  {
+   "en": "A farewell that feels personal — whether you are planning your own or arranging one this week.",
+   "uk": "Прощання, яке відчувається особистим — і коли плануєш власне, і коли організовуєш чиєсь цього тижня."
+  },
+  {
+   "en": "I set myself a hard category on purpose. Death is the one product everybody buys and nobody wants to browse. The category compensates with euphemisms, stock photography and a visual language that hasn’t changed since the nineties — which is exactly why it is worth redesigning.",
+   "uk": "Я навмисно обрав складну категорію. Смерть — єдиний продукт, який купують усі, але який ніхто не хоче роздивлятись. Категорія компенсує це евфемізмами, стоковими фото й візуальною мовою, що не змінювалась із дев’яностих — саме тому її варто перепроєктувати."
+  },
+  {
+   "en": "The brief: an agency for two kinds of people. Those who plan ahead and want their own send-off to be theirs — a tree, a reef, a diamond rather than a plot with carnations. And those who have just lost someone and refuse the default package — they want something better, more personal, and they need it this week. Both deserve honesty, real prices and a service that talks to them like adults. Not a joke site. A serious service with a sense of humour, built on the Stoic idea of memento mori: remembering that you will die is not morbid — it is what makes you choose deliberately while you can. Charon, the ferryman of Greek myth, gives that idea a face, a name and a coin.",
+   "uk": "Бриф: агенція для двох типів людей. Ті, хто планує наперед і хоче, щоб їхні проводи були саме їхніми — дерево, риф, діамант замість ділянки з гвоздиками. І ті, хто щойно втратив близького й відмовляється від стандартного пакета — вони хочуть чогось кращого, особистішого, і потрібно це вже цього тижня. Обидві групи заслуговують на чесність, реальні ціни та сервіс, який говорить із ними як із дорослими. Не сайт-жарт. Серйозний сервіс із почуттям гумору, побудований на стоїчній ідеї memento mori: пам’ятати про смерть — не похмуро; саме це змушує обирати свідомо, поки можеш. Харон, перевізник із грецького міфу, дає цій ідеї обличчя, ім’я та монету."
+  },
+  {
+   "en": "SIGNAL 01 · CATEGORY",
+   "uk": "СИГНАЛ 01 · КАТЕГОРІЯ"
+  },
+  {
+   "en": "Visually interchangeable competitors — trust is built by tone, not by templates.",
+   "uk": "Візуально взаємозамінні конкуренти — довіру будує тон, а не шаблон."
+  },
+  {
+   "en": "SIGNAL 02 · PEOPLE",
+   "uk": "СИГНАЛ 02 · ЛЮДИ"
+  },
+  {
+   "en": "Planners avoid the subject because the language is unbearable; the bereaved get one default package. Both want something personal.",
+   "uk": "Ті, хто планує, уникають теми, бо мова нестерпна; ті, хто в горі, отримують один стандартний пакет. І ті, й інші хочуть чогось особистого."
+  },
+  {
+   "en": "SIGNAL 03 · MARKET",
+   "uk": "СИГНАЛ 03 · РИНОК"
+  },
+  {
+   "en": "Eco and “beyond” send-offs are a real, growing niche — nobody sells them like a product you can compare.",
+   "uk": "Еко- та «нестандартні» проводи — реальна зростаюча ніша, але ніхто не продає їх як продукт, який можна порівняти."
+  },
+  {
+   "en": "02 / PROCESS — FROM RESEARCH TO A LIVE SITE",
+   "uk": "02 / ПРОЦЕС — ВІД ДОСЛІДЖЕННЯ ДО ЖИВОГО САЙТУ"
+  },
+  {
+   "en": "Eight stages. Copy was locked before pixels, pixels before code.",
+   "uk": "Вісім стадій. Текст затверджено до пікселів, пікселі — до коду."
+  },
+  {
+   "en": "Three weeks, one person. Each stage produced one artefact the next stage could not start without.",
+   "uk": "Три тижні, одна людина. Кожна стадія давала один артефакт, без якого наступна не могла початись."
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "RESEARCH · WEEK 1",
+   "uk": "ДОСЛІДЖЕННЯ · ТИЖДЕНЬ 1"
+  },
+  {
+   "en": "Category immersion",
+   "uk": "Занурення в категорію"
+  },
+  {
+   "en": "Read how funeral pricing actually works in IE / UA / RO; what “eco”, “aquamation”, “promession” legally mean; where the taboo sits in each language.",
+   "uk": "Як реально працює ціноутворення похорону в IE / UA / RO; що юридично означають «еко», «аквамація», «промесія»; де саме проходить межа табу в кожній мові."
+  },
+  {
+   "en": "Desk research",
+   "uk": "Кабінетне дослідження"
+  },
+  {
+   "en": "Price ranges",
+   "uk": "Діапазони цін"
+  },
+  {
+   "en": "15 ceremonies",
+   "uk": "15 церемоній"
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "Competitor scan",
+   "uk": "Аналіз конкурентів"
+  },
+  {
+   "en": "Three live agency sites, side by side. Pattern found everywhere: no prices, grey templates, “dignity” copy — and no catalogue of alternatives anywhere.",
+   "uk": "Три реальні сайти агенцій пліч-о-пліч. Патерн усюди: жодних цін, сірі шаблони, тексти про «гідність» — і жодного каталогу альтернатив."
+  },
+  {
+   "en": "3 sites",
+   "uk": "3 сайти"
+  },
+  {
+   "en": "Heuristic audit",
+   "uk": "Евристичний аудит"
+  },
+  {
+   "en": "Gap: prices",
+   "uk": "Прогалина: ціни"
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "STRATEGY · WEEK 1",
+   "uk": "СТРАТЕГІЯ · ТИЖДЕНЬ 1"
+  },
+  {
+   "en": "Positioning & tone",
+   "uk": "Позиціювання й тон"
+  },
+  {
+   "en": "The one decision everything hangs on: honesty with one smile per screen. Four writing rules fixed here and never changed.",
+   "uk": "Рішення, на якому тримається все: чесність з однією усмішкою на екран. Чотири правила письма зафіксовано тут і більше не змінювались."
+  },
+  {
+   "en": "Tone of voice",
+   "uk": "Тон голосу"
+  },
+  {
+   "en": "4 rules",
+   "uk": "4 правила"
+  },
+  {
+   "both": "EN + UA"
+  },
+  {
+   "both": "04"
+  },
+  {
+   "en": "DEFINE · WEEK 1–2",
+   "uk": "ВИЗНАЧЕННЯ · ТИЖДЕНЬ 1–2"
+  },
+  {
+   "en": "Content & flow",
+   "uk": "Контент і потік"
+  },
+  {
+   "en": "All copy written first, both languages. Then the single-page flow: land → trust → choose → stack → hand over, with every edge state listed.",
+   "uk": "Спершу весь текст, обома мовами. Потім потік однієї сторінки: прибуття → довіра → вибір → доповнення → передача, з переліком усіх крайніх випадків."
+  },
+  {
+   "en": "Copy deck",
+   "uk": "Тексти"
+  },
+  {
+   "both": "User flow"
+  },
+  {
+   "en": "Edge states",
+   "uk": "Крайні випадки"
+  },
+  {
+   "both": "05"
+  },
+  {
+   "en": "DESIGN · WEEK 2",
+   "uk": "ДИЗАЙН · ТИЖДЕНЬ 2"
+  },
+  {
+   "en": "Wireframes",
+   "uk": "Вайрфрейми"
+  },
+  {
+   "en": "Low-fi structure for hero, services, tiers, cart, contact. Locked before any colour: what goes where and why.",
+   "uk": "Лоу-фай структура hero, послуг, тарифів, кошика, контакту. Затверджено ще до кольору: що, де і чому."
+  },
+  {
+   "both": "Low-fi"
+  },
+  {
+   "en": "5 blocks",
+   "uk": "5 блоків"
+  },
+  {
+   "en": "Cart logic",
+   "uk": "Логіка кошика"
+  },
+  {
+   "both": "06"
+  },
+  {
+   "en": "Visual system",
+   "uk": "Візуальна система"
+  },
+  {
+   "en": "Two near-blacks, one violet that glows, a heavy serif, a mono for everything else, a 1.4px icon set. Atmosphere layer designed as a system of small behaviours.",
+   "uk": "Два майже-чорні, один фіолет, що світиться, важка антиква, моно для решти, іконки 1.4px. Атмосфера — система дрібних ефектів."
+  },
+  {
+   "en": "Palette",
+   "uk": "Палітра"
+  },
+  {
+   "en": "Type",
+   "uk": "Шрифт"
+  },
+  {
+   "en": "Icons",
+   "uk": "Іконки"
+  },
+  {
+   "en": "Motion",
+   "uk": "Моушн"
+  },
+  {
+   "both": "07"
+  },
+  {
+   "en": "BUILD · WEEK 3",
+   "uk": "ЗБІРКА · ТИЖДЕНЬ 3"
+  },
+  {
+   "en": "Build & QA",
+   "uk": "Збірка та QA"
+  },
+  {
+   "en": "Built with AI coding tools (Claude) from the locked design and copy — one HTML file, vanilla JS, Web Audio. Then QA by hand: reduced motion, keyboard, contrast, 900 / 620 breakpoints, empty-cart, double-add and 404 states.",
+   "uk": "Зібрано за допомогою AI-інструментів для коду (Claude) на основі затвердженого дизайну й текстів — один HTML-файл, чистий JS, Web Audio. Далі QA вручну: reduced motion, клавіатура, контраст, брейкпоінти 900 / 620, стани порожнього кошика, подвійного додавання й 404."
+  },
+  {
+   "en": "AI coding · Claude",
+   "uk": "AI-кодинг · Claude"
+  },
+  {
+   "both": "HTML/CSS/JS"
+  },
+  {
+   "both": "Web Audio"
+  },
+  {
+   "en": "A11y pass",
+   "uk": "A11y-перевірка"
+  },
+  {
+   "both": "08"
+  },
+  {
+   "en": "SHIP · WEEK 3",
+   "uk": "ЗАПУСК · ТИЖДЕНЬ 3"
+  },
+  {
+   "en": "Live",
+   "uk": "Онлайн"
+  },
+  {
+   "en": "Deployed as a static site with a designed 404. Bilingual, no framework, no tracking. Open questions carried into the hypotheses at the end of this case.",
+   "uk": "Задеплоєно як статичний сайт із власною 404. Двомовний, без фреймворка, без трекінгу. Відкриті питання винесено в гіпотези наприкінці кейсу."
+  },
+  {
+   "en": "Static deploy",
+   "uk": "Статичний деплой"
+  },
+  {
+   "en": "404 page",
+   "uk": "Сторінка 404"
+  },
+  {
+   "en": "Next: user test",
+   "uk": "Далі: тест з користувачами"
+  },
+  {
+   "en": "03 / USER FLOW — ONE PATH, FIVE DECISIONS",
+   "uk": "03 / USER FLOW — ОДИН ШЛЯХ, П’ЯТЬ РІШЕНЬ"
+  },
+  {
+   "en": "A single page, read top to bottom. Each step had to earn the next scroll.",
+   "uk": "Одна сторінка, зверху донизу. Кожен крок мав заслужити наступний скрол."
+  },
+  {
+   "en": "The planner arrives sceptical and leaves with a list. That is the whole flow — the design work was deciding what each step must prove before the person moves on.",
+   "uk": "Відвідувач приходить скептиком і йде зі списком. Це весь потік — дизайнерська робота полягала в тому, щоб вирішити, що кожен крок має довести, перш ніж людина рухається далі."
+  },
+  {
+   "both": "1"
+  },
+  {
+   "en": "Land",
+   "uk": "Прибуття"
+  },
+  {
+   "en": "DECISION",
+   "uk": "РІШЕННЯ"
+  },
+  {
+   "en": "Prove the tone in 3 seconds: preloader joke → headline → “1 OBOL”. If the humour offends, better it happens here, for free.",
+   "uk": "Довести тон за 3 секунди: жарт прелоадера → заголовок → «1 OBOL». Якщо гумор не зайде — краще тут, на першому екрані."
+  },
+  {
+   "both": "2"
+  },
+  {
+   "en": "Trust",
+   "uk": "Довіра"
+  },
+  {
+   "en": "Manifesto + three stats. “0 client complaints” is the one smile; the rest is straight talk about what the agency does and doesn’t do.",
+   "uk": "Маніфест + три цифри. «0 скарг клієнтів» — одна усмішка; решта — пряма мова про те, що агенція робить і чого не робить."
+  },
+  {
+   "both": "3"
+  },
+  {
+   "en": "Choose",
+   "uk": "Вибір"
+  },
+  {
+   "en": "15 cards, every price visible, 4 filters. Selecting lights a candle on the card — the state is the reward.",
+   "uk": "15 карток, усі ціни видимі, 4 фільтри. Вибір запалює свічку на картці — сам стан стає нагородою."
+  },
+  {
+   "both": "4"
+  },
+  {
+   "en": "Stack",
+   "uk": "Доповнення"
+  },
+  {
+   "en": "Tiers are “+ price” add-ons, never packages — so choosing a tier never undoes the ceremony already chosen.",
+   "uk": "Тарифи — доповнення з ціною «+», а не пакети — тож вибір тарифу ніколи не скасовує вже обрану церемонію."
+  },
+  {
+   "both": "5"
+  },
+  {
+   "en": "Hand over",
+   "uk": "Передача"
+  },
+  {
+   "en": "Cart → three-field form, message pre-filled with the list. Objections are pre-answered in FAQ just above it.",
+   "uk": "Кошик → форма з трьох полів, повідомлення вже містить список. Заперечення зняті у FAQ одразу над нею."
+  },
+  {
+   "en": "FLOW MAP · INCLUDING THE STATES NOBODY SCREENSHOTS",
+   "uk": "КАРТА ПОТОКУ · ВКЛЮЧНО ЗІ СТАНАМИ, ЯКІ РІДКО ПОТРАПЛЯЮТЬ У СКРІНШОТИ"
+  },
+  {
+   "en": "PRELOADER 2.5s",
+   "uk": "ПРЕЛОАДЕР 2,5с"
+  },
+  {
+   "both": "HERO"
+  },
+  {
+   "en": "SERVICES · FILTER",
+   "uk": "ПОСЛУГИ · ФІЛЬТР"
+  },
+  {
+   "en": "ADD → CART",
+   "uk": "ДОДАТИ → КОШИК"
+  },
+  {
+   "en": "TIERS (OPTIONAL)",
+   "uk": "ТАРИФИ (ОПЦІЙНО)"
+  },
+  {
+   "en": "CHECKOUT → FORM",
+   "uk": "ОФОРМЛЕННЯ → ФОРМА"
+  },
+  {
+   "en": "EMPTY CART → “Pick a way to go and it appears here”",
+   "uk": "ПОРОЖНІЙ КОШИК → «Обери спосіб піти — і він з’явиться тут»"
+  },
+  {
+   "en": "ADD SAME ITEM TWICE → toggles off, candle goes out",
+   "uk": "ДОДАТИ ДВІЧІ → позиція прибирається, свічка гасне"
+  },
+  {
+   "en": "TIER WITHOUT CEREMONY → allowed; total shows “+” only",
+   "uk": "ТАРИФ БЕЗ ЦЕРЕМОНІЇ → дозволено; підсумок показує лише «+»"
+  },
+  {
+   "en": "SUBMIT → “Sent across the Styx.” · cart clears",
+   "uk": "НАДІСЛАТИ → «Вирушило за Стікс.» · кошик порожніє"
+  },
+  {
+   "en": "EN ⇄ UA ANY TIME → cart & prices re-render, state kept",
+   "uk": "EN ⇄ UA БУДЬ-КОЛИ → кошик і ціни перемальовуються, стан збережено"
+  },
+  {
+   "en": "SOUND OFF BY DEFAULT → music only after a click",
+   "uk": "ЗВУК ВИМКНЕНО → музика лише після кліку"
+  },
+  {
+   "en": "REDUCED MOTION → ravens perch, fog still, candle static",
+   "uk": "REDUCED MOTION → ворони сидять, туман стоїть, свічка статична"
+  },
+  {
+   "en": "404 → “This soul has already crossed.” → home",
+   "uk": "404 → «Ця душа вже переправилась.» → на головну"
+  },
+  {
+   "en": "WIREFRAME → FINAL",
+   "uk": "WIREFRAME → ФІНАЛ"
+  },
+  {
+   "en": "Structure was locked in low-fi first; the atmosphere came after, on top of it.",
+   "uk": "Структуру спершу зафіксовано у low-fi; атмосфера прийшла потім, поверх неї."
+  },
+  {
+   "both": "HERO · LOW-FI"
+  },
+  {
+   "both": "FARE"
+  },
+  {
+   "en": "Two columns: claim + primary action on the left, one object of curiosity on the right. The object became the obol — the coin for the ferryman.",
+   "uk": "Дві колонки: заголовок + головна дія зліва, один об’єкт цікавості справа. Об’єкт став оболом — монетою для перевізника."
+  },
+  {
+   "en": "HERO · FINAL",
+   "uk": "HERO · ФІНАЛ"
+  },
+  {
+   "en": "SERVICES · LOW-FI",
+   "uk": "ПОСЛУГИ · LOW-FI"
+  },
+  {
+   "en": "Filter row + uniform cards: title, one line, price, add. The one thing added later was the candle — a state indicator that fits the world.",
+   "uk": "Ряд фільтрів + однакові картки: назва, один рядок, ціна, додати. Єдине, що додалось пізніше — свічка: індикатор стану, який пасує цьому світу."
+  },
+  {
+   "en": "SERVICES · FINAL",
+   "uk": "ПОСЛУГИ · ФІНАЛ"
+  },
+  {
+   "en": "04 / TONE OF VOICE AS STRATEGY",
+   "uk": "04 / ТОН ГОЛОСУ ЯК СТРАТЕГІЯ"
+  },
+  {
+   "en": "Death isn’t the end — just a change of logistics.",
+   "uk": "Смерть — не кінець. Лише зміна логістики."
+  },
+  {
+   "en": "The whole site rests on four writing rules. They decide what a button says, what the ticker whispers and where the joke stops.",
+   "uk": "Увесь сайт тримається на чотирьох правилах письма. Вони вирішують, що каже кнопка, що шепоче тікер і де закінчується жарт."
+  },
+  {
+   "en": "Honest, never grim",
+   "uk": "Чесно, але не похмуро"
+  },
+  {
+   "en": "Say “cremation”, not “eternal rest”. Name prices. Name what happens to the body.",
+   "uk": "Кажи «кремація», а не «вічний спокій». Називай ціни. Називай, що станеться з тілом."
+  },
+  {
+   "en": "One smile per screen",
+   "uk": "Одна усмішка на екран"
+  },
+  {
+   "en": "Humour is a pressure valve, not a gag reel. Each section gets exactly one line that lands.",
+   "uk": "Гумор — запобіжний клапан, а не набір гегів. Кожна секція отримує рівно одну влучну фразу."
+  },
+  {
+   "en": "Never at the mourner’s expense",
+   "uk": "Ніколи за рахунок тих, хто сумує"
+  },
+  {
+   "en": "We joke about death, logistics and ourselves. Never about the person who died or the one who is grieving.",
+   "uk": "Жартуємо про смерть, логістику й себе. Ніколи — про померлого чи того, хто сумує."
+  },
+  {
+   "en": "Myth as the metaphor",
+   "uk": "Міф як метафора"
+  },
+  {
+   "en": "Charon, the obol, the Styx: one ancient story carries the naming, the icons and the coin in the hero.",
+   "uk": "Харон, обол, Стікс: одна давня історія тримає нейминг, іконки й монету в hero."
+  },
+  {
+   "en": "LINES THAT MADE THE CUT",
+   "uk": "РЯДКИ, ЩО ПРОЙШЛИ ВІДБІР"
+  },
+  {
+   "en": "“Everyone boards the boat.” — hero",
+   "uk": "«Усі колись сідають у човен.» — hero"
+  },
+  {
+   "en": "“Trusted — clients never complain.” — ticker",
+   "uk": "«Нам можна довіряти — клієнти не скаржаться.» — тікер"
+  },
+  {
+   "en": "“Loading… like everything in this world — temporary.” — preloader",
+   "uk": "«Завантаження… як і все у цьому світі — тимчасове.» — прелоадер"
+  },
+  {
+   "en": "“We don’t bury. We see off.” — philosophy",
+   "uk": "«Ми не ховаємо. Ми проводжаємо.» — філософія"
+  },
+  {
+   "en": "Quiet Exit · Final Chord · Total Darkness — the three tiers",
+   "uk": "Quiet Exit · Final Chord · Total Darkness — три тарифи"
+  },
+  {
+   "en": "“Send across the Styx →” — the submit button",
+   "uk": "«Відправити через Стікс →» — кнопка форми"
+  },
+  {
+   "en": "05 / VISUAL SYSTEM",
+   "uk": "05 / ВІЗУАЛЬНА СИСТЕМА"
+  },
+  {
+   "en": "Black on black, one neon violet, and a serif that behaves like a headstone.",
+   "uk": "Чорне на чорному, один неоновий фіолет і антиква, що поводиться як надгробок."
+  },
+  {
+   "en": "PALETTE",
+   "uk": "ПАЛІТРА"
+  },
+  {
+   "both": "BG"
+  },
+  {
+   "both": "#0b0a0a"
+  },
+  {
+   "both": "PANEL"
+  },
+  {
+   "both": "#111010"
+  },
+  {
+   "both": "BONE"
+  },
+  {
+   "both": "#e9e5dc"
+  },
+  {
+   "both": "ASH"
+  },
+  {
+   "both": "#8c877c"
+  },
+  {
+   "both": "NEON"
+  },
+  {
+   "both": "#9d4edd"
+  },
+  {
+   "en": "Two near-blacks give depth without gradients. Violet is the only saturated colour on the site and it is always allowed to glow — text-shadow, box-shadow, drop-shadow — because in this world the accent is a light source, not a fill.",
+   "uk": "Два майже-чорних дають глибину без градієнтів. Фіолет — єдиний насичений колір на сайті, і йому завжди дозволено світитися (text-shadow, box-shadow, drop-shadow), бо в цьому світі акцент — джерело світла, а не заливка."
+  },
+  {
+   "en": "TYPE & MARKS",
+   "uk": "ШРИФТ І ЗНАКИ"
+  },
+  {
+   "both": "Everyone"
+  },
+  {
+   "both": "boards"
+  },
+  {
+   "both": "the boat."
+  },
+  {
+   "both": "CORMORANT 700 / ITALIC 500 · HEADLINES"
+  },
+  {
+   "both": "Pick any methods, add them to the cart and build your own send-off."
+  },
+  {
+   "both": "IBM PLEX MONO 400 · BODY, LABELS, UI"
+  },
+  {
+   "en": "1.4PX STROKE ICON SET · EACH SECTION GETS ONE",
+   "uk": "ІКОНКИ ЛІНІЄЮ 1.4PX · ПО ОДНІЙ НА СЕКЦІЮ"
+  },
+  {
+   "en": "HERO · THE OBOL — FARE FOR THE FERRYMAN — FLOATS INSIDE A SLOW-SPINNING DASHED ORBIT",
+   "uk": "HERO · ОБОЛ — ПЛАТА ПЕРЕВІЗНИКУ — ПЛАВАЄ В ПОВІЛЬНІЙ ПУНКТИРНІЙ ОРБІТІ"
+  },
+  {
+   "en": "06 / ATMOSPHERE & INTERACTIVE DETAILS",
+   "uk": "06 / АТМОСФЕРА ТА ІНТЕРАКТИВНІ ДЕТАЛІ"
+  },
+  {
+   "en": "The site is a place, not a page. Everything moves a little, like a candlelit room.",
+   "uk": "Сайт — це місце, а не сторінка. Усе трохи рухається, як кімната при свічках."
+  },
+  {
+   "en": "Every detail earns its place: subtle motion holds attention, builds atmosphere and gives the dark tone a pulse. The experience was art-directed and built through an AI-assisted workflow using custom CSS and vanilla JavaScript — without animation libraries and with reduced-motion preferences in mind.",
+   "uk": "Кожна деталь виправдовує своє місце: ненав’язливий рух утримує увагу, будує атмосферу й дає темному тону пульс. Арт-дирекція та збірка виконані в AI-асистованому процесі на кастомному CSS і чистому JavaScript — без анімаційних бібліотек і з урахуванням налаштувань reduced motion."
+  },
+  {
+   "both": "CURSOR"
+  },
+  {
+   "en": "A candle for a cursor",
+   "uk": "Свічка замість курсора"
+  },
+  {
+   "en": "The pointer is a lit candle. Its 240px light reveals dimmed service cards; light a card’s own candle and it stays lit forever. It leaves a wisp of smoke on click and flickers faster over anything interactive.",
+   "uk": "Вказівник — запалена свічка. Її світло радіусом 240px проявляє затемнені картки послуг; запали свічку картки — і вона горітиме назавжди. Лишає димок при кліку й швидше мерехтить над інтерактивними елементами."
+  },
+  {
+   "both": "RAVENS"
+  },
+  {
+   "en": "Ravens that mind their own business",
+   "uk": "Ворони, які живуть своїм життям"
+  },
+  {
+   "en": "Six SVG ravens perch on section anchors and fly off along bezier paths; touch one with the candle flame and it disintegrates into ash. They caw with a real voice — a public-domain field recording (Corvus corax, U.S. National Park Service) cleaned in-browser with Web Audio filters.",
+   "uk": "Шість SVG-воронів сидять на якорях секцій і злітають по кривих Безьє; торкнись полум’ям свічки — розсипається попелом. Кричать справжнім голосом: польовий запис (Corvus corax, U.S. National Park Service, public domain), очищений у браузері фільтрами Web Audio."
+  },
+  {
+   "both": "SCROLL"
+  },
+  {
+   "en": "A moon instead of a progress bar",
+   "uk": "Місяць замість прогрес-бару"
+  },
+  {
+   "en": "The nav holds a small moon that waxes as you scroll — new moon at the top, full moon at the contact form. The same information as a progress bar, told in the site’s own language.",
+   "uk": "У навігації — маленький місяць, що росте зі скролом: новий угорі, повний — біля форми контакту. Та ж інформація, що й у прогрес-бару, але мовою сайту."
+  },
+  {
+   "both": "FOG"
+  },
+  {
+   "en": "Four layers of fog, one film grain",
+   "uk": "Чотири шари туману, одна плівкова зернистість"
+  },
+  {
+   "en": "Blurred violet ellipses drift on 40–70 s loops in screen blend mode; an SVG turbulence grain at 5% sits on top. Together they stop flat #0b0a0a from reading as “dark mode”.",
+   "uk": "Розмиті фіолетові еліпси дрейфують циклами 40–70 с у режимі screen; зверху — SVG-зерно 5%. Разом вони не дають пласкому #0b0a0a читатись як «темна тема»."
+  },
+  {
+   "both": "SOUND"
+  },
+  {
+   "en": "A room tone you can switch off",
+   "uk": "Звук кімнати, який можна вимкнути"
+  },
+  {
+   "en": "A macabre 3/4 organ waltz (Am–Dm–E7–Am, 84 BPM) is synthesised live with Web Audio — zero music files. The nav toggle controls music only; the match strike, cart chime, burning and the heartbeat near the contact form stay on. Nothing plays before the first click.",
+   "uk": "Макабричний органний вальс на 3/4 (Am–Dm–E7–Am, 84 BPM) синтезується наживо через Web Audio — жодного аудіофайлу. Перемикач у навігації керує лише музикою; чиркання сірника, дзвіночок кошика, горіння та серцебиття біля форми лишаються. Нічого не грає до першого кліку."
+  },
+  {
+   "both": "ENTRANCE"
+  },
+  {
+   "en": "A preloader that sets the tone",
+   "uk": "Прелоадер, що задає тон"
+  },
+  {
+   "en": "2.5 seconds of black, the wordmark, and one line: “Loading… like everything in this world — temporary.” The joke is the first thing you read, so the tone is set before the content.",
+   "uk": "2,5 секунди чорного, логотип і один рядок: «Завантаження… як і все у цьому світі — тимчасове». Жарт — перше, що читаєш, тож тон задано ще до контенту."
+  },
+  {
+   "en": "CEMETERY HORIZON · ONE HAND-DRAWN SVG, 1440×240, BETWEEN THE HERO AND THE MANIFESTO — THE ONLY “ILLUSTRATION” ON THE SITE",
+   "uk": "ЦВИНТАРНИЙ ГОРИЗОНТ · ОДИН НАМАЛЬОВАНИЙ ВРУЧНУ SVG 1440×240 МІЖ HERO І МАНІФЕСТОМ — ЄДИНА «ІЛЮСТРАЦІЯ» НА САЙТІ"
+  },
+  {
+   "en": "07 / THE SEND-OFF CART",
+   "uk": "07 / КОШИК ПРОВОДІВ"
+  },
+  {
+   "en": "Fifteen ways to go, sold like a product you can actually compare.",
+   "uk": "П’ятнадцять способів піти, продані як продукт, який справді можна порівняти."
+  },
+  {
+   "en": "Nobody in the category shows prices. CHARON does the opposite: every ceremony is a card with a number, a one-line description and a tag — Fire, Water, Eco, Beyond. Filter, tap, and a candle lights on the card while the item flies into the drawer.",
+   "uk": "Ніхто в категорії не показує ціни. CHARON робить навпаки: кожна церемонія — картка з числом, одним рядком опису й тегом: Fire, Water, Eco, Beyond. Фільтруєш, тапаєш — на картці загорається свічка, а позиція летить у кошик."
+  },
+  {
+   "en": "Tiers are add-ons, not packages: a “+ price” that stacks direction, music and detail on top of whatever ceremony you chose — so “Total Darkness” makes sense on a €2 500 cremation and on a €62 000 cryonics alike. The drawer keeps a running estimate and hands the list to the contact form.",
+   "uk": "Тарифи — доповнення, а не пакети: ціна «+», що додає режисуру, музику й деталі до будь-якої обраної церемонії, тож «Total Darkness» має сенс і на кремації за €2 500, і на кріоніці за €62 000. Кошик веде орієнтовний підсумок і передає список у форму контакту."
+  },
+  {
+   "both": "15"
+  },
+  {
+   "en": "CEREMONIES · 4 FILTERS",
+   "uk": "ЦЕРЕМОНІЙ · 4 ФІЛЬТРИ"
+  },
+  {
+   "en": "ADD-ON TIERS",
+   "uk": "ТАРИФИ-ДОПОВНЕННЯ"
+  },
+  {
+   "both": "100%"
+  },
+  {
+   "en": "PRICES VISIBLE",
+   "uk": "ЦІН ВІДКРИТО"
+  },
+  {
+   "en": "Review",
+   "uk": "Переглянь"
+  },
+  {
+   "en": "RUNNING ESTIMATE · ITEMS FLY IN, A CHIME PLAYS · THE LIST PRE-FILLS THE CONTACT FORM",
+   "uk": "ОРІЄНТОВНИЙ ПІДСУМОК · ПОЗИЦІЇ ЗАЛІТАЮТЬ, ГРАЄ ДЗВІНОЧОК · СПИСОК ПІДСТАВЛЯЄТЬСЯ У ФОРМУ"
+  },
+  {
+   "en": "Pick a ceremony",
+   "uk": "Обери церемонію"
+  },
+  {
+   "en": "15 CARDS · 4 FILTERS · A CHOSEN CARD LIGHTS ITS CANDLE",
+   "uk": "15 КАРТОК · 4 ФІЛЬТРИ · ОБРАНА КАРТКА ЗАПАЛЮЄ СВІЧКУ"
+  },
+  {
+   "en": "Stack a tier",
+   "uk": "Додай тариф"
+  },
+  {
+   "en": "“+ €4 500” ON TOP OF THE CEREMONY PRICE — THE PLUS SIGN IS THE PRICING MODEL",
+   "uk": "«+ €4 500» ДО ЦІНИ ЦЕРЕМОНІЇ — ЗНАК «ПЛЮС» І Є ЦІНОВА МОДЕЛЬ"
+  },
+  {
+   "en": "08 / THE REST OF THE PAGE",
+   "uk": "08 / РЕШТА СТОРІНКИ"
+  },
+  {
+   "en": "Manifesto, questions from the other side, and a form that writes into the dark.",
+   "uk": "Маніфест, запитання з того боку і форма, яка пише в темряву."
+  },
+  {
+   "en": "Philosophy",
+   "uk": "Філософія"
+  },
+  {
+   "en": "“0 CLIENT COMPLAINTS” IS THE ONE SMILE FOR THIS SCREEN",
+   "uk": "«0 СКАРГ КЛІЄНТІВ» — ОДНА УСМІШКА ЦЬОГО ЕКРАНА"
+  },
+  {
+   "en": "Contact",
+   "uk": "Контакт"
+  },
+  {
+   "en": "THREE FIELDS ONLY · THE CART LIST IS PRE-FILLED INTO THE MESSAGE ON CHECKOUT",
+   "uk": "ЛИШЕ ТРИ ПОЛЯ · СПИСОК ІЗ КОШИКА ПІДСТАВЛЯЄТЬСЯ В ПОВІДОМЛЕННЯ ПРИ ОФОРМЛЕННІ"
+  },
+  {
+   "both": "FAQ"
+  },
+  {
+   "en": "THE FIRST QUESTION IS “ISN’T THIS A BIT TOO DARK?” — THE OBJECTION HANDLED BEFORE IT IS RAISED",
+   "uk": "ПЕРШЕ ПИТАННЯ — «ЧИ НЕ НАДТО ЦЕ ПОХМУРО?» — ЗАПЕРЕЧЕННЯ ЗНЯТЕ ДО ТОГО, ЯК ЙОГО ВИСЛОВИЛИ"
+  },
+  {
+   "en": "Footer",
+   "uk": "Футер"
+  },
+  {
+   "en": "OUTLINED WORDMARK, NO IMAGE · “MEMENTO MORI, MEMENTO VIVERE”",
+   "uk": "КОНТУРНИЙ ЛОГОТИП, БЕЗ КАРТИНКИ · «MEMENTO MORI, MEMENTO VIVERE»"
+  },
+  {
+   "en": "09 / WHAT I LEARNED — AND WHAT I WOULD TEST FIRST",
+   "uk": "09 / ЧОГО НАВЧИВСЯ — І ЩО ТЕСТУВАВ БИ ПЕРШИМ"
+  },
+  {
+   "en": "Tone turned out to be a design system. The open question is whether it holds at the worst moment.",
+   "uk": "Тон виявився дизайн-системою. Відкрите питання — чи тримається він у найгірший момент."
+  },
+  {
+   "en": "Once the four writing rules existed, half the visual decisions made themselves: the violet had to glow, the serif had to be heavy, the icons had to be thin. Copy came first, layout second, atmosphere last — and each layer was checked against the layer below it.",
+   "uk": "Щойно з’явились чотири правила письма, половина візуальних рішень ухвалилась сама: фіолет мав світитися, антиква — бути важкою, іконки — тонкими. Спершу текст, потім макет, наостанок атмосфера — і кожен шар звірявся з попереднім."
+  },
+  {
+   "en": "Designing and building in one pair of hands removed the usual hand-off gap — the candle flickers exactly as intended. The honest cost: without user testing yet, everything below is a hypothesis, not a result.",
+   "uk": "Дизайн і збірка в одних руках прибрали звичний розрив передачі в розробку — свічка мерехтить саме так, як задумано. Чесна ціна цього: без тестів із користувачами все нижче — гіпотези, а не результати."
+  },
+  {
+   "en": "LIMITATIONS · SAID OUT LOUD",
+   "uk": "ОБМЕЖЕННЯ · ВГОЛОС"
+  },
+  {
+   "en": "The audience is defined from desk research, not interviews.",
+   "uk": "Аудиторію описано з кабінетного дослідження, без інтерв’ю."
+  },
+  {
+   "en": "No path yet for someone arriving in acute grief; the humour is always on.",
+   "uk": "Ще немає шляху для того, хто прийшов у гострому горі; гумор завжди увімкнений."
+  },
+  {
+   "en": "Checkout ends in a message, not a transaction — no deposits, instalments or paperwork.",
+   "uk": "Оформлення завершується повідомленням, а не транзакцією — без депозитів, розтермінування чи документів."
+  },
+  {
+   "en": "HYPOTHESIS 01",
+   "uk": "ГІПОТЕЗА 01"
+  },
+  {
+   "en": "If every price is visible up front, planners will compare and shortlist instead of leaving to phone around.",
+   "uk": "Якщо всі ціни видно одразу, ті, хто планує наперед, порівнюватимуть і складатимуть список замість того, щоб піти телефонувати."
+  },
+  {
+   "en": "TEST",
+   "uk": "ТЕСТ"
+  },
+  {
+   "en": "5 moderated sessions, people 55+, task: “plan your own send-off under €10 000”.",
+   "uk": "5 модерованих сесій, люди 55+, задача: «сплануй власні проводи до €10 000»."
+  },
+  {
+   "en": "SIGNAL",
+   "uk": "СИГНАЛ"
+  },
+  {
+   "en": "≥ 3 items in cart without asking for help; time-to-first-add under 90 s.",
+   "uk": "≥ 3 позиції в кошику без допомоги; час до першого додавання < 90 с."
+  },
+  {
+   "en": "HYPOTHESIS 02",
+   "uk": "ГІПОТЕЗА 02"
+  },
+  {
+   "en": "Dark humour raises trust for the planner but drops it for the mourner — so a quiet mode is needed, not a softer joke.",
+   "uk": "Темний гумор підвищує довіру того, хто планує, але знижує її для того, хто в горі — тож потрібен тихий режим, а не м’якший жарт."
+  },
+  {
+   "en": "Two-cell test on the hero: as is vs. no ticker / no ravens / neutral headline; recruit both groups.",
+   "uk": "Тест двох варіантів hero: як є vs. без тікера / воронів / нейтральний заголовок; залучити обидві групи."
+  },
+  {
+   "en": "Trust rating (1–7) split by group; bounce on hero.",
+   "uk": "Оцінка довіри (1–7) за групою; відтік на hero."
+  },
+  {
+   "en": "HYPOTHESIS 03",
+   "uk": "ГІПОТЕЗА 03"
+  },
+  {
+   "en": "“+ price” tiers read as add-ons, not packages, and stop people from downgrading a ceremony to afford a tier.",
+   "uk": "Тарифи «+ ціна» читаються як доповнення, а не пакети, і не спонукають обирати дешевшу церемонію заради тарифу."
+  },
+  {
+   "en": "Show a tier card cold; ask what the total would be with a €4 200 burial.",
+   "uk": "Показати картку тарифу без контексту; запитати, яким буде підсумок із похованням за €4 200."
+  },
+  {
+   "en": "≥ 4 of 5 answer €8 700 unprompted.",
+   "uk": "≥ 4 з 5 відповідають €8 700 без підказки."
+  },
+  {
+   "en": "LIKE WHAT YOU SEE?",
+   "uk": "СПОДОБАЛОСЬ?"
+  },
+  {
+   "en": "Let’s give your brand a voice people remember.",
+   "uk": "Дамо вашому бренду голос, який запам’ятають."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "Drug Dozy"
+  }
+ ],
+ "alts": [
+  "Hero: Everyone boards the boat, 1 OBOL coin",
+  "Philosophy section with three stats",
+  "Services grid with three lit cards",
+  "Three add-on tiers",
+  "Contact form Write into the dark",
+  "Final hero: Everyone boards the boat, 1 OBOL coin, three metrics",
+  "Final services grid with three selected cards",
+  "CHARON hero section: headline “Everyone boards the boat.”, the floating 1 OBOL coin and three metrics — 15 ways to go, 24/7, ∞ silence guaranteed",
+  "Cemetery horizon: a full-bleed SVG skyline of gravestones, a bare tree, a chapel and an iron fence under a violet moon, with fog drifting across the ground",
+  "Send-off cart drawer: Cremation €2 500, Human Composting €4 800, Cryonics €62 000; 3 items; estimated total €69 300; button Arrange the send-off",
+  "Services grid: fifteen ceremony cards with tag, price and Add; Cremation, Human Composting and Cryonics selected with lit candles",
+  "Three add-on tiers: Quiet Exit +€800, Final Chord +€4 500 (popular), Total Darkness +€13 000",
+  "Philosophy section: “We don’t bury. We see off.” with the manifesto and three stats — 340+ souls ferried, 0 client complaints, 100% without the pomp",
+  "Contact section “Write into the dark”: phone, email, address, 24/7 hours and a three-field form with the button “Send across the Styx →”",
+  "FAQ “Frequently asked”: Isn’t this a bit too dark? Are you a serious company? Can I plan everything in advance? Do you offer instalments? Do you really do eco-burials? Do you work at night? Is CHARON a real agency?",
+  "Footer: an oversized outlined CHARON wordmark, © 2026 CHARON · design protected, All souls ferried on time, Memento mori, memento vivere, crafted by Filon Experience Design"
+ ]
+}

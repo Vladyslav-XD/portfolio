@@ -19,7 +19,7 @@ export const mocktailFinder = casePage({
   title: meta.title,
   description: meta.description,
   styles: ['case/mocktail-finder-intro.css', 'case/mocktail-finder-path.css', 'case/mocktail-finder-product.css', 'case/mocktail-finder-build.css'],
-  script: 'pages/case-mocktail-finder.js',
+  script: 'pages/case.js',
   sections: (ctx) => html`${SECTIONS.map((section) => html`${section(ctx)}\n`)}${ctaBand(ctx, cta)}
 ${nextCard(ctx, next)}`,
 });

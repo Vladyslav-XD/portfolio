@@ -2,7 +2,6 @@
   "about": "Pages that are not rebuilt yet. The build copies them, and the folders they need, into dist/ unchanged. `lastmod` puts a page into sitemap.xml. This list must be empty at the end of rebuild step 4. The same pages are excluded from the Content-Security-Policy rule in vercel.json (tests/unit/hosting.test.mjs keeps the two in step).",
   "pages": [
     { "file": "bookworm-community.html", "lastmod": "2026-09-22" },
-    { "file": "charon.html", "lastmod": "2026-09-22" },
     { "file": "coffee-audit.html", "lastmod": "2026-09-22" },
     { "file": "drug-dozy.html", "lastmod": "2026-09-22" },
     { "file": "my-eco-pharmacy.html", "lastmod": "2026-09-22" },

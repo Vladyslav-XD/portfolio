@@ -1,0 +1,228 @@
+/* CHARON case page: section 07 (the send-off cart), 08 (the rest of the page), 09 (what I learned) and the violet
+   call to action, in the legacy page's look. K5: labels and captions are 12 px (10 to 11 px on the legacy page);
+   text on the violet is black. */
+
+/* 07 Cart: two paragraphs and three numbers beside step 3, then steps 1 and 2. The first number's label kept to one
+   line on the legacy page; at 12 px it would run into the next cell, so it wraps like the others. */
+.ch-cart__grid { grid-template-columns: 1.25fr 1fr; }
+.ch-cart__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.ch-cart__text p { margin: 0; }
+.ch-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  max-width: 760px;
+  margin: 32px 0 0;
+  padding: 0;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ch-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: var(--space-22) var(--space-20);
+  background: var(--paper);
+}
+.ch-stat__value {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1;
+  white-space: nowrap;
+}
+.ch-stat__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+
+/* A screenshot of the site with its number and title above it and its caption below: a step of the cart on the
+   site's night, or another screen on the page's ground. */
+.ch-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: 44px;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+}
+.ch-figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  background: var(--paper);
+}
+.ch-figure--review { border: 2.5px solid var(--rule); }
+.ch-figure__head {
+  min-height: 70px;
+  padding: var(--space-20) var(--space-22) var(--space-16);
+}
+.ch-figure--screen .ch-figure__head {
+  min-height: 0;
+  padding: var(--space-22) var(--space-22) 0;
+}
+.ch-figure--screen .ch-numbered__title { font-size: 18px; }
+.ch-figure__shot {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-22);
+  background: var(--ch-night);
+}
+.ch-figure--review .ch-figure__shot { padding: 26px var(--space-22); }
+.ch-figure--screen .ch-figure__shot {
+  padding: 18px var(--space-22) var(--space-22);
+  background: transparent;
+}
+.ch-figure__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ch-edge-14);
+}
+.ch-figure--review .ch-figure__image { max-width: 340px; }
+.ch-figure--screen .ch-figure__image { border-color: var(--hair); }
+/* The FAQ is cut to 16:10 from its top. */
+.ch-figure__crop {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+}
+.ch-figure__crop .ch-figure__image {
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  object-position: top;
+}
+.ch-figure__caption {
+  padding: var(--space-14) var(--space-16);
+  border-top: var(--rule-hair) solid var(--hair);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.ch-figure--screen .ch-figure__caption { line-height: normal; }
+
+/* 09 Outcomes: what I learned and its limitations beside three hypotheses. */
+.ch-outcomes__grid { grid-template-columns: 1fr 1fr; }
+.ch-outcomes__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.ch-outcomes__text p { margin: 0; }
+.ch-limits {
+  margin-top: 8px;
+  padding: var(--space-20) var(--space-22);
+  border: 2.5px solid var(--rule);
+  background: var(--surface);
+}
+.ch-limits__label,
+.ch-hypothesis__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  line-height: normal;
+  color: var(--ch-accent);
+}
+.ch-limits__label { margin-bottom: var(--space-10); }
+.ch-limits__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+.ch-limits__item {
+  display: flex;
+  gap: var(--space-10);
+}
+.ch-limits__mark {
+  font-weight: 700;
+  color: var(--ch-accent);
+}
+.ch-hypotheses {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ch-hypothesis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--space-22) var(--space-24);
+  background: var(--paper);
+}
+.ch-hypothesis__text {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--text-16);
+  line-height: 1.5;
+}
+.ch-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-top: var(--space-10);
+  border-top: var(--rule-hair) solid var(--hair);
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+.ch-fact {
+  display: flex;
+  gap: var(--space-10);
+}
+.ch-fact__term {
+  padding-top: 3px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  line-height: normal;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.ch-fact__text { margin: 0; }
+
+/* The call to action: the site's violet, black text and a black pill; it does not wipe in (the legacy band did not). */
+.case-page--charon .case-cta {
+  background: var(--ch-violet);
+  color: var(--ch-night);
+  animation: none;
+  --focus-colour: var(--ch-black);
+}
+.case-page--charon .case-cta__kicker { color: var(--ch-black); }
+.case-page--charon .case-cta__title { max-width: 900px; }
+.case-page--charon .case-cta__start {
+  background: var(--ch-night);
+  color: var(--cream);
+}
+
+@media (max-width: 900px) {
+  .ch-cart__grid,
+  .ch-outcomes__grid,
+  .ch-figures { grid-template-columns: 1fr; }
+}
