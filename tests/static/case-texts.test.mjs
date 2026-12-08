@@ -1,7 +1,9 @@
 // Case pages rebuilt in step 4 keep the legacy page's texts: every text of the legacy page's sections is on the
 // rebuilt page in its language, word for word, and every image description of the legacy page is on the English
 // page (tests/static/fixtures/case-texts/<id>.json, taken from the legacy pages). The rebuilt page may hold more:
-// the other option of a demo, a description the legacy page lacked.
+// the other option of a demo, a description the legacy page lacked. The new descriptions and hidden names Vlad
+// approved (the fixture's `approved`) are on the page in each language exactly as approved (a slider's name and unit
+// are in its data-name and data-per until its script names it).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,7 +27,8 @@ function copyOf(root) {
   };
   walk(root);
   const alts = elements(root).filter((node) => node.tag === 'img').map((node) => norm(node.attrs.alt || ''));
-  return { text: ` ${norm(parts.join(''))} `, alts };
+  const names = elements(root).flatMap((node) => ['alt', 'aria-label', 'data-name', 'data-per'].map((name) => norm(node.attrs[name] || ''))).filter(Boolean);
+  return { text: ` ${norm(parts.join(''))} `, alts, names };
 }
 
 for (const file of readdirSync(FIXTURES).filter((name) => name.endsWith('.json'))) {
@@ -40,6 +43,11 @@ for (const file of readdirSync(FIXTURES).filter((name) => name.endsWith('.json')
     if (built.lang === 'en') {
       test(`${built.url}: every image description of the legacy page is there`, () => {
         assert.deepEqual(fixture.alts.filter((alt) => !page.alts.includes(alt)), []);
+      });
+    }
+    if (fixture.approved) {
+      test(`${built.url}: every new description and hidden name Vlad approved is there, as approved`, () => {
+        assert.deepEqual(fixture.approved.map((entry) => entry[built.lang]).filter((text) => !page.names.includes(text)), []);
       });
     }
   }

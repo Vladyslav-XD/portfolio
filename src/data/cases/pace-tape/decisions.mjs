@@ -4,8 +4,8 @@
 
 const same = (text) => ({ en: text, uk: text });
 // An image description or hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
-// listed for Vlad's OK.
-const draft = (en, uk) => ({ en, uk, draft: true });
+// approved by Vlad on 8 Dec 2026.
+const added = (en, uk) => ({ en, uk });
 
 export const decisions = {
   kicker: { en: '06 / DESIGN DECISIONS — MY CALLS', uk: '06 / ДИЗАЙН-РІШЕННЯ — МОЇ' },
@@ -15,7 +15,7 @@ export const decisions = {
   why: { en: 'WHY', uk: 'ЧОМУ' },
   rejected: { en: 'REJECTED', uk: 'ВІДХИЛЕНО' },
   // The before / after sliders: the hidden name of the slider, the two labels on the picture.
-  slider: draft('Before / after', 'До / після'),
+  slider: added('Before / after', 'До / після'),
   // `demo` names the demo beside the call (src/components/case/pace-tape/demos.mjs).
   calls: [
     {
@@ -73,7 +73,7 @@ export const demos = {
   },
   look: {
     image: 'store-1',
-    alt: draft('Chosen version', 'Обрана версія'),
+    alt: added('Chosen version', 'Обрана версія'),
     // The rejected look, drawn on the page: a grey form calculator with an ad banner.
     form: { title: 'Pace Calculator', fields: [['PACE', 'min/km'], ['DISTANCE', 'km'], ['TIME', 'hh:mm:ss']], button: 'Calculate', ad: 'AD BANNER' },
     before: { en: 'REJECTED · ILLUSTRATION', uk: 'ВІДХИЛЕНО · ІЛЮСТРАЦІЯ' },
@@ -105,7 +105,7 @@ export const demos = {
     fast: 'WHO ARE YOU RUNNING FROM?',
     slogan: 'FROM GUN TO TAPE',
     pace: { en: 'RUN PACE', uk: 'ТЕМП БІГУ' },
-    paceName: draft('Run pace', 'Темп бігу'),
+    paceName: added('Run pace', 'Темп бігу'),
     replay: { en: '↻ Replay', uk: '↻ Повторити' },
     written: { en: 'UKRAINIAN — WRITTEN, NOT TRANSLATED', uk: 'УКРАЇНСЬКА — НАПИСАНА, НЕ ПЕРЕКЛАДЕНА' },
     english: 'EN · TRANSITIONS ARE FREE SPEED',
@@ -113,8 +113,8 @@ export const demos = {
     written2: '✓ T1 І T2 — ТЕЖ ДИСЦИПЛІНИ',
   },
   keypad: {
-    after: { image: 'keypad-after', alt: draft('Chosen version', 'Обрана версія') },
-    before: { image: 'keypad-before', alt: draft('Before', 'До') },
+    after: { image: 'keypad-after', alt: added('Chosen version', 'Обрана версія') },
+    before: { image: 'keypad-before', alt: added('Before', 'До') },
     beforeLabel: { en: 'BEFORE', uk: 'ДО' },
     afterLabel: { en: 'AFTER', uk: 'ПІСЛЯ' },
   },

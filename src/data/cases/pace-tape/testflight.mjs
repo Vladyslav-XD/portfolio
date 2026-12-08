@@ -1,9 +1,9 @@
 // Pace Tape case page, section 07: the TestFlight round. The legacy page's texts, word for word, in both languages.
-// `draft()`: an image description or hidden name the legacy page had in English only; its Ukrainian is new copy
-// (rebuild step 4), listed for Vlad's OK.
+// `added()`: an image description or hidden name the legacy page had in English only; its Ukrainian is new copy
+// (rebuild step 4), approved by Vlad on 8 Dec 2026.
 
 const same = (text) => ({ en: text, uk: text });
-const draft = (en, uk) => ({ en, uk, draft: true });
+const added = (en, uk) => ({ en, uk });
 const CALL = { en: 'MY CALL', uk: 'МОЄ РІШЕННЯ' };
 const IDEA = { en: 'MY IDEA', uk: 'МОЯ ІДЕЯ' };
 const WHY = { en: 'WHY', uk: 'ЧОМУ' };
@@ -45,10 +45,10 @@ export const testflight = {
   build: { en: 'BUILD 1', uk: 'ЗБІРКА 1' },
   after: { en: 'AFTER', uk: 'ПІСЛЯ' },
   pairs: [
-    { before: 'tf-before-1', after: 'tf-after-3', beforeAlt: draft('Build 1: the swim result overlaps its unit', 'Збірка 1: результат плавання налазить на одиницю виміру'), afterAlt: draft('After: the result fits, chevrons on the input numbers', 'Після: результат уміщається, шеврони на числах, що вводяться'), caption: { en: 'The result fits; chevrons show a number can be dragged.', uk: 'Результат уміщається; шеврони показують, що число можна тягнути.' } },
-    { before: 'tf-before-2', after: 'tf-after-2', beforeAlt: draft('Build 1: the ticker pushes the cards down', 'Збірка 1: стрічка зсуває картки вниз'), afterAlt: draft('After: the band arrives together with the screen', 'Після: стрічка з’являється разом з екраном'), caption: { en: 'The band arrives with the screen instead of pushing the cards.', uk: 'Стрічка з’являється разом з екраном, а не зсуває картки.' } },
-    { before: 'tf-before-3', after: 'tf-after-4', beforeAlt: draft('Build 1: the onboarding demo circle covers the digits', 'Збірка 1: демо-коло онбордингу закриває цифри'), afterAlt: draft('After: the demo finger sits beside the digits on a dashed track', 'Після: демо-палець поруч із цифрами на пунктирній доріжці'), caption: { en: 'The demo finger sits beside the digits, not on them.', uk: 'Демо-палець поруч із цифрами, а не на них.' } },
-    { before: 'tf-before-4', after: 'tf-after-5', beforeAlt: draft('Build 1: a scrim over the card being edited', 'Збірка 1: затемнення над карткою, яку редагуєш'), afterAlt: draft('After: keypad with the replace state and a typing hint', 'Після: клавіатура зі станом заміни й підказкою введення'), caption: { en: 'Keypad: a replace state and a typing hint.', uk: 'Клавіатура: стан заміни й підказка введення.' } },
+    { before: 'tf-before-1', after: 'tf-after-3', beforeAlt: added('Build 1: the swim result overlaps its unit', 'Збірка 1: результат плавання перекриває одиницю виміру'), afterAlt: added('After: the result fits, chevrons on the input numbers', 'Після: результат уміщається, на числах для вводу є шеврони'), caption: { en: 'The result fits; chevrons show a number can be dragged.', uk: 'Результат уміщається; шеврони показують, що число можна тягнути.' } },
+    { before: 'tf-before-2', after: 'tf-after-2', beforeAlt: added('Build 1: the ticker pushes the cards down', 'Збірка 1: стрічка зсуває картки вниз'), afterAlt: added('After: the band arrives together with the screen', 'Після: стрічка з’являється разом з екраном'), caption: { en: 'The band arrives with the screen instead of pushing the cards.', uk: 'Стрічка з’являється разом з екраном, а не зсуває картки.' } },
+    { before: 'tf-before-3', after: 'tf-after-4', beforeAlt: added('Build 1: the onboarding demo circle covers the digits', 'Збірка 1: демо-коло онбордингу закриває цифри'), afterAlt: added('After: the demo finger sits beside the digits on a dashed track', 'Після: демо-палець поруч із цифрами на пунктирній доріжці'), caption: { en: 'The demo finger sits beside the digits, not on them.', uk: 'Демо-палець поруч із цифрами, а не на них.' } },
+    { before: 'tf-before-4', after: 'tf-after-5', beforeAlt: added('Build 1: a scrim over the card being edited', 'Збірка 1: затемнення над карткою, яку редагуєш'), afterAlt: added('After: keypad with the replace state and a typing hint', 'Після: клавіатура зі станом заміни й підказкою введення'), caption: { en: 'Keypad: a replace state and a typing hint.', uk: 'Клавіатура: стан заміни й підказка введення.' } },
   ],
   pairsNote: { en: 'Build 1 = frames from my screen recording. After = screenshots of builds 2–4.', uk: 'Збірка 1 — кадри з мого запису екрана. Після — скриншоти збірок 2–4.' },
   callsTitle: { en: 'The calls I made in this round', uk: 'Рішення, які я ухвалив у цьому раунді' },
@@ -107,8 +107,8 @@ export const roundCalls = [
 
 // What stands beside each call of the round.
 export const roundFigures = {
-  options: { image: 'tf-figma-options', alt: draft('Figma board: build 2 fixes — three chevron options and three onboarding finger options, B and C marked chosen', 'Дошка у Figma з виправленнями збірки 2: три варіанти шевронів і три варіанти пальця в онбордингу, B і C позначено як обрані'), caption: { en: 'OPTIONS I COMPARED · FIGMA', uk: 'ВАРІАНТИ, ЯКІ Я ПОРІВНЮВАВ · FIGMA' } },
-  nudge: { image: 'tf-after-6', alt: draft('Run screen with the pink demo finger beside the pace, on a dashed track', 'Екран бігу з рожевим демо-пальцем поруч із темпом, на пунктирній доріжці'), caption: { en: 'IDLE NUDGE · BUILD 4', uk: 'ПІДКАЗКА В ПРОСТОЇ · ЗБІРКА 4' } },
+  options: { image: 'tf-figma-options', alt: added('Figma board: build 2 fixes — three chevron options and three onboarding finger options, B and C marked chosen', 'Дошка у Figma з виправленнями збірки 2: три варіанти шевронів і три варіанти пальця в онбордингу, B і C позначено як обрані'), caption: { en: 'OPTIONS I COMPARED · FIGMA', uk: 'ВАРІАНТИ, ЯКІ Я ПОРІВНЮВАВ · FIGMA' } },
+  nudge: { image: 'tf-after-6', alt: added('Run screen with the pink demo finger beside the pace, on a dashed track', 'Екран бігу з рожевим демо-пальцем поруч із темпом, на пунктирній доріжці'), caption: { en: 'IDLE NUDGE · BUILD 4', uk: 'ПІДКАЗКА В ПРОСТОЇ · ЗБІРКА 4' } },
   copy: {
     rejected: { en: 'REJECTED', uk: 'ВІДХИЛЕНО' },
     tip: 'TIP: DRAG A NUMBER ← → TO NUDGE IT',
@@ -117,14 +117,14 @@ export const roundFigures = {
     bands: [{ lang: 'en', text: 'DRAG THE NUMBER ← →' }, { lang: 'uk', text: 'ТЯГНИ ЧИСЛО ← →' }],
   },
   band: [
-    { image: 'tf-after-2', alt: draft('Run screen with the ticker band passing above the cards', 'Екран бігу зі стрічкою, що проходить над картками'), caption: { en: 'REGULAR · BAND PASSES', uk: 'ЗВИЧАЙНИЙ · СТРІЧКА ПРОХОДИТЬ' } },
-    { image: 'tf-after-7', alt: draft('iPhone SE run screen with a permanent ticker slot', 'Екран бігу на iPhone SE з постійним місцем для стрічки'), caption: { en: 'IPHONE SE · PERMANENT SLOT', uk: 'IPHONE SE · ПОСТІЙНЕ МІСЦЕ' } },
+    { image: 'tf-after-2', alt: added('Run screen with the ticker band passing above the cards', 'Екран бігу зі стрічкою, що проходить над картками'), caption: { en: 'REGULAR · BAND PASSES', uk: 'ЗВИЧАЙНИЙ · СТРІЧКА ПРОХОДИТЬ' } },
+    { image: 'tf-after-7', alt: added('iPhone SE run screen with a permanent ticker slot', 'Екран бігу на iPhone SE з постійним місцем для стрічки'), caption: { en: 'IPHONE SE · PERMANENT SLOT', uk: 'IPHONE SE · ПОСТІЙНЕ МІСЦЕ' } },
   ],
   scrub: {
     hint: { en: 'TRY IT · DRAG THE NUMBER ← →', uk: 'СПРОБУЙ · ТЯГНИ ЧИСЛО ← →' },
-    name: draft('Pace, drag left or right', 'Темп, тягни вліво чи вправо'),
+    name: added('Pace, drag left or right', 'Темп, тягни вліво чи вправо'),
     // The spoken value: minutes:seconds and this unit.
-    per: draft('per km', 'на км'),
+    per: added('per km', 'на км'),
     label: 'PACE',
     unit: '/km',
     less: { en: '← less', uk: '← менше' },
@@ -134,7 +134,7 @@ export const roundFigures = {
 
 export const launch = {
   screensTitle: { en: 'Final screens in Figma, before code', uk: 'Фінальні екрани у Figma, до коду' },
-  screens: { image: 'tf-figma-screens', alt: draft('Seven final run screens in Figma: ticker, onboarding 1/2 and 2/2, keypad, ticker again, idle nudge, rest state', 'Сім фінальних екранів бігу у Figma: стрічка, онбординг 1/2 і 2/2, клавіатура, знову стрічка, підказка в простої, стан спокою') },
+  screens: { image: 'tf-figma-screens', alt: added('Seven final run screens in Figma: ticker, onboarding 1/2 and 2/2, keypad, ticker again, idle nudge, rest state', 'Сім фінальних екранів бігу у Figma: стрічка, онбординг 1/2 і 2/2, клавіатура, знову стрічка, підказка в простої, стан спокою') },
   title: { en: 'Launch', uk: 'Запуск' },
   steps: [
     { date: same('24.09'), text: { en: '1.0 with build 1 submitted.', uk: '1.0 зі збіркою 1 подано.' } },

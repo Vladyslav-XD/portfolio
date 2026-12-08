@@ -1,5 +1,5 @@
 {
-  "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+  "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page. approved: the new image descriptions and hidden names (Ukrainian new, some English new too), approved by Vlad on 8 Dec 2026 after Cowork's proofread.",
   "texts": [
     {
       "en": "LIVE ON THE APP STORE",
@@ -2089,5 +2089,163 @@
     "Decimal keypad for bike speed",
     "Distance chips on an input card and on the result card",
     "Dark theme"
+  ],
+  "approved": [
+    {
+      "en": "Pace Tape app icon",
+      "uk": "Іконка застосунку Pace Tape"
+    },
+    {
+      "en": "App Store screenshots",
+      "uk": "Скриншоти з App Store"
+    },
+    {
+      "en": "Pace Tape pool screen: the times for 25 and 50 m under the swim pace",
+      "uk": "Екран басейну Pace Tape: час для 25 і 50 м під темпом плавання"
+    },
+    {
+      "en": "Pace Tape triathlon screen: enter your goal time, get your pace",
+      "uk": "Екран тріатлону Pace Tape: введи цільовий час, отримай темп"
+    },
+    {
+      "en": "Pace Tape treadmill screen: belt speed and incline compared to the road",
+      "uk": "Екран бігової доріжки Pace Tape: швидкість полотна й нахил порівняно з дорогою"
+    },
+    {
+      "en": "Before / after",
+      "uk": "До / після"
+    },
+    {
+      "en": "Chosen version",
+      "uk": "Обрана версія"
+    },
+    {
+      "en": "Run pace",
+      "uk": "Темп бігу"
+    },
+    {
+      "en": "Before",
+      "uk": "До"
+    },
+    {
+      "en": "Seven final run screens in Figma: ticker, onboarding 1/2 and 2/2, keypad, ticker again, idle nudge, rest state",
+      "uk": "Сім фінальних екранів бігу у Figma: стрічка, онбординг 1/2 і 2/2, клавіатура, знову стрічка, підказка в простої, стан спокою"
+    },
+    {
+      "en": "Figma board: build 2 fixes — three chevron options and three onboarding finger options, B and C marked chosen",
+      "uk": "Дошка у Figma з виправленнями збірки 2: три варіанти шевронів і три варіанти пальця в онбордингу, B і C позначено як обрані"
+    },
+    {
+      "en": "Run screen with the pink demo finger beside the pace, on a dashed track",
+      "uk": "Екран бігу з рожевим демо-пальцем поруч із темпом, на пунктирній доріжці"
+    },
+    {
+      "en": "Run screen with the ticker band passing above the cards",
+      "uk": "Екран бігу зі стрічкою, що проходить над картками"
+    },
+    {
+      "en": "iPhone SE run screen with a permanent ticker slot",
+      "uk": "Екран бігу на iPhone SE з постійним місцем для стрічки"
+    },
+    {
+      "en": "Pace, drag left or right",
+      "uk": "Темп, тягни вліво чи вправо"
+    },
+    {
+      "en": "per km",
+      "uk": "на км"
+    },
+    {
+      "en": "Build 1: the swim result overlaps its unit",
+      "uk": "Збірка 1: результат плавання перекриває одиницю виміру"
+    },
+    {
+      "en": "After: the result fits, chevrons on the input numbers",
+      "uk": "Після: результат уміщається, на числах для вводу є шеврони"
+    },
+    {
+      "en": "Build 1: the ticker pushes the cards down",
+      "uk": "Збірка 1: стрічка зсуває картки вниз"
+    },
+    {
+      "en": "After: the band arrives together with the screen",
+      "uk": "Після: стрічка з’являється разом з екраном"
+    },
+    {
+      "en": "Build 1: the onboarding demo circle covers the digits",
+      "uk": "Збірка 1: демо-коло онбордингу закриває цифри"
+    },
+    {
+      "en": "After: the demo finger sits beside the digits on a dashed track",
+      "uk": "Після: демо-палець поруч із цифрами на пунктирній доріжці"
+    },
+    {
+      "en": "Build 1: a scrim over the card being edited",
+      "uk": "Збірка 1: затемнення над карткою, яку редагуєш"
+    },
+    {
+      "en": "After: keypad with the replace state and a typing hint",
+      "uk": "Після: клавіатура зі станом заміни й підказкою введення"
+    },
+    {
+      "en": "Store screenshot: run — pick one, we do the rest",
+      "uk": "Скриншот для App Store, біг: обери одне, решту зробимо ми"
+    },
+    {
+      "en": "Store screenshot: swim — drag it, second by second",
+      "uk": "Скриншот для App Store, плавання: тягни, посекундно"
+    },
+    {
+      "en": "Store screenshot: bike — the ticker talks back",
+      "uk": "Скриншот для App Store, вело: стрічка відповідає"
+    },
+    {
+      "en": "Store screenshot: Σ triathlon with T1 and T2",
+      "uk": "Скриншот для App Store: Σ тріатлон з T1 і T2"
+    },
+    {
+      "en": "Store screenshot: keypad and race distances",
+      "uk": "Скриншот для App Store: клавіатура й дистанції стартів"
+    },
+    {
+      "en": "Store screenshot: dark theme",
+      "uk": "Скриншот для App Store: темна тема"
+    },
+    {
+      "en": "Value card with the drag hint tag",
+      "uk": "Картка значення з підказкою про перетягування"
+    },
+    {
+      "en": "Ticker band with a running joke",
+      "uk": "Рухома стрічка з жартом"
+    },
+    {
+      "en": "Launch intro with the tape",
+      "uk": "Інтро під час запуску зі стрічкою"
+    },
+    {
+      "en": "Onboarding step 1 of 2: this is your result",
+      "uk": "Онбординг, крок 1 з 2: це твій результат"
+    },
+    {
+      "en": "Onboarding step 2 of 2: drag it or tap it, demo finger beside the pace",
+      "uk": "Онбординг, крок 2 з 2: тягни або торкнись, демо-палець поруч із темпом"
+    },
+    {
+      "en": "Decimal keypad for bike speed",
+      "uk": "Десяткова клавіатура для швидкості на велосипеді"
+    },
+    {
+      "en": "Distance chips on an input card and on the result card",
+      "uk": "Чипи дистанцій на картці вводу й на картці результату"
+    },
+    {
+      "en": "Dark theme",
+      "uk": "Темна тема"
+    },
+    {
+      "en": "Figma value card component states: with chevrons, replace state, dimmed, result in three sport colours",
+      "uk": "Стани компонента картки значення у Figma: із шевронами, стан заміни, приглушена, результат у трьох кольорах видів спорту"
+    }
   ]
 }

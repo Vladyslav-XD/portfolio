@@ -3,8 +3,8 @@
 
 const same = (text) => ({ en: text, uk: text });
 // An image description or hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
-// listed for Vlad's OK.
-const draft = (en, uk) => ({ en, uk, draft: true });
+// approved by Vlad on 8 Dec 2026.
+const added = (en, uk) => ({ en, uk });
 
 export const APP_STORE = 'https://apps.apple.com/app/id6815571424';
 
@@ -16,7 +16,7 @@ export const meta = {
 export const hero = {
   status: { en: 'LIVE ON THE APP STORE', uk: 'УЖЕ В APP STORE' },
   version: { en: 'Version 1.2.1 · November 2026', uk: 'Версія 1.2.1 · листопад 2026' },
-  icon: { src: '/assets/images/pace-tape/icon.webp', alt: draft('Pace Tape app icon', 'Іконка застосунку Pace Tape') },
+  icon: { src: '/assets/images/pace-tape/icon.webp', alt: added('Pace Tape app icon', 'Іконка застосунку Pace Tape') },
   name: 'Pace Tape',
   tagline: { en: 'Calculate first, suffer later.', uk: 'Спершу порахуй — страждатимеш потім.' },
   lead: {
@@ -38,11 +38,11 @@ export const hero = {
   explore: { en: 'Explore the design case study', uk: 'Відкрити дизайн-кейс' },
   // The three App Store screenshots of version 1.2.1, each in the page's language: pool, triathlon, treadmill. On
   // phones they scroll sideways, so the strip takes the keyboard's focus and has a name.
-  shotsName: draft('App Store screenshots', 'Скриншоти з App Store'),
+  shotsName: added('App Store screenshots', 'Скриншоти з App Store'),
   shots: [
-    { n: 4, alt: draft('Pace Tape pool screen: the times for 25 and 50 m under the swim pace', 'Екран басейну Pace Tape: час для 25 і 50 м під темпом плавання') },
-    { n: 1, alt: draft('Pace Tape triathlon screen: enter your goal time, get your pace', 'Екран тріатлону Pace Tape: введи цільовий час, отримай темп') },
-    { n: 3, alt: draft('Pace Tape treadmill screen: belt speed and incline compared to the road', 'Екран бігової доріжки Pace Tape: швидкість стрічки й нахил порівняно з дорогою') },
+    { n: 4, alt: added('Pace Tape pool screen: the times for 25 and 50 m under the swim pace', 'Екран басейну Pace Tape: час для 25 і 50 м під темпом плавання') },
+    { n: 1, alt: added('Pace Tape triathlon screen: enter your goal time, get your pace', 'Екран тріатлону Pace Tape: введи цільовий час, отримай темп') },
+    { n: 3, alt: added('Pace Tape treadmill screen: belt speed and incline compared to the road', 'Екран бігової доріжки Pace Tape: швидкість полотна й нахил порівняно з дорогою') },
   ],
 };
 

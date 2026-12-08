@@ -23,9 +23,10 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 4", pa
 - On phones the table's app links and the "Section 07 ↑" link are 44 px targets, so their table row and timeline card are a little taller. The research table, the timeline and the strip of App Store screenshots scroll sideways on phones: each is a stop of Tab with a name.
 - The type demo's UI line uses Fixel Text Medium (SIL OFL), as the legacy page did; the file moved into `public/assets/fonts/fixel/`.
 - The legacy files of the rebuilt pages stay in the repo, no longer published, until the clean-up of part 3.
-- Budgets: an app page 32 KB HTML, 28 KB CSS, 40 KB JS; a case page 120 / 72 / 48 KB. Written into `docs/architecture.md`.
+- Budgets: an app page 32 KB HTML, 28 KB CSS, 40 KB JS; a case page 120 / 72 / 48 KB. Accepted by Vlad on 8 Dec 2026. Written into `docs/architecture.md`.
 
-## New words for Vlad's OK
+## New words, approved by Vlad on 8 Dec 2026
+Cowork proofread the Ukrainian; six image descriptions changed (below). The case pages' approved new Ukrainian is `added()` in the data, new Ukrainian still to proofread is `draft()`.
 - Ukrainian titles: «Pace Tape · Влад Філон», «Політика приватності · Pace Tape · Влад Філон», «Підтримка · Pace Tape · Влад Філон», «Політика конфіденційності · Mocktail Finder · Влад Філон», «Підтримка · Mocktail Finder · Влад Філон». The English titles are the legacy ones.
 - Ukrainian descriptions of the four app pages (their English ones are the legacy ones), in `src/data/apps/`. Pace Tape's Ukrainian description is its work row's Ukrainian lead line and description (decision 4).
 - Image descriptions and hidden names the legacy page had in English only; the Ukrainian is new, and "App Store screenshots" is new in both languages:
@@ -34,7 +35,7 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 4", pa
 - App Store screenshots → Скриншоти з App Store
 - Pace Tape pool screen: the times for 25 and 50 m under the swim pace → Екран басейну Pace Tape: час для 25 і 50 м під темпом плавання
 - Pace Tape triathlon screen: enter your goal time, get your pace → Екран тріатлону Pace Tape: введи цільовий час, отримай темп
-- Pace Tape treadmill screen: belt speed and incline compared to the road → Екран бігової доріжки Pace Tape: швидкість стрічки й нахил порівняно з дорогою
+- Pace Tape treadmill screen: belt speed and incline compared to the road → Екран бігової доріжки Pace Tape: швидкість полотна й нахил порівняно з дорогою
 - Before / after → До / після
 - Chosen version → Обрана версія
 - Run pace → Темп бігу
@@ -46,8 +47,8 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 4", pa
 - iPhone SE run screen with a permanent ticker slot → Екран бігу на iPhone SE з постійним місцем для стрічки
 - Pace, drag left or right → Темп, тягни вліво чи вправо
 - per km → на км
-- Build 1: the swim result overlaps its unit → Збірка 1: результат плавання налазить на одиницю виміру
-- After: the result fits, chevrons on the input numbers → Після: результат уміщається, шеврони на числах, що вводяться
+- Build 1: the swim result overlaps its unit → Збірка 1: результат плавання перекриває одиницю виміру
+- After: the result fits, chevrons on the input numbers → Після: результат уміщається, на числах для вводу є шеврони
 - Build 1: the ticker pushes the cards down → Збірка 1: стрічка зсуває картки вниз
 - After: the band arrives together with the screen → Після: стрічка з’являється разом з екраном
 - Build 1: the onboarding demo circle covers the digits → Збірка 1: демо-коло онбордингу закриває цифри
@@ -60,9 +61,9 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's task "Rebuild step 4", pa
 - Store screenshot: Σ triathlon with T1 and T2 → Скриншот для App Store: Σ тріатлон з T1 і T2
 - Store screenshot: keypad and race distances → Скриншот для App Store: клавіатура й дистанції стартів
 - Store screenshot: dark theme → Скриншот для App Store: темна тема
-- Value card with the drag hint tag → Картка значення з позначкою підказки перетягування
-- Ticker band with a running joke → Стрічка з жартом, що біжить
-- Launch intro with the tape → Інтро при запуску зі стрічкою
+- Value card with the drag hint tag → Картка значення з підказкою про перетягування
+- Ticker band with a running joke → Рухома стрічка з жартом
+- Launch intro with the tape → Інтро під час запуску зі стрічкою
 - Onboarding step 1 of 2: this is your result → Онбординг, крок 1 з 2: це твій результат
 - Onboarding step 2 of 2: drag it or tap it, demo finger beside the pace → Онбординг, крок 2 з 2: тягни або торкнись, демо-палець поруч із темпом
 - Decimal keypad for bike speed → Десяткова клавіатура для швидкості на велосипеді
