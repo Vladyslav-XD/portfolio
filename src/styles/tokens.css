@@ -151,6 +151,19 @@
   --mep-green: #4F8A2C;
   --mep-orange: #FB5410;
 
+  /* Mocktail Finder case page: the app's teal behind the flow's boxes, its teal as a mark (it lightens in the dark
+     theme) and as kicker text (K5: on paper the app's dark teal, 6.9:1; the legacy #0E8C82 had 3.7:1), the launch
+     screen's gradient and the track of its bar, the panorama's ground, the pale blues on the blue band. */
+  --mf-teal-ground: #0E8C82;
+  --mf-teal-mark: #0E8C82;
+  --mf-teal-text: var(--mf-teal);
+  --mf-launch-top: #00B8A6;
+  --mf-launch-bottom: #0098B6;
+  --mf-launch-track: rgba(244, 241, 232, .28);
+  --mf-pano-ground: #0B3A3F;
+  --mf-blue-pale: #C5CFFB;
+  --mf-blue-mist: #DBE2FC;
+
   /* Type: families */
   --font-display: Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif;
   --font-body: 'Hanken Grotesk', 'Fixel Text', sans-serif;
@@ -237,4 +250,7 @@
   --line: #080603;
   --portrait-ground: #14110B;
   --focus-colour: var(--focus-on-dark);
+  /* Mocktail Finder case page: the legacy page's teal of the dark theme, as mark and as text (7.5:1 on its surface). */
+  --mf-teal-mark: #3fb7ab;
+  --mf-teal-text: #3fb7ab;
 }

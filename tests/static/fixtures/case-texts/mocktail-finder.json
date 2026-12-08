@@ -1,0 +1,780 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page. J11 (Vlad, 8 Dec 2026): version 1.2 is named as the story names it, so three texts are his, not the legacy page's: the hero's status (\"LIVE ON THE APP STORE · 1.2\", was without \"· 1.2\") and the third number (\"3\", \"APP STORE RELEASES: 1.0 · 1.1 · 1.2\"; was \"2\", \"RELEASES\").",
+ "texts": [
+  {
+   "en": "MOBILE APP · 2026",
+   "uk": "МОБІЛЬНИЙ ЗАСТОСУНОК · 2026"
+  },
+  {
+   "en": "LIVE ON THE APP STORE · 1.2",
+   "uk": "ВЖЕ В APP STORE · 1.2"
+  },
+  {
+   "both": "Mocktail"
+  },
+  {
+   "both": "Finder"
+  },
+  {
+   "en": "An iOS app for finding, saving and making alcohol-free drinks. I took it from a course project to the App Store — design, code and release.",
+   "uk": "iOS-застосунок, щоб знаходити, зберігати й готувати безалкогольні напої. Я провів його від курсового проєкту до App Store — дизайн, код і реліз."
+  },
+  {
+   "en": "Get it on the App Store ↗",
+   "uk": "Завантажити в App Store ↗"
+  },
+  {
+   "both": "GitHub ↗"
+  },
+  {
+   "en": "Privacy",
+   "uk": "Приватність"
+  },
+  {
+   "en": "Support",
+   "uk": "Підтримка"
+  },
+  {
+   "en": "ROLE",
+   "uk": "РОЛЬ"
+  },
+  {
+   "en": "Design engineer",
+   "uk": "Дизайн-інженер"
+  },
+  {
+   "en": "PLATFORM",
+   "uk": "ПЛАТФОРМА"
+  },
+  {
+   "both": "iOS · App Store"
+  },
+  {
+   "en": "STACK",
+   "uk": "СТЕК"
+  },
+  {
+   "both": "Expo · React Native · TypeScript"
+  },
+  {
+   "en": "YEAR",
+   "uk": "РІК"
+  },
+  {
+   "both": "2026"
+  },
+  {
+   "both": "Mocktail Finder"
+  },
+  {
+   "en": "01 / CONTEXT",
+   "uk": "01 / КОНТЕКСТ"
+  },
+  {
+   "en": "Drinking culture changed. The tools didn’t follow.",
+   "uk": "Культура пиття змінилась. Інструменти — ні."
+  },
+  {
+   "en": "A growing “sober-curious” audience wants the ritual of a cocktail without the alcohol, but recipes still live in scattered blog posts, screenshots and bar menus. There was no calm, dedicated place for the alcohol-free drink.",
+   "uk": "Дедалі більше людей «sober-curious» хочуть ритуалу коктейлю без алкоголю, але рецепти досі розкидані по блогах, скріншотах і барних меню. Не було спокійного, окремого місця для безалкогольного напою."
+  },
+  {
+   "en": "SIGNAL 01",
+   "uk": "СИГНАЛ 01"
+  },
+  {
+   "en": "A ritual, not a compromise",
+   "uk": "Ритуал, а не компроміс"
+  },
+  {
+   "en": "People skipping alcohol still want a drink that feels considered: flavour, presentation and a name worth ordering.",
+   "uk": "Ті, хто не п’є алкоголь, усе одно хочуть продуманого напою: смак, подачу й назву, яку хочеться замовити."
+  },
+  {
+   "en": "SIGNAL 02",
+   "uk": "СИГНАЛ 02"
+  },
+  {
+   "en": "Recipes live nowhere",
+   "uk": "Рецепти ніде не живуть"
+  },
+  {
+   "en": "Mocktail recipes are buried in long articles and saved photos. Nothing lets you browse, filter and keep them in one place.",
+   "uk": "Рецепти губляться в довгих статтях і збережених фото. Ніщо не дає гортати, фільтрувати й тримати їх в одному місці."
+  },
+  {
+   "en": "SIGNAL 03",
+   "uk": "СИГНАЛ 03"
+  },
+  {
+   "en": "Generic apps miss the craft",
+   "uk": "Загальні застосунки не про майстерність"
+  },
+  {
+   "en": "Recipe apps treat drinks as an afterthought: no ingredient filters, no “surprise me”, no space to add your own.",
+   "uk": "Рецептні застосунки ставляться до напоїв як до другорядного: без фільтрів за інгредієнтами, без «здивуй мене», без місця для власних."
+  },
+  {
+   "en": "02 / PRODUCT GOAL",
+   "uk": "02 / ЦІЛЬ ПРОДУКТУ"
+  },
+  {
+   "en": "Find, save and create a great alcohol-free drink in under a minute.",
+   "uk": "Знайти, зберегти й створити чудовий безалкогольний напій менш ніж за хвилину."
+  },
+  {
+   "en": "One clear job, done simply: one friendly place to find drinks by character or ingredient, keep the ones you love, and add your own.",
+   "uk": "Одне чітке завдання, зроблене просто: одне дружнє місце, щоб знаходити напої за характером чи інгредієнтом, зберігати улюблені й додавати власні."
+  },
+  {
+   "en": "03 / FROM COURSE PROJECT TO APP STORE",
+   "uk": "03 / ВІД КУРСОВОГО ПРОЄКТУ ДО APP STORE"
+  },
+  {
+   "en": "A working app is not a product. Fourteen days closed the gap.",
+   "uk": "Робочий застосунок — ще не продукт. Чотирнадцять днів закрили цю різницю."
+  },
+  {
+   "en": "The course gave me a working app. The release asked for everything a course doesn’t check: real content, real data handling, real review.",
+   "uk": "Курс дав мені робочий застосунок. Реліз вимагав усього, що курс не перевіряє: справжнього контенту, справжньої роботи з даними, справжнього рев’ю."
+  },
+  {
+   "en": "2026 · COURSE",
+   "uk": "2026 · КУРС"
+  },
+  {
+   "en": "Course project",
+   "uk": "Курсовий проєкт"
+  },
+  {
+   "en": "Designed and built as my final project for a React Native course: research, user goals, flows, a UI system and a working app.",
+   "uk": "Спроєктував і зібрав як фінальний проєкт курсу React Native: дослідження, цілі користувача, флоу, UI-система й робочий застосунок."
+  },
+  {
+   "en": "Research · User goals · User flows · Architecture · UI system · Prototype · Build · Testing · Optimisation",
+   "uk": "Дослідження · Цілі · Флоу · Архітектура · UI-система · Прототип · Збірка · Тестування · Оптимізація"
+  },
+  {
+   "en": "8 SEP",
+   "uk": "8 ВЕР"
+  },
+  {
+   "en": "Release audit",
+   "uk": "Аудит перед релізом"
+  },
+  {
+   "en": "What separated a course project from a product: template app config, the default icon, a test API key, data kept only in memory, mixed languages, a 5.5-second splash, no retry when the network failed.",
+   "uk": "Що відділяло курсовий проєкт від продукту: шаблонна конфігурація, стандартна іконка, тестовий API-ключ, дані лише в пам’яті, змішані мови, 5,5-секундний сплеш, жодного повтору при збої мережі."
+  },
+  {
+   "en": "9–13 SEP",
+   "uk": "9–13 ВЕР"
+  },
+  {
+   "en": "Release preparation",
+   "uk": "Підготовка до релізу"
+  },
+  {
+   "en": "Data saved on the device, a new icon and splash, English copy throughout, safe areas and keyboard handling, error states with “Try again”, a shorter splash, a clean share format.",
+   "uk": "Дані зберігаються на пристрої, нова іконка й сплеш, увесь текст англійською, безпечні зони й робота з клавіатурою, стани помилок із «Спробувати ще», коротший сплеш, чистий формат поширення."
+  },
+  {
+   "en": "15 SEP",
+   "uk": "15 ВЕР"
+  },
+  {
+   "en": "TestFlight on my iPhone",
+   "uk": "TestFlight на моєму iPhone"
+  },
+  {
+   "en": "Every card had the same subtitle, and the “100+ drinks” in the copy wasn’t true. I rewrote the copy, built character tags from the ingredients, made the filters real and added photos to your own recipes. Submitted for review.",
+   "uk": "Усі картки мали однаковий підзаголовок, а «100+ напоїв» у тексті не відповідало дійсності. Я переписав тексти, зібрав теги характеру з інгредієнтів, зробив фільтри справжніми й додав фото до власних рецептів. Відправив на рев’ю."
+  },
+  {
+   "en": "16 SEP",
+   "uk": "16 ВЕР"
+  },
+  {
+   "en": "App Review asks for more",
+   "uk": "App Review просить більше"
+  },
+  {
+   "en": "Common for new developer accounts. I answered the same day with a 3-minute screen recording from the iPhone and a written walkthrough.",
+   "uk": "Звична річ для нових акаунтів розробника. Я відповів того ж дня: 3-хвилинний запис екрана з iPhone і письмовий покроковий опис."
+  },
+  {
+   "en": "22 SEP",
+   "uk": "22 ВЕР"
+  },
+  {
+   "en": "Approved",
+   "uk": "Схвалено"
+  },
+  {
+   "en": "Version 1.0 released in 173 countries and regions.",
+   "uk": "Версія 1.0 вийшла в 173 країнах і регіонах."
+  },
+  {
+   "en": "24 SEP",
+   "uk": "24 ВЕР"
+  },
+  {
+   "en": "Version 1.1 released",
+   "uk": "Версію 1.1 випущено"
+  },
+  {
+   "en": "New photos for every drink, the camera for recipe photos, edit and delete for your own recipes, and the app remembers light, dark or system theme.",
+   "uk": "Нові фото для кожного напою, камера для фото рецептів, редагування й видалення власних рецептів, а застосунок пам’ятає світлу, темну чи системну тему."
+  },
+  {
+   "both": "14"
+  },
+  {
+   "en": "DAYS FROM AUDIT TO APP STORE",
+   "uk": "ДНІВ ВІД АУДИТУ ДО APP STORE"
+  },
+  {
+   "both": "173"
+  },
+  {
+   "en": "COUNTRIES AND REGIONS",
+   "uk": "КРАЇНИ Й РЕГІОНИ"
+  },
+  {
+   "both": "3"
+  },
+  {
+   "en": "APP STORE RELEASES: 1.0 · 1.1 · 1.2",
+   "uk": "РЕЛІЗИ В APP STORE: 1.0 · 1.1 · 1.2"
+  },
+  {
+   "both": "0"
+  },
+  {
+   "en": "PERSONAL DATA COLLECTED",
+   "uk": "ЗІБРАНИХ ПЕРСОНАЛЬНИХ ДАНИХ"
+  },
+  {
+   "en": "04 / MY ROLE: DESIGN ENGINEER",
+   "uk": "04 / МОЯ РОЛЬ: ДИЗАЙН-ІНЖЕНЕР"
+  },
+  {
+   "en": "One person, from research to release.",
+   "uk": "Одна людина — від дослідження до релізу."
+  },
+  {
+   "en": "I worked with Claude, Anthropic’s AI, as a build partner: Claude Code for the code, Cowork for release operations and QA, Claude Design for the App Store screenshots.",
+   "uk": "Я працював із Claude, ШІ від Anthropic, як із партнером зі збірки: Claude Code — для коду, Cowork — для релізних операцій і QA, Claude Design — для скріншотів App Store."
+  },
+  {
+   "en": "I owned the product decisions, the UX and the UI, reviewed and tested every change on the device, and ran the release myself: the Apple Developer account, the App Store Connect listing, the privacy answers and App Review.",
+   "uk": "Продуктові рішення, UX і UI були на мені; кожну зміну я переглядав і тестував на пристрої, а реліз провів сам: акаунт Apple Developer, сторінка в App Store Connect, відповіді про приватність і App Review."
+  },
+  {
+   "en": "Product",
+   "uk": "Продукт"
+  },
+  {
+   "en": "Scope for 1.0 vs 1.1.",
+   "uk": "Обсяг 1.0 проти 1.1."
+  },
+  {
+   "en": "Honest content: no inflated claims.",
+   "uk": "Чесний контент: жодних роздутих обіцянок."
+  },
+  {
+   "en": "Private by default: no account, no data collected.",
+   "uk": "Приватність за замовчуванням: без акаунта, без збору даних."
+  },
+  {
+   "en": "Design",
+   "uk": "Дизайн"
+  },
+  {
+   "en": "UI system in light and dark.",
+   "uk": "UI-система у світлій і темній темах."
+  },
+  {
+   "en": "Flows and states; App Store screenshots.",
+   "uk": "Флоу й стани; скріншоти для App Store."
+  },
+  {
+   "en": "Drink photos in one studio style, generated from my own brief.",
+   "uk": "Фото напоїв в одному студійному стилі, згенеровані за моїм брифом."
+  },
+  {
+   "en": "Build",
+   "uk": "Збірка"
+  },
+  {
+   "en": "React Native and TypeScript app; on-device storage.",
+   "uk": "Застосунок на React Native і TypeScript; зберігання на пристрої."
+  },
+  {
+   "en": "API integration with caching.",
+   "uk": "Інтеграція з API і кешування."
+  },
+  {
+   "en": "Camera and photo library; a theme that persists.",
+   "uk": "Камера й фотобібліотека; тема, що зберігається."
+  },
+  {
+   "en": "Ship",
+   "uk": "Реліз"
+  },
+  {
+   "en": "Cloud builds; TestFlight tests on the iPhone.",
+   "uk": "Хмарні збірки; тести в TestFlight на iPhone."
+  },
+  {
+   "en": "App Store Connect and App Review.",
+   "uk": "App Store Connect і App Review."
+  },
+  {
+   "en": "Two releases in about two weeks.",
+   "uk": "Два релізи приблизно за два тижні."
+  },
+  {
+   "en": "05 / USER FLOW",
+   "uk": "05 / КОРИСТУВАЦЬКИЙ ФЛОУ"
+  },
+  {
+   "en": "From “I want a drink” to a saved recipe.",
+   "uk": "Від «хочу напій» до збереженого рецепта."
+  },
+  {
+   "en": "The main journey is short on purpose. Every entry point leads to the same recipe screen, where the drink can be saved or shared. The second path is for your own drinks.",
+   "uk": "Головний шлях навмисно короткий. Кожна точка входу веде до одного екрана рецепта, де напій можна зберегти чи поширити. Другий шлях — для власних напоїв."
+  },
+  {
+   "en": "PATH A · DISCOVER",
+   "uk": "ШЛЯХ A · ЗНАЙТИ"
+  },
+  {
+   "en": "Open app",
+   "uk": "Відкрити застосунок"
+  },
+  {
+   "en": "Search by name",
+   "uk": "Пошук за назвою"
+  },
+  {
+   "en": "Filter by character or ingredient",
+   "uk": "Фільтр за характером чи інгредієнтом"
+  },
+  {
+   "en": "Surprise me",
+   "uk": "Здивуй мене"
+  },
+  {
+   "en": "Recipe",
+   "uk": "Рецепт"
+  },
+  {
+   "en": "♥ Save",
+   "uk": "♥ Зберегти"
+  },
+  {
+   "en": "Share",
+   "uk": "Поширити"
+  },
+  {
+   "en": "Favourites",
+   "uk": "Обране"
+  },
+  {
+   "en": "PATH B · CREATE",
+   "uk": "ШЛЯХ B · СТВОРИТИ"
+  },
+  {
+   "en": "Add Recipe tab",
+   "uk": "Вкладка Add Recipe"
+  },
+  {
+   "en": "Add your own (with a photo)",
+   "uk": "Додати свій (з фото)"
+  },
+  {
+   "en": "My Recipes",
+   "uk": "Мої рецепти"
+  },
+  {
+   "en": "Edit / Delete",
+   "uk": "Редагувати / Видалити"
+  },
+  {
+   "en": "06 / INFORMATION ARCHITECTURE",
+   "uk": "06 / ІНФОРМАЦІЙНА АРХІТЕКТУРА"
+  },
+  {
+   "en": "Three tabs. Five screens.",
+   "uk": "Три вкладки. П’ять екранів."
+  },
+  {
+   "en": "The tab bar holds the three jobs. Recipe, Surprise and Edit open on top of them and close back to where you were.",
+   "uk": "Панель вкладок тримає три задачі. Рецепт, Сюрприз і Редагування відкриваються поверх і повертають туди, де ви були."
+  },
+  {
+   "en": "TABS",
+   "uk": "ВКЛАДКИ"
+  },
+  {
+   "both": "Home"
+  },
+  {
+   "both": "Favourites"
+  },
+  {
+   "both": "Add Recipe"
+  },
+  {
+   "en": "SCREENS",
+   "uk": "ЕКРАНИ"
+  },
+  {
+   "en": "Search, character and ingredient filters, featured drinks.",
+   "uk": "Пошук, фільтри за характером та інгредієнтами, добірка напоїв."
+  },
+  {
+   "en": "Tags, ingredients, steps; save and share.",
+   "uk": "Теги, інгредієнти, кроки; зберегти й поширити."
+  },
+  {
+   "en": "Surprise",
+   "uk": "Сюрприз"
+  },
+  {
+   "en": "One random drink when you can’t decide.",
+   "uk": "Один випадковий напій, коли не можеш обрати."
+  },
+  {
+   "en": "Saved drinks, kept on the phone.",
+   "uk": "Збережені напої, що живуть на телефоні."
+  },
+  {
+   "en": "Add / Edit recipe",
+   "uk": "Додати / Редагувати"
+  },
+  {
+   "en": "Photo, name, character, ingredients, steps.",
+   "uk": "Фото, назва, характер, інгредієнти, кроки."
+  },
+  {
+   "en": "07 / KEY SCREENS · VERSION 1.1",
+   "uk": "07 / КЛЮЧОВІ ЕКРАНИ · ВЕРСІЯ 1.1"
+  },
+  {
+   "en": "The product, screen by screen.",
+   "uk": "Продукт, екран за екраном."
+  },
+  {
+   "en": "Captured on my iPhone from the 1.1 build, in light and dark.",
+   "uk": "Зняті на моєму iPhone зі збірки 1.1, у світлій і темній темах."
+  },
+  {
+   "en": "01 · HOME",
+   "uk": "01 · ГОЛОВНА"
+  },
+  {
+   "en": "02 · HOME · DARK",
+   "uk": "02 · ГОЛОВНА · ТЕМНА"
+  },
+  {
+   "en": "03 · FEATURED · DARK",
+   "uk": "03 · ДОБІРКА · ТЕМНА"
+  },
+  {
+   "en": "04 · RECIPE",
+   "uk": "04 · РЕЦЕПТ"
+  },
+  {
+   "en": "05 · RECIPE · DARK",
+   "uk": "05 · РЕЦЕПТ · ТЕМНА"
+  },
+  {
+   "en": "06 · SAVE & SHARE",
+   "uk": "06 · ЗБЕРЕГТИ Й ПОШИРИТИ"
+  },
+  {
+   "en": "07 · FAVOURITES",
+   "uk": "07 · ОБРАНЕ"
+  },
+  {
+   "en": "08 · ADD RECIPE",
+   "uk": "08 · ДОДАТИ РЕЦЕПТ"
+  },
+  {
+   "en": "09 · ADD · INGREDIENTS & STEPS",
+   "uk": "09 · ДОДАТИ · ІНГРЕДІЄНТИ Й КРОКИ"
+  },
+  {
+   "en": "08 / DECISIONS WHERE DESIGN MEETS CODE",
+   "uk": "08 / РІШЕННЯ НА СТИКУ ДИЗАЙНУ Й КОДУ"
+  },
+  {
+   "en": "Small calls that decide how the app feels.",
+   "uk": "Невеликі рішення, що визначають відчуття від застосунку."
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "Honest catalogue",
+   "uk": "Чесний каталог"
+  },
+  {
+   "en": "PROBLEM",
+   "uk": "ПРОБЛЕМА"
+  },
+  {
+   "en": "The copy promised “100+” drinks. The catalogue didn’t have them.",
+   "uk": "Текст обіцяв «100+» напоїв. У каталозі їх не було."
+  },
+  {
+   "en": "DECISION",
+   "uk": "РІШЕННЯ"
+  },
+  {
+   "en": "Drop the count from the copy and put the value in quality: photos, tags, clear steps.",
+   "uk": "Прибрати кількість із текстів і зробити цінністю якість: фото, теги, зрозумілі кроки."
+  },
+  {
+   "en": "WHY",
+   "uk": "ЧОМУ"
+  },
+  {
+   "en": "A promise the user can check in a minute has to be true.",
+   "uk": "Обіцянка, яку користувач перевірить за хвилину, має бути правдою."
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "Character tags",
+   "uk": "Теги характеру"
+  },
+  {
+   "en": "The list API returns only a name and a photo, so every card had the same placeholder subtitle.",
+   "uk": "API списку повертає лише назву й фото, тож кожна картка мала однаковий підзаголовок-заглушку."
+  },
+  {
+   "en": "Derive tags (Iced, Citrus, Creamy, Sparkling…) from each drink’s ingredients.",
+   "uk": "Виводити теги (Iced, Citrus, Creamy, Sparkling…) з інгредієнтів кожного напою."
+  },
+  {
+   "en": "The same tags power the filters, so one piece of data does two jobs.",
+   "uk": "Ті самі теги живлять фільтри — одні дані виконують дві роботи."
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "Three-state theme",
+   "uk": "Тема з трьома станами"
+  },
+  {
+   "en": "Light, dark and system are three states; the header has room for one button.",
+   "uk": "Світла, темна й системна — це три стани, а в хедері місце для однієї кнопки."
+  },
+  {
+   "en": "A tap switches light/dark, press-and-hold goes back to following the iPhone, and a small dot shows system mode.",
+   "uk": "Тап перемикає світлу/темну, довге натискання повертає до налаштувань iPhone, а маленька крапка показує системний режим."
+  },
+  {
+   "en": "A three-way tap would have made the everyday switch worse.",
+   "uk": "Тристанний тап погіршив би щоденне перемикання."
+  },
+  {
+   "both": "04"
+  },
+  {
+   "en": "Readable over any photo",
+   "uk": "Читабельно поверх будь-якого фото"
+  },
+  {
+   "en": "On recipe screens the status bar and titles sat on bright drink photos.",
+   "uk": "На екранах рецептів статус-бар і заголовки лежали на яскравих фото напоїв."
+  },
+  {
+   "en": "A short dark fade under the status bar and an opaque sticky header.",
+   "uk": "Коротке темне затемнення під статус-баром і непрозорий липкий хедер."
+  },
+  {
+   "en": "Text never depends on what the photo looks like.",
+   "uk": "Текст ніколи не залежить від того, яке саме фото під ним."
+  },
+  {
+   "both": "05"
+  },
+  {
+   "en": "Camera without surprises",
+   "uk": "Камера без сюрпризів"
+  },
+  {
+   "en": "A permission prompt out of context feels like a trap, and a declined one is a dead end.",
+   "uk": "Запит дозволу поза контекстом здається пасткою, а відхилений — глухим кутом."
+  },
+  {
+   "en": "One sheet (Take Photo / Choose from Library), a plain-language permission text, and a way to Settings if access was declined.",
+   "uk": "Один лист (Take Photo / Choose from Library), зрозумілий текст дозволу й шлях до Налаштувань, якщо доступ відхилено."
+  },
+  {
+   "en": "The app asks only when you reach for the camera, and you can always recover.",
+   "uk": "Застосунок питає лише тоді, коли ви тягнетеся до камери, і завжди є вихід."
+  },
+  {
+   "both": "06"
+  },
+  {
+   "en": "Private by default",
+   "uk": "Приватність за замовчуванням"
+  },
+  {
+   "en": "A recipe app has no reason to know who you are.",
+   "uk": "Рецептному застосунку нема потреби знати, хто ви."
+  },
+  {
+   "en": "No account, no ads, no analytics. Photos never leave the phone.",
+   "uk": "Без акаунта, без реклами, без аналітики. Фото ніколи не покидають телефон."
+  },
+  {
+   "en": "The App Store label can honestly say “Data Not Collected”.",
+   "uk": "Мітка в App Store може чесно казати «Data Not Collected»."
+  },
+  {
+   "en": "09 / STACK AND WHY",
+   "uk": "09 / СТЕК І ЧОМУ САМЕ ВІН"
+  },
+  {
+   "en": "Each tool earns its place.",
+   "uk": "Кожен інструмент — на своєму місці."
+  },
+  {
+   "both": "Expo SDK 54 + React Native 0.81"
+  },
+  {
+   "en": "One codebase, cloud builds (EAS Build) and direct upload to App Store Connect (EAS Submit). No hand-maintained Xcode project.",
+   "uk": "Одна кодова база, хмарні збірки (EAS Build) і пряме завантаження в App Store Connect (EAS Submit). Жодного Xcode-проєкту, який треба підтримувати вручну."
+  },
+  {
+   "both": "TypeScript"
+  },
+  {
+   "en": "Catches mistakes before a build reaches the phone.",
+   "uk": "Ловить помилки ще до того, як збірка потрапить на телефон."
+  },
+  {
+   "both": "Redux Toolkit + AsyncStorage"
+  },
+  {
+   "en": "Favourites, your own recipes and the theme stay on the device. No backend, no accounts.",
+   "uk": "Обране, власні рецепти й тема залишаються на пристрої. Без бекенду, без акаунтів."
+  },
+  {
+   "both": "React Navigation"
+  },
+  {
+   "en": "Three tabs, with the recipe, surprise and edit screens stacked on top.",
+   "uk": "Три вкладки, а екрани рецепта, сюрпризу й редагування — стеком поверх."
+  },
+  {
+   "both": "TheCocktailDB API (v2)"
+  },
+  {
+   "en": "Curated drink data with a non-alcoholic filter. Recipe details are cached on the device for 30 days.",
+   "uk": "Курована база напоїв із фільтром безалкогольних. Деталі рецептів кешуються на пристрої на 30 днів."
+  },
+  {
+   "both": "expo-image-picker"
+  },
+  {
+   "en": "The iOS photo picker hands the app only the chosen photo, so no library permission is needed. The camera asks for access only when used.",
+   "uk": "Системний вибір фото iOS передає застосунку лише обране фото, тож доступ до бібліотеки не потрібен. Камера просить доступ лише під час використання."
+  },
+  {
+   "both": "TestFlight · App Store Connect · GitHub · Vercel"
+  },
+  {
+   "en": "Testing, release and source control. Vercel hosts this site, including the app’s privacy and support pages.",
+   "uk": "Тестування, реліз і контроль версій. Vercel хостить цей сайт, зокрема сторінки приватності й підтримки застосунку."
+  },
+  {
+   "both": "Claude Code · Cowork · Claude Design"
+  },
+  {
+   "en": "AI tools for the code, release operations and the App Store screenshots.",
+   "uk": "ШІ-інструменти для коду, релізних операцій і скріншотів App Store."
+  },
+  {
+   "en": "10 / ON THE APP STORE",
+   "uk": "10 / В APP STORE"
+  },
+  {
+   "en": "Seven screenshots, one panorama.",
+   "uk": "Сім скріншотів, одна панорама."
+  },
+  {
+   "en": "The listing screenshots run edge to edge, so swiping through them reads as one continuous picture.",
+   "uk": "Скріншоти сторінки йдуть край у край, тож гортання читається як одна суцільна картина."
+  },
+  {
+   "en": "Free",
+   "uk": "Безкоштовно"
+  },
+  {
+   "both": "4+"
+  },
+  {
+   "en": "Food & Drink",
+   "uk": "Їжа й напої"
+  },
+  {
+   "en": "No account",
+   "uk": "Без акаунта"
+  },
+  {
+   "en": "No ads",
+   "uk": "Без реклами"
+  },
+  {
+   "both": "Data Not Collected"
+  },
+  {
+   "en": "LIKE WHAT YOU SEE?",
+   "uk": "СПОДОБАЛОСЬ?"
+  },
+  {
+   "en": "Let’s build your product next.",
+   "uk": "Зробімо твій продукт наступним."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "Race Planner"
+  }
+ ],
+ "alts": [
+  "Home screen, light theme: search, category chips, ingredient filters and a featured drink",
+  "Home screen, dark theme",
+  "Featured hot chocolates in the dark theme, one saved as a favourite",
+  "Apple Berry Smoothie recipe: Berry and Fruity tags, ingredients and a preparation step",
+  "Chocolate Beverage recipe in the dark theme with Hot, Chocolate, Spiced and Creamy tags",
+  "Recipe screen with Add to Favourites and Share Recipe buttons",
+  "Favourites tab with two saved drinks",
+  "Add Recipe form: optional photo, name, description and up to three character tags",
+  "Add Recipe form: ingredients with amounts, preparation steps and Save Recipe",
+  "App Store screenshot 1: Real alcohol-free recipes, with photos",
+  "App Store screenshot 2: Ingredients and steps. Nothing else.",
+  "App Store screenshot 3: Share it in one tap",
+  "App Store screenshot 4: Keep the ones you love",
+  "App Store screenshot 5: Warm ones too",
+  "App Store screenshot 6: Add your own, take or pick a photo",
+  "App Store screenshot 7: Light or dark. Your choice sticks."
+ ]
+}

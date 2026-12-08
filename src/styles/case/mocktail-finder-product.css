@@ -1,0 +1,134 @@
+/* Mocktail Finder case page: sections 05 (the user flow), 06 (the information architecture) and 07 (the key screens),
+   in the legacy page's look. K5: labels are 12 px (11 px on the legacy page); the flow's teal boxes have ink text
+   (4.6:1; cream on that teal had 3.7:1). */
+
+/* Section 05: two paths of boxes and arrows; from 900 px down they run downwards and the arrows turn. */
+.mf-flow-section { --case-title-width: 720px; }
+.mf-flow-section .case-title { font-size: clamp(26px, 4vw, 50px); }
+.mf-flow__label {
+  margin: 0 0 var(--space-12);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.mf-flow + .mf-flow__label { margin-top: 34px; }
+.mf-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+  font-size: var(--text-13);
+}
+.mf-flow__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mf-flow__arrow { color: var(--muted); }
+.mf-box { padding: 9px var(--space-14); }
+.mf-box--small { padding: 7px var(--space-12); }
+.mf-box--ink {
+  background: var(--black);
+  color: var(--cream);
+}
+.mf-box--blue {
+  background: var(--blue);
+  color: var(--cream);
+}
+.mf-box--teal {
+  background: var(--mf-teal-ground);
+  color: var(--black);
+}
+.mf-box--red {
+  background: var(--red);
+  color: var(--cream);
+}
+.mf-box--yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+.mf-box--line { border: var(--rule-hair) solid var(--rule); }
+.mf-box--dashed { border: var(--rule-hair) dashed var(--blue); }
+
+/* Section 06: the three tabs, then the five screens under a rule in their tab's colour. */
+.mf-ia { --case-title-width: 600px; }
+.mf-ia__label {
+  margin: 0 0 var(--space-10);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.mf-ia__label--screens { margin-top: 28px; }
+.mf-grid--tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mf-grid--five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mf-tab {
+  padding: var(--space-16) var(--space-12);
+  font-weight: 700;
+  font-size: clamp(12px, 1.6vw, 18px);
+  color: var(--cream);
+}
+.mf-tab--blue { background: var(--blue); }
+.mf-tab--red { background: var(--red); }
+.mf-tab--yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+.mf-screen {
+  padding: var(--space-22);
+  border-top: 6px solid var(--blue);
+}
+.mf-screen--blue-dashed { border-top-style: dashed; }
+.mf-screen--red { border-top-color: var(--red); }
+.mf-screen--yellow { border-top-color: var(--yellow); }
+.mf-screen__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 17px;
+}
+.mf-screen .mf-cell__text {
+  margin-top: 8px;
+  font-size: var(--text-13);
+}
+
+/* Section 07: nine screens, three in a row; two on a phone, the last one centred at half the width. */
+.mf-screens {
+  --case-title-width: 640px;
+  --case-title-gap: 12px;
+  --mf-lead-top: 0;
+}
+.mf-grid--shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mf-shot {
+  margin: 0;
+  padding: 18px;
+  background: var(--surface);
+}
+.mf-shot__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+.mf-shot__caption {
+  margin-top: var(--space-12);
+  font-size: var(--text-12);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .mf-flow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mf-flow__arrow { transform: rotate(90deg); }
+  .mf-grid--five,
+  .mf-grid--shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mf-shot:last-child:nth-child(odd) { grid-column: span 2; }
+  .mf-shot:last-child:nth-child(odd) .mf-shot__image {
+    width: 50%;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 520px) {
+  .mf-grid--five { grid-template-columns: 1fr; }
+}
