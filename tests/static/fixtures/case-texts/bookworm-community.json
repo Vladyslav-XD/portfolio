@@ -43,7 +43,8 @@
    "both": "bookwormcommunity.com"
   },
   {
-   "both": "00 / PRODUCT OVERVIEW"
+   "en": "00 / PRODUCT OVERVIEW",
+   "uk": "00 / ОГЛЯД ПРОДУКТУ"
   },
   {
    "en": "A joyful place where kids fall in love with reading.",
@@ -73,7 +74,8 @@
    "both": "SimilarWeb"
   },
   {
-   "both": "01 / THE PROBLEM"
+   "en": "01 / THE PROBLEM",
+   "uk": "01 / ПРОБЛЕМА"
   },
   {
    "en": "Reading apps aren’t built for young readers.",
@@ -84,7 +86,8 @@
    "uk": "Більшість платформ для читання створені для дорослих — переобтяжені каталоги, е-комерція та «дорослі» відгуки. Дітям у них незрозуміло й небезпечно, а батьки переживають за приватність, екранний час і те, з ким спілкується дитина. Юним читачам потрібен простір, що відчувається як гра, береже їх і м’яко формує звичку читати."
   },
   {
-   "both": "01 / GOALS"
+   "en": "01 / GOALS",
+   "uk": "01 / ЦІЛІ"
   },
   {
    "both": "01"
@@ -115,7 +118,8 @@
    "uk": "Розпалювати любов до читання через поради, бейджі та дружні цілі."
   },
   {
-   "both": "02 / USER RESEARCH"
+   "en": "02 / USER RESEARCH",
+   "uk": "02 / ДОСЛІДЖЕННЯ КОРИСТУВАЧІВ"
   },
   {
    "en": "I researched with both kids and their parents.",
@@ -146,14 +150,16 @@
    "uk": "ПРИСТРІЙ ДИТИНИ"
   },
   {
-   "both": "Tablet"
+   "en": "Tablet",
+   "uk": "Планшет"
   },
   {
    "en": "Phone",
    "uk": "Телефон"
   },
   {
-   "both": "Computer"
+   "en": "Computer",
+   "uk": "Комп’ютер"
   },
   {
    "en": "HOW KIDS FIND BOOKS",
@@ -196,7 +202,8 @@
    "uk": "«Вона обожнює історії, але я хвилююся, що вона знайде онлайн. Мені треба бачити, що вона читає і з ким спілкується.»"
   },
   {
-   "both": "Olena ·"
+   "en": "Olena ·",
+   "uk": "Олена ·"
   },
   {
    "en": "Parent",
@@ -207,7 +214,8 @@
    "uk": "«Хочу власну поличку з класними обкладинками — і бейдж щоразу, як дочитаю книжку!»"
   },
   {
-   "both": "Sofia, 9 ·"
+   "en": "Sofia, 9 ·",
+   "uk": "Софія, 9 ·"
   },
   {
    "en": "Young reader",
@@ -218,7 +226,8 @@
    "uk": "«Якщо це безпечно й допомагає їй вчитися без нудних повчань — я радо відпущу її досліджувати самій.»"
   },
   {
-   "both": "Marko ·"
+   "en": "Marko ·",
+   "uk": "Марко ·"
   },
   {
    "en": "Parent",
@@ -229,14 +238,16 @@
    "uk": "«Люблю говорити про книжки з друзями — але тільки з друзями.»"
   },
   {
-   "both": "Danylo, 11 ·"
+   "en": "Danylo, 11 ·",
+   "uk": "Данило, 11 ·"
   },
   {
    "en": "Young reader",
    "uk": "Юний читач"
   },
   {
-   "both": "03 / USER PERSONAS"
+   "en": "03 / USER PERSONAS",
+   "uk": "03 / ПЕРСОНИ КОРИСТУВАЧІВ"
   },
   {
    "en": "Two people decide: the child and the parent.",
@@ -250,10 +261,12 @@
    "both": "S"
   },
   {
-   "both": "Sofia Koval"
+   "en": "Sofia Koval",
+   "uk": "Софія Коваль"
   },
   {
-   "both": "9 · 3rd grade · Kyiv"
+   "en": "9 · 3rd grade · Kyiv",
+   "uk": "9 · 3-й клас · Київ"
   },
   {
    "en": "THE YOUNG READER",
@@ -314,10 +327,12 @@
    "both": "O"
   },
   {
-   "both": "Olena Koval"
+   "en": "Olena Koval",
+   "uk": "Олена Коваль"
   },
   {
-   "both": "36 · HR manager · Sofia’s mum"
+   "en": "36 · HR manager · Sofia’s mum",
+   "uk": "36 · HR-менеджерка · мама Софії"
   },
   {
    "en": "THE GATEKEEPER",
@@ -512,7 +527,8 @@
    "uk": "М’які цілі читання й перерви — щоб заохочувати, а не «затягувати»."
   },
   {
-   "both": "05 / PRIORITISATION"
+   "en": "05 / PRIORITISATION",
+   "uk": "05 / ПРІОРИТЕЗАЦІЯ"
   },
   {
    "en": "An Impact–Effort matrix decided what ships first.",
@@ -950,7 +966,8 @@
    "uk": "Відхилити ↺"
   },
   {
-   "both": "08 / DESIGN TIMELINE"
+   "en": "08 / DESIGN TIMELINE",
+   "uk": "08 / ХРОНОЛОГІЯ ДИЗАЙНУ"
   },
   {
    "en": "Six weeks, understand to test.",
@@ -1017,7 +1034,8 @@
    "uk": "Тиждень 6"
   },
   {
-   "both": "09 / STYLE GUIDE"
+   "en": "09 / STYLE GUIDE",
+   "uk": "09 / СТАЙЛГАЙД"
   },
   {
    "en": "The UI section opens with the system that holds it together",
@@ -1069,7 +1087,8 @@
    "uk": "Чому теплі тони для дитячого сайту читання? Теплі коричневі й медові відтінки відсилають до казок, бібліотек і читання вголос — це безпека й комфорт. Холодні сині чи стерильно-білий читаються як «додаток» чи «контрольна»; тепло — це гра й причетність, що кличе дитину повертатися."
   },
   {
-   "both": "TYPEFACE"
+   "en": "TYPEFACE",
+   "uk": "ШРИФТ"
   },
   {
    "both": "Aa"
@@ -1082,13 +1101,15 @@
    "uk": "Округлий, дуже читабельний, дружній — легкий для початківців."
   },
   {
-   "both": "Heading 1"
+   "en": "Heading 1",
+   "uk": "Заголовок 1"
   },
   {
    "both": "24 / 36"
   },
   {
-   "both": "Heading 2"
+   "en": "Heading 2",
+   "uk": "Заголовок 2"
   },
   {
    "both": "20 / 28"
@@ -1101,7 +1122,8 @@
    "both": "16 / 24"
   },
   {
-   "both": "Button"
+   "en": "Button",
+   "uk": "Кнопка"
   },
   {
    "en": "COMPONENTS",
@@ -1148,7 +1170,8 @@
    "uk": "E. Marlow · 8+"
   },
   {
-   "both": "10 / USER TESTING & ITERATION"
+   "en": "10 / USER TESTING & ITERATION",
+   "uk": "10 / ТЕСТУВАННЯ З КОРИСТУВАЧАМИ ТА ІТЕРАЦІЇ"
   },
   {
    "en": "Testing turned feedback into fixes.",
@@ -1214,7 +1237,8 @@
    "uk": "Рішення: додав помітну кнопку «Go back home» і пошук."
   },
   {
-   "both": "11 / KEY SCREENS"
+   "en": "11 / KEY SCREENS",
+   "uk": "11 / КЛЮЧОВІ ЕКРАНИ"
   },
   {
    "en": "Shown in the product’s own visual language",

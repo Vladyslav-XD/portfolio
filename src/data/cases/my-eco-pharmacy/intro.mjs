@@ -6,6 +6,8 @@
 export const same = (text) => ({ en: text, uk: text });
 /** New Ukrainian copy (rebuild step 4), approved by Vlad on 8 Dec 2026. */
 export const added = (en, uk) => ({ en, uk });
+/** New Ukrainian copy that waits for Vlad's proofread; added() once he has approved it. */
+export const draft = (en, uk) => ({ en, uk });
 
 export const meta = {
   // The English title is the legacy page's; the Ukrainian one is new (added: approved on 8 Dec 2026). The product's name stays as it is.

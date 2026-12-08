@@ -1,9 +1,9 @@
 // My Eco Pharmacy case page: 03 colour, 04 typography, 05 clear space and minimum size, 06 black and white. Texts
-// are the legacy page's, word for word, in both languages. A text the legacy page had in English only on both pages
-// (the names of the colours, the two weights, the line under the smallest logo) stays English, marked as such on the
-// Ukrainian page.
+// are the legacy page's, word for word, in both languages. The texts the legacy page had in English only on both pages
+// (the names of the colours, the two weights, the line under the smallest logo) got Ukrainian on 8 Dec 2026 (Vlad's
+// answer; draft() until he has proofread them).
 
-import { added } from './intro.mjs';
+import { added, draft } from './intro.mjs';
 
 export const colour = {
   kicker: { en: '03 / COLOUR', uk: '03 / КОЛІР' },
@@ -12,9 +12,9 @@ export const colour = {
   // What a swatch says in place of its hex once a click has copied it (the legacy page's script).
   copied: { en: 'COPIED ✓', uk: 'СКОПІЙОВАНО ✓' },
   swatches: [
-    { tone: 'green', name: 'Green', hex: '#4F8A2C', text: { en: 'Nature, life and harmony — eco-consciousness, trust, calm and health.', uk: 'Природа, життя й гармонія — екосвідомість, довіра, спокій і здоров’я.' } },
-    { tone: 'orange', name: 'Orange', hex: '#FB5410', text: { en: 'Energy, optimism and innovation — progress, openness, warmth and friendliness.', uk: 'Енергія, оптимізм та інновації — прогрес, відкритість, тепло й дружність.' } },
-    { tone: 'white', name: 'White', hex: '#FCFCFC', text: { en: 'Cleanliness, simplicity and transparency — honesty, quality and a sense of lightness.', uk: 'Чистота, простота й прозорість — чесність, якість і відчуття легкості.' } },
+    { tone: 'green', name: draft('Green', 'Зелений'), hex: '#4F8A2C', text: { en: 'Nature, life and harmony — eco-consciousness, trust, calm and health.', uk: 'Природа, життя й гармонія — екосвідомість, довіра, спокій і здоров’я.' } },
+    { tone: 'orange', name: draft('Orange', 'Помаранч'), hex: '#FB5410', text: { en: 'Energy, optimism and innovation — progress, openness, warmth and friendliness.', uk: 'Енергія, оптимізм та інновації — прогрес, відкритість, тепло й дружність.' } },
+    { tone: 'white', name: draft('White', 'Білий'), hex: '#FCFCFC', text: { en: 'Cleanliness, simplicity and transparency — honesty, quality and a sense of lightness.', uk: 'Чистота, простота й прозорість — чесність, якість і відчуття легкості.' } },
   ],
 };
 
@@ -27,7 +27,7 @@ export const type = {
     en: 'Nunito carries the identity: soft, rounded forms read as friendliness, trust and openness — exactly the welcome an eco pharmacy wants. It stays clear at small sizes across screen and print, and its balance of strict geometry and softness mirrors the brand itself: ecological, yet dependable.',
     uk: 'Айдентику несе Nunito: м’які округлі форми читаються як доброзичливість, довіра й відкритість — саме той прийом, якого хоче еко-аптека. Він лишається чітким на малих розмірах в екрані й друці, а баланс суворої геометрії та м’якості віддзеркалює сам бренд: екологічний, але надійний.',
   },
-  weights: ['Display · 900', 'Text · 600'],
+  weights: [draft('Display · 900', 'Заголовки · 900'), draft('Text · 600', 'Текст · 600')],
 };
 
 export const space = {
@@ -45,8 +45,8 @@ export const space = {
   },
   minimum: {
     label: { en: 'MINIMUM SIZE', uk: 'МІНІМАЛЬНИЙ РОЗМІР' },
-    // English on both pages of the legacy site.
-    size: '20 mm / 120 px — full logo',
+    // English only on both pages of the legacy site; Ukrainian since 8 Dec 2026.
+    size: draft('20 mm / 120 px — full logo', '20 мм / 120 px: повний логотип'),
     note: { en: 'Never reproduce the full logo below 20 mm in print or 120 px on screen.', uk: 'Ніколи не відтворюй повне лого менше за 20 мм у друці або 120 px на екрані.' },
   },
 };

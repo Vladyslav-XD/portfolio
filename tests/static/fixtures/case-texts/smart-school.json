@@ -2,7 +2,8 @@
  "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
  "texts": [
   {
-   "both": "EDUCATIONAL SAAS · 2024"
+   "en": "EDUCATIONAL SAAS · 2024",
+   "uk": "ОСВІТНІЙ SAAS · 2024"
   },
   {
    "both": "IT Smart"
@@ -15,39 +16,47 @@
    "uk": "Високощільна SaaS-платформа для AI та IT-освіти — модульний дашборд і централізований календар, що перетворюють складні навчальні дані на єдиний зрозумілий, масштабований інтерфейс."
   },
   {
-   "both": "ROLE"
+   "en": "ROLE",
+   "uk": "РОЛЬ"
   },
   {
-   "both": "UX / UI Design"
+   "en": "UX / UI Design",
+   "uk": "UX / UI-дизайн"
   },
   {
-   "both": "PLATFORM"
+   "en": "PLATFORM",
+   "uk": "ПЛАТФОРМА"
   },
   {
-   "both": "Web · SaaS"
+   "en": "Web · SaaS",
+   "uk": "Веб · SaaS"
   },
   {
-   "both": "TOOLS"
+   "en": "TOOLS",
+   "uk": "ІНСТРУМЕНТИ"
   },
   {
    "both": "Figma"
   },
   {
-   "both": "01 / ABOUT THE PROJECT"
+   "en": "01 / ABOUT THE PROJECT",
+   "uk": "01 / ПРО ПРОЄКТ"
   },
   {
    "en": "Engineering order out of academic overload.",
    "uk": "Порядок замість навчального перевантаження."
   },
   {
-   "both": "PROJECT OVERVIEW"
+   "en": "PROJECT OVERVIEW",
+   "uk": "ОГЛЯД ПРОЄКТУ"
   },
   {
    "en": "Smart School is a technical UI/UX project focused on designing a high-density SaaS platform for AI and IT education. My task was to engineer a modular dashboard system that organises complex academic data, grading matrices and intensive schedules into a clear, scalable interface.",
    "uk": "Smart School — технічний UI/UX-проєкт зі створення високощільної SaaS-платформи для AI та IT-освіти. Моїм завданням було спроєктувати модульну дашборд-систему, що впорядковує складні навчальні дані, матриці оцінок та інтенсивні розклади в зрозумілий масштабований інтерфейс."
   },
   {
-   "both": "KEY OBJECTIVES"
+   "en": "KEY OBJECTIVES",
+   "uk": "КЛЮЧОВІ ЦІЛІ"
   },
   {
    "en": "Student Hub",
@@ -74,7 +83,8 @@
    "uk": "Віхи прогресу та структуровані, читабельні таблиці."
   },
   {
-   "both": "02 / DESIGN PROCESS"
+   "en": "02 / DESIGN PROCESS",
+   "uk": "02 / ДИЗАЙН-ПРОЦЕС"
   },
   {
    "en": "A full cycle — from empathy to execution.",
@@ -125,7 +135,8 @@
    "uk": "Побудова високодеталізованого дашборда та централізованого календаря для безшовного, єдиного досвіду кожного користувача платформи."
   },
   {
-   "both": "03 / USER PERSONAS"
+   "en": "03 / USER PERSONAS",
+   "uk": "03 / ПЕРСОНИ КОРИСТУВАЧІВ"
   },
   {
    "en": "Two users. Two very different jobs.",
@@ -148,14 +159,16 @@
    "both": "· Kyiv"
   },
   {
-   "both": "PAIN POINT"
+   "en": "PAIN POINT",
+   "uk": "БІЛЬ"
   },
   {
    "en": "Managing vast amounts of academic data for complex AI projects leads to administrative burnout. Manual grading and attendance for large groups is slow and error-prone.",
    "uk": "Керування величезними обсягами навчальних даних для складних AI-проєктів веде до адміністративного вигорання. Ручне оцінювання й облік відвідуваності великих груп — повільні та схильні до помилок."
   },
   {
-   "both": "GOAL"
+   "en": "GOAL",
+   "uk": "ЦІЛЬ"
   },
   {
    "en": "A data-dense “Teacher’s Journal” for rapid sorting, automated grade management and clear visualisation of student motivation.",
@@ -186,7 +199,8 @@
    "uk": "Централізований дашборд, щоб бачити віхи в реальному часі, оглядати день одним поглядом і отримувати менторську підтримку для закриття прогалин."
   },
   {
-   "both": "04 / PROBLEM DEFINITION"
+   "en": "04 / PROBLEM DEFINITION",
+   "uk": "04 / ВИЗНАЧЕННЯ ПРОБЛЕМИ"
   },
   {
    "en": "Four frictions standing between users and their goals.",
@@ -517,7 +531,8 @@
    "uk": "З’являється у флоу студента"
   },
   {
-   "both": "06 / THE SOLUTION"
+   "en": "06 / THE SOLUTION",
+   "uk": "06 / РІШЕННЯ"
   },
   {
    "en": "One hub. Every metric where you expect it.",
@@ -528,7 +543,8 @@
    "uk": "Уніфікований сайдбар, персоналізований дашборд, кольоровий календар, щільний журнал та вбудований месенджер — одна система, що усуває чотири тертя й дає кожній ролі єдине джерело правди."
   },
   {
-   "both": "A · THE DASHBOARD"
+   "en": "A · THE DASHBOARD",
+   "uk": "A · ДАШБОРД"
   },
   {
    "en": "Student · Teacher · Mentor overview — every metric in one glance.",
@@ -559,7 +575,8 @@
    "uk": "Зіркові рейтинги й контрастні шкали дають миттєвий фідбек про успішність."
   },
   {
-   "both": "B · CENTRALISED CALENDAR HUB"
+   "en": "B · CENTRALISED CALENDAR HUB",
+   "uk": "B · ЦЕНТРАЛІЗОВАНИЙ ХАБ КАЛЕНДАРЯ"
   },
   {
    "en": "Colour tells you the session at a glance",
@@ -582,7 +599,8 @@
    "uk": "Контекстні маркери подій"
   },
   {
-   "both": "C · TEACHER’S JOURNAL"
+   "en": "C · TEACHER’S JOURNAL",
+   "uk": "C · ЖУРНАЛ ВИКЛАДАЧА"
   },
   {
    "en": "A data-dense table that stays readable",
@@ -605,7 +623,8 @@
    "uk": "Пагінація"
   },
   {
-   "both": "D · MESSENGER · ONE SYSTEM, TWO THEMES"
+   "en": "D · MESSENGER · ONE SYSTEM, TWO THEMES",
+   "uk": "D · МЕСЕНДЖЕР · ОДНА СИСТЕМА, ДВІ ТЕМИ"
   },
   {
    "en": "Built for light and dark from the same components",
@@ -616,13 +635,16 @@
    "uk": "Тема на токенах дозволяє месенджеру — і кожному екрану — перемикатися між світлою й темною без редизайну, зменшуючи втому очей у довгих сесіях і відповідаючи вимогам доступності."
   },
   {
-   "both": "LIGHT"
+   "en": "LIGHT",
+   "uk": "СВІТЛА"
   },
   {
-   "both": "DARK"
+   "en": "DARK",
+   "uk": "ТЕМНА"
   },
   {
-   "both": "07 / COLOURS & TYPEFACE"
+   "en": "07 / COLOURS & TYPEFACE",
+   "uk": "07 / КОЛЬОРИ І ШРИФТ"
   },
   {
    "en": "For this SaaS product, I chose Inter.",
@@ -648,7 +670,8 @@
    "both": "BLACK"
   },
   {
-   "both": "PRODUCT PALETTE"
+   "en": "PRODUCT PALETTE",
+   "uk": "ПАЛІТРА ПРОДУКТУ"
   },
   {
    "both": "#0177FD"

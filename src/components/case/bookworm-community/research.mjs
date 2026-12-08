@@ -42,7 +42,7 @@ function persona(ctx, card) {
   const { t } = ctx;
   const list = (item) => html`<div><p class="bw-persona__label t-label">${t(item.label)}</p><ul class="bw-persona__list">${item.items.map((entry) => html`<li>${t(entry)}</li>`)}</ul></div>`;
   return html`<div class="bw-persona bw-persona--${card.tone}" data-js="bw-persona">
-<div class="bw-persona__top"><span class="bw-persona__avatar t-display" aria-hidden="true">${card.letter}</span><div>${text(ctx, 'h3', 'bw-persona__name t-display', card.name)}${text(ctx, 'p', 'bw-persona__about t-label', card.about)}<p class="bw-persona__role t-label">${t(card.role)}</p></div></div>
+<div class="bw-persona__top"><span class="bw-persona__avatar t-display" aria-hidden="true">${ctx.t(card.letter)}</span><div>${text(ctx, 'h3', 'bw-persona__name t-display', card.name)}${text(ctx, 'p', 'bw-persona__about t-label', card.about)}<p class="bw-persona__role t-label">${t(card.role)}</p></div></div>
 <p class="bw-persona__quote">${t(card.quote)}</p>
 ${meter(ctx, card.meter)}
 <div class="bw-persona__lists">${card.lists.map(list)}</div>

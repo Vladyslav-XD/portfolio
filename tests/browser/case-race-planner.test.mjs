@@ -177,10 +177,12 @@ test('in both themes the labels the legacy page drew below 4.5:1 take passing co
   }
 });
 
-test('on the Ukrainian page the name and the labels that stay English are marked English', options, () => withPage('/uk/race-planner.html', {}, async (page) => {
+test('on the Ukrainian page only the product name is marked English: the section labels are Ukrainian', options, () => withPage('/uk/race-planner.html', {}, async (page) => {
   const marked = await page.evaluate(`[...document.querySelectorAll('main [lang]')].map((el) => [el.lang, el.textContent.trim()])`);
-  const english = ['RacePlanner', '00 / ABOUT THE PROJECT', '01 / THE PROBLEM', '02 / PRODUCT GOAL', '03 / RESEARCH · COMPETITOR ANALYSIS', '04 / USER FLOW', 'DONE!', '05 / THE SOLUTION', '06 / ONBOARDING', '07 / SIGN IN, REGISTRATION & RECOVERY', '08 / KEY SCREENS'];
-  assert.deepEqual(marked, english.map((text) => ['en', text]));
+  assert.deepEqual(marked, [['en', 'RacePlanner']]);
+  const labels = await page.evaluate(`[...document.querySelectorAll('main *')].filter((el) => el.children.length === 0 && /^0\\d \\/ /.test(el.textContent.trim())).map((el) => el.textContent.trim())`);
+  // With the persona's label and the carousel's counter, which were Ukrainian or digits before.
+  assert.deepEqual(labels, ['00 / ПРО ПРОЄКТ', '01 / ПРОБЛЕМА', '01 / КОРИСТУВАЧ', '02 / ЦІЛЬ ПРОДУКТУ', '03 / ДОСЛІДЖЕННЯ · АНАЛІЗ КОНКУРЕНТІВ', '04 / ШЛЯХ КОРИСТУВАЧА', '05 / РІШЕННЯ', '06 / ОНБОРДИНГ', '01 / 06', '07 / ВХІД, РЕЄСТРАЦІЯ ТА ВІДНОВЛЕННЯ', '08 / КЛЮЧОВІ ЕКРАНИ']);
 }));
 
 test('without a script the first slide, the registration steps and the first screen show, and no control', options, () => withPage('/race-planner.html', { scripts: false }, async (page) => {

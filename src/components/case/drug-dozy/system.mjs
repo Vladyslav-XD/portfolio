@@ -8,7 +8,7 @@ import { english, head, langOf, piece, say } from './common.mjs';
 import { ai, learned, testing } from '../../../data/cases/drug-dozy/system.mjs';
 
 /** A box of the architecture: its level in capitals and what runs there. */
-const level = (ctx, item, name) => html`<div class="dd-level ${name}"><p class="dd-level__name t-display"${langOf(ctx, item.name)}>${item.name}</p><p class="dd-level__text">${ctx.t(item.text)}</p></div>`;
+const level = (ctx, item, name) => html`<div class="dd-level ${name}"><p class="dd-level__name t-display"${langOf(ctx, item.name)}>${say(ctx, item.name)}</p><p class="dd-level__text">${ctx.t(item.text)}</p></div>`;
 const arrow = (sign) => html`<p class="dd-arch__arrow t-label" aria-hidden="true">${sign}</p>`;
 
 function architecture(ctx) {

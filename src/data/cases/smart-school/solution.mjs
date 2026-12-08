@@ -2,10 +2,10 @@
 // 07 Colours and typeface, the call to action and the next project. Texts are the legacy page's, word for word, in
 // both languages; the image descriptions got new Ukrainian (added: approved on 8 Dec 2026).
 
-import { added, english } from './intro.mjs';
+import { added, draft, english } from './intro.mjs';
 
 export const solution = {
-  kicker: english('06 / THE SOLUTION'),
+  kicker: draft('06 / THE SOLUTION', '06 / РІШЕННЯ'),
   title: { en: 'One hub. Every metric where you expect it.', uk: 'Один хаб. Кожна метрика там, де ти її очікуєш.' },
   lead: {
     en: 'A unified sidebar, a personalised dashboard, a colour-blocked calendar, a data-dense journal and an in-app messenger — one system that resolves the four frictions and gives every role a single source of truth.',
@@ -17,7 +17,7 @@ export const solution = {
       'Smart School dashboard — student, teacher and mentor cards with progress bars, today\'s schedule and next events',
       'Дашборд Smart School: картки студента, викладача й ментора зі шкалами прогресу, розклад на сьогодні та наступні події',
     ),
-    label: english('A · THE DASHBOARD'),
+    label: draft('A · THE DASHBOARD', 'A · ДАШБОРД'),
     caption: { en: 'Student · Teacher · Mentor overview — every metric in one glance.', uk: 'Огляд Студент · Викладач · Ментор — усі метрики одним поглядом.' },
     features: [
       { title: { en: 'Unified navigation', uk: 'Уніфікована навігація' }, text: { en: 'One sidebar folds projects, messaging and schedules together — resolving Data Fragmentation.', uk: 'Один сайдбар об’єднує проєкти, повідомлення й розклади — усуваючи фрагментацію даних.' } },
@@ -30,7 +30,7 @@ export const solution = {
     {
       key: 'calendar',
       tone: 'blue',
-      label: english('B · CENTRALISED CALENDAR HUB'),
+      label: draft('B · CENTRALISED CALENDAR HUB', 'B · ЦЕНТРАЛІЗОВАНИЙ ХАБ КАЛЕНДАРЯ'),
       title: { en: 'Colour tells you the session at a glance', uk: 'Колір одразу підказує тип сесії' },
       text: {
         en: 'Distinct visual time-blocks let users recognise different session types instantly — lectures, live coding, reviews and breaks — removing Scheduling Friction. Day / Week / Month / Year views keep the whole timeline one click away.',
@@ -45,7 +45,7 @@ export const solution = {
     {
       key: 'journal',
       tone: 'yellow',
-      label: english('C · TEACHER’S JOURNAL'),
+      label: draft('C · TEACHER’S JOURNAL', 'C · ЖУРНАЛ ВИКЛАДАЧА'),
       title: { en: 'A data-dense table that stays readable', uk: 'Щільна таблиця, що лишається читабельною' },
       text: {
         en: 'The journal answers Alex’s goal directly: rapid sorting and search, grouped cohorts, and grade / attendance columns tuned for scanning large groups without losing the row you care about.',
@@ -62,21 +62,21 @@ export const solution = {
     },
   ],
   messenger: {
-    label: english('D · MESSENGER · ONE SYSTEM, TWO THEMES'),
+    label: draft('D · MESSENGER · ONE SYSTEM, TWO THEMES', 'D · МЕСЕНДЖЕР · ОДНА СИСТЕМА, ДВІ ТЕМИ'),
     title: { en: 'Built for light and dark from the same components', uk: 'Світла й темна теми з одних компонентів' },
     text: {
       en: 'A token-driven theme lets the in-app messenger — and every surface — switch between light and dark without a redesign, cutting eye-strain for long study sessions and meeting accessibility expectations.',
       uk: 'Тема на токенах дозволяє месенджеру — і кожному екрану — перемикатися між світлою й темною без редизайну, зменшуючи втому очей у довгих сесіях і відповідаючи вимогам доступності.',
     },
     themes: [
-      { key: 'light', file: 'ss-messenger.webp', alt: added('Messenger in light theme — conversation list and thread', 'Месенджер у світлій темі: список розмов і чат'), caption: english('LIGHT') },
-      { key: 'dark', file: 'ss-messenger-dark.webp', alt: added('Messenger in dark theme — conversation list and thread', 'Месенджер у темній темі: список розмов і чат'), caption: english('DARK') },
+      { key: 'light', file: 'ss-messenger.webp', alt: added('Messenger in light theme — conversation list and thread', 'Месенджер у світлій темі: список розмов і чат'), caption: draft('LIGHT', 'СВІТЛА') },
+      { key: 'dark', file: 'ss-messenger-dark.webp', alt: added('Messenger in dark theme — conversation list and thread', 'Месенджер у темній темі: список розмов і чат'), caption: draft('DARK', 'ТЕМНА') },
     ],
   },
 };
 
 export const type = {
-  kicker: english('07 / COLOURS & TYPEFACE'),
+  kicker: draft('07 / COLOURS & TYPEFACE', '07 / КОЛЬОРИ І ШРИФТ'),
   title: { en: 'For this SaaS product, I chose Inter.', uk: 'Для цього SaaS-продукту я обрав Inter.' },
   text: {
     en: 'Inter was designed for screens. It balances technical precision with high readability — essential when the interface is dense with grading matrices and schedules.',
@@ -90,7 +90,7 @@ export const type = {
     { key: 'bold', name: english('BOLD') },
     { key: 'black', name: english('BLACK') },
   ],
-  paletteLabel: english('PRODUCT PALETTE'),
+  paletteLabel: draft('PRODUCT PALETTE', 'ПАЛІТРА ПРОДУКТУ'),
   // The product's nine colours, in the legacy page's order; `key` is the swatch's class.
   palette: [
     { key: 'blue', hex: '#0177FD' },

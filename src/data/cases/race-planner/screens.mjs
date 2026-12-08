@@ -3,7 +3,7 @@
 // next project. Texts are the legacy page's, word for word, in both languages; the steps of 07 are the ones the legacy
 // page's script wrote.
 
-import { english } from './intro.mjs';
+import { draft } from './intro.mjs';
 
 // An image description or hidden name the legacy page had in English only (or not at all): its Ukrainian is new copy
 // (rebuild step 4), approved by Vlad on 8 Dec 2026.
@@ -12,7 +12,7 @@ const added = (en, uk) => ({ en, uk });
 const APP_LANGUAGE = { en: 'Shown in the app’s own visual language', uk: 'У власній візуальній мові застосунку' };
 
 export const onboarding = {
-  kicker: english('06 / ONBOARDING'),
+  kicker: draft('06 / ONBOARDING', '06 / ОНБОРДИНГ'),
   note: APP_LANGUAGE,
   previous: added('Previous', 'Попередній'),
   next: added('Next', 'Наступний'),
@@ -29,7 +29,7 @@ export const onboarding = {
 };
 
 export const signIn = {
-  kicker: english('07 / SIGN IN, REGISTRATION & RECOVERY'),
+  kicker: draft('07 / SIGN IN, REGISTRATION & RECOVERY', '07 / ВХІД, РЕЄСТРАЦІЯ ТА ВІДНОВЛЕННЯ'),
   note: APP_LANGUAGE,
   title: { en: 'Effortless ways in — designed for the moments that usually break.', uk: 'Легкі способи увійти — для моментів, які зазвичай ламаються.' },
   lead: {
@@ -72,7 +72,7 @@ export const signIn = {
 };
 
 export const keyScreens = {
-  kicker: english('08 / KEY SCREENS'),
+  kicker: draft('08 / KEY SCREENS', '08 / КЛЮЧОВІ ЕКРАНИ'),
   note: APP_LANGUAGE,
   title: { en: 'The product, at a glance.', uk: 'Продукт з першого погляду.' },
   lead: {

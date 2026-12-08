@@ -1,13 +1,13 @@
 // My Eco Pharmacy case page: 03 colour (a swatch copies its hex: scripts/case/my-eco-pharmacy.js), 04 typography,
 // 05 clear space and minimum size, 06 black and white.
 
-import { html, attrs } from '../../../../build/lib/html.mjs';
+import { html } from '../../../../build/lib/html.mjs';
 import { colour as COLOUR, mono as MONO, space as SPACE, type as TYPE } from '../../../data/cases/my-eco-pharmacy/system.mjs';
-import { english, head, label, logo, mark, photo, section } from './common.mjs';
+import { head, label, logo, mark, photo, section } from './common.mjs';
 
 export function colour(ctx) {
   const { t } = ctx;
-  const swatch = (item) => html`<button type="button" class="mep-colour__swatch mep-colour__swatch--${item.tone}" data-hex="${item.hex}"><span class="mep-colour__head"><span${attrs({ class: 'mep-colour__name t-display', lang: english(ctx) })}>${item.name}</span><span class="mep-colour__hex t-label" data-js="mep-hex" aria-live="polite">${item.hex}</span></span><span class="mep-colour__text">${t(item.text)}</span></button>`;
+  const swatch = (item) => html`<button type="button" class="mep-colour__swatch mep-colour__swatch--${item.tone}" data-hex="${item.hex}"><span class="mep-colour__head"><span class="mep-colour__name t-display">${t(item.name)}</span><span class="mep-colour__hex t-label" data-js="mep-hex" aria-live="polite">${item.hex}</span></span><span class="mep-colour__text">${t(item.text)}</span></button>`;
   return section({
     id: 's-colour',
     tone: 'surface',
@@ -22,14 +22,14 @@ export function colour(ctx) {
 /** 04: the specimen of Nunito on chalk, beside the text and the two weights. */
 export function type(ctx) {
   const letters = TYPE.letters.map((line, index) => html`${index ? html`<br>` : null}${line}`);
-  const weight = (text, index) => html`<span class="mep-font__weight mep-font__weight--${index ? 'text' : 'display'}">${text}</span>`;
+  const weight = (text, index) => html`<span class="mep-font__weight mep-font__weight--${index ? 'text' : 'display'}">${ctx.t(text)}</span>`;
   return section({
     id: 's-type',
     name: 'mep-font',
     body: html`${head(ctx, TYPE)}
 <div class="mep-font__grid">
 <div class="mep-font__specimen"><p class="mep-font__sample">${TYPE.specimen}</p><p class="mep-font__letters">${letters}</p></div>
-<div class="mep-font__notes"><p class="mep-text">${ctx.t(TYPE.text)}</p><p${attrs({ class: 'mep-font__weights t-label', lang: english(ctx) })}>${TYPE.weights.map(weight)}</p></div>
+<div class="mep-font__notes"><p class="mep-text">${ctx.t(TYPE.text)}</p><p class="mep-font__weights t-label">${TYPE.weights.map(weight)}</p></div>
 </div>`,
   });
 }
@@ -46,7 +46,7 @@ function clearSpace(ctx) {
 function minimumSize(ctx) {
   const { minimum } = SPACE;
   return html`<div class="mep-space__panel mep-space__panel--minimum">${label(ctx, minimum.label, { tone: 'orange' })}
-<div class="mep-space__smallest">${logo(ctx, { version: 'colour', className: 'mep-space__logo' })}<p${attrs({ class: 'mep-space__size t-label', lang: english(ctx) })}>${mark('green')}<span>${minimum.size}</span></p></div>
+<div class="mep-space__smallest">${logo(ctx, { version: 'colour', className: 'mep-space__logo' })}<p class="mep-space__size t-label">${mark('green')}<span>${ctx.t(minimum.size)}</span></p></div>
 <p class="mep-space__note">${ctx.t(minimum.note)}</p></div>`;
 }
 

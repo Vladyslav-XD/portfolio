@@ -1,12 +1,15 @@
 // Bookworm Community case page: 05 (the Impact–Effort matrix), 06 (the customer journey map), 07 (three user flows)
-// and 08 (the design timeline). The legacy page's texts, word for word, in both languages.
+// and 08 (the design timeline). The legacy page's texts, word for word, in both languages. The kickers of 05 and 08
+// got Ukrainian on 8 Dec 2026 (draft() until Vlad's proofread); the method names of 06 and 07 stay English.
+
+import { draft } from './intro.mjs';
 
 const same = (text) => ({ en: text, uk: text });
 /** A text the legacy page shows in English in both languages: marked lang="en" on the Ukrainian page. */
 const english = (text) => ({ ...same(text), english: true });
 
 export const priorities = {
-  kicker: english('05 / PRIORITISATION'),
+  kicker: draft('05 / PRIORITISATION', '05 / ПРІОРИТЕЗАЦІЯ'),
   title: { en: 'An Impact–Effort matrix decided what ships first.', uk: 'Матриця «Цінність–Зусилля» визначила, що йде першим.' },
   lead: {
     en: 'Brainstormed features were mapped by value and effort, so the team could focus on the high-value work that defines the product.',
@@ -100,7 +103,7 @@ export const flows = {
 };
 
 export const timeline = {
-  kicker: english('08 / DESIGN TIMELINE'),
+  kicker: draft('08 / DESIGN TIMELINE', '08 / ХРОНОЛОГІЯ ДИЗАЙНУ'),
   title: { en: 'Six weeks, understand to test.', uk: 'Шість тижнів — від розуміння до тесту.' },
   // tone: the phase name's colour (red and blue) or the colour of the line under it (yellow, amber, green; K5).
   phases: [

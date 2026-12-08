@@ -129,15 +129,20 @@ test('in both themes the dark yellow labels are ink on a yellow mark, the codes 
   }
 });
 
-/** How many of the labels the legacy page showed in English in both languages are marked as English. */
+/** How many labels are marked as English. The portfolio's own labels are Ukrainian on the Ukrainian page since
+    8 Dec 2026; the method name "05 / USER FLOW" and the product's screen names under the steps stay English. */
 const ENGLISH = `(() => {
   const marked = (selector) => [...document.querySelectorAll(selector)].filter((el) => el.lang === 'en').length;
   return { hero: marked('.ss-hero__kicker'), kickers: marked('.case-kicker, .ss-problem__kicker'), screens: marked('.ss-step__screen'), titles: marked('.case-title') };
 })()`;
 
-test('the Ukrainian page marks the labels the legacy page kept in English as English', options, async () => {
+test('the Ukrainian page has its own labels in Ukrainian and marks the ones that stay English', options, async () => {
   await withPage('/uk/smart-school.html', {}, async (page) => {
-    assert.deepEqual(await page.evaluate(ENGLISH), { hero: 1, kickers: 7, screens: 12, titles: 0 });
+    assert.deepEqual(await page.evaluate(ENGLISH), { hero: 0, kickers: 1, screens: 12, titles: 0 });
+    assert.equal(await page.evaluate(`document.querySelector('.ss-hero__kicker').textContent.trim()`), 'ОСВІТНІЙ SAAS · 2024');
+    const kickers = await page.evaluate(`[...document.querySelectorAll('.case-kicker, .ss-problem__kicker')].map((el) => [el.lang, el.textContent.trim()])`);
+    assert.deepEqual(kickers.filter(([lang]) => lang === 'en'), [['en', '05 / USER FLOW']]);
+    assert.ok(kickers.some(([, text]) => text === '06 / РІШЕННЯ'), kickers.join(' | '));
   });
   await withPage('/smart-school.html', {}, async (page) => {
     assert.deepEqual(await page.evaluate(ENGLISH), { hero: 0, kickers: 0, screens: 0, titles: 0 });

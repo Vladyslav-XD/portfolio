@@ -1,13 +1,13 @@
 // Race Planner case page: the title, the hero, 00 About the project, 01 The problem and the user, and the blue band
 // of 02 (the product goal). Texts are the legacy page's (race-planner.html), word for word, in both languages;
-// tests/static/case-texts.test.mjs keeps them. A kicker the legacy page had in English only stays English on the
-// Ukrainian page (`english`), marked as English there.
+// tests/static/case-texts.test.mjs keeps them. A kicker the legacy page had in English only got Ukrainian on
+// 8 Dec 2026 (Vlad's answer: the portfolio's own words, as in the story and the work row; draft() until his
+// proofread). The product's name stays English on the Ukrainian page, marked as English there (the hero's part).
 
 const same = (text) => ({ en: text, uk: text });
-// A text the legacy page showed in English in both languages: English on the Ukrainian page too, with lang="en".
-export const english = (text) => ({ en: text, uk: text, lang: 'en' });
-// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
-// approved by Vlad on 8 Dec 2026.
+/** New Ukrainian for a kicker or a label of this page (Vlad's answer of 8 Dec 2026); added() after his proofread. */
+export const draft = (en, uk) => ({ en, uk });
+/** New Ukrainian for an image description (rebuild step 4), approved by Vlad on 8 Dec 2026. */
 const added = (en, uk) => ({ en, uk });
 
 export const meta = {
@@ -31,7 +31,7 @@ export const hero = {
 };
 
 export const about = {
-  kicker: english('00 / ABOUT THE PROJECT'),
+  kicker: draft('00 / ABOUT THE PROJECT', '00 / ПРО ПРОЄКТ'),
   title: { en: 'A tool that saves time, inspires progress and keeps runners running.', uk: 'Інструмент, що економить час, надихає на прогрес і тримає бігунів у русі.' },
   leads: [
     {
@@ -46,7 +46,7 @@ export const about = {
 };
 
 export const problem = {
-  kicker: english('01 / THE PROBLEM'),
+  kicker: draft('01 / THE PROBLEM', '01 / ПРОБЛЕМА'),
   title: { en: ['Runners are everywhere.', 'The races are scattered.'], uk: ['Бігунів багато.', 'Забіги — розкидані.'] },
   // `tone`: the colour of the number.
   points: [
@@ -73,7 +73,7 @@ export const user = {
 };
 
 export const goal = {
-  kicker: english('02 / PRODUCT GOAL'),
+  kicker: draft('02 / PRODUCT GOAL', '02 / ЦІЛЬ ПРОДУКТУ'),
   title: { en: 'One place to find a race, register for it, and stay on track.', uk: 'Одне місце, щоб знайти забіг, зареєструватися й лишатися в графіку.' },
   values: [
     {

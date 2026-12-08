@@ -39,7 +39,8 @@
    "uk": "Концепт продукту"
   },
   {
-   "both": "00 / ABOUT THE PROJECT"
+   "en": "00 / ABOUT THE PROJECT",
+   "uk": "00 / ПРО ПРОЄКТ"
   },
   {
    "en": "A tool that saves time, inspires progress and keeps runners running.",
@@ -54,7 +55,8 @@
    "uk": "Через ґрунтовне дослідження та співпрацю з бігунами й організаторами забігів мета була створити інструмент, що економить час, надихає на прогрес і будує живу спільноту — щоб кожен бігун упевнено досягав своїх цілей."
   },
   {
-   "both": "01 / THE PROBLEM"
+   "en": "01 / THE PROBLEM",
+   "uk": "01 / ПРОБЛЕМА"
   },
   {
    "en": "Runners are everywhere. The races are scattered.",
@@ -117,7 +119,8 @@
    "uk": "Мотивація"
   },
   {
-   "both": "02 / PRODUCT GOAL"
+   "en": "02 / PRODUCT GOAL",
+   "uk": "02 / ЦІЛЬ ПРОДУКТУ"
   },
   {
    "en": "One place to find a race, register for it, and stay on track.",
@@ -156,7 +159,8 @@
    "uk": "Підвищення задоволеності учасників"
   },
   {
-   "both": "03 / RESEARCH · COMPETITOR ANALYSIS"
+   "en": "03 / RESEARCH · COMPETITOR ANALYSIS",
+   "uk": "03 / ДОСЛІДЖЕННЯ · АНАЛІЗ КОНКУРЕНТІВ"
   },
   {
    "en": "I benchmarked the apps runners already use.",
@@ -239,7 +243,8 @@
    "uk": "Прогалина: жоден не поєднує пошук забігів, реєстрацію в застосунку та мотивацію бігуна в одному сфокусованому місці. Саме це стало нішею Race Planner."
   },
   {
-   "both": "04 / USER FLOW"
+   "en": "04 / USER FLOW",
+   "uk": "04 / ШЛЯХ КОРИСТУВАЧА"
   },
   {
    "en": "From “I want to run a race” to a confirmed spot.",
@@ -356,10 +361,12 @@
    "uk": "Підтвердження"
   },
   {
-   "both": "DONE!"
+   "en": "DONE!",
+   "uk": "ГОТОВО!"
   },
   {
-   "both": "05 / THE SOLUTION"
+   "en": "05 / THE SOLUTION",
+   "uk": "05 / РІШЕННЯ"
   },
   {
    "en": "Four pillars. Discover, register, motivate, manage.",
@@ -402,7 +409,8 @@
    "uk": "Інструменти бюджету й розкладу для поїздки та дня старту."
   },
   {
-   "both": "06 / ONBOARDING"
+   "en": "06 / ONBOARDING",
+   "uk": "06 / ОНБОРДИНГ"
   },
   {
    "en": "Shown in the app’s own visual language",
@@ -460,7 +468,8 @@
    "both": "01 / 06"
   },
   {
-   "both": "07 / SIGN IN, REGISTRATION & RECOVERY"
+   "en": "07 / SIGN IN, REGISTRATION & RECOVERY",
+   "uk": "07 / ВХІД, РЕЄСТРАЦІЯ ТА ВІДНОВЛЕННЯ"
   },
   {
    "en": "Effortless ways in — designed for the moments that usually break.",
@@ -479,7 +488,8 @@
    "uk": "ВІДНОВЛЕННЯ"
   },
   {
-   "both": "08 / KEY SCREENS"
+   "en": "08 / KEY SCREENS",
+   "uk": "08 / КЛЮЧОВІ ЕКРАНИ"
   },
   {
    "en": "The product, at a glance.",
