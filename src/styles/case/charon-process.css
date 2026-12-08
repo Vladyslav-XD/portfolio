@@ -1,0 +1,362 @@
+/* CHARON case page: section 02, the eight stages, and section 03, the five decisions, the flow map and the
+   wireframes, in the legacy page's look. K5: labels and chips are 12 px (10 to 11 px on the legacy page); text on the
+   violet is black. */
+
+/* 02 Process: eight cards in four columns (two on a phone), on paper, surface, the site's night or its violet. */
+.ch-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 44px 0 0;
+  padding: 2.5px;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ch-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  min-width: 0;
+  min-height: 250px;
+  padding: var(--space-24) var(--space-22);
+  background: var(--paper);
+  color: var(--ink);
+  --ch-stage-muted: var(--muted);
+}
+.ch-stage--surface { background: var(--surface); }
+.ch-stage--night {
+  background: var(--ch-night);
+  color: var(--ch-bone);
+  --ch-stage-muted: var(--ch-muted);
+}
+.ch-stage--night .ch-chip { border-color: var(--ch-edge-25); }
+.ch-stage--violet {
+  background: var(--ch-violet);
+  color: var(--ch-black);
+  --ch-stage-muted: var(--ch-black);
+}
+/* Its number is large, so the site's near-black passes there. */
+.ch-stage--violet .ch-stage__n { color: var(--ch-night); }
+.ch-stage__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-10);
+}
+.ch-stage__n {
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+}
+.ch-stage__phase {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  text-align: right;
+  color: var(--ch-stage-muted);
+}
+.ch-stage__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.ch-stage__text {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: 1.5;
+  color: var(--ch-stage-muted);
+}
+
+/* 03 User flow: five decisions, each beside a screenshot of the site on its night. */
+.ch-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 44px 0 0;
+  padding: 0;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ch-step {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 2fr;
+  gap: var(--space-5);
+}
+.ch-step > * { min-width: 0; }
+.ch-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  padding: 26px var(--space-24);
+  background: var(--paper);
+}
+.ch-step__head .ch-numbered__n { font-size: 34px; }
+.ch-step__head .ch-numbered__title {
+  font-size: 20px;
+  line-height: 1.15;
+}
+.ch-step__label {
+  margin: auto 0 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.ch-step__line {
+  margin: 0;
+  font-size: var(--text-15);
+  line-height: 1.55;
+}
+.ch-step__shot {
+  display: flex;
+  align-items: center;
+  padding: var(--space-20);
+  background: var(--ch-night);
+}
+.ch-step__image,
+.ch-pair__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A label in violet above the flow map and the wireframes, with a note beside it. */
+.ch-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: baseline;
+  margin-top: 56px;
+}
+.ch-subhead__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--ch-accent);
+}
+.ch-subhead__note {
+  margin: 0;
+  font-size: var(--text-15);
+  color: var(--muted);
+}
+
+/* The flow map: six steps with arrows between them (the two in violet are where money moves), then eight states. */
+.ch-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 26px var(--space-24);
+  border: 2.5px solid var(--rule);
+  background: var(--surface);
+}
+.ch-flow__path,
+.ch-flow__states {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ch-flow__path {
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+}
+.ch-flow__step {
+  min-width: 0;
+  padding: var(--space-10) var(--space-14);
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--paper);
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  text-align: center;
+}
+.ch-flow__step--lit {
+  border-color: var(--ch-violet);
+  background: var(--ch-violet);
+  color: var(--ch-black);
+}
+.ch-flow__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: var(--muted);
+}
+.ch-flow__states { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ch-flow__state {
+  padding: 9px var(--space-12);
+  border: var(--rule-hair) dashed var(--muted);
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  overflow-wrap: break-word;
+  color: var(--muted);
+}
+
+/* Wireframe beside final: the low-fi drawing on the page's ground, the final screen on the site's night. */
+.ch-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 18px 0 0;
+  padding: 0;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ch-pair__low,
+.ch-pair__final {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  padding: var(--space-22);
+  background: var(--surface);
+}
+.ch-pair__final { background: var(--ch-night); }
+.ch-pair__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.ch-pair__final .ch-pair__label { color: var(--ch-muted); }
+.ch-pair__image { border: 1px solid var(--ch-edge-12); }
+.ch-pair__text {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+
+/* The low-fi drawings: ink outlines on cream in both themes. */
+.ch-wire {
+  aspect-ratio: 16 / 10;
+  padding: 5% 6%;
+  border: 1px solid var(--hair);
+  background: var(--cream);
+  color: var(--black);
+}
+.ch-wire--hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6%;
+}
+.ch-wire__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6%;
+}
+.ch-wire__box { border: var(--rule-hair) solid var(--black); }
+.ch-wire__box--kicker { height: 6%; width: 45%; }
+.ch-wire__box--claim { height: 14%; width: 90%; }
+.ch-wire__box--claim2 { height: 14%; width: 75%; }
+.ch-wire__dash {
+  height: 4%;
+  background: repeating-linear-gradient(90deg, var(--black) 0 60%, transparent 60% 100%);
+  opacity: .35;
+}
+.ch-wire__dash--1 { width: 85%; }
+.ch-wire__dash--2 { width: 70%; }
+.ch-wire__actions {
+  display: flex;
+  gap: 4%;
+  margin-top: auto;
+}
+.ch-wire__button {
+  height: 22px;
+  width: 40%;
+  background: var(--black);
+}
+.ch-wire__button--ghost {
+  width: 34%;
+  border: var(--rule-hair) solid var(--black);
+  background: transparent;
+}
+.ch-wire__coin,
+.ch-wire__orbit,
+.ch-wire__fare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ch-wire__orbit,
+.ch-wire__fare {
+  aspect-ratio: 1;
+  border: var(--rule-hair) dashed var(--black);
+  border-radius: var(--radius-round);
+}
+.ch-wire__orbit { width: 62%; }
+.ch-wire__fare {
+  width: 70%;
+  border-style: solid;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+}
+.ch-wire--services {
+  display: flex;
+  flex-direction: column;
+  gap: 5%;
+}
+.ch-wire__filters {
+  display: flex;
+  gap: 2%;
+}
+.ch-wire__filter {
+  height: 16px;
+  width: 16%;
+  border: var(--rule-hair) solid var(--black);
+}
+.ch-wire__filter--on { background: var(--black); }
+.ch-wire__cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 3%;
+}
+.ch-wire__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8%;
+  padding: 8% 8% 6%;
+  border: var(--rule-hair) solid var(--black);
+}
+.ch-wire__name {
+  height: 10%;
+  width: 60%;
+  background: var(--black);
+}
+.ch-wire__line {
+  height: 6%;
+  width: 85%;
+  background: var(--black);
+  opacity: .3;
+}
+.ch-wire__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+.ch-wire__price {
+  height: 8px;
+  width: 36%;
+  background: var(--black);
+}
+.ch-wire__add {
+  height: 12px;
+  width: 12px;
+  border: var(--rule-hair) solid var(--black);
+  border-radius: var(--radius-round);
+}
+
+@media (max-width: 900px) {
+  /* A chip wider than its card wraps (on the legacy page it ran past the card). */
+  .ch-chip { white-space: normal; }
+  .ch-stages,
+  .ch-flow__states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ch-step,
+  .ch-flow__path,
+  .ch-pairs { grid-template-columns: 1fr; }
+}

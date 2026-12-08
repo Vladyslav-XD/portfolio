@@ -151,6 +151,31 @@
   --mep-green: #4F8A2C;
   --mep-orange: #FB5410;
 
+  /* CHARON case page (with the story's --ch-* colours): the site's deep and pale violet, its glows, the lines on its
+     night, the faint star, the moon and the candle of section 06 (its wax is --ch-ash-2). K5: violet text is the deep
+     violet on the light theme's paper and the pale violet on dark grounds; text on the violet is black (the site's
+     near-black gives 4.3:1). Glows and lines are the violet, white and bone with alpha. */
+  --ch-violet-deep: #6A2FB0;
+  --ch-violet-pale: #C79BF0;
+  --ch-black: #000;
+  --ch-glow-45: #9D4EDD73;
+  --ch-glow-55: #9D4EDD8C;
+  --ch-glow-60: #9D4EDD99;
+  --ch-glow-80: #9D4EDDCC;
+  --ch-shine: #FFFFFF2E;
+  --ch-edge-12: #E9E5DC1F;
+  --ch-edge-14: #E9E5DC24;
+  --ch-edge-25: #E9E5DC40;
+  --ch-star: #33254D;
+  --ch-moon: #E8DEF8;
+  --ch-flame-core: #FFF;
+  --ch-flame: #FFD76A;
+  --ch-flame-edge: #FF9D2A;
+  --ch-flame-glow: #FFAA3CD9;
+  --ch-wick: #6B6459;
+  --ch-wax-dark: #201E19;
+  --ch-wax-top: #58523F;
+
   /* Type: families */
   --font-display: Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif;
   --font-body: 'Hanken Grotesk', 'Fixel Text', sans-serif;

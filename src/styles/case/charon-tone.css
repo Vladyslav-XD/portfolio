@@ -1,0 +1,358 @@
+/* CHARON case page: section 04 (the night band with the four writing rules), 05 (palette, type and icons) and 06
+   (the six details of the atmosphere), in the legacy page's look. The night parts keep the site's colours in both
+   themes. K5: labels are 12 px (10 to 11 px on the legacy page); violet text on the night is the pale violet; the
+   rules' numbers are ash (#4f4a42 gave 2:1); the palette's names are opaque enough to pass, black on the violet. */
+
+/* 04 Tone: the night band. */
+.ch-tone {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  background: var(--ch-night);
+  color: var(--ch-bone);
+  --focus-colour: var(--focus-on-dark);
+}
+.ch-tone .case-kicker {
+  margin: 0;
+  letter-spacing: var(--track-kicker);
+  color: var(--ch-violet-pale);
+}
+.ch-tone__title {
+  max-width: 1000px;
+  margin: 18px 0 0;
+  font-family: var(--ch-serif);
+  font-weight: 700;
+  font-size: clamp(34px, 5.6vw, 80px);
+  line-height: .98;
+  letter-spacing: -.01em;
+}
+.ch-tone__em,
+.ch-type__em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ch-violet-pale);
+}
+.ch-tone__lead {
+  max-width: 720px;
+  margin: 26px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ch-muted);
+}
+.ch-rules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-14);
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ch-rule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-height: 200px;
+  padding: 26px var(--space-24);
+  border: 1px solid var(--ch-edge-14);
+  background: var(--ch-ground);
+}
+.ch-rule__n {
+  font-family: var(--ch-serif);
+  font-size: var(--text-15);
+  color: var(--ch-muted);
+}
+.ch-rule__title,
+.ch-mood__title {
+  margin: 0;
+  font-family: var(--ch-serif);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+}
+.ch-rule__text {
+  margin: 0;
+  font-family: var(--ch-mono);
+  font-size: var(--text-13);
+  line-height: 1.6;
+  color: var(--ch-muted);
+}
+.ch-lines {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ch-edge-14);
+}
+.ch-lines__label {
+  margin: 0 0 var(--space-16);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+  color: var(--ch-muted);
+}
+.ch-lines__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12) 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ch-mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.ch-lines__item {
+  display: flex;
+  gap: var(--space-12);
+}
+.ch-lines__mark { color: var(--ch-violet-pale); }
+
+/* 05 Visual system: the palette beside type and icons, then the site's hero. */
+.ch-visual,
+.ch-atmosphere { --case-title-width: 900px; }
+.ch-visual__grid { grid-template-columns: 1fr 1fr; }
+.ch-visual__label {
+  margin: 0 0 var(--space-12);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.ch-palette {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ch-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 1 / 1.3;
+  padding: var(--space-12) var(--space-10);
+  font-size: var(--text-12);
+  line-height: 1.4;
+  --ch-swatch-name: .6;
+}
+.ch-swatch__name { opacity: var(--ch-swatch-name); }
+.ch-swatch--night {
+  background: var(--ch-night);
+  color: var(--ch-bone);
+}
+.ch-swatch--panel {
+  background: var(--ch-ground);
+  color: var(--ch-bone);
+}
+.ch-swatch--bone {
+  background: var(--ch-bone);
+  color: var(--ch-night);
+}
+.ch-swatch--ash {
+  background: var(--ch-muted);
+  color: var(--ch-night);
+  --ch-swatch-name: .85;
+}
+.ch-swatch--neon {
+  background: var(--ch-violet);
+  color: var(--ch-black);
+  box-shadow: inset 0 0 30px var(--ch-shine);
+  --ch-swatch-name: 1;
+}
+.ch-visual__text {
+  max-width: 520px;
+  margin: var(--space-16) 0 0;
+  font-size: var(--text-15);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ch-type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-22);
+  padding: 30px 28px;
+  border: 2.5px solid var(--rule);
+  background: var(--ch-night);
+  color: var(--ch-bone);
+}
+.ch-type__headline {
+  margin: 0;
+  font-family: var(--ch-serif);
+  font-weight: 700;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: .95;
+  letter-spacing: -.02em;
+}
+.ch-type__em { text-shadow: 0 0 18px var(--ch-glow-45); }
+.ch-type__note {
+  margin: var(--space-10) 0 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+  color: var(--ch-muted);
+}
+.ch-type__part {
+  padding-top: 18px;
+  border-top: 1px solid var(--ch-edge-12);
+}
+.ch-type__body {
+  margin: 0;
+  font-family: var(--ch-mono);
+  font-size: var(--text-14);
+  line-height: 1.6;
+  color: var(--ch-muted);
+}
+.ch-type__icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px;
+}
+.ch-type__icons .ch-type__note { margin: 0; }
+.ch-icon {
+  fill: none;
+  stroke: var(--ch-violet);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px var(--ch-glow-80));
+}
+.ch-icon__eye {
+  fill: var(--ch-violet);
+  stroke: none;
+}
+
+/* A screenshot of the site on its night, with its caption. */
+.ch-shot {
+  margin: 44px 0 0;
+  border: 2.5px solid var(--rule);
+  background: var(--ch-night);
+}
+.ch-shot__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ch-shot__caption {
+  padding: var(--space-12) var(--space-16);
+  border-top: 1px solid var(--ch-edge-12);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--ch-muted);
+}
+
+/* 06 Atmosphere: six details on the site's night, each with its small drawing. */
+.ch-atmosphere .case-lead { max-width: 680px; }
+.ch-moods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 44px 0 0;
+  padding: 0;
+  border: 2.5px solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.ch-mood {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  min-height: 230px;
+  padding: 26px var(--space-24);
+  background: var(--ch-night);
+  color: var(--ch-bone);
+}
+.ch-mood__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.ch-mood__tag {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--ch-violet-pale);
+}
+.ch-mood__text {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: 1.55;
+  color: var(--ch-muted);
+}
+.ch-candle {
+  position: relative;
+  width: 14px;
+  height: 30px;
+}
+/* The flame flickers for five seconds after the page opens, then stands still; with reduced motion it never moves. */
+.ch-candle__flame {
+  width: 8px;
+  height: 13px;
+  margin: 0 auto;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 78%, var(--ch-flame-core) 0%, var(--ch-flame) 36%, var(--ch-flame-edge) 70%, transparent 100%);
+  filter: drop-shadow(0 0 8px var(--ch-flame-glow));
+  transform-origin: 50% 95%;
+  animation: ch-flicker .5s ease-in-out 10;
+}
+.ch-candle__wick {
+  width: 2px;
+  height: 3px;
+  margin: -1px auto 0;
+  background: var(--ch-wick);
+}
+.ch-candle__wax {
+  width: 9px;
+  height: 12px;
+  margin: 0 auto;
+  border-top: 1px solid var(--ch-wax-top);
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(180deg, var(--ch-ash-2), var(--ch-wax-dark));
+}
+@keyframes ch-flicker {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scaleY(1.18) scaleX(.86) rotate(-2deg); }
+  60% { transform: scaleY(.9) scaleX(1.08) rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-candle__flame { animation: none; }
+}
+/* The legacy page's ✦ in Cormorant, drawn as a shape. */
+.ch-mood__star {
+  width: 15px;
+  height: 16px;
+  margin-top: 3px;
+  background: var(--ch-star);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+.ch-mood__moon { filter: drop-shadow(0 0 8px var(--ch-glow-60)); }
+.ch-mood__moon-light { fill: var(--ch-moon); }
+.ch-mood__moon-dark { fill: var(--ch-night); }
+.ch-mood__moon-rim {
+  fill: none;
+  stroke: var(--ch-violet);
+  stroke-width: 1;
+}
+.ch-mood__fog {
+  width: 44px;
+  height: 14px;
+  border-radius: var(--radius-round);
+  background: radial-gradient(ellipse, var(--ch-glow-55), transparent 70%);
+  filter: blur(3px);
+}
+.ch-mood__notes {
+  font-family: var(--ch-mono);
+  font-size: var(--text-12);
+  color: var(--ch-muted);
+}
+.ch-mood__line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ch-violet) 60%, var(--ch-edge-12) 60%);
+  box-shadow: 0 0 8px var(--ch-glow-60);
+}
+
+@media (max-width: 900px) {
+  .ch-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ch-visual__grid,
+  .ch-lines__list,
+  .ch-moods { grid-template-columns: 1fr; }
+  .ch-swatch { padding-left: 4px; padding-right: 4px; }
+}
