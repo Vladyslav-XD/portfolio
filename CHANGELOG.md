@@ -1,4 +1,4 @@
-# Rebuild step 4, part 2: the other ten case pages (in progress, 2026-12-08)
+# Rebuild step 4, part 2: the other ten case pages (2026-12-08)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's answers to part 1: the new words approved with six changes (Cowork's proofread), the budgets accepted, go on with part 2 after splitting the page checks into parallel jobs. His yes for every push of rebuild until the end of step 4 still holds; no merge into main and no release without his separate yes.
 
@@ -32,12 +32,202 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's answers to part 1: the ne
 - The case pages' browser tests share `tests/lib/case-page.mjs` (one browser per test file, a page that runs without errors).
 - A case page with no behaviour of its own (Mocktail Finder, CHARON) takes one shared entry script, `src/scripts/pages/case.js`.
 
+## Against the legacy pages
+- Every text block of each legacy page and of its rebuilt page measured and matched by its text (size, weight, font, colour, background, place) at 360 × 560, 390 × 664, 402 × 660, 1280 × 800 and 1440 × 900, in English and Ukrainian, light and dark: 20 screens a page, 200 for the ten. Each helper also looked at its page side by side with the legacy one, section by section with the keyboard focus drawn, at 1280 × 800 (English, light), 390 × 664 (Ukrainian, dark), 360 × 560 (English, dark) and 1440 × 900 (Ukrainian, light), and at every demo in its states. What differs is the shared header and footer, the K5 changes above and what "What a visitor gets" lists; no other difference of size, weight, font or colour is left.
+- Page heights, rebuilt minus legacy (phones / laptops): Mocktail Finder +111 to +146 / +37 to +69 px; CHARON +293 to +433 / +7 to +132; Drug Dozy +841 to +1348 / +37 to +55 (grids that fit the screen); E-commerce UX Audit +454 to +534 / +76 to +151 (of 54 700 and 27 100); Tverdokhlib +52 to +356 / +20 to +68 (the longer English texts); Language Course −1538 to −1683 / +8 (the scaled mocks of option A); Race Planner +640 to +791 / +5 to +6 (the registration steps shown); Bookworm Community +62 to +148 / +25; IT Smart School +57 to +102 / +17 to +18; My Eco Pharmacy +29 to +80 / +8 to +26. No rebuilt page is wider than the screen at any size.
+
+## New words, for Vlad's OK (Cowork proofreads them before the release)
+The eleven Ukrainian titles (the English ones are the legacy pages', unchanged):
+- Pace Tape · Влад Філон (approved in part 1)
+- Mocktail Finder · Кейс · Влад Філон
+- CHARON: похоронна агенція, яка чесно говорить про смерть · Влад Філон
+- Drug Dozy · Розумний органайзер таблеток · Влад Філон
+- UX-аудит e-commerce · Влад Філон
+- Tverdokhlib Running Team · Бренд-айдентика · Влад Філон
+- Language Course Landing · Кейс · Влад Філон
+- Race Planner · Кейс · Влад Філон
+- Bookworm Community · Кейс · Влад Філон
+- IT Smart School · Кейс · Влад Філон
+- My Eco Pharmacy · Кейс · Влад Філон
+
+Changed texts on Mocktail Finder (decision J11): "LIVE ON THE APP STORE · 1.2" / «ВЖЕ В APP STORE · 1.2»; the tile "3 · APP STORE RELEASES: 1.0 · 1.1 · 1.2" / «3 · РЕЛІЗИ В APP STORE: 1.0 · 1.1 · 1.2».
+
+Image descriptions and hidden names the legacy pages had in English only (`draft()` in the data; the Ukrainian is new, 148 texts; Drug Dozy has none). Where a line shows only Ukrainian, the English is the legacy text or a name.
+
+Mocktail Finder (18):
+- Mocktail Finder launch screen → Сплеш застосунку Mocktail Finder
+- Home screen, light theme: search, category chips, ingredient filters and a featured drink → Головний екран, світла тема: пошук, кнопки категорій, фільтри за інгредієнтами й напій із добірки
+- Home screen, dark theme → Головний екран, темна тема
+- Featured hot chocolates in the dark theme, one saved as a favourite → Добірка гарячого шоколаду в темній темі, один напій збережено в обране
+- Apple Berry Smoothie recipe: Berry and Fruity tags, ingredients and a preparation step → Рецепт Apple Berry Smoothie: теги Berry і Fruity, інгредієнти й крок приготування
+- Chocolate Beverage recipe in the dark theme with Hot, Chocolate, Spiced and Creamy tags → Рецепт Chocolate Beverage у темній темі з тегами Hot, Chocolate, Spiced і Creamy
+- Recipe screen with Add to Favourites and Share Recipe buttons → Екран рецепта з кнопками Add to Favourites і Share Recipe
+- Favourites tab with two saved drinks → Вкладка Favourites із двома збереженими напоями
+- Add Recipe form: optional photo, name, description and up to three character tags → Форма Add Recipe: необов’язкове фото, назва, опис і до трьох тегів характеру
+- Add Recipe form: ingredients with amounts, preparation steps and Save Recipe → Форма Add Recipe: інгредієнти з кількістю, кроки приготування й кнопка Save Recipe
+- App Store screenshots → Скриншоти з App Store
+- App Store screenshot 1: Real alcohol-free recipes, with photos → Скриншот 1 з App Store: справжні безалкогольні рецепти з фото
+- App Store screenshot 2: Ingredients and steps. Nothing else. → Скриншот 2 з App Store: інгредієнти й кроки. Більше нічого.
+- App Store screenshot 3: Share it in one tap → Скриншот 3 з App Store: поширити одним тапом
+- App Store screenshot 4: Keep the ones you love → Скриншот 4 з App Store: зберігай улюблені
+- App Store screenshot 5: Warm ones too → Скриншот 5 з App Store: теплі напої теж
+- App Store screenshot 6: Add your own, take or pick a photo → Скриншот 6 з App Store: додай свій рецепт, зніми або обери фото
+- App Store screenshot 7: Light or dark. Your choice sticks. → Скриншот 7 з App Store: світла чи темна тема. Твій вибір зберігається.
+
+CHARON (22):
+- CHARON hero: “Everyone boards the boat.” and the 1 OBOL coin → Hero сайту CHARON: «Everyone boards the boat.» і монета 1 OBOL
+- Hero: Everyone boards the boat, 1 OBOL coin → Hero: Everyone boards the boat, монета 1 OBOL
+- Philosophy section with three stats → Секція філософії з трьома цифрами
+- Services grid with three lit cards → Сітка послуг із трьома освітленими картками
+- Three add-on tiers → Три тарифи-доповнення
+- Contact form Write into the dark → Форма контакту Write into the dark
+- Final hero: Everyone boards the boat, 1 OBOL coin, three metrics → Фінальний hero: Everyone boards the boat, монета 1 OBOL, три цифри
+- Final services grid with three selected cards → Фінальна сітка послуг із трьома обраними картками
+- Candle icon → Іконка свічки
+- Coffin icon → Іконка труни
+- Headstone icon → Іконка надгробка
+- Skull icon → Іконка черепа
+- Moon icon → Іконка місяця
+- CHARON hero section: headline “Everyone boards the boat.”, the floating 1 OBOL coin and three metrics — 15 ways to go, 24/7, ∞ silence guaranteed → Hero сайту CHARON: заголовок «Everyone boards the boat.», монета 1 OBOL, що ширяє, і три цифри: 15 ways to go, 24/7, ∞ silence guaranteed
+- Cemetery horizon: a full-bleed SVG skyline of gravestones, a bare tree, a chapel and an iron fence under a violet moon, with fog drifting across the ground → Цвинтарний горизонт: SVG на всю ширину з надгробками, голим деревом, каплицею й залізною огорожею під фіолетовим місяцем, по землі стелиться туман
+- Send-off cart drawer: Cremation €2 500, Human Composting €4 800, Cryonics €62 000; 3 items; estimated total €69 300; button Arrange the send-off → Кошик проводів: Cremation €2 500, Human Composting €4 800, Cryonics €62 000; 3 позиції; орієнтовний підсумок €69 300; кнопка Arrange the send-off
+- Services grid: fifteen ceremony cards with tag, price and Add; Cremation, Human Composting and Cryonics selected with lit candles → Сітка послуг: п’ятнадцять карток церемоній із тегом, ціною й кнопкою Add; Cremation, Human Composting і Cryonics обрані, на них горять свічки
+- Three add-on tiers: Quiet Exit +€800, Final Chord +€4 500 (popular), Total Darkness +€13 000 → Три тарифи-доповнення: Quiet Exit +€800, Final Chord +€4 500 (популярний), Total Darkness +€13 000
+- Philosophy section: “We don’t bury. We see off.” with the manifesto and three stats — 340+ souls ferried, 0 client complaints, 100% without the pomp → Секція філософії: «We don’t bury. We see off.», маніфест і три цифри: 340+ souls ferried, 0 client complaints, 100% without the pomp
+- Contact section “Write into the dark”: phone, email, address, 24/7 hours and a three-field form with the button “Send across the Styx →” → Секція контакту «Write into the dark»: телефон, email, адреса, години 24/7 і форма з трьох полів із кнопкою «Send across the Styx →»
+- FAQ “Frequently asked”: Isn’t this a bit too dark? Are you a serious company? Can I plan everything in advance? Do you offer instalments? Do you really do eco-burials? Do you work at night? Is CHARON a real agency? → FAQ «Frequently asked» із запитаннями: Isn’t this a bit too dark? Are you a serious company? Can I plan everything in advance? Do you offer instalments? Do you really do eco-burials? Do you work at night? Is CHARON a real agency?
+- Footer: an oversized outlined CHARON wordmark, © 2026 CHARON · design protected, All souls ferried on time, Memento mori, memento vivere, crafted by Filon Experience Design → Футер: великий контурний логотип CHARON, © 2026 CHARON · design protected, All souls ferried on time, Memento mori, memento vivere, crafted by Filon Experience Design
+
+E-commerce UX Audit (19):
+- Catalogue card as it was on the site: price above the name, a wholesale line, the generic caption 100% arabica, Honduras → Картка в каталозі, якою вона була на сайті: ціна над назвою, рядок оптової ціни й однаковий підпис 100% арабіка, Гондурас
+- Three catalogue cards, all captioned 100% arabica, Colombia → Три картки в каталозі, на всіх підпис 100% арабіка, Колумбія
+- Desktop buy box: two equal prices, an unlabelled grind select, Add to cart merged with the quantity control → Блок покупки на комп’ютері: дві однакові ціни, вибір помелу без підпису, кнопка «Додати у кошик» злита з полем кількості
+- More about the coffee: a single fifteen-line paragraph → Більше про каву: один абзац на п’ятнадцять рядків
+- Cart drawer: Total and To pay identical, Often bought together cards without prices, Place order and Clear basket buttons → Бічна панель кошика: «Загалом» і «До оплати» однакові, картки «Часто беруть разом» без цін, кнопки «Оформити замовлення» й «Очистити корзину»
+- Delivery and payment radio lists: pickup in Dnipro and cash on delivery preselected; unselected options drawn as filled circles → Списки доставки й оплати: самовивіз у Дніпрі й готівку під час отримання обрано заздалегідь; невибрані варіанти позначено залитими колами
+- Order form: first name, last name, phone, email, additional information, Place order — no address fields → Форма замовлення: ім’я, прізвище, телефон, email, додаткова інформація, «Оформити замовлення» і жодного поля адреси
+- Home page first screen: brand name, tagline, a product carousel — no button → Перший екран головної: назва бренду, підзаголовок, карусель товарів і жодної кнопки
+- Barista school hero in 18+ mode: a blunt headline and a button that both promises details and jokes → Перший екран школи бариста в режимі 18+: різкий заголовок і кнопка, що водночас обіцяє деталі й жартує
+- 01 Home — The floating player covers the start of the product name → 01 Головна: плеєр перекриває початок назви кави
+- 02 Product top — Half a screen of emptiness between the header and the name → 02 Верх товару: пів екрана пустоти між шапкою і назвою
+- 03 Buy box — Two equal prices, an unlabelled grind select, the button glued to the quantity → 03 Блок покупки: дві однакові ціни, помел без підпису, кнопка злита з кількістю
+- 04 Description — One paragraph with no end → 04 Опис: один абзац без кінця
+- 05 Specs — Roast, process and variety only at the very bottom, before the footer → 05 Характеристики: обсмаження, обробка й сорт лише в самому кінці, перед футером
+- 06 Cart — “Check promo” as heavy as “Place order” — and above it → 06 Кошик: «Перевірка Промо» така ж важка, як «Оформити замовлення», і стоїть вище
+- 07 Cart total — “Total” equals “To pay” — the delivery line doesn’t exist → 07 Сума: «Загалом» дорівнює «до оплати», рядка доставки не існує
+- 08 Delivery — Pickup preselected; solid circles read as chosen → 08 Доставка: самовивіз за замовчуванням; залиті кола читаються як обрані
+- 09 Form — Labels only as placeholders; the player sits on the phone field → 09 Поля: підписи лише як підказки в полі; плеєр поверх поля телефону
+- 10 Submit — No address fields; “don’t call me” only under the button → 10 Кінець форми: немає полів адреси; «не дзвонити» лише під кнопкою
+
+Tverdokhlib Running Team (25):
+- Tverdokhlib Running Team — emblem → Емблема Tverdokhlib Running Team
+- On chalk → На крейді
+- On teal → На бірюзі
+- On orange → На помаранчі
+- On ink → На чорному
+- Oleh Tverdokhlib winning, arm raised → Олег Твердохліб перемагає з піднятою рукою
+- Traced runner silhouette → Обведений силует бігуна
+- Anatoly Tverdokhlib, head coach → Анатолій Твердохліб, головний тренер
+- Primary emblem → Основна емблема
+- Compact mark → Компактний знак
+- Clear-space module measuring the top margin → Модуль охоронного поля відмірює верхній відступ
+- Clear-space module measuring the side margin → Модуль охоронного поля відмірює бічний відступ
+- The name on the arc → Назва по дузі
+- The running track → Бігова доріжка
+- The silhouette at the finish → Силует на фініші
+- Since 2018 markers → Маркери «Since 2018»
+- Simplified emblem → Спрощена емблема
+- Don't stretch → Не можна розтягувати
+- Don't recolor → Не можна перефарбовувати
+- Don't rotate → Не можна обертати
+- Don't low contrast → Не можна: слабкий контраст
+- Ringer tee with primary emblem on the track → Футболка-рінгер з основною емблемою на біговій доріжці
+- Club socks with compact mark on the track → Клубні шкарпетки з компактним знаком на біговій доріжці
+- Club emblem → Емблема клубу
+- @tverdokhlebteam Instagram profile → Профіль @tverdokhlebteam в Instagram
+
+Language Course Landing (12):
+- Designe landing page for language courses → Дизайн лендингу для мовних курсів
+- Desktop interface — landing hero → Інтерфейс для комп’ютера: герой лендингу
+- About us — four reasons to choose the school → Про нас: чотири причини обрати школу
+- Elevate your English — package highlight card → Elevate your English: акцентна картка тарифу
+- Application form — leave an application, choose a teacher → Форма заявки: залишити заявку, обрати викладача
+- Oksana → Оксана
+- Andriy → Андрій
+- Iryna → Ірина
+- Dmytro → Дмитро
+- Ganna → Ганна
+- Vadym → Вадим
+- Alice → Аліса
+
+Race Planner (25):
+- Race Planner splash screen → Заставка Race Planner
+- Previous → Попередній
+- Next → Наступний
+- Slide → Слайд
+- Welcome → Ласкаво просимо
+- Find race → Пошук забігу
+- Event details → Деталі події
+- Quick sign up → Швидка реєстрація
+- Plan your season → Сплануй сезон
+- Your perfect run → Твій ідеальний забіг
+- Sign in → Вхід
+- Create account → Створити акаунт
+- Confirm phone → Підтвердити телефон
+- Enter SMS code → Ввести SMS-код
+- Wrong code state → Стан «неправильний код»
+- Registration successful → Реєстрацію завершено
+- Forgot password → Забутий пароль
+- Check email → Перевір пошту
+- Key screens → Ключові екрани
+- Discover races — home → Пошук забігів: головний екран
+- Schedule — upcoming events calendar → Розклад: календар найближчих подій
+- Event details — London Marathon → Деталі події: Лондонський марафон
+- Register — tickets and entry → Реєстрація: квитки й участь
+- Achievement — Marathon Master → Досягнення: Marathon Master
+- Achievements — rewards collection → Досягнення: колекція нагород
+
+Bookworm Community (7):
+- Bookworm Community homepage → Головна сторінка Bookworm Community
+- Bookworm — HOME → Bookworm: головна
+- Bookworm — DISCOVER → Bookworm: пошук книжок
+- Bookworm — MY PROFILE → Bookworm: мій профіль
+- Bookworm — SIGN UP → Bookworm: реєстрація
+- Bookworm — LOG IN → Bookworm: вхід
+- Bookworm — 404 STATE → Bookworm: стан 404
+
+IT Smart School (6):
+- Smart School dashboard — student, teacher and mentor profiles with schedule → Дашборд Smart School: профілі студента, викладача й ментора та розклад
+- Smart School dashboard — student, teacher and mentor cards with progress bars, today's schedule and next events → Дашборд Smart School: картки студента, викладача й ментора зі шкалами прогресу, розклад на сьогодні та наступні події
+- Week calendar with colour-coded time blocks for different session types → Календар на тиждень із кольоровими часовими блоками для різних типів сесій
+- Teacher's journal — sortable table of students with group, homework, attendance, projects and mark columns → Журнал викладача: таблиця студентів із сортуванням і колонками групи, домашніх завдань, відвідуваності, проєктів та оцінки
+- Messenger in light theme — conversation list and thread → Месенджер у світлій темі: список розмов і чат
+- Messenger in dark theme — conversation list and thread → Месенджер у темній темі: список розмов і чат
+
+My Eco Pharmacy (11):
+- Моя Еко Аптека logo → Логотип «Моя Еко Аптека»
+- On chalk → На крейді
+- On green → На зеленому
+- On orange → На помаранчевому
+- On ink → На чорному
+- Clear-space construction grid — the margin around the logo equals the height of the letter А → Сітка побудови охоронного поля: відступ навколо логотипа дорівнює висоті літери «А»
+- The landing page on a laptop → Лендинг на ноутбуці
+- Illuminated round shop sign with the emblem → Кругла світлова вивіска з емблемою
+- Digital citylight inviting pharmacists to join → Цифровий сітілайт, що запрошує фармацевтів у команду
+- Charity citylight supporting Ukraine's defenders → Благодійний сітілайт на підтримку Сил оборони України
+- Tote bag, mug and eco paper bag with the logo → Шопер, чашка й паперовий екопакет з логотипом
+
+## Not checked
+- A real phone, Safari, Firefox and a screen reader: every check ran in headless Chrome. Hyphens in Race Planner's pillar titles on phones (headless Chrome does not hyphenate). The clipboard's content after "copied". My Eco Pharmacy's 18 MB video on a slow network.
+- The CHARON live frame (not in the page; see the open question).
+
 ## Tests and CI
 - The page checks (every page at every size, theme and motion setting) moved from `tests/browser/` to `tests/pages/`, run by `npm run test:pages`. On GitHub they run in six jobs side by side, "Page checks (1/6)" to "(6/6)": each takes every sixth check (`PAGE_CHECKS=k/n`, `tests/lib/parts.mjs`), 75 or 76 of today's 452. `PAGES=<ids>` checks only some pages, for a quick run while one is being built. In one job they took 21 of the 27 minutes on 8 Dec 2026; part 2 adds about 400. `npm test` is now `test:site`, `test:pages` and `test:stories`.
 - The monthly check runs `npm test` in one job: its limit went from 60 to 120 minutes (40 minutes on 8 Dec 2026, about 30 more after part 2).
 - The copy test: a project's list of allowed dashes and English names (`tests/static/allowed/<id>.json`) now holds for its own pages only, and a list entry that is only "—" (Pace Tape's empty table cell) no longer lets every long dash on the site pass. No page had a dash that relied on it.
 - The 12 px check leaves out text inside a mock marked `data-scaled-mock` (Language Course on phones, decision 6, option A); `tests/browser/test-library.test.mjs` proves it covers only that marker.
 - The code rules now cover `tests/pages/` too. Tests: `tests/unit/parts.test.mjs` (each check in exactly one part; a wrong part is an error), `tests/unit/workflows.test.mjs` (parts 1/6 to 6/6, `npm test` is all three, the monthly limit).
+- With no legacy page left: the tests that needed one skip and say so (the legacy pages' analytics, consent and deployment tests; `legacy-bridge` as a whole); the soft-navigation test takes the 404 page as its page outside the list; the three analytics checks that visit every page are one test per page (58 pages no longer fit one test's time limit, and a failing page is now named).
 
 # Rebuild step 4, part 1: shared case-page parts, the four app pages and Pace Tape (2026-12-08)
 
