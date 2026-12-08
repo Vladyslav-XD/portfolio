@@ -1,0 +1,384 @@
+/* Race Planner case page: what its sections share (red kickers, the leads, the numbers, the phones), the hero with its
+   floating phone, 00 About the project, 01 the problem and the user, and the blue band of 02, in the legacy page's
+   look. K5: labels are 12 px (10 and 11 px on the legacy page); magenta text (3.9:1 on paper) is cream on the app's
+   magenta mark, and the magenta card is the app's magenta (cream on the legacy magenta had 3.9:1); the amber 03 is
+   black on an amber mark (2.3:1 on paper); the arrows on the blue band are its pale blue (white at 60 % had 3.8:1). */
+
+.case-page--race-planner .case-kicker { color: var(--red-text); }
+.case-page--race-planner .case-title { --case-title-gap: 0; }
+/* A mark reaches out to the sides, so its text stands where the legacy text stood. */
+.case-page--race-planner .rp-kicker--mark {
+  width: fit-content;
+  margin-left: -6px;
+  margin-right: -6px;
+  padding: 1px 6px;
+  background: var(--rp-magenta);
+  color: var(--cream);
+}
+
+/* The lead under a title. A section sets --rp-lead-width and --rp-lead-margin where its legacy lead had others. */
+.rp-lead {
+  max-width: var(--rp-lead-width, 660px);
+  margin: var(--rp-lead-margin, 22px 0 40px);
+  font-weight: 500;
+  font-size: var(--text-16);
+  line-height: 1.6;
+  color: var(--muted);
+}
+/* Beside the app's screens the leads are a darker grey, 15 px. */
+.rp-lead--app {
+  font-size: var(--text-15);
+  color: var(--rp-lead);
+}
+/* "Shown in the app’s own visual language". */
+.rp-note {
+  margin: 0 0 22px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  color: var(--muted);
+}
+.rp-square {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+}
+.rp-square--magenta { background: var(--rp-mag); }
+.rp-square--green {
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  background: var(--rp-green);
+}
+
+/* A number in its tone; magenta and amber are marks. */
+.rp-tone--red { color: var(--red-text); }
+.rp-tone--blue { color: var(--blue-text); }
+.rp-tone--ink { color: var(--ink); }
+.rp-tone--magenta,
+.rp-tone--amber {
+  width: fit-content;
+  margin-left: -.3em;
+  margin-right: -.3em;
+  padding: 0 .3em;
+}
+.rp-tone--magenta {
+  background: var(--rp-magenta);
+  color: var(--cream);
+}
+.rp-tone--amber {
+  background: var(--rp-amber);
+  color: var(--black);
+}
+
+/* A phone: its body with rims, the screen inside, the notch on top. */
+.rp-phone { position: relative; }
+.rp-phone__body,
+.rp-phone__screen { position: absolute; }
+.rp-phone__body { inset: 0; }
+.rp-phone__screen { overflow: hidden; }
+.rp-phone__notch {
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  background: var(--rp-phone);
+}
+.rp-phone__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* The hero: the app on the left, its splash screen on a floating phone on red stripes on the right. */
+.rp-hero {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: var(--space-5);
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.rp-hero__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 640px;
+  padding: 60px 48px;
+  background: var(--surface);
+}
+.rp-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--muted);
+}
+.rp-hero__title {
+  margin: var(--space-24) 0 0;
+  font-weight: 900;
+  font-size: clamp(46px, 6.2vw, 96px);
+  line-height: .84;
+  letter-spacing: -.03em;
+}
+.rp-hero__lead {
+  max-width: 480px;
+  margin: 26px 0 0;
+  font-weight: 500;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.45;
+}
+.rp-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  margin: 36px 0 0;
+  font-size: var(--text-12);
+}
+.rp-hero__fact-label {
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.rp-hero__fact-text { margin: 5px 0 0; }
+.rp-hero__panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 640px;
+  padding: 44px;
+  overflow: hidden;
+  background: var(--red);
+}
+.rp-hero__stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, transparent 0, transparent 26px, var(--rp-cream-16) 26px, var(--rp-cream-16) 28px);
+}
+/* The phone floats up and back once, in under 5 s (the legacy page floated it for ever); not with reduced motion. */
+.rp-phone--hero {
+  width: clamp(230px, 26vw, 290px);
+  aspect-ratio: 452 / 970;
+  animation: rp-float 4.8s ease-in-out both;
+}
+.rp-phone--hero .rp-phone__body {
+  border-radius: 46px;
+  background: var(--rp-phone);
+  box-shadow: 0 30px 60px var(--rp-shadow-hero), inset 0 0 0 2px var(--rp-phone-ring);
+}
+.rp-phone--hero .rp-phone__screen {
+  inset: 10px;
+  border-radius: 37px;
+  background: var(--rp-screen);
+}
+.rp-phone--hero .rp-phone__notch {
+  top: 19px;
+  width: 74px;
+  height: 20px;
+  border-radius: 12px;
+}
+@keyframes rp-float {
+  50% { transform: translateY(-12px); }
+}
+html[data-kept] .rp-phone--hero { animation: none; }
+
+/* 00 About the project: the title beside two paragraphs. */
+.rp-about__grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 48px;
+  align-items: start;
+}
+.rp-about .case-title {
+  max-width: 420px;
+  font-size: clamp(28px, 3.6vw, 46px);
+}
+.rp-about__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-22);
+  max-width: 620px;
+}
+.rp-about__lead {
+  margin: 0;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.rp-about__lead + .rp-about__lead { color: var(--muted); }
+
+/* 01 The problem beside the user, 5 px of rule between them. */
+.rp-problem {
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--paper);
+}
+.rp-problem__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  background: var(--rule);
+}
+.rp-problem__side {
+  padding: 64px 48px;
+  background: var(--surface);
+}
+.rp-problem .case-title,
+.rp-user__title {
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.rp-problem .case-title {
+  max-width: 460px;
+  margin-bottom: 30px;
+}
+.rp-problem__points {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.rp-problem__point {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-16);
+  padding: 18px var(--space-20);
+  background: var(--surface);
+}
+.rp-problem__number {
+  min-width: 24px;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  font-size: var(--text-15);
+}
+.rp-problem__number.rp-tone--amber { min-width: calc(24px + .6em); }
+.rp-problem__text {
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+.rp-user {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 64px 48px;
+  background: var(--rp-magenta);
+  color: var(--cream);
+}
+.rp-user__kicker {
+  margin: 0 0 18px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+}
+.rp-user__title {
+  margin: 0 0 var(--space-22);
+  font-weight: 800;
+}
+.rp-user__text {
+  margin: 0;
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--rp-pink-pale);
+}
+.rp-user__needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  margin: 30px 0 0;
+  padding: 0;
+  font-size: var(--text-12);
+  list-style: none;
+}
+.rp-user__need {
+  padding: 7px var(--space-12);
+  border: var(--rule-hair) solid var(--cream);
+}
+
+/* 02 The product goal: a blue band that wipes in from the left when the page opens. */
+.rp-goal {
+  padding: 80px 48px;
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--blue);
+  color: var(--cream);
+  animation: case-wipe .9s var(--ease-settle) both;
+}
+html[data-kept] .rp-goal { animation: none; }
+.rp-goal__head {
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+}
+.rp-goal__kicker {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+  color: var(--rp-blue-pale);
+}
+.rp-goal__title {
+  margin: var(--space-20) auto 0;
+  font-weight: 900;
+  font-size: clamp(30px, 5vw, 70px);
+  line-height: .96;
+  letter-spacing: -.02em;
+}
+.rp-goal__values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  max-width: 980px;
+  margin: 48px auto 0;
+  border: var(--rule-mid) solid var(--rp-cream-28);
+  background: var(--rp-cream-28);
+}
+.rp-goal__value {
+  padding: 30px 28px;
+  background: var(--blue);
+}
+.rp-goal__label {
+  margin: 0 0 var(--space-14);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--rp-blue-pale);
+}
+.rp-goal__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rp-goal__item {
+  display: flex;
+  gap: var(--space-12);
+  font-weight: 600;
+  font-size: var(--text-16);
+  line-height: 1.4;
+}
+.rp-goal__arrow { color: var(--rp-blue-pale); }
+
+@media (max-width: 900px) {
+  /* The legacy page padded every section 20 px at the sides, the hero and the problem too: the rule (the hero) and
+     the paper (the problem) show at their edges. */
+  .rp-hero,
+  .rp-problem,
+  .rp-goal { padding-left: var(--space-20); padding-right: var(--space-20); }
+  .rp-hero,
+  .rp-about__grid,
+  .rp-problem__grid,
+  .rp-goal__values { grid-template-columns: 1fr; }
+  .rp-hero__main,
+  .rp-problem__side,
+  .rp-user { padding-left: var(--space-20); padding-right: var(--space-20); }
+  .rp-goal__value { padding-left: var(--space-20); padding-right: var(--space-20); }
+}

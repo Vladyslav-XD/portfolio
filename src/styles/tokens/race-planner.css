@@ -4,4 +4,36 @@
   /* Race Planner: the app's magenta and the dark ground of its screens. */
   --rp-magenta: #C20092;
   --rp-ground: #1C1D1D;
+  /* Race Planner case page: the legacy page's magenta, green and amber, as shapes and large letters (K5: text on
+     them, or small text in them, is the app's magenta, ink or black instead); the pale blue and the pale pink on its
+     blue band and its magenta card; the grey of the leads beside the app's screens (the muted grey in the dark theme,
+     where it had 2.5:1); the red tint of the chosen step (none in the light theme, where its red number had 4.1:1). */
+  --rp-mag: #E5009C;
+  --rp-green: #1F8A5B;
+  --rp-amber: #D99000;
+  --rp-blue-pale: #C5CFFB;
+  --rp-pink-pale: #FBE6F5;
+  --rp-cream-28: rgba(244, 241, 232, .28);
+  --rp-cream-16: rgba(244, 241, 232, .16);
+  --rp-lead: #5b5546;
+  --rp-step-tint: transparent;
+  /* The phones the screens sit in: body, rims, screen ground, notch, and their shadows; the scrollbar of the row. */
+  --rp-phone: #0a0a0c;
+  --rp-phone-ring: #3a3a40;
+  --rp-phone-body: #0c0c0e;
+  --rp-phone-edge: #2a2a2e;
+  --rp-phone-rim: #050506;
+  --rp-screen: #1c1a16;
+  --rp-screen-deep: #161412;
+  --rp-shadow-hero: rgba(0, 0, 0, .4);
+  --rp-shadow-deep: rgba(0, 0, 0, .55);
+  --rp-shadow-soft: rgba(20, 17, 11, .14);
+  --rp-shadow-key: rgba(20, 17, 11, .26);
+  --rp-shadow-step: rgba(20, 17, 11, .3);
+  --rp-thumb: #3a342a;
+}
+
+:root[data-theme="dark"] {
+  --rp-lead: var(--muted);
+  --rp-step-tint: rgba(214, 35, 26, .07);
 }

@@ -1,0 +1,645 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+ "texts": [
+  {
+   "en": "MOBILE APP · UX / UI · DEC 2024",
+   "uk": "МОБ. ЗАСТОСУНОК · UX / UI · ГРУ 2024"
+  },
+  {
+   "both": "Race"
+  },
+  {
+   "both": "Planner"
+  },
+  {
+   "en": "Your personal assistant for discovering and registering for running events worldwide — choose a race, manage sign-up, and stay motivated to the start line.",
+   "uk": "Твій персональний асистент для пошуку й реєстрації на бігові забіги по всьому світу — обери старт, керуй реєстрацією та лишайся в мотивації аж до старту."
+  },
+  {
+   "en": "ROLE",
+   "uk": "РОЛЬ"
+  },
+  {
+   "en": "UX / UI Design · Logo & visual identity",
+   "uk": "UX / UI дизайн · Лого та візуальна ідентика"
+  },
+  {
+   "en": "PLATFORM",
+   "uk": "ПЛАТФОРМА"
+  },
+  {
+   "both": "iOS · Android"
+  },
+  {
+   "en": "TYPE",
+   "uk": "ТИП"
+  },
+  {
+   "en": "Product concept",
+   "uk": "Концепт продукту"
+  },
+  {
+   "both": "00 / ABOUT THE PROJECT"
+  },
+  {
+   "en": "A tool that saves time, inspires progress and keeps runners running.",
+   "uk": "Інструмент, що економить час, надихає на прогрес і тримає бігунів у русі."
+  },
+  {
+   "en": "Race Planner is designed to revolutionise how runners plan and participate in events. Inspired by the challenges athletes face, the project bridges the gap between training and race day — providing a seamless platform for discovering events, simplifying registration, and enhancing motivation with personalised achievements.",
+   "uk": "Race Planner покликаний змінити те, як бігуни планують і беруть участь у забігах. Натхненний викликами, з якими стикаються спортсмени, проєкт долає розрив між тренуваннями й днем старту — даючи цілісну платформу для пошуку подій, спрощення реєстрації та підсилення мотивації персональними досягненнями."
+  },
+  {
+   "en": "Through detailed research and collaboration with runners and race organisers, the goal was to create a tool that saves time, inspires progress, and fosters a vibrant community — ensuring every runner reaches their goals with confidence.",
+   "uk": "Через ґрунтовне дослідження та співпрацю з бігунами й організаторами забігів мета була створити інструмент, що економить час, надихає на прогрес і будує живу спільноту — щоб кожен бігун упевнено досягав своїх цілей."
+  },
+  {
+   "both": "01 / THE PROBLEM"
+  },
+  {
+   "en": "Runners are everywhere. The races are scattered.",
+   "uk": "Бігунів багато. Забіги — розкидані."
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "Difficulty finding events that suit a runner’s goals and preferences.",
+   "uk": "Складно знайти події, що відповідають цілям і вподобанням бігуна."
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "Tedious, clunky registration processes with no saved details.",
+   "uk": "Втомливі, незручні процеси реєстрації без збережених даних."
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "Lack of personalised motivation and tools to track progress.",
+   "uk": "Брак персональної мотивації та інструментів для відстеження прогресу."
+  },
+  {
+   "both": "04"
+  },
+  {
+   "en": "Challenges in managing travel and race-day logistics.",
+   "uk": "Складнощі з організацією поїздки та логістики дня старту."
+  },
+  {
+   "en": "01 / THE USER",
+   "uk": "01 / КОРИСТУВАЧ"
+  },
+  {
+   "en": "The passionate runner.",
+   "uk": "Захоплений бігун."
+  },
+  {
+   "en": "A runner who wants a convenient app to discover events worldwide. They value intuitive filters for location, distance and date that make it easy to find races that fit — plus calendar integration and reminders so they never miss an event.",
+   "uk": "Бігун, якому потрібен зручний застосунок для пошуку подій у всьому світі. Він цінує інтуїтивні фільтри за локацією, дистанцією й датою, щоб легко знаходити «свої» забіги — а ще інтеграцію з календарем і нагадування, щоб не пропустити жодну подію."
+  },
+  {
+   "en": "Discover",
+   "uk": "Пошук"
+  },
+  {
+   "en": "Compare",
+   "uk": "Порівняння"
+  },
+  {
+   "en": "Register",
+   "uk": "Реєстрація"
+  },
+  {
+   "en": "Stay motivated",
+   "uk": "Мотивація"
+  },
+  {
+   "both": "02 / PRODUCT GOAL"
+  },
+  {
+   "en": "One place to find a race, register for it, and stay on track.",
+   "uk": "Одне місце, щоб знайти забіг, зареєструватися й лишатися в графіку."
+  },
+  {
+   "en": "VALUE · FOR RUNNERS",
+   "uk": "ЦІННІСТЬ · ДЛЯ БІГУНІВ"
+  },
+  {
+   "en": "Save time with effortless planning",
+   "uk": "Економія часу завдяки легкому плануванню"
+  },
+  {
+   "en": "Stay motivated with personalised achievements",
+   "uk": "Мотивація через персональні досягнення"
+  },
+  {
+   "en": "Build connections within the running community",
+   "uk": "Зв’язки всередині бігової спільноти"
+  },
+  {
+   "en": "VALUE · FOR ORGANISERS",
+   "uk": "ЦІННІСТЬ · ДЛЯ ОРГАНІЗАТОРІВ"
+  },
+  {
+   "en": "Boost event visibility",
+   "uk": "Підвищення видимості події"
+  },
+  {
+   "en": "Simplify registrations and participant engagement",
+   "uk": "Спрощення реєстрацій і залучення учасників"
+  },
+  {
+   "en": "Enhance participant satisfaction",
+   "uk": "Підвищення задоволеності учасників"
+  },
+  {
+   "both": "03 / RESEARCH · COMPETITOR ANALYSIS"
+  },
+  {
+   "en": "I benchmarked the apps runners already use.",
+   "uk": "Я порівняв застосунки, якими бігуни вже користуються."
+  },
+  {
+   "en": "Before designing, I analysed leading event and activity apps across user experience, content, functionality and reviews — to find the gap none of them filled for runners.",
+   "uk": "Перед дизайном я проаналізував провідні застосунки для подій та активностей за досвідом, контентом, функціоналом і відгуками — щоб знайти прогалину, яку жоден із них не закриває для бігунів."
+  },
+  {
+   "both": "Spocort"
+  },
+  {
+   "en": "Athletes, coaches & fitness enthusiasts improving training and connecting with peers.",
+   "uk": "Спортсмени, тренери й любителі фітнесу, що покращують тренування та спілкуються."
+  },
+  {
+   "en": "STRENGTH",
+   "uk": "СИЛЬНО"
+  },
+  {
+   "en": "Clear icons and imagery aid navigation.",
+   "uk": "Зрозумілі іконки та зображення допомагають навігації."
+  },
+  {
+   "en": "GAP",
+   "uk": "ПРОГАЛИНА"
+  },
+  {
+   "en": "Interface feels overloaded for new users; event search and filtering need work.",
+   "uk": "Інтерфейс перевантажений для новачків; пошук і фільтри подій потребують доопрацювання."
+  },
+  {
+   "both": "Strava"
+  },
+  {
+   "en": "Runners, cyclists & swimmers tracking workouts and competing with friends.",
+   "uk": "Бігуни, велосипедисти й плавці, що відстежують тренування й змагаються з друзями."
+  },
+  {
+   "en": "Intuitive, map-based design with detailed analytics and clean visuals.",
+   "uk": "Інтуїтивний дизайн на основі карт із детальною аналітикою та чистим візуалом."
+  },
+  {
+   "en": "Focused on individual activities, not events — limited event information.",
+   "uk": "Сфокусований на індивідуальних активностях, а не подіях — обмаль інформації про забіги."
+  },
+  {
+   "both": "AreaLive"
+  },
+  {
+   "en": "Athletes & fans looking for live streams and sporting events.",
+   "uk": "Спортсмени й фанати, що шукають трансляції та спортивні події."
+  },
+  {
+   "en": "Effective event search by location; modern, appealing visuals.",
+   "uk": "Ефективний пошук подій за локацією; сучасний привабливий візуал."
+  },
+  {
+   "en": "Built for viewing, not participating; event info hard to navigate.",
+   "uk": "Створений для перегляду, а не участі; інформацію про події складно опанувати."
+  },
+  {
+   "both": "Eventbrite"
+  },
+  {
+   "en": "General public booking events of all kinds, including sports.",
+   "uk": "Широка аудиторія, що бронює події всіх типів, зокрема спортивні."
+  },
+  {
+   "en": "Intuitive filtering by category, date and location; up-to-date content.",
+   "uk": "Інтуїтивні фільтри за категорією, датою й локацією; актуальний контент."
+  },
+  {
+   "en": "Running events aren’t a dedicated category; sport filters lack precision.",
+   "uk": "Бігові події не виділені окремо; спортивні фільтри недостатньо точні."
+  },
+  {
+   "en": "The gap: none combine race discovery, in-app registration and runner motivation in one focused place. That became Race Planner’s wedge.",
+   "uk": "Прогалина: жоден не поєднує пошук забігів, реєстрацію в застосунку та мотивацію бігуна в одному сфокусованому місці. Саме це стало нішею Race Planner."
+  },
+  {
+   "both": "04 / USER FLOW"
+  },
+  {
+   "en": "From “I want to run a race” to a confirmed spot.",
+   "uk": "Від «хочу пробігти забіг» до підтвердженого місця."
+  },
+  {
+   "en": "I mapped the full journey — discovery, registration and verification — including every decision and branch, so onboarding and event participation stay seamless.",
+   "uk": "Я змапив увесь шлях — пошук, реєстрацію та верифікацію — з кожним рішенням і відгалуженням, щоб онбординг і участь у події лишались безшовними."
+  },
+  {
+   "both": "A"
+  },
+  {
+   "en": "DISCOVER",
+   "uk": "ПОШУК"
+  },
+  {
+   "en": "Open app",
+   "uk": "Відкрити застосунок"
+  },
+  {
+   "en": "Onboarding",
+   "uk": "Онбординг"
+  },
+  {
+   "en": "Allow location?",
+   "uk": "Дозвіл геолокації?"
+  },
+  {
+   "en": "YES",
+   "uk": "ТАК"
+  },
+  {
+   "en": "Event list near you",
+   "uk": "Список подій поруч"
+  },
+  {
+   "en": "NO",
+   "uk": "НІ"
+  },
+  {
+   "en": "Browse & filter",
+   "uk": "Огляд і фільтр"
+  },
+  {
+   "en": "Select event",
+   "uk": "Обрати подію"
+  },
+  {
+   "en": "Read event info",
+   "uk": "Деталі події"
+  },
+  {
+   "both": "B"
+  },
+  {
+   "en": "REGISTER",
+   "uk": "РЕЄСТРАЦІЯ"
+  },
+  {
+   "en": "Tap “Register”",
+   "uk": "Натиснути «Реєстрація»"
+  },
+  {
+   "en": "Have an account?",
+   "uk": "Є акаунт?"
+  },
+  {
+   "en": "Pay & confirm",
+   "uk": "Оплата й підтвердження"
+  },
+  {
+   "en": "Create account",
+   "uk": "Створити акаунт"
+  },
+  {
+   "en": "AUTHORISE VIA",
+   "uk": "АВТОРИЗАЦІЯ ЧЕРЕЗ"
+  },
+  {
+   "both": "Telegram"
+  },
+  {
+   "both": "Viber"
+  },
+  {
+   "both": "SMS"
+  },
+  {
+   "both": "C"
+  },
+  {
+   "en": "VERIFY & CONFIRM",
+   "uk": "ВЕРИФІКАЦІЯ"
+  },
+  {
+   "en": "Enter phone",
+   "uk": "Ввести телефон"
+  },
+  {
+   "en": "SMS code received?",
+   "uk": "SMS-код отримано?"
+  },
+  {
+   "en": "Enter SMS code",
+   "uk": "Ввести SMS-код"
+  },
+  {
+   "en": "Code correct?",
+   "uk": "Код вірний?"
+  },
+  {
+   "en": "Confirmation",
+   "uk": "Підтвердження"
+  },
+  {
+   "both": "DONE!"
+  },
+  {
+   "both": "05 / THE SOLUTION"
+  },
+  {
+   "en": "Four pillars. Discover, register, motivate, manage.",
+   "uk": "Чотири опори. Знайти, зареєструвати, мотивувати, керувати."
+  },
+  {
+   "en": "Race Planner addresses every challenge with four connected jobs — so a runner always knows where discovery ends and registration begins.",
+   "uk": "Race Planner закриває кожен виклик чотирма пов’язаними задачами — тож бігун завжди знає, де закінчується пошук і починається реєстрація."
+  },
+  {
+   "en": "Comprehensive Search",
+   "uk": "Повний пошук"
+  },
+  {
+   "en": "Find races globally, tailored to distance, date, location and goals.",
+   "uk": "Пошук забігів у світі за дистанцією, датою, локацією та цілями."
+  },
+  {
+   "en": "Simplified Registration",
+   "uk": "Проста реєстрація"
+  },
+  {
+   "en": "Sign up directly in the app, with saved details and clear status.",
+   "uk": "Реєстрація прямо в застосунку зі збереженими даними й чітким статусом."
+  },
+  {
+   "en": "Personalised Motivation",
+   "uk": "Персональна мотивація"
+  },
+  {
+   "en": "Achievements and progress tracking that keep the goal alive.",
+   "uk": "Досягнення та відстеження прогресу, що тримають ціль живою."
+  },
+  {
+   "en": "Race Logistics",
+   "uk": "Логістика забігу"
+  },
+  {
+   "en": "Budgeting and scheduling tools to manage travel and race day.",
+   "uk": "Інструменти бюджету й розкладу для поїздки та дня старту."
+  },
+  {
+   "both": "06 / ONBOARDING"
+  },
+  {
+   "en": "Shown in the app’s own visual language",
+   "uk": "У власній візуальній мові застосунку"
+  },
+  {
+   "en": "Welcome aboard",
+   "uk": "Ласкаво просимо"
+  },
+  {
+   "en": "Your personal assistant for discovering and registering for races worldwide.",
+   "uk": "Твій персональний асистент для пошуку й реєстрації на забіги по всьому світу."
+  },
+  {
+   "en": "Find your race",
+   "uk": "Знайди свій забіг"
+  },
+  {
+   "en": "Search for races that suit you. Filter by distance, location, date and event type.",
+   "uk": "Шукай забіги, що пасують саме тобі. Фільтри за дистанцією, локацією, датою та типом."
+  },
+  {
+   "en": "Know every detail",
+   "uk": "Знай усі деталі"
+  },
+  {
+   "en": "Routes, entry conditions and reviews from other runners — all in one place.",
+   "uk": "Маршрути, умови участі та відгуки інших бігунів — усе в одному місці."
+  },
+  {
+   "en": "Sign up in a tap",
+   "uk": "Реєстрація в один тап"
+  },
+  {
+   "en": "Register for your favourite events in just a few taps. No hassle, just running.",
+   "uk": "Реєструйся на улюблені події за кілька тапів. Жодних складнощів — лише біг."
+  },
+  {
+   "en": "Plan your season",
+   "uk": "Сплануй сезон"
+  },
+  {
+   "en": "Create a personal race calendar and get ready for new achievements.",
+   "uk": "Створи персональний календар забігів і готуйся до нових досягнень."
+  },
+  {
+   "en": "Your perfect run",
+   "uk": "Твій ідеальний забіг"
+  },
+  {
+   "en": "Just a tap away. Engaging animation and bold type reflect unstoppable momentum.",
+   "uk": "Лише один тап. Жива анімація та сміливий шрифт передають невпинний рух."
+  },
+  {
+   "both": "01 / 06"
+  },
+  {
+   "both": "07 / SIGN IN, REGISTRATION & RECOVERY"
+  },
+  {
+   "en": "Effortless ways in — designed for the moments that usually break.",
+   "uk": "Легкі способи увійти — для моментів, які зазвичай ламаються."
+  },
+  {
+   "en": "Step through the real registration and recovery journeys — including incorrect-input states, so users always get immediate feedback.",
+   "uk": "Пройди реальні сценарії реєстрації та відновлення — разом зі станами помилкового вводу, щоб користувач завжди отримував зворотний зв’язок."
+  },
+  {
+   "en": "REGISTRATION",
+   "uk": "РЕЄСТРАЦІЯ"
+  },
+  {
+   "en": "PASSWORD RECOVERY",
+   "uk": "ВІДНОВЛЕННЯ"
+  },
+  {
+   "both": "08 / KEY SCREENS"
+  },
+  {
+   "en": "The product, at a glance.",
+   "uk": "Продукт з першого погляду."
+  },
+  {
+   "en": "Discovery, registration and personalised motivation — the screens that pitch Race Planner in seconds.",
+   "uk": "Пошук, реєстрація та персональна мотивація — екрани, що презентують Race Planner за секунди."
+  },
+  {
+   "en": "↔ scroll to explore",
+   "uk": "↔ гортай, щоб переглянути"
+  },
+  {
+   "en": "Find your perfect race",
+   "uk": "Знайди свій ідеальний забіг"
+  },
+  {
+   "en": "Search and filter by distance, location and event type.",
+   "uk": "Пошук і фільтри за дистанцією, локацією й типом події."
+  },
+  {
+   "en": "Stay organised",
+   "uk": "Тримай усе під контролем"
+  },
+  {
+   "en": "A personal race calendar with reminders so you never miss a start.",
+   "uk": "Персональний календар забігів із нагадуваннями, щоб не пропустити старт."
+  },
+  {
+   "en": "Routes, entry conditions and reviews from other runners.",
+   "uk": "Маршрути, умови участі та відгуки інших бігунів."
+  },
+  {
+   "en": "Fast event signup",
+   "uk": "Швидка реєстрація на подію"
+  },
+  {
+   "en": "Register in-app and see exactly what your entry includes.",
+   "uk": "Реєстрація прямо в застосунку — і чітко видно, що входить у пакет."
+  },
+  {
+   "both": "05"
+  },
+  {
+   "en": "Achieve your goals",
+   "uk": "Досягай своїх цілей"
+  },
+  {
+   "en": "Personalised milestones celebrate every finish line.",
+   "uk": "Персональні віхи святкують кожну фінішну пряму."
+  },
+  {
+   "both": "06"
+  },
+  {
+   "en": "Stay inspired",
+   "uk": "Лишайся натхненним"
+  },
+  {
+   "en": "A growing collection of rewards keeps the motivation alive.",
+   "uk": "Зростаюча колекція нагород тримає мотивацію живою."
+  },
+  {
+   "en": "LIKE WHAT YOU SEE?",
+   "uk": "СПОДОБАЛОСЬ?"
+  },
+  {
+   "en": "Let’s build your product next.",
+   "uk": "Зробімо твій продукт наступним."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "Language Course Landing"
+  },
+  {
+   "en": "Sign in",
+   "uk": "Вхід"
+  },
+  {
+   "en": "Email, password or social — Apple, Google or email.",
+   "uk": "Email, пароль або соцмережі — Apple, Google чи email."
+  },
+  {
+   "en": "Quick sign-up with email and password confirmation.",
+   "uk": "Швидка реєстрація з email і підтвердженням пароля."
+  },
+  {
+   "en": "Confirm phone",
+   "uk": "Підтвердити телефон"
+  },
+  {
+   "en": "Choose the country code and enter the phone number.",
+   "uk": "Обери код країни та введи номер телефону."
+  },
+  {
+   "en": "Enter the activation code sent to the phone.",
+   "uk": "Введи код активації, надісланий на телефон."
+  },
+  {
+   "en": "Wrong-code state",
+   "uk": "Стан «невірний код»"
+  },
+  {
+   "en": "A clear inline error so users can recover instantly.",
+   "uk": "Чітка інлайн-помилка, щоб користувач одразу виправився."
+  },
+  {
+   "en": "Success",
+   "uk": "Готово"
+  },
+  {
+   "en": "“Welcome, Kenji!” — registration is complete.",
+   "uk": "«Welcome, Kenji!» — реєстрація завершена."
+  },
+  {
+   "en": "Forgot password",
+   "uk": "Забули пароль"
+  },
+  {
+   "en": "Enter the email associated with your account.",
+   "uk": "Введи email, прив’язаний до акаунта."
+  },
+  {
+   "en": "Check email",
+   "uk": "Перевір пошту"
+  },
+  {
+   "en": "Enter the code we sent to verify and reset.",
+   "uk": "Введи код, який ми надіслали, щоб підтвердити й скинути."
+  }
+ ],
+ "alts": [
+  "Race Planner splash screen",
+  "Welcome",
+  "Find race",
+  "Event details",
+  "Quick sign up",
+  "Plan your season",
+  "Your perfect run",
+  "Sign in",
+  "Create account",
+  "Confirm phone",
+  "Enter SMS code",
+  "Wrong code state",
+  "Registration successful",
+  "Forgot password",
+  "Check email",
+  "Discover races — home",
+  "Schedule — upcoming events calendar",
+  "Event details — London Marathon",
+  "Register — tickets and entry",
+  "Achievement — Marathon Master",
+  "Achievements — rewards collection"
+ ]
+}
