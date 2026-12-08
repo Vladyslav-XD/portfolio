@@ -8,14 +8,28 @@ import { builtPages, readDist, readTree, requireDist } from '../lib/site.mjs';
 
 requireDist();
 
-const allowed = JSON.parse(readFileSync(new URL('./allowed.json', import.meta.url), 'utf8'));
+const site = JSON.parse(readFileSync(new URL('./allowed.json', import.meta.url), 'utf8'));
 // Each project keeps its own list next to it, for its phone story and its case page, and so does each app page
 // (tests/static/allowed/<id>.json: { dashes, latinOnUkrainianPages }). The case pages and the app pages keep the legacy
-// pages' texts word for word, long dashes and English names included (rebuild step 4).
-const storyLists = new URL('./allowed/', import.meta.url);
-for (const file of readdirSync(storyLists).filter((name) => name.endsWith('.json'))) {
-  const list = JSON.parse(readFileSync(new URL(file, storyLists), 'utf8'));
-  for (const key of ['dashes', 'latinOnUkrainianPages']) allowed[key].allowed.push(...list[key]);
+// pages' texts word for word, long dashes and English names included (rebuild step 4). A project's list holds for its
+// own pages only; the site's list (allowed.json) for every page.
+const projectLists = new URL('./allowed/', import.meta.url);
+const lists = Object.fromEntries(readdirSync(projectLists).filter((name) => name.endsWith('.json')).map((file) => [file.replace(/\.json$/, ''), JSON.parse(readFileSync(new URL(file, projectLists), 'utf8'))]));
+
+/** The allowed texts of one kind on a page: the site's, and its project's (a story `story-<id>` takes `<id>.json`). */
+function allowedOn(built, key) {
+  const own = lists[built.id.replace(/^story-/, '')];
+  return [...site[key].allowed, ...(own ? own[key] : [])];
+}
+
+/**
+ * True when no long dash is left in `text` once the allowed phrases are taken out. A phrase that is only dashes, such
+ * as the "—" of an empty table cell, allows a text that is exactly that, never a dash inside other words.
+ */
+function dashesAllowed(text, phrases) {
+  if (phrases.includes(text)) return true;
+  const rest = phrases.filter((phrase) => /[^—\s]/.test(phrase)).reduce((left, phrase) => left.split(phrase).join(''), text);
+  return !rest.includes('—');
 }
 const TEXT_ATTRIBUTES = /^(alt|title|content|aria-label|data-title|data-medium|data-label-.+)$/;
 
@@ -40,9 +54,9 @@ function copyOf(root) {
 
 for (const built of builtPages) {
   test(`${built.url}: no long dash outside the allowed list`, () => {
+    const phrases = allowedOn(built, 'dashes');
     for (const text of copyOf(readTree(built.file))) {
-      const rest = allowed.dashes.allowed.reduce((left, phrase) => left.split(phrase).join(''), text);
-      assert.ok(!rest.includes('—'), `"${text}" has a long dash that is not on the list in tests/static/allowed.json`);
+      assert.ok(dashesAllowed(text, phrases), `"${text}" has a long dash that is on neither tests/static/allowed.json nor the page's own list in tests/static/allowed/`);
     }
   });
 }
@@ -55,14 +69,14 @@ for (const built of builtPages.filter((page) => page.lang === 'uk')) {
     for (const node of head) {
       const text = node.tag === 'title' ? node.children.map((child) => child.text).join('') : node.attrs.content;
       const ukrainian = /[А-Яа-яІіЇїЄєҐґ]/.test(text);
-      assert.ok(ukrainian || allowed.latinOnUkrainianPages.allowed.includes(text), `${node.tag === 'title' ? 'title' : node.attrs.name || node.attrs.property} is "${text}"`);
+      assert.ok(ukrainian || allowedOn(built, 'latinOnUkrainianPages').includes(text), `${node.tag === 'title' ? 'title' : node.attrs.name || node.attrs.property} is "${text}"`);
     }
   });
 
   test(`${built.url}: no English text left`, () => {
     for (const text of copyOf(readTree(built.file))) {
       const latinOnly = /[A-Za-z]{2,}/.test(text) && !/[А-Яа-яІіЇїЄєҐґ]/.test(text);
-      if (latinOnly) assert.ok(allowed.latinOnUkrainianPages.allowed.includes(text), `"${text}" is in Latin letters on a Ukrainian page and is not on the list in tests/static/allowed.json`);
+      if (latinOnly) assert.ok(allowedOn(built, 'latinOnUkrainianPages').includes(text), `"${text}" is in Latin letters on a Ukrainian page and is on neither tests/static/allowed.json nor the page's own list`);
     }
   });
 }

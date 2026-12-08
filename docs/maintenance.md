@@ -61,7 +61,7 @@ npm run build && node --test "tests/live/*.test.mjs"
 - `pages`: document basics, canonical and hreflang, link previews (Open Graph and X card), no inline styles or scripts (structured data is the one block allowed, in `<head>`), unique ids, images with alt, width and height, complete buttons and links, spoken names that contain the visible text, landmarks, one h1, heading order, skip link, language link, dialogs.
 - `links`: every address and `#anchor` on a rebuilt page exists.
 - `twins`: every English page has a Ukrainian page with the same structure.
-- `copy`: no long dash outside `tests/static/allowed.json` and the stories' own lists `tests/static/allowed/<id>.json` (each story's Latin names and quotes as its Ukrainian boards show them); no English left on Ukrainian pages.
+- `copy`: no long dash outside `tests/static/allowed.json` (every page) and the project's own list `tests/static/allowed/<id>.json` (its story, its case page or its app page only: the Latin names and quotes the legacy page and the Ukrainian boards show). A list entry that is only a dash, such as an empty table cell, allows exactly that text and no dash inside other words; no English left on Ukrainian pages.
 - `budgets`: HTML, CSS and JS sizes per page; hashed names.
 - `scripts`: every published script parses; no script or style sheet names another host.
 - `unused`: every file in `dist/` is used by something, or is on the generated list of unreferenced legacy files.
