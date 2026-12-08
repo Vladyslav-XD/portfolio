@@ -4,6 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn, centreOf, settle, startBrowser, tapOn } from '../lib/browser.mjs';
 import { readDist } from '../lib/site.mjs';
+import { legacyRoutes } from '../../src/data/site.mjs';
 import { QUIET_MS, untilEqual } from '../lib/wait.mjs';
 
 // A second kind of page for the tests: the Ukrainian Paintings page with its own style sheet and entry module.
@@ -260,10 +261,12 @@ test('legacy pages, new tabs, modified clicks and anchors are left to the browse
   await page.evaluate(`document.querySelector('.skip-link').focus()`);
   await page.press('Enter');
   await untilEqual(page, '[location.pathname, location.hash, window.__mark, window.__pushed.length]', ['/art.html', '#main', mark, 0], 'the skip link is an anchor on this page');
-  // Paintings links to no legacy page itself; the home page does (its case pages), so one of those links is borrowed.
-  await page.evaluate(`document.querySelector('.site-footer__home').setAttribute('href', '/mocktail-finder.html')`);
+  // Paintings links to no legacy page itself, so a link is borrowed: to a legacy page while one is left, then to the
+  // 404 page, which is not in the list of soft pages either.
+  const outside = Object.values(legacyRoutes)[0] || '/404.html';
+  await page.evaluate(`document.querySelector('.site-footer__home').setAttribute('href', '${outside}')`);
   await clickOn(page, '.site-footer__home');
-  assert.ok(await until(page, `location.pathname === '/mocktail-finder.html' && window.__mark !== ${mark}`), 'a link to a legacy page is a normal load');
+  assert.ok(await until(page, `location.pathname === '${outside}' && window.__mark !== ${mark}`), 'a link to a page outside the list is a normal load');
 }));
 
 test('without JavaScript the language link loads the other page', options, () => withPage('/art.html', { width: 1280, scripts: false, inject: '' }, async (page) => {

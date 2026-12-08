@@ -229,7 +229,7 @@ for (const width of [390, 1280]) {
 
 const legacyWithAnalytics = legacy.pages.filter((item) => readDist(item.file).includes('vf-analytics.js'));
 
-test('legacy pages: a Privacy control in the footer, the banner on the first scroll, nothing from Clarity or Google before "Allow"', { timeout: 300000 }, async () => {
+test('legacy pages: a Privacy control in the footer, the banner on the first scroll, nothing from Clarity or Google before "Allow"', { timeout: 300000, skip: !legacyWithAnalytics.length && 'no legacy page left' }, async () => {
   for (const legacyPage of legacyWithAnalytics) {
     const page = await visit(`/${encodeURI(legacyPage.file)}`);
     await until(page, `${LEGACY_CONTROL} === 1`);

@@ -198,11 +198,12 @@ async function askedByLegacyPage(legacyPage, consent) {
   return result;
 }
 
-test('a legacy page asks Clarity and Google for nothing before "Allow"', options, async () => {
+const noLegacy = { ...options, skip: !legacyWithAnalytics.length && 'no legacy page left' };
+test('a legacy page asks Clarity and Google for nothing before "Allow"', noLegacy, async () => {
   for (const legacyPage of legacyWithAnalytics) assert.deepEqual(await askedByLegacyPage(legacyPage), [], legacyPage.file);
 });
 
-test('after "Allow" a legacy page asks Clarity and Google for the project tags and nothing else', options, async () => {
+test('after "Allow" a legacy page asks Clarity and Google for the project tags and nothing else', noLegacy, async () => {
   for (const legacyPage of legacyWithAnalytics) assert.deepEqual(await askedByLegacyPage(legacyPage, 'granted'), [CLARITY_TAG, GOOGLE_TAG].sort(), legacyPage.file);
 });
 
