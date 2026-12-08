@@ -588,7 +588,7 @@
   },
   {
    "en": "Wrong-code state",
-   "uk": "Стан «невірний код»"
+   "uk": "Стан «неправильний код»"
   },
   {
    "en": "A clear inline error so users can recover instantly.",
@@ -604,7 +604,7 @@
   },
   {
    "en": "Forgot password",
-   "uk": "Забули пароль"
+   "uk": "Забутий пароль"
   },
   {
    "en": "Enter the email associated with your account.",
