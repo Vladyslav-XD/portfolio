@@ -31,7 +31,9 @@ const BUDGETS = {
   // Ukrainian), 59.7 KB CSS, 40.2 KB JS. Pictures load lazily.
   // HTML 120 → 136 KB after part 2 (Vlad's answer of 8 Dec 2026): the longest page, the Ukrainian E-commerce UX Audit,
   // is 120.0 KB (two thirds of it is the text itself, and a Cyrillic letter takes two bytes); the budget keeps headroom.
-  case: { html: 136 * KB, css: 72 * KB, js: 48 * KB },
+  // CSS 72 → 80 KB (Vlad's answer to part 3, 8 Dec 2026): the audit's style sheets are 70.2 KB (its mocks are drawn
+  // in CSS), which left 1.8 KB; the next largest case, Pace Tape, has 58.6 KB.
+  case: { html: 136 * KB, css: 80 * KB, js: 48 * KB },
 };
 /** A page's own budget, else the one of its kind (case, app) or of the stories. */
 const budgetOf = ({ id, page }) => BUDGETS[id] || BUDGETS[page.kind] || (id.startsWith('story-') ? BUDGETS.story : undefined);

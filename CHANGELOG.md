@@ -1,3 +1,34 @@
+# Rebuild step 4: Vlad's answers to part 3, and the release (2026-12-08)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, then main. Vlad's answers to part 3 (a paste of 8 Dec 2026), with his yes for the release of rebuild to main by a fast-forward.
+
+## What a visitor gets
+- The new Ukrainian words of the last block are approved, with eight changes (below). Every `draft()` in the case data is `added()` now; the fixtures list the CHARON frame's name and the Tverdokhlib note as approved.
+- Race Planner: the label of 04 is the method name again, «04 / USER FLOW», in English on both pages and marked `lang="en"` on the Ukrainian one, as on Bookworm Community and IT Smart School.
+- The Pace Tape Widgetbook has a policy now. Its folder is still outside the site's Content-Security-Policy and has a narrow one of its own: `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'`. No other host, nothing inline.
+
+## The words Vlad changed
+- **Tverdokhlib**, the note under the backgrounds: «Бірюзовий бейдж на крейді; повнокольорова емблема на помаранчі ліній; реверсний бейдж на бірюзі та чорному. Завжди тримай сильний контраст.»
+- **Drug Dozy**: «ЛОГ ПОДІЙ» → «ЖУРНАЛ ПОДІЙ»; «≈1.5 с стабільно» → «≈1,5 с стабільно»; «4 кришки = 4 часи доби» → «4 кришки = 4 пори доби». «ДОГЛЯДАЛЬНИЦЯ» stays: the page's caregiver is a woman (Olia, the daughter; the legacy texts say «розкриття доглядальниці» and "on her phone").
+- **IT Smart School**: «B · ЦЕНТРАЛІЗОВАНИЙ ХАБ КАЛЕНДАРЯ» → «B · ЦЕНТРАЛІЗОВАНИЙ КАЛЕНДАР».
+- **Bookworm Community**: «05 / ПРІОРИТЕЗАЦІЯ» → «05 / ПРІОРИТИЗАЦІЯ».
+- **My Eco Pharmacy**: «Помаранч» → «Помаранчевий».
+- **Race Planner**: «04 / ШЛЯХ КОРИСТУВАЧА» → «04 / USER FLOW».
+
+## Decided here
+- The Widgetbook under its policy: it starts, and all 124 use cases draw as they do without a policy. Compared picture by picture in headless Chrome: the pictures that differ are the animated ones, and they differ the same way between two runs without a policy. The search field, a text selection, the Addons panel, a use case opened by its address, the Tab key and a click on the canvas give equal pictures to the pixel. The policy refuses one thing: the `<style>` element Flutter's engine adds (eight rules for its hidden native controls). Chrome notes it in the console; the browser test allows that one note and no other error.
+- `vercel.json` has two rules with a policy: the site's (`cspSource()`) and the apps' (`appSource()`, `APP_POLICY`); a unit test keeps them in step with `build/lib/hosting.mjs` and checks that the app's policy names no host.
+- The case pages' CSS budget is 80 KB (72 before): the audit's style sheets are 70.2 KB, which left 1.8 KB.
+- `tests/static/case-texts.test.mjs`: an approved name may be a frame's `title`, and an approved rewritten text is looked for among the page's words.
+- The five helper checkouts of 7 Dec in `.claude/worktrees/` are removed with their local branches (tips d1bcb14, aded18a, f8de7ce, 9dac309, 7306a9b; never pushed). Checked first, file by file: the last version of every file they changed is in rebuild's history, but for `src/styles/tokens.css`, which each helper edited; there every line a helper added is in rebuild's history, and the lines it removed are gone in rebuild too. The one uncommitted change (a wait in the story-slides test) is in rebuild since e18b8a8.
+
+## Not checked
+- Safari and Firefox (the Widgetbook under its policy too: `'wasm-unsafe-eval'` needs Safari 16 or Firefox 102), a real phone, a screen reader. Every check ran in headless Chrome.
+
+## Open questions for Vlad
+- The My Eco Pharmacy story still says «Помаранч · #FB5410» where the case page now says «Помаранчевий». Change the story too? / В історії My Eco Pharmacy лишилося «Помаранч · #FB5410», а на сторінці кейсу тепер «Помаранчевий». Змінити й в історії?
+- Drug Dozy: the legacy body text says «~1.5 с» with a point; the label now has a comma, «≈1,5 с». Change the body text too? / У тексті Drug Dozy лишилося «~1.5 с» з крапкою, а в підписі тепер кома. Змінити й у тексті?
+
 # Rebuild step 4: Vlad's answers to part 2, then part 3, the clean-up (2026-12-08)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's answers to part 2 (decided from his earlier decisions; Cowork proofread the list), then the clean-up of the step 4 block. No merge into main and no release without his separate yes.

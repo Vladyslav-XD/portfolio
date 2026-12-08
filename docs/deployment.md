@@ -5,7 +5,7 @@ The site is built into `dist/` and only `dist/` is deployed. Vercel reads `verce
 - **Build command**: `node build/build.mjs`, then the quality, unit and static tests. If the build or a test fails, nothing is deployed and the live site stays as it was.
 - **Output directory**: `dist`.
 - **Node**: the version in `engines` (`package.json`), the same as `.nvmrc`.
-- **Headers**: Content-Security-Policy (on every address but the Pace Tape Widgetbook, a copied Flutter app), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, cache rules.
+- **Headers**: Content-Security-Policy (the site's on every address; the Pace Tape Widgetbook, a copied Flutter app, has a narrow one of its own), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, cache rules.
 
 `main` is the production branch. Every other pushed branch gets a preview deployment.
 
@@ -20,7 +20,7 @@ The site is built into `dist/` and only `dist/` is deployed. Vercel reads `verce
 ## Important constraints
 
 - Every public address keeps working. A rebuilt page keeps its file name; its Ukrainian version is the same name under `/uk/`.
-- Every page is built from `src/`. The one copied folder is `public/pace-tape/widgetbook/`; it stays outside the Content-Security-Policy rule in `vercel.json` (a unit test keeps the rule in step with `build/lib/hosting.mjs`).
+- Every page is built from `src/`. The one copied folder is `public/pace-tape/widgetbook/`; it is outside the site's Content-Security-Policy rule in `vercel.json` and has a narrow policy of its own there (a unit test keeps both rules in step with `build/lib/hosting.mjs`).
 - Social-sharing images live in `public/assets/meta/`. `og-image.png` and `og-cover.png` are earlier addresses of the preview picture that old posts may still link to: keep them.
 - Do not commit `dist/`, caches, local server files or credentials.
 

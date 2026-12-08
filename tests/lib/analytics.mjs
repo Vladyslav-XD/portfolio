@@ -30,8 +30,8 @@ const VERCEL_STAND_IN = `(() => {
 `;
 const overrides = new Map([
   [site.analyticsScript, VERCEL_STAND_IN],
-  // A page that frames Paintings. It stands in the one folder outside the Content-Security-Policy rule: since the
-  // policy names CHARON's host in frame-src (8 Dec 2026), no page under it can frame a page of the site.
+  // A page that frames Paintings. It stands in the Widgetbook's folder, whose own policy lets a page frame a page of
+  // the site (default-src 'self'): the site's policy names only CHARON's host in frame-src (8 Dec 2026).
   [FRAMING_PAGE, '<!doctype html><title>Frame</title><iframe src="/art.html" width="900" height="700"></iframe>'],
 ]);
 

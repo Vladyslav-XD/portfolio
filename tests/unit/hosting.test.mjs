@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { APPS, cspSource } from '../../build/lib/hosting.mjs';
+import { APP_POLICY, APPS, appSource, cspSource } from '../../build/lib/hosting.mjs';
 import { headersFor, serve, slashRedirect, sourceToRegExp } from '../../build/lib/server.mjs';
 import { hosting, ROOT } from '../lib/site.mjs';
 
@@ -18,10 +18,22 @@ test('vercel.json builds with the checks and deploys only dist/', () => {
 });
 
 // The Widgetbook is a finished Flutter app that the build copies unchanged; it compiles WebAssembly, which the
-// site's policy refuses, so it is the one folder outside the rule (build/lib/hosting.mjs).
-test('the Content-Security-Policy rule leaves out exactly the copied apps: the Pace Tape Widgetbook', () => {
+// site's policy refuses, so its folder is outside the site's rule and has a narrow policy of its own
+// (build/lib/hosting.mjs; Vlad, 8 Dec 2026: 'self' and 'wasm-unsafe-eval', nothing more).
+test('the site policy leaves out exactly the copied apps, the Pace Tape Widgetbook, which has its own narrow policy', () => {
   assert.deepEqual(APPS, ['pace-tape/widgetbook']);
   assert.equal(cspRule.source, cspSource(), 'update the CSP rule "source" in vercel.json to the value on the right');
+  const rules = hosting.headers.filter((rule) => rule.headers.some((header) => header.key === 'Content-Security-Policy'));
+  assert.deepEqual(rules.map((rule) => rule.source), [cspSource(), appSource()], 'two rules carry a policy: the site\'s, then the apps\'');
+  assert.deepEqual(rules[1].headers, [{ key: 'Content-Security-Policy', value: APP_POLICY }]);
+});
+
+test("the Widgetbook's policy names no host: every source is 'self', 'wasm-unsafe-eval' or 'none'", () => {
+  const directives = Object.fromEntries(APP_POLICY.split('; ').map((part) => { const [name, ...sources] = part.split(' '); return [name, sources]; }));
+  assert.deepEqual(directives, {
+    'default-src': ["'self'"], 'script-src': ["'self'", "'wasm-unsafe-eval'"], 'object-src': ["'none'"],
+    'base-uri': ["'self'"], 'form-action': ["'self'"], 'frame-ancestors': ["'self'"],
+  });
 });
 
 // Microsoft documents these two for Clarity (learn.microsoft.com/clarity, "Content Security Policy"); see docs/architecture.md.
@@ -54,14 +66,14 @@ test('the Content-Security-Policy allows this site, the documented Clarity and G
   assert.ok(!/unsafe-inline|unsafe-eval|data:|blob:/.test(csp), csp);
 });
 
-test('pages, their files and unknown addresses get the policy; the Widgetbook does not', () => {
-  const has = (pathname) => 'Content-Security-Policy' in headersFor(pathname, hosting);
+test('pages, their files and unknown addresses get the site policy; the Widgetbook gets its own', () => {
+  const policyOf = (pathname) => headersFor(pathname, hosting)['Content-Security-Policy'];
   const inside = ['/', '/uk/', '/art.html', '/uk/art.html', '/pace-tape.html', '/uk/pace-tape.html', '/404.html', '/uk/404.html', '/no-such-page', '/uk/nothing/here',
     '/assets/site/art.0123456789.css', '/assets/documents/cv-vlad-filon.pdf', '/pace-tape/', '/pace-tape/widgetbook-old', '/uk/pace-tape/widgetbook/'];
-  for (const pathname of inside) assert.ok(has(pathname), pathname);
-  // The folder answers with the app with its slash and without it (no "trailingSlash" rule): both are outside.
-  const outside = ['/pace-tape/widgetbook', '/pace-tape/widgetbook/', '/pace-tape/widgetbook/index.html', '/pace-tape/widgetbook/canvaskit/canvaskit.wasm'];
-  for (const pathname of outside) assert.ok(!has(pathname), pathname);
+  for (const pathname of inside) assert.equal(policyOf(pathname), csp, pathname);
+  // The folder answers with the app with its slash and without it (no "trailingSlash" rule): both have the app's policy.
+  const app = ['/pace-tape/widgetbook', '/pace-tape/widgetbook/', '/pace-tape/widgetbook/index.html', '/pace-tape/widgetbook/canvaskit/canvaskit.wasm'];
+  for (const pathname of app) assert.equal(policyOf(pathname), APP_POLICY, pathname);
 });
 
 test('every address gets the security headers; hashed files are cached for a year', () => {
@@ -97,6 +109,11 @@ test('cspSource() covers every address but the folders of the copied apps', () =
   assert.equal(cspSource([]), '/(.*)');
   assert.equal(cspSource(['pace-tape/widgetbook']), '/((?!(?:pace-tape/widgetbook)(?:/|$)).*)');
   assert.equal(cspSource(['a.b', 'old/app']), '/((?!(?:a\\.b|old/app)(?:/|$)).*)');
+});
+
+test('appSource() covers the folders of the copied apps, with the slash and without it, and their files', () => {
+  assert.equal(appSource(['pace-tape/widgetbook']), '/((?:pace-tape/widgetbook)(?:/.*)?)');
+  assert.equal(appSource(['a.b', 'old/app']), '/((?:a\\.b|old/app)(?:/.*)?)');
 });
 
 test('slashRedirect() follows the "trailingSlash" rule: false takes the slash off, true adds it to an address without an extension, no rule moves nothing', () => {
