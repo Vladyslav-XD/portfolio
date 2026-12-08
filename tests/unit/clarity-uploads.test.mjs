@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
-import { brokenAfterAnswer, isUpload, readUpload } from '../lib/clarity.mjs';
+import { brokenAfterAnswer, isStoppedUpload, isUpload, readUpload } from '../lib/clarity.mjs';
 
 const envelope = (end) => ['0.8.77', 3, 1764892800000, 1300, 'project', 'user', 'session', 1, 0, end, 0, 'https://example.test/'];
 const body = (end, events) => JSON.stringify({ e: envelope(end), a: events.slice(0, 1), p: events.slice(1) });
@@ -54,4 +54,15 @@ test('after "Don\'t allow": a third upload, a late one, an unread one and a miss
   const noClick = 'no last upload with the click on "Don\'t allow" in it, so no event can be placed before or after the answer';
   assert.deepEqual(brokenAfterAnswer([regular(BEFORE)], 0), [noClick]);
   assert.deepEqual(brokenAfterAnswer([last(BEFORE)], 0), [noClick]);
+});
+
+test("isStoppedUpload() accepts Clarity's own exception of an upload its stop caught, and no other console note", () => {
+  const text = "TypeError: Cannot read properties of null (reading 'sequence')";
+  assert.equal(isStoppedUpload(`exception: Uncaught (in promise) ${text}`), true, 'as GitHub\'s runner reported it on 8 Dec 2026');
+  assert.equal(isStoppedUpload(`exception: Uncaught (in promise) ${text} (https://scripts.clarity.ms/0.8.82-beta/clarity.js)`), true);
+  assert.equal(isStoppedUpload(`exception: ${text}\n    at Nr (https://scripts.clarity.ms/0.8.82-beta/clarity.js:2:41077)\n    at https://scripts.clarity.ms/0.8.82-beta/clarity.js:2:40911`), true);
+  assert.equal(isStoppedUpload(`exception: ${text}\n    at send (https://example.test/assets/js/site.3f2a.js:1:120)`), false, 'thrown by a script of the site');
+  assert.equal(isStoppedUpload(`exception: Uncaught (in promise) ${text} (https://www.googletagmanager.com/gtag/js)`), false, 'thrown by another service');
+  assert.equal(isStoppedUpload("exception: Uncaught (in promise) TypeError: Cannot read properties of null (reading 'start')"), false, 'another property');
+  assert.equal(isStoppedUpload(`console.error: ${text}`), false, 'not an exception');
 });

@@ -11,7 +11,8 @@
 // - after "Allow", a cookie of another domain appears that is not one of Microsoft's own (below), or MUID on the
 //   site's host; or the page asks a host other than its own, Clarity's, Google's and the two the Privacy text names
 //   for the home page's distance from Dublin (ipwho.is, get.geojs.io);
-// - the console shows a warning or an error.
+// - the console shows a warning or an error, but Clarity's own exception of an upload that its stop caught (never
+//   sent; tests/lib/clarity.mjs, isStoppedUpload): it is counted and printed at the end.
 // Microsoft's own cookies that its cookie page lists (CLID, MUID, ANONCHK, MR, SM), on Microsoft's domains, and the
 // requests to c.clarity.ms and c.bing.com (the MUID sync pixel of Clarity's tag) are accepted after "Allow" (Vlad,
 // 2026-12-03). On GitHub's runner in the USA Clarity's tag sets CLID and asks c.clarity.ms/c.gif; in Ireland neither
@@ -30,7 +31,7 @@ import assert from 'node:assert/strict';
 import { CLARITY_TAG, analyticsStarted, isClarityHost, isGoogleHost, startAnalyticsBrowser } from '../lib/analytics.mjs';
 import { BANNER_OPEN, wheel } from '../lib/consent.mjs';
 import { NOTE_MOMENT, watchMoments } from '../lib/browser.mjs';
-import { brokenAfterAnswer, isUpload as isRecording, uploadsSince, watchUploads } from '../lib/clarity.mjs';
+import { brokenAfterAnswer, isStoppedUpload, isUpload as isRecording, uploadsSince, watchUploads } from '../lib/clarity.mjs';
 import { until } from '../lib/wait.mjs';
 
 // Their scripts, fetched for real. Everything else on https is answered by the stand-in.
@@ -53,6 +54,8 @@ const bare = (domain) => domain.replace(/^\./, '');
 const isMicrosofts = (cookie) => MICROSOFT_COOKIES.includes(cookie.name) && /(^|\.)(clarity\.ms|bing\.com)$/.test(bare(cookie.domain));
 // Per test: Microsoft's cookies and the pixel requests seen after "Allow", for the two lines at the end.
 const microsoft = {};
+// Per test: how often Clarity's script threw in an upload its own stop had caught (accepted, see above).
+const stoppedUploads = [];
 
 let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
@@ -69,6 +72,7 @@ after(async () => {
     console.log(`Microsoft's own cookies after "Allow": ${list('cookies')}.`);
     console.log(`Requests to c.clarity.ms or c.bing.com after "Allow": ${list('pixel')}.`);
   }
+  if (stoppedUploads.length) console.log(`Clarity's script threw in an upload its own stop had caught (that upload is never sent): ${stoppedUploads.join('; ')}.`);
   await browser?.close();
 });
 
@@ -85,12 +89,19 @@ const answerServices = (origin) => async (page) => {
   await page.send('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }] });
 };
 
+/** An exception as Chrome reports it, with its script's address when the report carries no stack of its own. */
+function thrown(details) {
+  const text = details.exception?.description || details.text;
+  const script = details.url || details.stackTrace?.callFrames?.[0]?.url || '';
+  return script && !text.includes('://') ? `${text} (${script})` : text;
+}
+
 /** Console warnings and errors, uncaught exceptions and the browser's own warnings, as they come. */
 function watchConsole(page) {
   const notes = [];
   page.on(({ method, params }) => {
     if (method === 'Runtime.consoleAPICalled' && ['warning', 'error'].includes(params.type)) notes.push(`console.${params.type}: ${params.args.map((arg) => arg.value ?? arg.description).join(' ')}`);
-    if (method === 'Runtime.exceptionThrown') notes.push(`exception: ${params.exceptionDetails.exception?.description || params.exceptionDetails.text}`);
+    if (method === 'Runtime.exceptionThrown') notes.push(`exception: ${thrown(params.exceptionDetails)}`);
     if (method === 'Log.entryAdded' && ['warning', 'error'].includes(params.entry.level)) notes.push(`${params.entry.source} ${params.entry.level}: ${params.entry.text} ${params.entry.url || ''}`.trim());
   });
   return notes;
@@ -257,7 +268,9 @@ async function nothingForeign(visit, where) {
   const hosts = new Set(visit.page.requests.filter((url) => /^https?:/.test(url)).map((url) => new URL(url).hostname));
   const others = [...hosts].filter((name) => name !== visit.host && !isClarityHost(name) && !isGoogleHost(name) && !LOCATION_HOSTS.includes(name));
   assert.deepEqual(others, [], `${where}: the page asks its own host, Clarity's, Google's and the location services the Privacy text names only`);
-  assert.deepEqual(visit.notes, [], `${where}: no console warning or error`);
+  const own = visit.notes.filter(isStoppedUpload).length;
+  if (own) stoppedUploads.push(`${where} ${own}`);
+  assert.deepEqual(visit.notes.filter((note) => !isStoppedUpload(note)), [], `${where}: no console warning or error`);
 }
 
 test('Paintings: Clarity and Google start after "Allow" only, and "Don\'t allow" stops them, also across a soft navigation and Back', { timeout: 240000 }, async () => {

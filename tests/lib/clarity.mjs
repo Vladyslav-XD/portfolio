@@ -15,6 +15,18 @@ const QUOTE = 140; // characters of an event that a failure message quotes
 // stop, a millisecond or more after the click. The site stops Clarity in the same task as the click
 // (tests/browser/consent-choice), so nothing of the visitor's can lie between. Nothing else may be that late.
 const CLOSING = [0, 1, 4, 34, 36];
+// Clarity's own exception when its stop catches one of its uploads. The upload waits for the compression of its
+// payload and then reads `sequence` of an object that Clarity's stop has set to null meanwhile (clarity.js 0.8.82: the
+// envelope's `stop:function(){an=null}`, then `Nr(c,l,an.sequence,n)` in the upload). The exception ends that upload
+// before it is sent, so nothing recorded leaves. The site's scripts read no `sequence`. Seen once on GitHub's runner,
+// on 8 Dec 2026, in a run where both rules about "Allow" and "Don't allow" held.
+const STOPPED_UPLOAD = /^exception: (?:Uncaught \(in promise\) )?TypeError: Cannot read properties of null \(reading 'sequence'\)/;
+/** True for that exception when every script its note names is Clarity's own; false for any other console note. */
+export function isStoppedUpload(note) {
+  const scripts = note.match(/https?:\/\/[^\s)]+/g) || [];
+  return STOPPED_UPLOAD.test(note) && scripts.every((url) => isClarityHost(new URL(url).host));
+}
+
 /** After "Don't allow", the time in which Clarity's uploads may still leave (Vlad, 5 Dec 2026). */
 export const UPLOADS_WITHIN_MS = 1000;
 
