@@ -7,6 +7,7 @@ import { storyPage } from './story.mjs';
 import { appPages } from './app-page.mjs';
 import { paceTape } from './cases/pace-tape.mjs';
 import { mocktailFinder } from './cases/mocktail-finder.mjs';
+import { bookwormCommunity } from './cases/bookworm-community.mjs';
 import { stories } from '../data/stories.mjs';
 
-export const pages = [home, art, notFound, ...stories.map(storyPage), ...appPages, paceTape, mocktailFinder];
+export const pages = [home, art, notFound, ...stories.map(storyPage), ...appPages, paceTape, mocktailFinder, bookwormCommunity];

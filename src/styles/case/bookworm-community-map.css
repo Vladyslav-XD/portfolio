@@ -1,0 +1,353 @@
+/* Bookworm Community case page: 05 (the Impact–Effort matrix), 06 (the customer journey map), 07 (three user flows)
+   and 08 (the design timeline), in the legacy page's look.
+   K5: green, amber and yellow text did not pass (green 3.8:1, amber 2.3:1, yellow 1.5:1): those labels are ink,
+   with their colour in the quadrant's top rule or in a thick line under them; the map's labels are 12 px (10 px on
+   the legacy page), and its labels on ink take the light theme's muted text in the dark theme; the decisions of the
+   flows keep black text on yellow in both themes. */
+
+/* 05: four quadrants. Each list's marks are drawn (→ in green, ★ in red, · in muted), not read. */
+.bw-priorities {
+  --case-title-width: 720px;
+  --bw-lead-width: 660px;
+}
+.bw-quadrants {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.bw-quadrant {
+  padding: 26px;
+  border-top: var(--rule-thick) solid var(--bw-green);
+  background: var(--surface);
+  --bw-mark: "→";
+  --bw-mark-colour: var(--bw-green);
+}
+.bw-quadrant--red { border-top-color: var(--red); --bw-mark: "★"; --bw-mark-colour: var(--red-text); }
+.bw-quadrant--muted { border-top-color: var(--muted); --bw-mark: "·"; --bw-mark-colour: var(--muted); }
+.bw-quadrant--blue { border-top-color: var(--blue); --bw-mark: "·"; --bw-mark-colour: var(--muted); }
+.bw-quadrant__label {
+  margin: 0 0 var(--space-14);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+}
+.bw-quadrant--red .bw-quadrant__label { color: var(--red-text); }
+.bw-quadrant--muted .bw-quadrant__label { color: var(--muted); }
+.bw-quadrant--blue .bw-quadrant__label { color: var(--blue-text); }
+.bw-quadrant__list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.bw-quadrant--muted .bw-quadrant__list,
+.bw-quadrant--blue .bw-quadrant__list { color: var(--muted); }
+.bw-quadrant__list li {
+  display: flex;
+  gap: var(--space-10);
+}
+.bw-quadrant__list li::before {
+  content: var(--bw-mark) / "";
+  color: var(--bw-mark-colour);
+}
+
+/* 06: the customer journey map, a table that scrolls sideways inside the section (its head keeps 48 px at the sides
+   on a phone too, as on the legacy page). A stage under the mouse, or tapped, is outlined in red down the map
+   (case/bookworm-map.js). */
+.bw-journey {
+  padding: 78px 0;
+  --bw-lead-bottom: 30px;
+}
+.bw-journey__head { padding: 0 48px; }
+.bw-journey__hint {
+  margin: 0 0 var(--space-24);
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.bw-journey__scroll {
+  padding: 0 48px 14px;
+  overflow-x: auto;
+}
+.bw-journey__scroll:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset-inside);
+}
+.bw-journey__scroll::-webkit-scrollbar { height: 8px; }
+.bw-journey__scroll::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: var(--rule);
+}
+/* Cells 4 px apart inside a 2 px frame, in the colour of the rules. */
+.bw-map {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+/* Every cell (the lowest weight, so that the cells' own classes win). */
+.bw-map :where(th, td) {
+  padding: 13px 14px;
+  border: 4px solid var(--rule);
+  background: var(--surface);
+  text-align: left;
+  vertical-align: top;
+  transition: background-color .2s ease, color .2s ease;
+}
+.bw-map tr > :first-child { border-left-width: 2px; }
+.bw-map tr > :last-child { border-right-width: 2px; }
+.bw-map thead > tr > * { border-top-width: 2px; }
+.bw-map tbody > tr:last-child > * { border-bottom-width: 2px; }
+.bw-map__corner { width: 133px; }
+.bw-map__corner,
+.bw-map__stage,
+.bw-map__layer--solution,
+.bw-map__cell--solution {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bw-map__stage {
+  font-weight: 700;
+  font-size: var(--text-13);
+}
+.bw-map__layer {
+  font-weight: 400;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  color: var(--muted);
+}
+.bw-map__layer--solution { color: var(--bw-on-ink); }
+.bw-map__cell {
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.bw-map__cell--emotion {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: normal;
+  text-align: center;
+}
+.bw-map__cell--solution { font-weight: 600; }
+.bw-map[data-column="1"] [data-stage="1"],
+.bw-map[data-column="2"] [data-stage="2"],
+.bw-map[data-column="3"] [data-stage="3"],
+.bw-map[data-column="4"] [data-stage="4"],
+.bw-map[data-column="5"] [data-stage="5"],
+.bw-map[data-column="6"] [data-stage="6"] { box-shadow: inset 0 0 0 2px var(--red); }
+
+/* 07: three flows. The one under the mouse comes forward in its colour; the others fade. */
+.bw-flows {
+  --bw-lead-width: 660px;
+  --bw-lead-bottom: 44px;
+}
+.bw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: -22px 0 36px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.bw-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.bw-legend__mark {
+  width: 13px;
+  height: 13px;
+  background: var(--ink);
+}
+.bw-legend__mark--decision {
+  background: var(--yellow);
+  transform: rotate(45deg);
+}
+.bw-legend__mark--action {
+  border: var(--rule-hair) solid var(--rule);
+  background: transparent;
+}
+.bw-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bw-lane {
+  border: 2.5px solid var(--rule);
+  background: var(--surface);
+  transition: opacity .25s ease, border-color .25s ease, transform .25s ease;
+  --bw-lane-colour: var(--red);
+}
+.bw-lane--blue { --bw-lane-colour: var(--blue); }
+.bw-lane--magenta { --bw-lane-colour: var(--bw-magenta); }
+.bw-lane__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  margin: 0;
+  padding: var(--space-14) var(--space-22);
+  border-bottom: 2.5px solid var(--rule);
+  background: var(--paper);
+}
+.bw-lane__letter {
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--red-text);
+}
+.bw-lane__letter--blue { color: var(--blue-text); }
+.bw-lane__letter--magenta { color: var(--bw-magenta); }
+.bw-lane__title {
+  font-weight: 800;
+  font-size: 17px;
+}
+.bw-lane__steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 26px var(--space-22);
+  list-style: none;
+  font-size: var(--text-13);
+}
+.bw-arrow {
+  font-size: var(--text-16);
+  color: var(--muted);
+}
+.bw-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-10) var(--space-14);
+}
+.bw-box--screen {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bw-box--decision {
+  background: var(--yellow);
+  color: var(--black);
+}
+.bw-box__diamond {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--black);
+  transform: rotate(45deg);
+}
+.bw-box--action,
+.bw-box--dashed-ink {
+  padding: 7px var(--space-12);
+  border: var(--rule-hair) solid var(--rule);
+}
+.bw-box--dashed-ink { border-style: dashed; }
+.bw-box--dashed {
+  gap: 9px;
+  border: var(--rule-hair) dashed var(--blue);
+}
+.bw-box--blue {
+  background: var(--blue);
+  color: var(--cream);
+}
+.bw-box--star {
+  gap: 9px;
+  padding: var(--space-10) var(--space-16);
+  background: var(--red);
+  color: var(--cream);
+  font-weight: 700;
+}
+.bw-box--star > :last-child { font-weight: 900; }
+.bw-branch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bw-answer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bw-answer .bw-box { padding: 7px var(--space-12); }
+.bw-answer__label {
+  min-width: 30px;
+  font-size: var(--text-12);
+  color: var(--red-text);
+}
+.bw-answer__label--muted { color: var(--muted); }
+.bw-answer__label--green { color: var(--ink); }
+/* An ink label underlined in its colour, where the colour itself would not pass as text (K5). The line takes no
+   room, so the boxes stay where they were. */
+.bw-answer__label--green,
+.bw-phase__name--yellow,
+.bw-phase__name--amber,
+.bw-phase__name--green {
+  text-decoration: underline 3px var(--bw-green);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+@media (hover: hover) {
+  .bw-lanes:has(.bw-lane:hover) .bw-lane:not(:hover) { opacity: .4; }
+  .bw-lane:hover { border-color: var(--bw-lane-colour); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bw-lane:hover { transform: translateX(4px); }
+}
+
+/* 08: five phases, one a row. */
+.bw-timeline {
+  --case-title-width: 720px;
+  --case-title-gap: 44px;
+}
+.bw-phases {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+  list-style: none;
+}
+.bw-phase {
+  display: grid;
+  grid-template-columns: 150px 1fr 130px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px var(--space-22);
+  background: var(--surface);
+}
+.bw-phase__name {
+  font-weight: 800;
+  font-size: 18px;
+}
+.bw-phase__name--red { color: var(--red-text); }
+.bw-phase__name--blue { color: var(--blue-text); }
+.bw-phase__name--yellow { text-decoration-color: var(--yellow); }
+.bw-phase__name--amber { text-decoration-color: var(--bw-amber); }
+.bw-phase__work {
+  font-weight: 500;
+  font-size: 14.5px;
+}
+.bw-phase__when {
+  font-size: var(--text-12);
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .bw-quadrants,
+  .bw-phase { grid-template-columns: 1fr; }
+  .bw-journey { padding: 78px var(--space-20); }
+}

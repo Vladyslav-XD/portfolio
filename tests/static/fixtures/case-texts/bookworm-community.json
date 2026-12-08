@@ -1,0 +1,1322 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+ "texts": [
+  {
+   "en": "KIDS BOOK COMMUNITY · UX / UI · 2024",
+   "uk": "ДИТЯЧА КНИЖКОВА СПІЛЬНОТА · UX / UI · 2024"
+  },
+  {
+   "both": "Bookworm"
+  },
+  {
+   "both": "Community"
+  },
+  {
+   "en": "A safe, playful book community for kids aged 7–12 — where young readers discover books, recommend and discuss the ones they love, and build their own shelf, with parents close by.",
+   "uk": "Безпечна, ігрова книжкова спільнота для дітей 7–12 років — де юні читачі відкривають книжки, радять і обговорюють улюблене та збирають власну полицю, поряд із батьками."
+  },
+  {
+   "en": "ROLE",
+   "uk": "РОЛЬ"
+  },
+  {
+   "en": "UX / UI · Research",
+   "uk": "UX / UI · Дослідження"
+  },
+  {
+   "en": "PLATFORM",
+   "uk": "ПРИСТРІЙ ДИТИНИ"
+  },
+  {
+   "en": "Web · Responsive",
+   "uk": "Веб · Адаптив"
+  },
+  {
+   "en": "TIMELINE",
+   "uk": "ТЕРМІН"
+  },
+  {
+   "en": "6 weeks",
+   "uk": "6 тижнів"
+  },
+  {
+   "both": "bookwormcommunity.com"
+  },
+  {
+   "both": "00 / PRODUCT OVERVIEW"
+  },
+  {
+   "en": "A joyful place where kids fall in love with reading.",
+   "uk": "Радісне місце, де діти закохуються в читання."
+  },
+  {
+   "en": "Bookworm Community is a book-discovery community built for children aged 7–12. It’s where kids recommend, rate and discuss books they’ve read — with age-tuned picks, a colourful shelf of their own and a safe space to share reviews with friends, all under gentle parental oversight. (The reading itself happens off-screen — here they find, log and talk about books.)",
+   "uk": "Bookworm Community — книжкова спільнота для дітей 7–12 років. Тут діти радять, оцінюють і обговорюють прочитані книжки: добірки за віком, барвиста власна поличка та безпечний простір для відгуків із друзями — усе під делікатним батьківським наглядом. (Саме читання відбувається поза екраном — тут книжки знаходять, додають і обговорюють.)"
+  },
+  {
+   "en": "This case study outlines the UX/UI process behind it — from research with children and parents to a prioritised, safety-first product.",
+   "uk": "Цей кейс описує UX/UI-процес — від дослідження з дітьми й батьками до пріоритезованого продукту, де безпека на першому місці."
+  },
+  {
+   "both": "Figma"
+  },
+  {
+   "both": "Illustrator"
+  },
+  {
+   "both": "Photoshop"
+  },
+  {
+   "both": "Google Forms"
+  },
+  {
+   "both": "SimilarWeb"
+  },
+  {
+   "both": "01 / THE PROBLEM"
+  },
+  {
+   "en": "Reading apps aren’t built for young readers.",
+   "uk": "Застосунки для читання не створені для юних читачів."
+  },
+  {
+   "en": "Most reading platforms are designed for adults — dense catalogues, e-commerce flows and grown-up reviews. Children find them confusing and unsafe, while parents worry about privacy, screen time and who their kids talk to. Young readers need a space that feels like play, keeps them safe, and gently builds the habit of reading.",
+   "uk": "Більшість платформ для читання створені для дорослих — переобтяжені каталоги, е-комерція та «дорослі» відгуки. Дітям у них незрозуміло й небезпечно, а батьки переживають за приватність, екранний час і те, з ким спілкується дитина. Юним читачам потрібен простір, що відчувається як гра, береже їх і м’яко формує звичку читати."
+  },
+  {
+   "both": "01 / GOALS"
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "Make discovery feel like play, tuned to a child’s age and interests.",
+   "uk": "Зробити пошук грою, підлаштованою під вік та інтереси дитини."
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "Design a friendly, colourful interface a 7-year-old can navigate alone.",
+   "uk": "Створити дружній барвистий інтерфейс, у якому впорається й семирічна дитина."
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "Keep kids safe with moderation, privacy by default and parental controls.",
+   "uk": "Берегти дітей: модерація, приватність за замовчуванням і батьківський контроль."
+  },
+  {
+   "both": "04"
+  },
+  {
+   "en": "Spark a love of reading through recommendations, badges and friendly goals.",
+   "uk": "Розпалювати любов до читання через поради, бейджі та дружні цілі."
+  },
+  {
+   "both": "02 / USER RESEARCH"
+  },
+  {
+   "en": "I researched with both kids and their parents.",
+   "uk": "Я досліджував і дітей, і їхніх батьків."
+  },
+  {
+   "en": "A survey of 25 families, plus interviews with children (7–12) and their parents, captured how kids find books today — and what parents need to feel safe letting them explore online.",
+   "uk": "Опитування 25 родин разом з інтерв’ю з дітьми (7–12) та батьками показало, як діти знаходять книжки сьогодні — і що потрібно батькам, щоб спокійно відпускати їх онлайн."
+  },
+  {
+   "en": "HOW OFTEN KIDS READ",
+   "uk": "ЯК ЧАСТО ЧИТАЮТЬ ДІТИ"
+  },
+  {
+   "en": "Daily",
+   "uk": "Щодня"
+  },
+  {
+   "en": "Weekly",
+   "uk": "Щотижня"
+  },
+  {
+   "en": "Occasionally",
+   "uk": "Інколи"
+  },
+  {
+   "en": "DEVICE KIDS USE",
+   "uk": "ПРИСТРІЙ ДИТИНИ"
+  },
+  {
+   "both": "Tablet"
+  },
+  {
+   "en": "Phone",
+   "uk": "Телефон"
+  },
+  {
+   "both": "Computer"
+  },
+  {
+   "en": "HOW KIDS FIND BOOKS",
+   "uk": "ЯК ДІТИ ЗНАХОДЯТЬ КНИЖКИ"
+  },
+  {
+   "en": "Parents & teachers",
+   "uk": "Батьки й вчителі"
+  },
+  {
+   "en": "School library",
+   "uk": "Шкільна бібліотека"
+  },
+  {
+   "en": "Friends at school",
+   "uk": "Друзі у школі"
+  },
+  {
+   "en": "PREFERRED FORMAT",
+   "uk": "ФОРМАТ ЧИТАННЯ"
+  },
+  {
+   "en": "Print books",
+   "uk": "Паперові"
+  },
+  {
+   "en": "E-books",
+   "uk": "Е-книги"
+  },
+  {
+   "en": "Audiobooks",
+   "uk": "Аудіокниги"
+  },
+  {
+   "en": "Relative preference across surveyed families · n = 25",
+   "uk": "Відносні вподобання серед опитаних родин · n = 25"
+  },
+  {
+   "en": "“She loves stories, but I worry about what she finds online. I need to see what she reads and who she talks to.”",
+   "uk": "«Вона обожнює історії, але я хвилююся, що вона знайде онлайн. Мені треба бачити, що вона читає і з ким спілкується.»"
+  },
+  {
+   "both": "Olena ·"
+  },
+  {
+   "en": "Parent",
+   "uk": "Мама"
+  },
+  {
+   "en": "“I want my own bookshelf with cool covers — and a badge every time I finish a book!”",
+   "uk": "«Хочу власну поличку з класними обкладинками — і бейдж щоразу, як дочитаю книжку!»"
+  },
+  {
+   "both": "Sofia, 9 ·"
+  },
+  {
+   "en": "Young reader",
+   "uk": "Юна читачка"
+  },
+  {
+   "en": "“If it’s safe and helps her learn without nagging, I’m happy to let her explore on her own.”",
+   "uk": "«Якщо це безпечно й допомагає їй вчитися без нудних повчань — я радо відпущу її досліджувати самій.»"
+  },
+  {
+   "both": "Marko ·"
+  },
+  {
+   "en": "Parent",
+   "uk": "Тато"
+  },
+  {
+   "en": "“I like talking about books with my friends — but only my friends.”",
+   "uk": "«Люблю говорити про книжки з друзями — але тільки з друзями.»"
+  },
+  {
+   "both": "Danylo, 11 ·"
+  },
+  {
+   "en": "Young reader",
+   "uk": "Юний читач"
+  },
+  {
+   "both": "03 / USER PERSONAS"
+  },
+  {
+   "en": "Two people decide: the child and the parent.",
+   "uk": "Рішення ухвалюють двоє: дитина і батьки."
+  },
+  {
+   "en": "A child is the everyday user, but a parent grants access and trust. I designed for both — the explorer and the gatekeeper. Hover a card to bring it forward.",
+   "uk": "Дитина — щоденний користувач, але доступ і довіру дають батьки. Я проєктував для обох — для дослідника й для «воротаря». Наведи на картку, щоб винести її вперед."
+  },
+  {
+   "both": "S"
+  },
+  {
+   "both": "Sofia Koval"
+  },
+  {
+   "both": "9 · 3rd grade · Kyiv"
+  },
+  {
+   "en": "THE YOUNG READER",
+   "uk": "ЮНА ЧИТАЧКА"
+  },
+  {
+   "en": "“I want my own shelf with cool covers — and to read more books than my best friend!”",
+   "uk": "«Хочу власну поличку з класними обкладинками — і прочитати більше книжок, ніж моя найкраща подруга!»"
+  },
+  {
+   "en": "BOOKS REVIEWED",
+   "uk": "ВІДГУКІВ НАПИСАНО"
+  },
+  {
+   "both": "12"
+  },
+  {
+   "en": "books",
+   "uk": "книжок"
+  },
+  {
+   "en": "GOALS",
+   "uk": "ЦІЛІ"
+  },
+  {
+   "en": "Find fun books for her age",
+   "uk": "Знаходити цікаві книжки за віком"
+  },
+  {
+   "en": "Grow a shelf she can show off",
+   "uk": "Збирати поличку, якою можна хвалитися"
+  },
+  {
+   "en": "Earn badges for finishing",
+   "uk": "Заробляти бейджі за прочитане"
+  },
+  {
+   "en": "Chat about books with friends",
+   "uk": "Балакати про книжки з друзями"
+  },
+  {
+   "en": "FRUSTRATIONS",
+   "uk": "ЩО ДРАТУЄ"
+  },
+  {
+   "en": "Grown-up apps are confusing",
+   "uk": "Дорослі застосунки заплутані"
+  },
+  {
+   "en": "Too much reading, tiny buttons",
+   "uk": "Багато тексту, крихітні кнопки"
+  },
+  {
+   "en": "Nothing feels made for her",
+   "uk": "Ніщо не зроблено для неї"
+  },
+  {
+   "both": "O"
+  },
+  {
+   "both": "Olena Koval"
+  },
+  {
+   "both": "36 · HR manager · Sofia’s mum"
+  },
+  {
+   "en": "THE GATEKEEPER",
+   "uk": "«ВОРОТАР»"
+  },
+  {
+   "en": "“I want her to love reading — but I need to know it’s safe and not just more screen time.”",
+   "uk": "«Хочу, щоб вона полюбила читати — але мені треба знати, що це безпечно й не просто ще один екран.»"
+  },
+  {
+   "en": "TRUST IN APP (BEFORE → AFTER)",
+   "uk": "ДОВІРА (ДО → ПІСЛЯ)"
+  },
+  {
+   "en": "high",
+   "uk": "висока"
+  },
+  {
+   "en": "NEEDS",
+   "uk": "ПОТРЕБИ"
+  },
+  {
+   "en": "Age-appropriate, safe content",
+   "uk": "Безпечний контент за віком"
+  },
+  {
+   "en": "Control over friends & chat",
+   "uk": "Контроль друзів і чату"
+  },
+  {
+   "en": "A clear view of what she reads",
+   "uk": "Чіткий огляд, що вона читає"
+  },
+  {
+   "en": "Screen-time limits",
+   "uk": "Ліміти екранного часу"
+  },
+  {
+   "en": "FEARS",
+   "uk": "СТРАХИ"
+  },
+  {
+   "en": "Strangers contacting her child",
+   "uk": "Незнайомці пишуть дитині"
+  },
+  {
+   "en": "Inappropriate books or reviews",
+   "uk": "Невідповідні книжки чи відгуки"
+  },
+  {
+   "en": "Addictive, manipulative design",
+   "uk": "Залежний, маніпулятивний дизайн"
+  },
+  {
+   "both": "04 / JOBS TO BE DONE"
+  },
+  {
+   "en": "When… I want… so that…",
+   "uk": "Коли… я хочу… щоб…"
+  },
+  {
+   "en": "Four core jobs a young reader hires Bookworm to do — each traced from the trigger, through the motivation, to the result.",
+   "uk": "Чотири ключові задачі, заради яких юний читач «наймає» Bookworm — кожна простежена від тригера через мотивацію до результату."
+  },
+  {
+   "en": "WHEN",
+   "uk": "КОЛИ"
+  },
+  {
+   "en": "I’m looking for my next great book.",
+   "uk": "Шукаю свою наступну класну книжку."
+  },
+  {
+   "en": "I just finished a book I loved.",
+   "uk": "Щойно дочитала книжку, яка дуже сподобалась."
+  },
+  {
+   "en": "My friend keeps talking about a series.",
+   "uk": "Подруга весь час говорить про серію."
+  },
+  {
+   "en": "I want to know which books are popular now.",
+   "uk": "Хочу знати, які книжки зараз популярні."
+  },
+  {
+   "en": "I WANT",
+   "uk": "Я ХОЧУ"
+  },
+  {
+   "en": "Discover books that fit my age and what I love.",
+   "uk": "Знаходити книжки за віком і до смаку."
+  },
+  {
+   "en": "Rate it, write a short review and share it.",
+   "uk": "Оцінити, написати короткий відгук і поділитися."
+  },
+  {
+   "en": "Join the discussion and ask questions.",
+   "uk": "Долучитися до обговорення й ставити питання."
+  },
+  {
+   "en": "See what other kids my age recommend most.",
+   "uk": "Бачити, що найбільше радять однолітки."
+  },
+  {
+   "en": "SO THAT",
+   "uk": "ЩОБ"
+  },
+  {
+   "en": "I add them to my shelf and never run out of ideas.",
+   "uk": "Додаю їх на поличку й завжди маю що читати."
+  },
+  {
+   "en": "Friends see my opinion and I earn a badge.",
+   "uk": "Друзі бачать мою думку, а я отримую бейдж."
+  },
+  {
+   "en": "I feel part of a club of readers like me.",
+   "uk": "Почуваюся частиною клубу таких самих читачів."
+  },
+  {
+   "en": "I pick trusted books and recommend my own.",
+   "uk": "Обираю перевірені книжки й раджу свої."
+  },
+  {
+   "en": "HYPOTHESES THAT FOLLOWED",
+   "uk": "ГІПОТЕЗИ, ЩО ВИПЛИВЛИ"
+  },
+  {
+   "both": "1"
+  },
+  {
+   "en": "Kids want recommendations from peers, not algorithms alone.",
+   "uk": "Діти хочуть порад від однолітків, а не лише від алгоритму."
+  },
+  {
+   "both": "2"
+  },
+  {
+   "en": "Sharing reviews and badges drives them to read and return.",
+   "uk": "Відгуки й бейджі спонукають їх читати й повертатися."
+  },
+  {
+   "both": "3"
+  },
+  {
+   "en": "Parents will allow it only if it feels safe and controllable.",
+   "uk": "Батьки дозволять це лише якщо відчуватимуть безпеку й контроль."
+  },
+  {
+   "en": "SAFETY BY DESIGN",
+   "uk": "БЕЗПЕКА ЗА ЗАМОВЧУВАННЯМ"
+  },
+  {
+   "en": "A place parents can trust.",
+   "uk": "Місце, якому довіряють батьки."
+  },
+  {
+   "en": "For a children’s product, safety isn’t a feature — it’s the foundation. Every decision was checked against one question: would a parent feel comfortable here?",
+   "uk": "Для дитячого продукту безпека — не фіча, а фундамент. Кожне рішення перевірялося одним питанням: чи буде батькам тут спокійно?"
+  },
+  {
+   "en": "Parental dashboard",
+   "uk": "Батьківська панель"
+  },
+  {
+   "en": "Parents see what their child reads, sets time limits and approves friends.",
+   "uk": "Батьки бачать, що читає дитина, ставлять ліміти часу й підтверджують друзів."
+  },
+  {
+   "en": "Private by default",
+   "uk": "Приватність за замовчу­ванням"
+  },
+  {
+   "en": "No real names, no public profiles — kids connect only with approved friends.",
+   "uk": "Без справжніх імен і публічних профілів — діти спілкуються лише з підтвердженими друзями."
+  },
+  {
+   "en": "Moderated content",
+   "uk": "Модеро­ваний контент"
+  },
+  {
+   "en": "Age-rated books and reviews; reporting is one friendly tap away.",
+   "uk": "Книжки й відгуки з віковим рейтингом; поскаржитися — один дружній тап."
+  },
+  {
+   "en": "Healthy habits",
+   "uk": "Здорові звички"
+  },
+  {
+   "en": "Gentle reading goals and breaks — built to encourage, never to addict.",
+   "uk": "М’які цілі читання й перерви — щоб заохочувати, а не «затягувати»."
+  },
+  {
+   "both": "05 / PRIORITISATION"
+  },
+  {
+   "en": "An Impact–Effort matrix decided what ships first.",
+   "uk": "Матриця «Цінність–Зусилля» визначила, що йде першим."
+  },
+  {
+   "en": "Brainstormed features were mapped by value and effort, so the team could focus on the high-value work that defines the product.",
+   "uk": "Згенеровані фічі змаповано за цінністю та зусиллями, щоб команда сфокусувалась на високоцінній роботі, яка визначає продукт."
+  },
+  {
+   "en": "HIGH VALUE · LOW EFFORT — DO FIRST",
+   "uk": "ВИСОКА ЦІННІСТЬ · МАЛІ ЗУСИЛЛЯ — СПЕРШУ"
+  },
+  {
+   "en": "Video reviews & live streams to discuss books",
+   "uk": "Відеовідгуки та стріми для обговорення книжок"
+  },
+  {
+   "en": "Reading-habit insights for users",
+   "uk": "Інсайти про звички читання для користувачів"
+  },
+  {
+   "en": "A/B testing of new features",
+   "uk": "A/B-тестування нових фіч"
+  },
+  {
+   "en": "HIGH VALUE · HIGH EFFORT — INVEST",
+   "uk": "ВИСОКА ЦІННІСТЬ · ВЕЛИКІ ЗУСИЛЛЯ — ІНВЕСТУВАТИ"
+  },
+  {
+   "en": "Recommendation engine that analyses reading taste",
+   "uk": "Рушій рекомендацій, що аналізує смак читача"
+  },
+  {
+   "en": "Interactive themed discussion forums",
+   "uk": "Інтерактивні тематичні форуми"
+  },
+  {
+   "en": "Achievements & rewards system",
+   "uk": "Система досягнень і нагород"
+  },
+  {
+   "en": "“Read Together” virtual reading rooms",
+   "uk": "Віртуальні кімнати «Читаємо разом»"
+  },
+  {
+   "en": "LOW VALUE · LOW EFFORT — LATER",
+   "uk": "НИЗЬКА ЦІННІСТЬ · МАЛІ ЗУСИЛЛЯ — ПОТІМ"
+  },
+  {
+   "en": "Book-themed quizzes (“Which character are you?”)",
+   "uk": "Книжкові вікторини («Який ти персонаж?»)"
+  },
+  {
+   "en": "Publisher partnerships & virtual events",
+   "uk": "Партнерства з видавцями та віртуальні події"
+  },
+  {
+   "en": "LOW VALUE · HIGH EFFORT — AVOID",
+   "uk": "НИЗЬКА ЦІННІСТЬ · ВЕЛИКІ ЗУСИЛЛЯ — УНИКАТИ"
+  },
+  {
+   "en": "Branch-style mind-mapped discussions",
+   "uk": "Деревоподібні обговорення (mind-map)"
+  },
+  {
+   "en": "Reader Exchange for swapping printed books",
+   "uk": "Обмін паперовими книжками між читачами"
+  },
+  {
+   "both": "06 / CUSTOMER JOURNEY MAP"
+  },
+  {
+   "en": "The full journey — goal, emotion and fix at every stage.",
+   "uk": "Повний шлях — ціль, емоція та рішення на кожному етапі."
+  },
+  {
+   "en": "Six stages mapped across seven layers — goals, touchpoints, actions, emotions, barriers, ideas and solutions. Hover or tap a stage to follow it down the map.",
+   "uk": "Шість етапів у семи шарах — цілі, точки контакту, дії, емоції, бар’єри, ідеї та рішення. Наведи на етап або торкнись його, щоб простежити його вниз картою."
+  },
+  {
+   "en": "↔ scroll · hover or tap a column",
+   "uk": "↔ гортай · наведи на колонку або торкнись її"
+  },
+  {
+   "en": "Home",
+   "uk": "Головна"
+  },
+  {
+   "en": "Sign up",
+   "uk": "Реєстрація"
+  },
+  {
+   "en": "My Shelf",
+   "uk": "Моя поличка"
+  },
+  {
+   "en": "Find a book",
+   "uk": "Пошук книжки"
+  },
+  {
+   "en": "Friends",
+   "uk": "Друзі"
+  },
+  {
+   "en": "Parent zone",
+   "uk": "Батьки"
+  },
+  {
+   "en": "GOAL",
+   "uk": "ЦІЛЬ"
+  },
+  {
+   "en": "See fun books right away",
+   "uk": "Одразу побачити цікаві книжки"
+  },
+  {
+   "en": "Get in quickly and safely",
+   "uk": "Швидко й безпечно увійти"
+  },
+  {
+   "en": "Show off her collection",
+   "uk": "Похизуватися колекцією"
+  },
+  {
+   "en": "Find the right next story",
+   "uk": "Знайти влучну наступну історію"
+  },
+  {
+   "en": "Talk to school friends",
+   "uk": "Спілкуватися з друзями зі школи"
+  },
+  {
+   "en": "Feel the app is safe",
+   "uk": "Відчути, що застосунок безпечний"
+  },
+  {
+   "en": "TOUCHPOINT",
+   "uk": "ТОЧКА КОНТАКТУ"
+  },
+  {
+   "en": "Colourful home with picks",
+   "uk": "Барвиста головна з добірками"
+  },
+  {
+   "en": "Kid sign-up + parent approval",
+   "uk": "Реєстрація + згода батьків"
+  },
+  {
+   "en": "Shelf with covers & badges",
+   "uk": "Поличка з обкладинками й бейджами"
+  },
+  {
+   "en": "Search, filters, age tags",
+   "uk": "Пошук, фільтри, вікові теги"
+  },
+  {
+   "en": "Approved-friends list & chat",
+   "uk": "Список друзів і чат"
+  },
+  {
+   "en": "Parent dashboard",
+   "uk": "Батьківська панель"
+  },
+  {
+   "en": "ACTION",
+   "uk": "ДІЯ"
+  },
+  {
+   "en": "Browses, taps a cover",
+   "uk": "Гортає, тапає обкладинку"
+  },
+  {
+   "en": "Picks an avatar, no real name",
+   "uk": "Обирає аватар, без імені"
+  },
+  {
+   "en": "Adds books, earns a badge",
+   "uk": "Додає книжки, отримує бейдж"
+  },
+  {
+   "en": "Filters by age & genre",
+   "uk": "Фільтрує за віком і жанром"
+  },
+  {
+   "en": "Sends a friend request",
+   "uk": "Надсилає запит у друзі"
+  },
+  {
+   "en": "Sets limits & sees history",
+   "uk": "Ставить ліміти, бачить історію"
+  },
+  {
+   "en": "EMOTION",
+   "uk": "ЕМОЦІЯ"
+  },
+  {
+   "en": "BARRIER",
+   "uk": "БАР’ЄР"
+  },
+  {
+   "en": "Too many choices at once",
+   "uk": "Забагато вибору одразу"
+  },
+  {
+   "en": "Forms are long and grown-up",
+   "uk": "Форми довгі й «дорослі»"
+  },
+  {
+   "en": "Hard to organise books",
+   "uk": "Важко впорядкувати книжки"
+  },
+  {
+   "en": "Filters miss her age",
+   "uk": "Фільтри не враховують вік"
+  },
+  {
+   "en": "Worry about strangers",
+   "uk": "Страх перед незнайомцями"
+  },
+  {
+   "en": "Controls feel hidden",
+   "uk": "Налаштування сховані"
+  },
+  {
+   "en": "IDEA",
+   "uk": "ІДЕЯ"
+  },
+  {
+   "en": "Curated rows, big tiles",
+   "uk": "Куровані ряди, великі плитки"
+  },
+  {
+   "en": "One-tap, parent-linked sign-up",
+   "uk": "Реєстрація в один тап, з батьками"
+  },
+  {
+   "en": "Drag-to-shelf, fun badges",
+   "uk": "Перетягни на поличку, бейджі"
+  },
+  {
+   "en": "Age slider + genre chips",
+   "uk": "Слайдер віку + чипи жанрів"
+  },
+  {
+   "en": "Approved-only friends",
+   "uk": "Лише підтверджені друзі"
+  },
+  {
+   "en": "Clear, friendly controls",
+   "uk": "Зрозумілі, дружні налаштування"
+  },
+  {
+   "en": "SOLUTION",
+   "uk": "РІШЕННЯ"
+  },
+  {
+   "en": "Playful home, age-tuned picks",
+   "uk": "Ігрова головна, добірки за віком"
+  },
+  {
+   "en": "Kid + parent two-step sign-up",
+   "uk": "Реєстрація у два кроки"
+  },
+  {
+   "en": "Decoratable shelf with rewards",
+   "uk": "Поличка з нагородами"
+  },
+  {
+   "en": "Smart age & genre filtering",
+   "uk": "Розумні фільтри віку й жанру"
+  },
+  {
+   "en": "Private, moderated friends",
+   "uk": "Приватні, модеровані друзі"
+  },
+  {
+   "en": "Always-visible parent zone",
+   "uk": "Завжди доступна батьк. зона"
+  },
+  {
+   "both": "07 / USER FLOW"
+  },
+  {
+   "en": "Three core journeys, with every decision mapped.",
+   "uk": "Три ключові шляхи — із кожним рішенням."
+  },
+  {
+   "en": "I traced every action and branch — from a child’s first registration (with parental approval) through discovery, community participation and account management — so nothing dead-ends.",
+   "uk": "Я простежив кожну дію й гілку — від першої реєстрації дитини (з батьківським підтвердженням) через пошук, участь у спільноті та керування акаунтом — щоб жоден крок не вев у глухий кут."
+  },
+  {
+   "en": "Screen",
+   "uk": "Екран"
+  },
+  {
+   "en": "Decision",
+   "uk": "Рішення"
+  },
+  {
+   "en": "Action",
+   "uk": "Дія"
+  },
+  {
+   "both": "A"
+  },
+  {
+   "en": "ONBOARD · with parental approval",
+   "uk": "ОНБОРДИНГ · з батьківським підтвердженням"
+  },
+  {
+   "en": "Open app",
+   "uk": "Відкрити застосунок"
+  },
+  {
+   "en": "Have an account?",
+   "uk": "Є акаунт?"
+  },
+  {
+   "en": "YES",
+   "uk": "ТАК"
+  },
+  {
+   "en": "Log in",
+   "uk": "Увійти"
+  },
+  {
+   "en": "NO",
+   "uk": "НІ"
+  },
+  {
+   "en": "Register (name, age, avatar)",
+   "uk": "Реєстрація (ім’я, вік, аватар)"
+  },
+  {
+   "en": "Under 13?",
+   "uk": "Менше 13?"
+  },
+  {
+   "en": "Parent email confirmation",
+   "uk": "Підтвердження e-mail батьків"
+  },
+  {
+   "en": "Pick favourite genres",
+   "uk": "Обрати жанри"
+  },
+  {
+   "en": "Personalised dashboard",
+   "uk": "Персональний дашборд"
+  },
+  {
+   "both": "B"
+  },
+  {
+   "en": "DISCOVER & ENGAGE",
+   "uk": "ПОШУК І ВЗАЄМОДІЯ"
+  },
+  {
+   "en": "Browse / search books",
+   "uk": "Огляд / пошук"
+  },
+  {
+   "en": "Found a book?",
+   "uk": "Знайшов книжку?"
+  },
+  {
+   "en": "Filter by genre / age ↺",
+   "uk": "Фільтр за жанром / віком ↺"
+  },
+  {
+   "en": "Book details & reviews",
+   "uk": "Деталі й відгуки"
+  },
+  {
+   "en": "Add to library",
+   "uk": "Додати в бібліотеку"
+  },
+  {
+   "en": "Open Community thread",
+   "uk": "Відкрити тред спільноти"
+  },
+  {
+   "en": "Write a review?",
+   "uk": "Написати відгук?"
+  },
+  {
+   "en": "Post review · earn badge",
+   "uk": "Відгук · бейдж"
+  },
+  {
+   "both": "C"
+  },
+  {
+   "en": "CONNECT & MANAGE",
+   "uk": "ДРУЗІ І КЕРУВАННЯ"
+  },
+  {
+   "en": "Open a reader’s profile",
+   "uk": "Відкрити профіль читача"
+  },
+  {
+   "en": "Send friend request",
+   "uk": "Запит у друзі"
+  },
+  {
+   "en": "Request accepted?",
+   "uk": "Запит прийнято?"
+  },
+  {
+   "en": "Friends · shared shelves",
+   "uk": "Друзі · спільні полиці"
+  },
+  {
+   "en": "PEND",
+   "uk": "ОЧІК"
+  },
+  {
+   "en": "Pending notification",
+   "uk": "Сповіщення в очікуванні"
+  },
+  {
+   "en": "Settings · privacy & genres",
+   "uk": "Налаштування · приватність й жанри"
+  },
+  {
+   "en": "Save changes?",
+   "uk": "Зберегти зміни?"
+  },
+  {
+   "en": "Confirmation · back to dashboard",
+   "uk": "Підтвердження · на дашборд"
+  },
+  {
+   "en": "Discard ↺",
+   "uk": "Відхилити ↺"
+  },
+  {
+   "both": "08 / DESIGN TIMELINE"
+  },
+  {
+   "en": "Six weeks, understand to test.",
+   "uk": "Шість тижнів — від розуміння до тесту."
+  },
+  {
+   "en": "Understand",
+   "uk": "Розуміння"
+  },
+  {
+   "en": "User research, interviews, competitive analysis",
+   "uk": "Дослідження, інтерв’ю, аналіз конкурентів"
+  },
+  {
+   "en": "Week 1",
+   "uk": "Тиждень 1"
+  },
+  {
+   "en": "Define",
+   "uk": "Визначення"
+  },
+  {
+   "en": "Personas, empathy map, user journey",
+   "uk": "Персони, мапа емпатії, шлях користувача"
+  },
+  {
+   "en": "Week 2",
+   "uk": "Тиждень 2"
+  },
+  {
+   "en": "Ideate",
+   "uk": "Ідеація"
+  },
+  {
+   "en": "User flow, card sorting, information architecture",
+   "uk": "Юзер-флоу, card sorting, інформаційна архітектура"
+  },
+  {
+   "en": "Week 3",
+   "uk": "Тиждень 3"
+  },
+  {
+   "en": "Design",
+   "uk": "Дизайн"
+  },
+  {
+   "en": "Wireframes, hi-fi design, prototype",
+   "uk": "Вайрфрейми, hi-fi дизайн, прототип"
+  },
+  {
+   "en": "Weeks 4–5",
+   "uk": "Тижні 4–5"
+  },
+  {
+   "en": "Test",
+   "uk": "Тест"
+  },
+  {
+   "en": "Feedback, conclusions, future concept",
+   "uk": "Фідбек, висновки, майбутній концепт"
+  },
+  {
+   "en": "Week 6",
+   "uk": "Тиждень 6"
+  },
+  {
+   "both": "09 / STYLE GUIDE"
+  },
+  {
+   "en": "The UI section opens with the system that holds it together",
+   "uk": "Розділ UI відкривається системою, що його тримає"
+  },
+  {
+   "en": "A warm system, built for young eyes.",
+   "uk": "Тепла система — для юних очей."
+  },
+  {
+   "en": "Before any screen, I fixed the building blocks — colour, type and components — so every page feels like the same friendly, safe place.",
+   "uk": "Перед будь-яким екраном я зафіксував будівельні блоки — колір, типографіку й компоненти — щоб кожна сторінка відчувалась одним дружнім, безпечним місцем."
+  },
+  {
+   "en": "Storybook Brown",
+   "uk": "Книжковий коричневий"
+  },
+  {
+   "both": "#5A2D1B"
+  },
+  {
+   "en": "Cosy and bookish — leather, wood, library shelves. Used for ink and headings; warm, never harsh black.",
+   "uk": "Затишний і «книжковий» — шкіра, дерево, полиці. Для тексту й заголовків; теплий, а не різкий чорний."
+  },
+  {
+   "en": "Honey Orange",
+   "uk": "Медовий помаранчевий"
+  },
+  {
+   "both": "#E08A12"
+  },
+  {
+   "en": "Playful and inviting — the “call to adventure”. Reserved for primary actions and rewards a child wants to tap.",
+   "uk": "Ігривий й запрошливий — «поклик до пригоди». Лише для головних дій і нагород, які хочеться натиснути."
+  },
+  {
+   "en": "Paper Cream",
+   "uk": "Паперовий кремовий"
+  },
+  {
+   "both": "#FFF8DB"
+  },
+  {
+   "en": "The page of a storybook — soft on young eyes, calm and non-clinical. Backdrop for almost everything.",
+   "uk": "Сторінка казки — м’яка для юних очей, спокійна й не«лікарняна». Фон для майже всього."
+  },
+  {
+   "en": "Why warm tones for a kids’ reading site? Warm browns and honey evoke storybooks, libraries and being read to — safety and comfort. Cold blues or stark white read as “app” or “school test”; warmth signals play and belonging, encouraging a child to come back.",
+   "uk": "Чому теплі тони для дитячого сайту читання? Теплі коричневі й медові відтінки відсилають до казок, бібліотек і читання вголос — це безпека й комфорт. Холодні сині чи стерильно-білий читаються як «додаток» чи «контрольна»; тепло — це гра й причетність, що кличе дитину повертатися."
+  },
+  {
+   "both": "TYPEFACE"
+  },
+  {
+   "both": "Aa"
+  },
+  {
+   "both": "Roboto"
+  },
+  {
+   "en": "Rounded, highly legible, friendly — easy for new readers.",
+   "uk": "Округлий, дуже читабельний, дружній — легкий для початківців."
+  },
+  {
+   "both": "Heading 1"
+  },
+  {
+   "both": "24 / 36"
+  },
+  {
+   "both": "Heading 2"
+  },
+  {
+   "both": "20 / 28"
+  },
+  {
+   "en": "Body — Regular",
+   "uk": "Основний"
+  },
+  {
+   "both": "16 / 24"
+  },
+  {
+   "both": "Button"
+  },
+  {
+   "en": "COMPONENTS",
+   "uk": "КОМПОНЕНТИ"
+  },
+  {
+   "en": "Start reading",
+   "uk": "Почати читати"
+  },
+  {
+   "en": "My shelf",
+   "uk": "Моя полиця"
+  },
+  {
+   "en": "Disabled",
+   "uk": "Неактивна"
+  },
+  {
+   "en": "Search for a story…",
+   "uk": "Шукай історію…"
+  },
+  {
+   "en": "Fantasy",
+   "uk": "Фентезі"
+  },
+  {
+   "en": "Animals",
+   "uk": "Тварини"
+  },
+  {
+   "en": "Adventure",
+   "uk": "Пригоди"
+  },
+  {
+   "en": "Mystery",
+   "uk": "Детектив"
+  },
+  {
+   "en": "The Dragon’s Library",
+   "uk": "Бібліотека Дракона"
+  },
+  {
+   "en": "by E. Marlow · Age 8+",
+   "uk": "E. Marlow · 8+"
+  },
+  {
+   "both": "10 / USER TESTING & ITERATION"
+  },
+  {
+   "en": "Testing turned feedback into fixes.",
+   "uk": "Тестування перетворило фідбек на правки."
+  },
+  {
+   "en": "Testing sessions probed navigation, readability and access to core features. Each issue became a targeted change — here are the ones that mattered most.",
+   "uk": "Сесії тестування перевіряли навігацію, читабельність і доступ до ключових фіч. Кожна проблема стала точковою зміною — ось найважливіші."
+  },
+  {
+   "en": "Homepage",
+   "uk": "Головна"
+  },
+  {
+   "en": "Problem: the “Fall into Reading” banner overshadowed key sections; navigation lacked contrast.",
+   "uk": "Проблема: банер «Fall into Reading» затінював ключові секції; навігації бракувало контрасту."
+  },
+  {
+   "en": "Fix: shrank the banner into a rotating carousel and raised nav contrast.",
+   "uk": "Рішення: зменшив банер у карусель і підвищив контраст навігації."
+  },
+  {
+   "en": "Problem: a long single-page form felt overwhelming; required vs optional fields were unclear.",
+   "uk": "Проблема: довга форма на одній сторінці перевантажувала; неясно, які поля обов’язкові."
+  },
+  {
+   "en": "Fix: split into steps, labelled required fields, added “Sign up with email”.",
+   "uk": "Рішення: розбив на кроки, позначив обов’язкові поля, додав «Sign up with email»."
+  },
+  {
+   "en": "Login",
+   "uk": "Вхід"
+  },
+  {
+   "en": "Problem: the login button was small with no password-recovery and no error feedback.",
+   "uk": "Проблема: мала кнопка входу, без відновлення пароля й без помилок."
+  },
+  {
+   "en": "Fix: larger high-contrast button, “Forgot password?” link, real-time validation.",
+   "uk": "Рішення: більша контрастна кнопка, «Forgot password?», валідація в реальному часі."
+  },
+  {
+   "en": "Profile",
+   "uk": "Профіль"
+  },
+  {
+   "en": "Problem: “Edit profile” was hard to find; “Currently reading” took too much space.",
+   "uk": "Проблема: «Edit profile» важко знайти; «Currently reading» займав забагато місця."
+  },
+  {
+   "en": "Fix: promoted “Edit profile” with an icon; made book lists a scrollable strip.",
+   "uk": "Рішення: виділив «Edit profile» іконкою; списки книжок зробив стрічкою."
+  },
+  {
+   "both": "404"
+  },
+  {
+   "en": "Problem: playful but with no clear way back and no search.",
+   "uk": "Проблема: грайлива, але без чіткого шляху назад і пошуку."
+  },
+  {
+   "en": "Fix: added a prominent “Go back home” button and a search bar.",
+   "uk": "Рішення: додав помітну кнопку «Go back home» і пошук."
+  },
+  {
+   "both": "11 / KEY SCREENS"
+  },
+  {
+   "en": "Shown in the product’s own visual language",
+   "uk": "У власній візуальній мові продукту"
+  },
+  {
+   "en": "The product, screen by screen.",
+   "uk": "Продукт, екран за екраном."
+  },
+  {
+   "en": "01 · HOME",
+   "uk": "01 · ГОЛОВНА"
+  },
+  {
+   "en": "Landing — hero, trending books this week, and the “safe space” pillars for parents.",
+   "uk": "Лендінг — герой, популярні книжки тижня та стовпи безпеки для батьків."
+  },
+  {
+   "both": "bookwormcommunity.com/"
+  },
+  {
+   "en": "02 · DISCOVER",
+   "uk": "02 · ПОШУК"
+  },
+  {
+   "en": "Search and browse by genre; every book carries a community rating and the kid’s own rating.",
+   "uk": "Пошук і перегляд за жанром; кожна книжка має оцінку спільноти та власну оцінку дитини."
+  },
+  {
+   "both": "bookwormcommunity.com/discover"
+  },
+  {
+   "en": "03 · MY PROFILE",
+   "uk": "03 · ПРОФІЛЬ"
+  },
+  {
+   "en": "Personal bookshelf, books-read count, currently reading, and Book Buddies with achievement badges.",
+   "uk": "Особиста полиця, лічильник прочитаного, поточна книжка та друзі з бейджами досягнень."
+  },
+  {
+   "both": "bookwormcommunity.com/profile"
+  },
+  {
+   "en": "04 · SIGN UP",
+   "uk": "04 · РЕЄСТРАЦІЯ"
+  },
+  {
+   "en": "Create an account via social or email, with a clear terms gate before joining.",
+   "uk": "Реєстрація через соцмережі або email, з обов’язковою згодою з умовами."
+  },
+  {
+   "both": "bookwormcommunity.com/signup"
+  },
+  {
+   "en": "05 · LOG IN",
+   "uk": "05 · ВХІД"
+  },
+  {
+   "en": "Quick return — social or username, plus a separate door for a parent account.",
+   "uk": "Швидкий вхід — соцмережі або логін, плюс окремий вхід для батьківського акаунта."
+  },
+  {
+   "both": "bookwormcommunity.com/login"
+  },
+  {
+   "en": "06 · 404 STATE",
+   "uk": "06 · СТАН 404"
+  },
+  {
+   "en": "A playful empty state keeps young readers oriented and one tap from home.",
+   "uk": "Грайливий порожній стан тримає юного читача зорієнтованим — і за один тап від дому."
+  },
+  {
+   "both": "bookwormcommunity.com/oops"
+  },
+  {
+   "en": "LIKE WHAT YOU SEE?",
+   "uk": "СПОДОБАЛОСЬ?"
+  },
+  {
+   "en": "Let’s build your product next.",
+   "uk": "Зробімо твій продукт наступним."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "Race Planner"
+  }
+ ],
+ "alts": [
+  "Bookworm Community homepage",
+  "Bookworm — HOME",
+  "Bookworm — DISCOVER",
+  "Bookworm — MY PROFILE",
+  "Bookworm — SIGN UP",
+  "Bookworm — LOG IN",
+  "Bookworm — 404 STATE"
+ ]
+}
