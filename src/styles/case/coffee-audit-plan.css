@@ -1,9 +1,12 @@
 /* E-commerce UX Audit case page, sections 17 and 18: the plan in three iterations and what was learned.
    K5: labels are 12 px (10 and 11 px on the legacy page); the labels on stone take the header's muted (4.58:1). */
 
-.ca-plan .case-lead { max-width: 780px; }
-.ca-plan,
-.ca-learnings { --case-title-width: 960px; }
+/* Sections whose legacy head had another width or wrapping than the page's 900 px title and 720 px lead. */
+:is(.ca-plan, .ca-trust, .ca-mobile, .ca-tech, .ca-math) .case-lead { max-width: 780px; }
+.ca-journey .case-lead { max-width: 760px; }
+:is(.ca-works, .ca-scen, .ca-journey, .ca-product) { --case-title-width: 820px; }
+:is(.ca-works, .ca-journey, .ca-product) .case-title { text-wrap: wrap; }
+:is(.ca-checkout, .ca-plan, .ca-learnings) { --case-title-width: 960px; }
 
 /* Three iterations side by side, their rows lined up across the cards. */
 .ca-iters {
@@ -29,7 +32,8 @@
   color: var(--muted);
 }
 .ca-iter__top .ca-red { letter-spacing: var(--track-chip); }
-.ca-iter__title {  font-weight: 800;
+.ca-iter__title {
+  font-weight: 800;
   font-size: clamp(20px, 1.8vw, 24px);
   line-height: 1.1;
 }
@@ -42,14 +46,13 @@
   color: var(--muted);
 }
 .ca-iter__work {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-12);
   font-size: var(--text-14);
   line-height: 1.5;
 }
 .ca-iter__work dt { font-weight: 700; }
-.ca-iter__work dd {  color: var(--muted);
+.ca-iter__work dd {
+  color: var(--muted);
 }
 
 /* 18 · What was learned: three cells on stone. */
@@ -66,7 +69,8 @@
   letter-spacing: var(--track-chip);
   color: var(--header-muted);
 }
-.ca-learned p:not(.ca-k) {  font-size: var(--text-15);
+.ca-learned p:not(.ca-k) {
+  font-size: var(--text-15);
   line-height: 1.6;
 }
 

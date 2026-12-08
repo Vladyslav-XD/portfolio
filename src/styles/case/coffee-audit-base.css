@@ -8,37 +8,37 @@
   --case-title-width: 900px;
   --case-title-gap: 0;
 }
-.case-page--coffee-audit .case-kicker {
+.case-kicker {
   width: fit-content;
   color: var(--red-text);
   transition: background-color .2s, color .2s;
 }
-:root:not([data-theme="dark"]) .case-page--coffee-audit .case-section--stone .case-kicker {
+:root:not([data-theme="dark"]) .case-section--stone .case-kicker {
   padding: 2px 6px;
   background: var(--red);
   color: var(--cream);
 }
 /* A bar of 02 led here: the label lights up for a moment (the script sets data-lit). */
-.case-page--coffee-audit .case-kicker[data-lit] {
+.case-kicker[data-lit] {
   padding: 2px 6px;
   background: var(--yellow);
   color: var(--black);
 }
-.case-page--coffee-audit .case-title {
+.case-title {
   font-size: clamp(28px, 4.2vw, 54px);
   text-wrap: pretty;
 }
-.case-page--coffee-audit .case-lead {
+.case-lead {
   margin: 20px 0 0;
   font-weight: 500;
   color: var(--muted);
 }
-.case-page--coffee-audit .case-section--stone .case-lead { color: var(--header-muted); }
-.case-page--coffee-audit .case-cta__title {
+.case-section--stone .case-lead { color: var(--header-muted); }
+.case-cta__title {
   max-width: 900px;
   text-wrap: pretty;
 }
-.case-page--coffee-audit .case-section { scroll-margin-top: 80px; }
+.case-section { scroll-margin-top: 80px; }
 
 /* The page's own blocks (a class that starts with ca-) and what is in them start with no outer margins and lists
    with no markers; each rule below sets what its block needs. No weight, so any rule wins over these. */
@@ -46,6 +46,46 @@
 :where([class^="ca-"], [class^="ca-"] *):where(ul, ol) {
   padding: 0;
   list-style: none;
+}
+
+/* Columns of stacked parts (cards, captions, lists, mocks). */
+.ca-cards > div,
+.ca-fig,
+.ca-fig figcaption,
+.ca-marklist,
+.ca-fix,
+.ca-notes,
+.ca-dots,
+.ca-shop,
+.ca-stages button,
+.ca-card__now,
+.ca-card__right,
+.ca-card__right > [data-in],
+.ca-card__right [data-sev],
+.ca-nums,
+.ca-hero__main,
+.ca-stats li,
+.ca-context__about,
+.ca-key div,
+.ca-assess__text,
+.ca-screens li,
+.ca-screens p,
+.ca-math__cost,
+.ca-math__scenario,
+.ca-math__bars,
+.ca-iter__work,
+.ca-field,
+.ca-origin li,
+.ca-descr__now,
+.ca-col,
+.ca-cart__sum,
+.ca-cart__more,
+.ca-dark,
+.ca-tone__verdict .ca-cell,
+.ca-tone__scores div,
+.ca-tone__next {
+  display: flex;
+  flex-direction: column;
 }
 
 /* The ruled grid: cells on a dark ground, 5 px apart, in a 2 px frame. */
@@ -61,7 +101,8 @@
   padding: 30px;
   background: var(--surface);
 }
-.ca-k {  font-family: var(--font-label);
+.ca-k {
+  font-family: var(--font-label);
   font-size: var(--text-12);
   letter-spacing: var(--track-wide);
   color: var(--muted);
@@ -102,9 +143,9 @@
   background: var(--ink);
   color: var(--paper);
 }
-:is([data-sev="crit"], [data-key="crit"]) > :is(b, dt) { background: var(--red); color: var(--cream); }
-:is([data-sev="imp"], [data-key="imp"]) > :is(b, dt) { background: var(--yellow); color: var(--black); }
-:is([data-sev="minor"], [data-key="minor"]) > :is(b, dt),
+:is([data-sev="crit"], [data-key="crit"]) > :is(b, dt):first-child { background: var(--red); color: var(--cream); }
+:is([data-sev="imp"], [data-key="imp"]) > :is(b, dt):first-child { background: var(--yellow); color: var(--black); }
+:is([data-sev="minor"], [data-key="minor"]) > :is(b, dt):first-child,
 .ca-fix > b:first-child { background: var(--blue); color: var(--cream); }
 
 /* The filter of findings: what does not match the chosen tag fades (as the legacy page's grey and faint cards). */
@@ -125,25 +166,23 @@
   background: var(--rule);
 }
 .ca-cards > div {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-10);
   padding: 24px;
   background: var(--surface);
 }
 .ca-cards h3,
-.ca-fix h3 {  font-size: var(--text-16);
+.ca-fix h3 {
+  font-size: var(--text-16);
   line-height: 1.2;
 }
-.ca-cards p:not(.ca-sev, .ca-k) {  font-size: var(--text-14);
+.ca-cards p:not(.ca-sev, .ca-k) {
+  font-size: var(--text-14);
   line-height: 1.55;
   color: var(--muted);
 }
 
 /* A screenshot with its numbered marks, and its caption. */
 .ca-fig {
-  display: flex;
-  flex-direction: column;
   background: var(--stone);
 }
 .ca-fig__shot {
@@ -156,7 +195,8 @@
   height: auto;
 }
 :is(.ca-fig__shot, .ca-card__shot) i,
-.ca-marklist li::before {
+.ca-marklist li::before,
+.ca-recon__cards > div::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -175,20 +215,26 @@
   transform: translate(-50%, -50%);
   box-shadow: 0 0 0 2px var(--cream);
 }
+/* The source beside the caption (under it when narrow), then the marks below a hair line. */
 .ca-fig figcaption {
-  display: flex;
   flex: 1;
-  flex-direction: column;
-  gap: var(--space-12);
+  flex-flow: row wrap;
+  align-content: flex-start;
+  gap: 6px 14px;
   padding: 14px var(--space-16) var(--space-16);
   border-top: var(--rule-mid) solid var(--rule);
   background: var(--surface);
   font-size: var(--text-13);
   line-height: 1.5;
 }
+.ca-fig figcaption > p:not(.ca-k) { flex: 1 1 200px; }
+.ca-fig figcaption > :is(.ca-k:not(.ca-red), ol) { flex-basis: 100%; }
+.ca-fig figcaption > .ca-k:not(.ca-red) {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+}
 .ca-marklist {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
   counter-reset: ca-mark;
   font-size: var(--text-12);
@@ -211,16 +257,12 @@
 
 /* A "Should be" block: the blue tag, a title, a mock of the shop and what changes (blue squares). */
 .ca-fix {
-  display: flex;
   flex: 1;
-  flex-direction: column;
   gap: 14px;
   padding: 22px;
   background: var(--surface);
 }
 .ca-notes {
-  display: flex;
-  flex-direction: column;
   gap: 8px;
   font-size: var(--text-13);
   line-height: 1.5;
@@ -240,28 +282,25 @@
 }
 /* A list with red squares (12 what to change, 13 rules, 14 what eats the seconds; --dot: another colour). */
 .ca-dots {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-10);
   font-size: var(--text-14);
   line-height: 1.5;
 }
 .ca-dots li {
-  display: flex;
-  gap: var(--space-10);
+  position: relative;
+  padding-left: 20px;
 }
 .ca-dots li::before {
   content: '';
-  flex: none;
+  position: absolute;
+  top: 6px;
+  left: 0;
   width: 10px;
   height: 10px;
-  margin-top: 6px;
   background: var(--dot, var(--red));
 }
 /* The shop's own look inside a mock. */
 .ca-shop {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-10);
   padding: var(--space-16);
   border: 1px solid var(--ca-mock-rule);
@@ -282,7 +321,8 @@
   background: var(--ink);
   color: var(--paper);
 }
-.ca-ink p {  font-size: var(--text-15);
+.ca-ink p {
+  font-size: var(--text-15);
   line-height: 1.6;
 }
 .ca-ink p:last-child { opacity: .8; }
@@ -302,17 +342,18 @@
   padding-top: 4px;
   letter-spacing: var(--track-chip);
 }
-.ca-box p:not(.ca-k) {  font-size: var(--text-15);
+.ca-box p:not(.ca-k) {
+  font-size: var(--text-15);
   line-height: 1.6;
 }
 
 @media (max-width: 900px) {
-  .case-page--coffee-audit :is(.case-section, .case-cta, .case-next) {
+  :is(.case-section, .case-cta, .case-next) {
     padding-top: 56px;
     padding-bottom: 56px;
   }
   .case-page--coffee-audit :is(.ca-grid:not(.ca-iters, .ca-cols), .ca-ink, .ca-box) { grid-template-columns: 1fr; }
-  .case-page--coffee-audit :is(div, figure, figcaption, p) { min-width: 0; }
+  main :is(div, figure, figcaption, p) { min-width: 0; }
   .ca-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {

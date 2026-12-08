@@ -8,7 +8,8 @@
 .ca-scen .ca-cards h3 { font-size: 17px; }
 .ca-scen .ca-cards > div > p:last-child { color: var(--ink); }
 .ca-scen .ca-box { grid-template-columns: 1fr 1.6fr; }
-.ca-scen .ca-box p {  font-size: var(--text-15);
+.ca-scen .ca-box p {
+  font-size: var(--text-15);
   line-height: 1.6;
   color: var(--header-muted);
 }
@@ -95,8 +96,6 @@
   background: var(--rule);
 }
 .ca-stages button {
-  display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 6px;
   padding: 14px 6px;
@@ -162,8 +161,6 @@
   padding: 34px;
 }
 .ca-card__now {
-  display: flex;
-  flex-direction: column;
   gap: 14px;
   width: 100%;
   max-width: 340px;
@@ -291,8 +288,6 @@
   text-align: center;
 }
 .ca-card__right {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-20);
 }
 .ca-modes {
@@ -311,21 +306,16 @@
 .ca-modes [data-view-of="now"][aria-pressed="true"] { background: var(--red); color: var(--cream); }
 .ca-modes [data-view-of="fix"][aria-pressed="true"] { background: var(--blue); color: var(--cream); }
 .ca-card__right > [data-in] {
-  display: flex;
-  flex-direction: column;
   gap: 14px;
 }
 .ca-card__right [data-sev] {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-10);
 }
-.ca-card__right h3 {  font-size: 18px;
+.ca-card__right h3 {
+  font-size: 18px;
   line-height: 1.2;
 }
 .ca-nums {
-  display: flex;
-  flex-direction: column;
   gap: 14px;
   counter-reset: ca-num;
   font-size: var(--text-15);

@@ -31,8 +31,6 @@
 .ca-m-tone-hero i:nth-child(1) { left: 76%; top: 15%; }
 .ca-m-tone-hero i:nth-child(2) { left: 36%; top: 83%; }
 .ca-dark {
-  display: flex;
-  flex-direction: column;
   gap: 14px;
   padding: 18px;
   border-radius: 12px;
@@ -129,11 +127,10 @@
   margin-top: var(--space-5);
 }
 .ca-tone__verdict .ca-cell {
-  display: flex;
-  flex-direction: column;
   gap: 14px;
 }
-.ca-tone__verdict .ca-cell p {  font-size: var(--text-15);
+.ca-tone__verdict .ca-cell p {
+  font-size: var(--text-15);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -150,8 +147,6 @@
   gap: var(--space-5);
 }
 .ca-tone__scores div {
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
   gap: var(--space-16);
   padding: 26px;
@@ -163,7 +158,8 @@
 }
 .ca-tone__scores .ca-k { letter-spacing: var(--track-chip); }
 .ca-tone__scores div + div .ca-k { color: var(--cream); }
-.ca-tone__scores p:last-child {  font-weight: 800;
+.ca-tone__scores p:last-child {
+  font-weight: 800;
   font-size: clamp(34px, 3.6vw, 52px);
   line-height: 1;
   letter-spacing: -.02em;
@@ -174,8 +170,6 @@
   border-top: 0;
 }
 .ca-tone__next {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-10);
   padding: 24px;
   background: var(--surface);
@@ -211,7 +205,8 @@
   gap: var(--space-16);
   margin-top: 44px;
 }
-.ca-music h3 {  font-weight: 800;
+.ca-music h3 {
+  font-weight: 800;
   font-size: clamp(22px, 2.6vw, 34px);
   line-height: 1.05;
   letter-spacing: -.02em;
@@ -228,7 +223,7 @@
 }
 .ca-music__cards > div { padding: 22px; }
 .ca-music__cards h3 { font-size: var(--text-15); }
-.ca-music__cards p { font-size: var(--text-13); }
+.ca-music__cards p:not(.ca-k) { font-size: var(--text-13); }
 .ca-music__box {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -238,7 +233,8 @@
   border: var(--rule-mid) solid var(--rule);
   background: var(--surface);
 }
-.ca-music__box p {  font-size: var(--text-15);
+.ca-music__box p {
+  font-size: var(--text-15);
   line-height: 1.6;
 }
 .ca-music__box p + p { color: var(--muted); }

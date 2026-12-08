@@ -15,8 +15,6 @@
   margin: 22px 0 0;
 }
 .ca-screens li {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-10);
 }
 .ca-screens img,
@@ -50,9 +48,7 @@
 .ca-screens li:nth-child(9) { --n: 8; }
 .ca-screens li:nth-child(10) { --n: 9; }
 .ca-screens p {
-  display: flex;
   flex: 1;
-  flex-direction: column;
   font-size: var(--text-12);
   line-height: 1.4;
 }
@@ -97,7 +93,8 @@
   color: inherit;
   opacity: .7;
 }
-.ca-mobile__rules p:not(.ca-k) {  font-size: var(--text-15);
+.ca-mobile__rules p:not(.ca-k) {
+  font-size: var(--text-15);
   line-height: 1.6;
 }
 

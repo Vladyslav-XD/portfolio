@@ -34,17 +34,16 @@
 .ca-m-checkout-fields i:nth-child(3) { left: 66%; top: 93.8%; }
 
 /* The shop's parts inside a mock. */
-.ca-shop p,
-.ca-shop small {
+:where(.ca-shop) :is(p, small) {
   display: block;
   font-size: var(--text-12);
-  color: var(--ca-mock-muted);
 }
+:where(.ca-shop) small { color: var(--ca-mock-muted); }
 .ca-shop > b {
   font-size: var(--text-15);
   text-transform: uppercase;
 }
-.ca-shop > p { font-size: var(--text-13); line-height: 1.4; }
+:where(.ca-shop) > p:where(:not([class])) { font-size: var(--text-13); line-height: 1.4; }
 .ca-tags {
   display: flex;
   flex-wrap: wrap;
@@ -61,7 +60,6 @@
   gap: var(--space-10);
   margin-top: 4px;
 }
-.ca-shop .ca-price { margin-top: 4px; }
 .ca-price b {
   font-weight: 800;
   font-size: 24px;
@@ -69,8 +67,6 @@
 .ca-link { text-decoration: underline; }
 .ca-shop .ca-center { text-align: center; }
 .ca-field {
-  display: flex;
-  flex-direction: column;
   gap: 4px;
 }
 .ca-field > span:not(.ca-seg) {
@@ -141,8 +137,6 @@
   gap: 8px;
 }
 .ca-origin li {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-5);
   padding: var(--space-10);
   border: 1px solid var(--ca-mock-rule);
@@ -170,16 +164,16 @@
   border-top: 0;
 }
 .ca-descr__now {
-  display: flex;
-  flex-direction: column;
   gap: 14px;
   padding: 30px;
   background: var(--surface);
 }
-.ca-descr__now h3 {  font-size: 20px;
+.ca-descr__now h3 {
+  font-size: 20px;
   line-height: 1.2;
 }
-.ca-descr__now > p {  font-size: var(--text-15);
+.ca-descr__now > p {
+  font-size: var(--text-15);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -215,11 +209,12 @@
   margin: 0 0 6px;
   font-size: var(--text-14);
 }
-.ca-descr__blocks p {  font-size: var(--text-13);
+.ca-descr__blocks p {
+  font-size: var(--text-13);
   line-height: 1.5;
   color: var(--muted);
 }
-.ca-descr__should > p {
+.ca-descr__should > p:not(.ca-k) {
   margin: 18px 0 0;
   font-size: var(--text-14);
   line-height: 1.55;
@@ -233,8 +228,6 @@
   margin-top: 40px;
 }
 .ca-col {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-5);
 }
 .ca-cart__item {
@@ -262,8 +255,6 @@
 .ca-cart__item > b { font-size: var(--text-13); }
 .ca-cart__sum,
 .ca-cart__more {
-  display: flex;
-  flex-direction: column;
   gap: 4px;
   padding-top: 8px;
   border-top: 1px solid var(--ca-mock-rule);
@@ -355,6 +346,7 @@
   padding: 22px;
   font-size: var(--text-14);
 }
+.ca-recon div p { font-size: var(--text-14); }
 .ca-recon > .ca-shop__k {
   font-family: var(--font-label);
   font-weight: 400;
@@ -384,7 +376,6 @@
   font-weight: 700;
   font-size: var(--text-13);
 }
-.ca-recon .ca-recon__k { margin-top: 4px; }
 /* An option: a filled circle (the site's inverted marker); the chosen one has a dot in it. */
 .ca-recon__opts p {
   display: flex;
@@ -446,7 +437,22 @@
   grid-template-columns: 1fr 1fr;
   margin: 0;
   border: 0;
+  counter-reset: ca-recon;
 }
+/* Each finding carries the number of its mark on the reconstruction, left of its tag. */
+.ca-recon__cards > div {
+  position: relative;
+  counter-increment: ca-recon;
+}
+.ca-recon__cards > div::before {
+  content: counter(ca-recon);
+  position: absolute;
+  top: 26px;
+  left: 24px;
+  width: 20px;
+  height: 20px;
+}
+.ca-recon__cards b:first-child { margin-left: 30px; }
 
 /* 09 · How the path should look: four steps. */
 .ca-path {
@@ -482,6 +488,16 @@
   color: var(--paper);
   font-family: var(--font-label);
   font-size: var(--text-12);
+}
+/* The last step, the order confirmed, stands out in red (4.52:1). */
+.ca-path li:last-child {
+  background: var(--red);
+  color: var(--cream);
+  font-weight: 600;
+}
+.ca-path li:last-child b {
+  background: var(--cream);
+  color: var(--black);
 }
 
 @media (max-width: 900px) {

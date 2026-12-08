@@ -12,7 +12,8 @@
   border: var(--rule-mid) solid var(--rule);
   background: var(--rule);
 }
-.ca-lh p {  padding: 18px 20px;
+.ca-lh p {
+  padding: 18px 20px;
   background: var(--surface);
   font-size: var(--text-15);
   line-height: 1.4;
@@ -81,7 +82,8 @@
   border: var(--rule-mid) solid var(--rule);
   background: var(--rule);
 }
-.ca-bm p {  padding: 16px 20px;
+.ca-bm p {
+  padding: 16px 20px;
   background: var(--surface);
   font-size: var(--text-14);
   line-height: 1.5;
@@ -107,8 +109,6 @@
 .ca-math__grid { grid-template-columns: 1fr 1.5fr; }
 .ca-math__cost,
 .ca-math__scenario {
-  display: flex;
-  flex-direction: column;
   gap: 22px;
 }
 .ca-math__cost {
@@ -118,11 +118,12 @@
   background: var(--red);
   color: var(--cream);
 }
-.ca-math p {  font-size: var(--text-15);
+.ca-math__grid p:not(.ca-k) {
+  font-size: var(--text-15);
   line-height: 1.6;
 }
 .ca-math .ca-math__cost .ca-k { color: inherit; }
-.ca-math .ca-math__sum {
+.ca-math p.ca-math__sum {
   font-family: var(--font-label);
   font-size: var(--text-12);
   line-height: 1.5;
@@ -137,8 +138,6 @@
 }
 .ca-math__scenario .ca-k { color: var(--muted); }
 .ca-math__bars {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-16);
 }
 .ca-math__bars p {
