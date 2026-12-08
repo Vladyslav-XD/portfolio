@@ -1,0 +1,106 @@
+/* E-commerce UX Audit case page, section 13: ten phone screens in three views (screenshots, schematic, should be), the
+   findings and the rules. The schematics are drawn from the legacy page into two SVG sprites, light and dark
+   (wireframes-*.svg, twenty frames: ten "issues in red", then ten "should be"). K5: the READS line and the labels are
+   12 px (10 and 11 px on the legacy page); labels on stone take the header's muted. */
+
+.ca-mobile__box .ca-modes { margin-top: 34px; }
+.ca-modes :is([data-view-of="real"], [data-view-of="schema"])[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ca-screens {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px 14px;
+  margin: 22px 0 0;
+}
+.ca-screens li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+.ca-screens img,
+.ca-screens i {
+  display: block;
+  width: 100%;
+  border: var(--rule-mid) solid var(--rule);
+}
+.ca-screens img {
+  height: auto;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--stone);
+}
+/* A frame of the sprite: --n is the screen (0 to 9); "should be" frames follow the ten schematics. */
+.ca-screens i {
+  display: none;
+  aspect-ratio: 9 / 17;
+  background: var(--surface) url('/assets/images/coffee-audit/wireframes-light.svg') 0 calc(var(--n, 0) * 100% / 19) / 100% 2000% no-repeat;
+}
+:root[data-theme="dark"] .ca-screens i { background-image: url('/assets/images/coffee-audit/wireframes-dark.svg'); }
+[data-view="fix"] .ca-screens i { background-position-y: calc((var(--n, 0) + 10) * 100% / 19); }
+.ca-screens li:nth-child(2) { --n: 1; }
+.ca-screens li:nth-child(3) { --n: 2; }
+.ca-screens li:nth-child(4) { --n: 3; }
+.ca-screens li:nth-child(5) { --n: 4; }
+.ca-screens li:nth-child(6) { --n: 5; }
+.ca-screens li:nth-child(7) { --n: 6; }
+.ca-screens li:nth-child(8) { --n: 7; }
+.ca-screens li:nth-child(9) { --n: 8; }
+.ca-screens li:nth-child(10) { --n: 9; }
+.ca-screens p {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: var(--text-12);
+  line-height: 1.4;
+}
+.ca-screens p span {
+  margin-bottom: 5px;
+  color: var(--muted);
+}
+.ca-screens small {
+  margin-top: auto;
+  padding-top: 5px;
+  border-top: 1px solid var(--hair);
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  line-height: 1.45;
+  letter-spacing: .02em;
+  color: var(--red-text);
+}
+/* Screenshots with what they read; the schematic with the issue; the schematic as it should be. */
+.ca-screens p span + span,
+.ca-mobile__box:not([data-view="real"]) :is(img, small),
+[data-view="fix"] .ca-screens p span:first-of-type { display: none; }
+.ca-mobile__box:not([data-view="real"]) i,
+[data-view="fix"] .ca-screens p span + span { display: block; }
+
+.ca-mobile__cards { margin-top: 44px; }
+.ca-mobile__rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ca-mobile__rules > div {
+  padding: 26px;
+  background: var(--stone);
+}
+.ca-mobile__rules .ca-k {
+  margin-bottom: 14px;
+  letter-spacing: var(--track-chip);
+  color: var(--header-muted);
+}
+.ca-mobile__rules .ca-dots { gap: 9px; }
+.ca-mobile__rules > div:last-child {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ca-mobile__rules > div:last-child .ca-k {
+  color: inherit;
+  opacity: .7;
+}
+.ca-mobile__rules p:not(.ca-k) {  font-size: var(--text-15);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .ca-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,496 @@
+/* E-commerce UX Audit case page, sections 07 to 09: screenshots beside "Should be" mocks in the shop's own look, the
+   description of 08, the reconstructed order form and the path of 09.
+   K5: every label and mock text is 12 px (9 to 11 px on the legacy page); the mocks' placeholders and the
+   reconstruction's labels are the shop's muted grey (#8A857A was 3.05:1 to 3.5:1, #9A978F 2.8:1; now 6.6:1); muted
+   text on stone takes the header's muted. */
+
+/* A screenshot beside its "Should be". */
+.ca-pair {
+  margin-top: 40px;
+  align-items: stretch;
+}
+.ca-pair + .ca-cards { margin-top: var(--space-5); }
+
+/* The marks of each screenshot. */
+.ca-m-wrong-country i { top: 89%; }
+.ca-m-wrong-country i:nth-child(1) { left: 22%; }
+.ca-m-wrong-country i:nth-child(2) { left: 57%; }
+.ca-m-wrong-country i:nth-child(3) { left: 93%; }
+.ca-m-buybox i:nth-child(1) { left: 42%; top: 21%; }
+.ca-m-buybox i:nth-child(2) { left: 63%; top: 57%; }
+.ca-m-buybox i:nth-child(3) { left: 44%; top: 72%; }
+.ca-m-buybox i:nth-child(4) { left: 78%; top: 72%; }
+.ca-m-buybox i:nth-child(5) { left: 41%; top: 91%; }
+.ca-m-descr i { left: 38%; top: 7.4%; }
+.ca-m-cart i:nth-child(1) { left: 62%; top: 43%; }
+.ca-m-cart i:nth-child(2) { left: 34%; top: 56%; }
+.ca-m-cart i:nth-child(3) { left: 83%; top: 88%; }
+.ca-m-checkout-options i:nth-child(1) { left: 95%; top: 15.8%; }
+.ca-m-checkout-options i:nth-child(2) { left: 95%; top: 27%; }
+.ca-m-checkout-options i:nth-child(3) { left: 43%; top: 35.3%; }
+.ca-m-checkout-options i:nth-child(4) { left: 64%; top: 67.5%; }
+.ca-m-checkout-fields i:nth-child(1) { left: 92%; top: 7%; }
+.ca-m-checkout-fields i:nth-child(2) { left: 92%; top: 74%; }
+.ca-m-checkout-fields i:nth-child(3) { left: 66%; top: 93.8%; }
+
+/* The shop's parts inside a mock. */
+.ca-shop p,
+.ca-shop small {
+  display: block;
+  font-size: var(--text-12);
+  color: var(--ca-mock-muted);
+}
+.ca-shop > b {
+  font-size: var(--text-15);
+  text-transform: uppercase;
+}
+.ca-shop > p { font-size: var(--text-13); line-height: 1.4; }
+.ca-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+.ca-tags span {
+  padding: 3px 8px;
+  background: var(--ca-mock-chip);
+  font-size: var(--text-12);
+}
+.ca-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+  margin-top: 4px;
+}
+.ca-shop .ca-price { margin-top: 4px; }
+.ca-price b {
+  font-weight: 800;
+  font-size: 24px;
+}
+.ca-link { text-decoration: underline; }
+.ca-shop .ca-center { text-align: center; }
+.ca-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ca-field > span:not(.ca-seg) {
+  font-weight: 600;
+  font-size: var(--text-12);
+  color: var(--ca-mock-muted);
+}
+.ca-field i {
+  padding: 8px var(--space-12);
+  border: 1px solid var(--ca-mock-ink);
+  border-radius: 6px;
+  font-style: normal;
+  font-size: var(--text-13);
+}
+.ca-field .ca-hint { color: var(--ca-mock-muted); }
+.ca-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ca-seg > * {
+  padding: var(--space-5) var(--space-10);
+  border: 1px solid var(--ca-mock-ink);
+  border-radius: 6px;
+  background: none;
+  color: var(--ca-mock-ink);
+  font-size: var(--text-12);
+}
+.ca-seg mark {
+  border-color: var(--ca-mock-button);
+  background: var(--ca-mock-button);
+  color: var(--cream);
+}
+.ca-cta {
+  padding: var(--space-12);
+  border-radius: 8px;
+  background: var(--ca-mock-button);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: var(--text-14);
+  text-align: center;
+}
+.ca-buyrow {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ca-buyrow > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--ca-mock-ink);
+  border-radius: 8px;
+  font-size: var(--text-14);
+}
+.ca-buyrow .ca-cta { flex: 1; }
+.ca-shop__k {
+  font-weight: 600;
+  font-size: var(--text-12);
+  color: var(--ca-mock-muted);
+}
+
+/* 07 · Three cards with the right origin. */
+.ca-origin {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ca-origin li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-10);
+  border: 1px solid var(--ca-mock-rule);
+  border-radius: 10px;
+  background: var(--ca-mock-paper);
+  color: var(--ca-mock-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-12);
+}
+.ca-origin i {
+  aspect-ratio: 1;
+  background: repeating-linear-gradient(45deg, var(--ca-mock-stripe) 0 8px, var(--ca-mock-stripe-light) 8px 16px);
+}
+.ca-origin li > b {
+  margin-top: 4px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.ca-origin li > span:last-child { color: var(--ca-mock-muted); }
+.ca-origin li > span:last-child b { color: var(--ca-mock-ink); }
+
+/* 08 · The description as it is and as it should be. */
+.ca-descr {
+  margin-top: 0;
+  border-top: 0;
+}
+.ca-descr__now {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px;
+  background: var(--surface);
+}
+.ca-descr__now h3 {  font-size: 20px;
+  line-height: 1.2;
+}
+.ca-descr__now > p {  font-size: var(--text-15);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ca-descr__now > .ca-descr__end {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ca-descr .ca-fig__shot {
+  margin-top: 4px;
+  border: var(--rule-hair) solid var(--hair);
+}
+.ca-descr__now > div:last-of-type .ca-k {
+  margin-bottom: 6px;
+  letter-spacing: var(--track-chip);
+}
+.ca-descr__should {
+  padding: 30px;
+  background: var(--stone);
+}
+.ca-descr__should > .ca-k { margin-bottom: var(--space-16); }
+.ca-descr__blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.ca-descr__blocks div {
+  padding: 18px;
+  background: var(--surface);
+}
+.ca-descr__blocks h4 {
+  margin: 0 0 6px;
+  font-size: var(--text-14);
+}
+.ca-descr__blocks p {  font-size: var(--text-13);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.ca-descr__should > p {
+  margin: 18px 0 0;
+  font-size: var(--text-14);
+  line-height: 1.55;
+  color: var(--header-muted);
+}
+
+/* 09 · Three screenshots, each over its mock. */
+.ca-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  margin-top: 40px;
+}
+.ca-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.ca-cart__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.ca-cart__item i {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: repeating-linear-gradient(45deg, var(--ca-mock-stripe) 0 8px, var(--ca-mock-stripe-light) 8px 16px);
+}
+.ca-cart__item > span {
+  flex: 1;
+  font-size: var(--text-12);
+  line-height: 1.4;
+  color: var(--ca-mock-muted);
+}
+.ca-cart__item > span b {
+  display: block;
+  color: var(--ca-mock-ink);
+  text-transform: uppercase;
+}
+.ca-cart__item > b { font-size: var(--text-13); }
+.ca-cart__sum,
+.ca-cart__more {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ca-mock-rule);
+  font-size: var(--text-12);
+}
+.ca-cart__sum > span {
+  display: flex;
+  justify-content: space-between;
+}
+.ca-cart__sum > span:nth-child(3) {
+  font-weight: 700;
+  font-size: var(--text-14);
+}
+.ca-cart__more { gap: 6px; }
+.ca-cart__more > span:first-child {
+  font-weight: 600;
+  color: var(--ca-mock-muted);
+}
+.ca-cart__more > span:last-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.ca-cart__more > span:last-child span {
+  flex: none;
+  padding: 3px 8px;
+  border: 1px solid var(--ca-mock-ink);
+  border-radius: 6px;
+}
+.ca-shop .ca-link { text-align: center; }
+.ca-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  font-size: var(--text-13);
+  line-height: 1.35;
+}
+.ca-radio::before {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: var(--rule-mid) solid var(--ca-mock-ink);
+  border-radius: var(--radius-round);
+}
+.ca-radio--on { font-weight: 600; }
+.ca-radio--on::before { background: radial-gradient(var(--ca-mock-ink) 3.5px, transparent 4px); }
+.ca-deliv__fields { margin-left: 26px; }
+.ca-deliv .ca-shop__k:not(:first-child) { margin-top: 6px; }
+.ca-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--text-12);
+  color: var(--ca-mock-muted);
+}
+.ca-agree span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  border: var(--rule-hair) solid var(--ca-mock-ink);
+  border-radius: 3px;
+  color: var(--ca-mock-ink);
+  font-size: var(--text-12);
+}
+
+/* 09 · The order form as it is, rebuilt from the site, beside the findings. */
+.ca-recon__grid {
+  grid-template-columns: 1fr 1.35fr;
+  margin-top: var(--space-5);
+}
+.ca-recon__cell {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 30px;
+  background: var(--stone);
+}
+.ca-recon {
+  width: 100%;
+  max-width: 380px;
+  padding: 22px;
+  font-size: var(--text-14);
+}
+.ca-recon > .ca-shop__k {
+  font-family: var(--font-label);
+  font-weight: 400;
+  letter-spacing: var(--track-chip);
+}
+.ca-recon div { display: contents; }
+.ca-recon i {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-round);
+  background: var(--red);
+  color: var(--cream);
+  font-family: var(--font-label);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--text-12);
+}
+.ca-recon__k {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: var(--text-13);
+}
+.ca-recon .ca-recon__k { margin-top: 4px; }
+/* An option: a filled circle (the site's inverted marker); the chosen one has a dot in it. */
+.ca-recon__opts p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.ca-recon__opts p::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-round);
+  background: var(--ca-mock-ink);
+}
+.ca-recon__opts p:first-child::before { background: radial-gradient(var(--ca-mock-paper) 2.5px, transparent 3px) var(--ca-mock-ink); }
+.ca-recon__opts i { margin-left: auto; }
+.ca-recon__none p,
+.ca-recon__ins p {
+  padding: var(--space-10) var(--space-12);
+  border-radius: 6px;
+}
+.ca-recon__none p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: var(--rule-hair) dashed var(--red);
+  color: var(--red);
+}
+.ca-recon__ins p {
+  border: 1px solid var(--ca-mock-field);
+  color: var(--ca-mock-muted);
+}
+.ca-recon__sums p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ca-recon__sums p:first-child { margin-top: 6px; }
+.ca-recon__sums p:last-child { color: var(--red); }
+.ca-recon__sums p:last-child > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ca-recon .ca-cta {
+  font-weight: 400;
+  font-size: var(--text-14);
+}
+.ca-recon__sums + .ca-cta { margin-top: 6px; }
+.ca-recon__call {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  font-size: var(--text-12);
+  color: var(--ca-mock-muted);
+}
+.ca-recon__cards {
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border: 0;
+}
+
+/* 09 · How the path should look: four steps. */
+.ca-path {
+  display: block;
+  margin-top: var(--space-5);
+}
+.ca-path ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-16) 0 0;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.ca-path li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: 18px;
+  background: var(--surface);
+  font-weight: 500;
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+.ca-path li b {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+}
+
+@media (max-width: 900px) {
+  .ca-recon__cards { grid-template-columns: 1fr; }
+  .ca-cols,
+  .ca-path ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ca-cols,
+  .ca-path ol,
+  .ca-descr__blocks { grid-template-columns: 1fr; }
+}

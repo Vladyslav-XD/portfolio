@@ -151,6 +151,14 @@
   --mep-green: #4F8A2C;
   --mep-orange: #FB5410;
 
+  /* E-commerce UX Audit case page (its story's --ca- colours above serve it too): the grey behind the screenshots,
+     the shop's tag chips, scale tracks and field edges in the mocks, the amber of the Lighthouse values. */
+  --ca-shot-ground: #F5F5F3;
+  --ca-mock-chip: #EFEDE7;
+  --ca-mock-track: #E6E3DC;
+  --ca-mock-field: #D9D6CE;
+  --ca-amber: #A98700;
+
   /* Type: families */
   --font-display: Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif;
   --font-body: 'Hanken Grotesk', 'Fixel Text', sans-serif;

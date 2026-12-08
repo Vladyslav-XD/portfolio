@@ -1,0 +1,255 @@
+/* E-commerce UX Audit case page, sections 10 to 12: trust and repeat purchases, the first screen, the tone switch and
+   the music. K5: labels and mock texts are 12 px (10 and 11 px on the legacy page); muted text on stone takes the
+   header's muted (4.58:1). */
+
+/* 10 · Two columns of findings under their labels, and what a returning buyer is worth. */
+.ca-trust__grid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 40px;
+}
+.ca-trust__grid > .ca-k {
+  padding: 14px 24px;
+  background: var(--stone);
+  color: var(--header-muted);
+}
+.ca-times {
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+}
+.ca-times p:first-child {
+  font-weight: 800;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+/* 11 and 12 · A dark mock: the shop's first screen. */
+.ca-m-hero i:nth-child(1) { left: 49%; top: 4.6%; }
+.ca-m-hero i:nth-child(2) { left: 91.5%; top: 4.6%; }
+.ca-m-hero i:nth-child(3) { left: 40%; top: 70%; }
+.ca-m-hero i:nth-child(4) { left: 88%; top: 75%; }
+.ca-m-tone-hero i:nth-child(1) { left: 76%; top: 15%; }
+.ca-m-tone-hero i:nth-child(2) { left: 36%; top: 83%; }
+.ca-dark {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--black);
+  color: var(--cream);
+  font-family: var(--font-body);
+}
+.ca-dark__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-10);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  opacity: .85;
+}
+.ca-dark .ca-dark__title {
+  max-width: 380px;
+  font-weight: 800;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.ca-dark__small {
+  font-size: var(--text-12);
+  opacity: .85;
+}
+.ca-dark__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ca-dark__buttons span:first-child {
+  padding: var(--space-10) var(--space-16);
+  border: var(--rule-hair) solid var(--cream);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--black);
+  font-weight: 700;
+  font-size: var(--text-13);
+}
+.ca-dark__buttons span:nth-child(2):not(.ca-dark__small) {
+  padding: var(--space-10) var(--space-16);
+  border: var(--rule-hair) solid var(--cream);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: var(--text-13);
+}
+.ca-dark__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: var(--space-10);
+  border-top: 1px solid var(--cream-20);
+  font-size: var(--text-12);
+  opacity: .75;
+}
+
+/* 11 · Findings two to a row. */
+.ca-structure__cards { grid-template-columns: 1fr 1fr; }
+.ca-structure__cards > div { padding: 26px; }
+.ca-structure__cards h3 { font-size: 17px; }
+.ca-structure__cards p:nth-of-type(2) {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 12 · The tone switch: its mock, the verdict and scores, findings, what may switch. */
+.ca-dark__switch {
+  display: flex;
+  justify-content: flex-end;
+}
+.ca-dark__switch span {
+  padding: 4px var(--space-10);
+  border: 1px solid var(--cream-60);
+  border-radius: 20px;
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ca-tone .ca-dark__title {
+  max-width: none;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.15;
+}
+.ca-tone .ca-dark__buttons {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ca-tone .ca-dark__small { opacity: .8; }
+.ca-tone__verdict {
+  grid-template-columns: 1.5fr 1fr;
+  margin-top: var(--space-5);
+}
+.ca-tone__verdict .ca-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ca-tone__verdict .ca-cell p {  font-size: var(--text-15);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ca-tone__verdict .ca-cell .ca-tone__lead {
+  font-weight: 600;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.ca-tone__scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+.ca-tone__scores div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: 26px;
+  background: var(--surface);
+}
+.ca-tone__scores div + div {
+  background: var(--red);
+  color: var(--cream);
+}
+.ca-tone__scores .ca-k { letter-spacing: var(--track-chip); }
+.ca-tone__scores div + div .ca-k { color: var(--cream); }
+.ca-tone__scores p:last-child {  font-weight: 800;
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.ca-grid--on,
+.ca-cards.ca-grid--on {
+  margin-top: 0;
+  border-top: 0;
+}
+.ca-tone__next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: 24px;
+  background: var(--surface);
+}
+.ca-tone__next .ca-k { letter-spacing: var(--track-chip); }
+.ca-tone__lists .ca-cell { padding: 26px; }
+.ca-tone__lists .ca-k {
+  margin-bottom: 14px;
+  letter-spacing: var(--track-chip);
+  color: var(--ink);
+}
+.ca-tone__lists .ca-cell + .ca-cell .ca-k { color: var(--red-text); }
+.ca-tone__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ca-tone__list li {
+  padding: 7px var(--space-12);
+  border: var(--rule-hair) solid var(--rule);
+  font-size: var(--text-13);
+}
+.ca-cell + .ca-cell .ca-tone__list li {
+  border-color: var(--red);
+  color: var(--red-text);
+}
+
+/* 12 · The music. */
+.ca-music {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-16);
+  margin-top: 44px;
+}
+.ca-music h3 {  font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.ca-music p {
+  max-width: 640px;
+  font-size: var(--text-15);
+  line-height: 1.55;
+  color: var(--header-muted);
+}
+.ca-music__cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 26px;
+}
+.ca-music__cards > div { padding: 22px; }
+.ca-music__cards h3 { font-size: var(--text-15); }
+.ca-music__cards p { font-size: var(--text-13); }
+.ca-music__box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: var(--space-5);
+  padding: 24px 30px;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--surface);
+}
+.ca-music__box p {  font-size: var(--text-15);
+  line-height: 1.6;
+}
+.ca-music__box p + p { color: var(--muted); }
+
+@media (max-width: 900px) {
+  .ca-trust__grid,
+  .ca-structure__cards,
+  .ca-music__box { grid-template-columns: 1fr; }
+  .ca-music__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ca-tone__scores,
+  .ca-music__cards { grid-template-columns: 1fr; }
+}
