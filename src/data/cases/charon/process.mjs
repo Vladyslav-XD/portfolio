@@ -1,7 +1,7 @@
 // CHARON case page, sections 02 (the eight stages) and 03 (the user flow, the flow map, wireframe and final). The
-// legacy page's texts, word for word, in both languages; its image descriptions get new Ukrainian (draft()).
+// legacy page's texts, word for word, in both languages; its image descriptions get new Ukrainian (added()).
 
-import { draft, same } from './intro.mjs';
+import { added, same } from './intro.mjs';
 
 // What the legacy page's week labels say.
 const WEEK_1 = { en: 'RESEARCH · WEEK 1', uk: 'ДОСЛІДЖЕННЯ · ТИЖДЕНЬ 1' };
@@ -68,27 +68,27 @@ export const journey = {
     {
       title: { en: 'Land', uk: 'Прибуття' },
       text: { en: 'Prove the tone in 3 seconds: preloader joke → headline → “1 OBOL”. If the humour offends, better it happens here, for free.', uk: 'Довести тон за 3 секунди: жарт прелоадера → заголовок → «1 OBOL». Якщо гумор не зайде — краще тут, на першому екрані.' },
-      image: 'charon-hero.webp', alt: draft('Hero: Everyone boards the boat, 1 OBOL coin', 'Перший екран: Everyone boards the boat, монета 1 OBOL'),
+      image: 'charon-hero.webp', alt: added('Hero: Everyone boards the boat, 1 OBOL coin', 'Перший екран: Everyone boards the boat, монета 1 OBOL'),
     },
     {
       title: { en: 'Trust', uk: 'Довіра' },
       text: { en: 'Manifesto + three stats. “0 client complaints” is the one smile; the rest is straight talk about what the agency does and doesn’t do.', uk: 'Маніфест + три цифри. «0 скарг клієнтів» — одна усмішка; решта — пряма мова про те, що агенція робить і чого не робить.' },
-      image: 'charon-about.png', alt: draft('Philosophy section with three stats', 'Секція філософії з трьома цифрами'),
+      image: 'charon-about.png', alt: added('Philosophy section with three stats', 'Секція філософії з трьома цифрами'),
     },
     {
       title: { en: 'Choose', uk: 'Вибір' },
       text: { en: '15 cards, every price visible, 4 filters. Selecting lights a candle on the card — the state is the reward.', uk: '15 карток, усі ціни видимі, 4 фільтри. Вибір запалює свічку на картці — сам стан стає нагородою.' },
-      image: 'charon-services-lit.webp', alt: draft('Services grid with three lit cards', 'Сітка послуг із трьома освітленими картками'),
+      image: 'charon-services-lit.webp', alt: added('Services grid with three lit cards', 'Сітка послуг із трьома освітленими картками'),
     },
     {
       title: { en: 'Stack', uk: 'Доповнення' },
       text: { en: 'Tiers are “+ price” add-ons, never packages — so choosing a tier never undoes the ceremony already chosen.', uk: 'Тарифи — доповнення з ціною «+», а не пакети — тож вибір тарифу ніколи не скасовує вже обрану церемонію.' },
-      image: 'charon-pricing.png', alt: draft('Three add-on tiers', 'Три тарифи-доповнення'),
+      image: 'charon-pricing.png', alt: added('Three add-on tiers', 'Три тарифи-доповнення'),
     },
     {
       title: { en: 'Hand over', uk: 'Передача' },
       text: { en: 'Cart → three-field form, message pre-filled with the list. Objections are pre-answered in FAQ just above it.', uk: 'Кошик → форма з трьох полів, повідомлення вже містить список. Заперечення зняті у FAQ одразу над нею.' },
-      image: 'charon-contacts.png', alt: draft('Contact form Write into the dark', 'Форма зв’язку Write into the dark'),
+      image: 'charon-contacts.png', alt: added('Contact form Write into the dark', 'Форма зв’язку Write into the dark'),
     },
   ],
 };
@@ -125,13 +125,13 @@ export const wireframes = {
     text: { en: 'Two columns: claim + primary action on the left, one object of curiosity on the right. The object became the obol — the coin for the ferryman.', uk: 'Дві колонки: заголовок + головна дія зліва, один об’єкт цікавості справа. Об’єкт став оболом — монетою для перевізника.' },
     final: { en: 'HERO · FINAL', uk: 'HERO · ФІНАЛ' },
     image: 'charon-hero.webp',
-    alt: draft('Final hero: Everyone boards the boat, 1 OBOL coin, three metrics', 'Фінальний перший екран: Everyone boards the boat, монета 1 OBOL, три цифри'),
+    alt: added('Final hero: Everyone boards the boat, 1 OBOL coin, three metrics', 'Фінальний перший екран: Everyone boards the boat, монета 1 OBOL, три цифри'),
   },
   services: {
     low: { en: 'SERVICES · LOW-FI', uk: 'ПОСЛУГИ · LOW-FI' },
     text: { en: 'Filter row + uniform cards: title, one line, price, add. The one thing added later was the candle — a state indicator that fits the world.', uk: 'Ряд фільтрів + однакові картки: назва, один рядок, ціна, додати. Єдине, що додалось пізніше — свічка: індикатор стану, який пасує цьому світу.' },
     final: { en: 'SERVICES · FINAL', uk: 'ПОСЛУГИ · ФІНАЛ' },
     image: 'charon-services-lit.webp',
-    alt: draft('Final services grid with three selected cards', 'Фінальна сітка послуг із трьома обраними картками'),
+    alt: added('Final services grid with three selected cards', 'Фінальна сітка послуг із трьома обраними картками'),
   },
 };

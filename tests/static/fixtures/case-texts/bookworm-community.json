@@ -1318,5 +1318,39 @@
   "Bookworm — SIGN UP",
   "Bookworm — LOG IN",
   "Bookworm — 404 STATE"
+ ],
+ "approved": [
+  {
+   "en": "Bookworm Community — Case Study · Vlad Filon",
+   "uk": "Bookworm Community · Кейс · Влад Філон"
+  },
+  {
+   "en": "Bookworm Community homepage",
+   "uk": "Головна сторінка Bookworm Community"
+  },
+  {
+   "en": "Bookworm — HOME",
+   "uk": "Bookworm: головна"
+  },
+  {
+   "en": "Bookworm — DISCOVER",
+   "uk": "Bookworm: пошук книжок"
+  },
+  {
+   "en": "Bookworm — MY PROFILE",
+   "uk": "Bookworm: мій профіль"
+  },
+  {
+   "en": "Bookworm — SIGN UP",
+   "uk": "Bookworm: реєстрація"
+  },
+  {
+   "en": "Bookworm — LOG IN",
+   "uk": "Bookworm: вхід"
+  },
+  {
+   "en": "Bookworm — 404 STATE",
+   "uk": "Bookworm: стан 404"
+  }
  ]
 }

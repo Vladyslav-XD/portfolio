@@ -389,5 +389,59 @@
   "Vadym",
   "Alice",
   "Application form — leave an application, choose a teacher"
+ ],
+ "approved": [
+  {
+   "en": "Language Course Landing — Case Study · Vlad Filon",
+   "uk": "Language Course Landing · Кейс · Влад Філон"
+  },
+  {
+   "en": "Landing page design for language courses",
+   "uk": "Дизайн лендингу для мовних курсів"
+  },
+  {
+   "en": "Desktop interface — landing hero",
+   "uk": "Інтерфейс для комп’ютера: перший екран лендингу"
+  },
+  {
+   "en": "About us — four reasons to choose the school",
+   "uk": "Про нас: чотири причини обрати школу"
+  },
+  {
+   "en": "Elevate your English — package highlight card",
+   "uk": "Elevate your English: акцентна картка тарифу"
+  },
+  {
+   "en": "Application form — leave an application, choose a teacher",
+   "uk": "Форма заявки: залишити заявку, обрати викладача"
+  },
+  {
+   "en": "Oksana",
+   "uk": "Оксана"
+  },
+  {
+   "en": "Andriy",
+   "uk": "Андрій"
+  },
+  {
+   "en": "Iryna",
+   "uk": "Ірина"
+  },
+  {
+   "en": "Dmytro",
+   "uk": "Дмитро"
+  },
+  {
+   "en": "Ganna",
+   "uk": "Ганна"
+  },
+  {
+   "en": "Vadym",
+   "uk": "Вадим"
+  },
+  {
+   "en": "Alice",
+   "uk": "Аліса"
+  }
  ]
 }

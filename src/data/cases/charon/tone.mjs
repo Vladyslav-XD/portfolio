@@ -1,7 +1,7 @@
 // CHARON case page, sections 04 (tone of voice), 05 (visual system) and 06 (atmosphere). The legacy page's texts,
-// word for word, in both languages; its image descriptions and the icons' names get new Ukrainian (draft()).
+// word for word, in both languages; its image descriptions and the icons' names get new Ukrainian (added()).
 
-import { draft } from './intro.mjs';
+import { added } from './intro.mjs';
 
 export const tone = {
   kicker: { en: '04 / TONE OF VOICE AS STRATEGY', uk: '04 / ТОН ГОЛОСУ ЯК СТРАТЕГІЯ' },
@@ -50,16 +50,16 @@ export const visual = {
   body: 'Pick any methods, add them to the cart and build your own send-off.',
   bodyNote: 'IBM PLEX MONO 400 · BODY, LABELS, UI',
   icons: [
-    { icon: 'candle', name: draft('Candle icon', 'Іконка свічки') },
-    { icon: 'coffin', name: draft('Coffin icon', 'Іконка труни') },
-    { icon: 'headstone', name: draft('Headstone icon', 'Іконка надгробка') },
-    { icon: 'skull', name: draft('Skull icon', 'Іконка черепа') },
-    { icon: 'moon', name: draft('Moon icon', 'Іконка місяця') },
+    { icon: 'candle', name: added('Candle icon', 'Іконка свічки') },
+    { icon: 'coffin', name: added('Coffin icon', 'Іконка труни') },
+    { icon: 'headstone', name: added('Headstone icon', 'Іконка надгробка') },
+    { icon: 'skull', name: added('Skull icon', 'Іконка черепа') },
+    { icon: 'moon', name: added('Moon icon', 'Іконка місяця') },
   ],
   iconsNote: { en: '1.4PX STROKE ICON SET · EACH SECTION GETS ONE', uk: 'ІКОНКИ ЛІНІЄЮ 1.4PX · ПО ОДНІЙ НА СЕКЦІЮ' },
   hero: {
     image: 'charon-hero.webp',
-    alt: draft(
+    alt: added(
       'CHARON hero section: headline “Everyone boards the boat.”, the floating 1 OBOL coin and three metrics — 15 ways to go, 24/7, ∞ silence guaranteed',
       'Перший екран сайту CHARON: заголовок «Everyone boards the boat.», монета 1 OBOL, що ширяє, і три цифри: 15 ways to go, 24/7, ∞ silence guaranteed',
     ),
@@ -100,7 +100,7 @@ export const atmosphere = {
   ],
   horizon: {
     image: 'charon-horizon.webp',
-    alt: draft(
+    alt: added(
       'Cemetery horizon: a full-bleed SVG skyline of gravestones, a bare tree, a chapel and an iron fence under a violet moon, with fog drifting across the ground',
       'Цвинтарний горизонт: SVG на всю ширину з надгробками, голим деревом, каплицею й залізною огорожею під фіолетовим місяцем, по землі стелиться туман',
     ),

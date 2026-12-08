@@ -906,5 +906,95 @@
   "Contact section “Write into the dark”: phone, email, address, 24/7 hours and a three-field form with the button “Send across the Styx →”",
   "FAQ “Frequently asked”: Isn’t this a bit too dark? Are you a serious company? Can I plan everything in advance? Do you offer instalments? Do you really do eco-burials? Do you work at night? Is CHARON a real agency?",
   "Footer: an oversized outlined CHARON wordmark, © 2026 CHARON · design protected, All souls ferried on time, Memento mori, memento vivere, crafted by Filon Experience Design"
+ ],
+ "approved": [
+  {
+   "en": "CHARON — a funeral agency that talks about death honestly · Vlad Filon",
+   "uk": "CHARON: похоронна агенція, яка чесно говорить про смерть · Влад Філон"
+  },
+  {
+   "en": "Hero: Everyone boards the boat, 1 OBOL coin",
+   "uk": "Перший екран: Everyone boards the boat, монета 1 OBOL"
+  },
+  {
+   "en": "Philosophy section with three stats",
+   "uk": "Секція філософії з трьома цифрами"
+  },
+  {
+   "en": "Services grid with three lit cards",
+   "uk": "Сітка послуг із трьома освітленими картками"
+  },
+  {
+   "en": "Three add-on tiers",
+   "uk": "Три тарифи-доповнення"
+  },
+  {
+   "en": "Contact form Write into the dark",
+   "uk": "Форма зв’язку Write into the dark"
+  },
+  {
+   "en": "Final hero: Everyone boards the boat, 1 OBOL coin, three metrics",
+   "uk": "Фінальний перший екран: Everyone boards the boat, монета 1 OBOL, три цифри"
+  },
+  {
+   "en": "Final services grid with three selected cards",
+   "uk": "Фінальна сітка послуг із трьома обраними картками"
+  },
+  {
+   "en": "Candle icon",
+   "uk": "Іконка свічки"
+  },
+  {
+   "en": "Coffin icon",
+   "uk": "Іконка труни"
+  },
+  {
+   "en": "Headstone icon",
+   "uk": "Іконка надгробка"
+  },
+  {
+   "en": "Skull icon",
+   "uk": "Іконка черепа"
+  },
+  {
+   "en": "Moon icon",
+   "uk": "Іконка місяця"
+  },
+  {
+   "en": "CHARON hero section: headline “Everyone boards the boat.”, the floating 1 OBOL coin and three metrics — 15 ways to go, 24/7, ∞ silence guaranteed",
+   "uk": "Перший екран сайту CHARON: заголовок «Everyone boards the boat.», монета 1 OBOL, що ширяє, і три цифри: 15 ways to go, 24/7, ∞ silence guaranteed"
+  },
+  {
+   "en": "Cemetery horizon: a full-bleed SVG skyline of gravestones, a bare tree, a chapel and an iron fence under a violet moon, with fog drifting across the ground",
+   "uk": "Цвинтарний горизонт: SVG на всю ширину з надгробками, голим деревом, каплицею й залізною огорожею під фіолетовим місяцем, по землі стелиться туман"
+  },
+  {
+   "en": "Send-off cart drawer: Cremation €2 500, Human Composting €4 800, Cryonics €62 000; 3 items; estimated total €69 300; button Arrange the send-off",
+   "uk": "Кошик проводів: Cremation €2 500, Human Composting €4 800, Cryonics €62 000; 3 позиції; орієнтовний підсумок €69 300; кнопка Arrange the send-off"
+  },
+  {
+   "en": "Services grid: fifteen ceremony cards with tag, price and Add; Cremation, Human Composting and Cryonics selected with lit candles",
+   "uk": "Сітка послуг: п’ятнадцять карток церемоній із тегом, ціною й кнопкою Add; Cremation, Human Composting і Cryonics обрані, на них горять свічки"
+  },
+  {
+   "en": "Three add-on tiers: Quiet Exit +€800, Final Chord +€4 500 (popular), Total Darkness +€13 000",
+   "uk": "Три тарифи-доповнення: Quiet Exit +€800, Final Chord +€4 500 (популярний), Total Darkness +€13 000"
+  },
+  {
+   "en": "Philosophy section: “We don’t bury. We see off.” with the manifesto and three stats — 340+ souls ferried, 0 client complaints, 100% without the pomp",
+   "uk": "Секція філософії: «We don’t bury. We see off.», маніфест і три цифри: 340+ souls ferried, 0 client complaints, 100% without the pomp"
+  },
+  {
+   "en": "Contact section “Write into the dark”: phone, email, address, 24/7 hours and a three-field form with the button “Send across the Styx →”",
+   "uk": "Секція контактів «Write into the dark»: телефон, email, адреса, години 24/7 і форма з трьох полів із кнопкою «Send across the Styx →»"
+  },
+  {
+   "en": "FAQ “Frequently asked”: Isn’t this a bit too dark? Are you a serious company? Can I plan everything in advance? Do you offer instalments? Do you really do eco-burials? Do you work at night? Is CHARON a real agency?",
+   "uk": "FAQ «Frequently asked» із запитаннями: Isn’t this a bit too dark? Are you a serious company? Can I plan everything in advance? Do you offer instalments? Do you really do eco-burials? Do you work at night? Is CHARON a real agency?"
+  },
+  {
+   "en": "Footer: an oversized outlined CHARON wordmark, © 2026 CHARON · design protected, All souls ferried on time, Memento mori, memento vivere, crafted by Filon Experience Design",
+   "uk": "Футер: великий контурний логотип CHARON, © 2026 CHARON · design protected, All souls ferried on time, Memento mori, memento vivere, crafted by Filon Experience Design"
+  }
  ]
 }

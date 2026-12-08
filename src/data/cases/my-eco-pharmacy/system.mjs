@@ -3,7 +3,7 @@
 // (the names of the colours, the two weights, the line under the smallest logo) stays English, marked as such on the
 // Ukrainian page.
 
-import { draft } from './intro.mjs';
+import { added } from './intro.mjs';
 
 export const colour = {
   kicker: { en: '03 / COLOUR', uk: '03 / КОЛІР' },
@@ -40,7 +40,7 @@ export const space = {
   clear: {
     label: { en: 'CLEAR SPACE = А', uk: 'ОХОРОННЕ ПОЛЕ = А' },
     file: 'mep-clearspace.png',
-    alt: draft('Clear-space construction grid — the margin around the logo equals the height of the letter А', 'Сітка побудови охоронного поля: відступ навколо логотипа дорівнює висоті літери «А»'),
+    alt: added('Clear-space construction grid — the margin around the logo equals the height of the letter А', 'Сітка побудови охоронного поля: відступ навколо логотипа дорівнює висоті літери «А»'),
     note: { en: 'The clear space equals the height of the letter “А” — one grid unit free on every side.', uk: 'Охоронне поле дорівнює висоті літери «А» — одна клітинка сітки з кожного боку.' },
   },
   minimum: {

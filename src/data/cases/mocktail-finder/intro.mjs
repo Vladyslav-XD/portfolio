@@ -5,7 +5,7 @@
 const same = (text) => ({ en: text, uk: text });
 // A hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), waiting for Vlad's
 // proofread.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 export const APP_STORE = 'https://apps.apple.com/app/id6811610325';
 
@@ -35,7 +35,7 @@ export const hero = {
   ],
   // The app's launch screen, drawn: its glass, five bubbles, its name and the loading bar.
   launch: {
-    name: draft('Mocktail Finder launch screen', 'Заставка застосунку Mocktail Finder'),
+    name: added('Mocktail Finder launch screen', 'Заставка застосунку Mocktail Finder'),
     glyph: 'mf11-glyph.png',
     word: 'Mocktail Finder',
   },

@@ -1,8 +1,8 @@
 // IT Smart School case page: 06 The solution (the dashboard, the calendar, the journal, the messenger in two themes),
 // 07 Colours and typeface, the call to action and the next project. Texts are the legacy page's, word for word, in
-// both languages; the image descriptions get new Ukrainian (draft).
+// both languages; the image descriptions get new Ukrainian (added).
 
-import { draft, english } from './intro.mjs';
+import { added, english } from './intro.mjs';
 
 export const solution = {
   kicker: english('06 / THE SOLUTION'),
@@ -13,7 +13,7 @@ export const solution = {
   },
   dashboard: {
     file: 'ss-dashboard.webp',
-    alt: draft(
+    alt: added(
       'Smart School dashboard — student, teacher and mentor cards with progress bars, today\'s schedule and next events',
       'Дашборд Smart School: картки студента, викладача й ментора зі шкалами прогресу, розклад на сьогодні та наступні події',
     ),
@@ -39,7 +39,7 @@ export const solution = {
       chips: [{ en: 'Colour-coded blocks', uk: 'Кольорові блоки' }, { en: '4 time scales', uk: '4 масштаби часу' }, { en: 'Contextual event markers', uk: 'Контекстні маркери подій' }],
       picture: {
         file: 'ss-calendar.webp',
-        alt: draft('Week calendar with colour-coded time blocks for different session types', 'Календар на тиждень із кольоровими часовими блоками для різних типів сесій'),
+        alt: added('Week calendar with colour-coded time blocks for different session types', 'Календар на тиждень із кольоровими часовими блоками для різних типів сесій'),
       },
     },
     {
@@ -54,7 +54,7 @@ export const solution = {
       chips: [{ en: 'Sort & search', uk: 'Сортування й пошук' }, { en: 'Grade management', uk: 'Керування оцінками' }, { en: 'Pagination', uk: 'Пагінація' }],
       picture: {
         file: 'ss-journal.webp',
-        alt: draft(
+        alt: added(
           'Teacher\'s journal — sortable table of students with group, homework, attendance, projects and mark columns',
           'Журнал викладача: таблиця студентів із сортуванням і колонками групи, домашніх завдань, відвідуваності, проєктів та оцінки',
         ),
@@ -69,8 +69,8 @@ export const solution = {
       uk: 'Тема на токенах дозволяє месенджеру — і кожному екрану — перемикатися між світлою й темною без редизайну, зменшуючи втому очей у довгих сесіях і відповідаючи вимогам доступності.',
     },
     themes: [
-      { key: 'light', file: 'ss-messenger.webp', alt: draft('Messenger in light theme — conversation list and thread', 'Месенджер у світлій темі: список розмов і чат'), caption: english('LIGHT') },
-      { key: 'dark', file: 'ss-messenger-dark.webp', alt: draft('Messenger in dark theme — conversation list and thread', 'Месенджер у темній темі: список розмов і чат'), caption: english('DARK') },
+      { key: 'light', file: 'ss-messenger.webp', alt: added('Messenger in light theme — conversation list and thread', 'Месенджер у світлій темі: список розмов і чат'), caption: english('LIGHT') },
+      { key: 'dark', file: 'ss-messenger-dark.webp', alt: added('Messenger in dark theme — conversation list and thread', 'Месенджер у темній темі: список розмов і чат'), caption: english('DARK') },
     ],
   },
 };

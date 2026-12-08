@@ -4,7 +4,7 @@
 const same = (text) => ({ en: text, uk: text });
 // An image description or hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
 // waiting for Vlad's proofread.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 const PROBLEM = { en: 'PROBLEM', uk: 'ПРОБЛЕМА' };
 const DECISION = { en: 'DECISION', uk: 'РІШЕННЯ' };
@@ -64,15 +64,15 @@ export const store = {
   title: { en: 'Seven screenshots, one panorama.', uk: 'Сім скриншотів, одна панорама.' },
   lead: { en: 'The listing screenshots run edge to edge, so swiping through them reads as one continuous picture.', uk: 'Скриншоти сторінки йдуть край у край, тож гортання читається як одна суцільна картина.' },
   // The strip scrolls sideways on phones, so it takes the keyboard's focus and has a name.
-  name: draft('App Store screenshots', 'Скриншоти з App Store'),
+  name: added('App Store screenshots', 'Скриншоти з App Store'),
   shots: [
-    { file: 'mf11-store-01-hero.webp', alt: draft('App Store screenshot 1: Real alcohol-free recipes, with photos', 'Скриншот 1 з App Store: справжні безалкогольні рецепти з фото') },
-    { file: 'mf11-store-02-recipe.webp', alt: draft('App Store screenshot 2: Ingredients and steps. Nothing else.', 'Скриншот 2 з App Store: інгредієнти й кроки. Більше нічого.') },
-    { file: 'mf11-store-03-share.webp', alt: draft('App Store screenshot 3: Share it in one tap', 'Скриншот 3 з App Store: поділись одним дотиком') },
-    { file: 'mf11-store-04-favourites.webp', alt: draft('App Store screenshot 4: Keep the ones you love', 'Скриншот 4 з App Store: зберігай улюблені') },
-    { file: 'mf11-store-05-warm.webp', alt: draft('App Store screenshot 5: Warm ones too', 'Скриншот 5 з App Store: теплі напої теж') },
-    { file: 'mf11-store-06-add.webp', alt: draft('App Store screenshot 6: Add your own, take or pick a photo', 'Скриншот 6 з App Store: додай свій рецепт, зніми або обери фото') },
-    { file: 'mf11-store-07-theme.webp', alt: draft('App Store screenshot 7: Light or dark. Your choice sticks.', 'Скриншот 7 з App Store: світла чи темна тема. Твій вибір зберігається.') },
+    { file: 'mf11-store-01-hero.webp', alt: added('App Store screenshot 1: Real alcohol-free recipes, with photos', 'Скриншот 1 з App Store: справжні безалкогольні рецепти з фото') },
+    { file: 'mf11-store-02-recipe.webp', alt: added('App Store screenshot 2: Ingredients and steps. Nothing else.', 'Скриншот 2 з App Store: інгредієнти й кроки. Більше нічого.') },
+    { file: 'mf11-store-03-share.webp', alt: added('App Store screenshot 3: Share it in one tap', 'Скриншот 3 з App Store: поділись одним дотиком') },
+    { file: 'mf11-store-04-favourites.webp', alt: added('App Store screenshot 4: Keep the ones you love', 'Скриншот 4 з App Store: зберігай улюблені') },
+    { file: 'mf11-store-05-warm.webp', alt: added('App Store screenshot 5: Warm ones too', 'Скриншот 5 з App Store: теплі напої теж') },
+    { file: 'mf11-store-06-add.webp', alt: added('App Store screenshot 6: Add your own, take or pick a photo', 'Скриншот 6 з App Store: додай свій рецепт, зніми або обери фото') },
+    { file: 'mf11-store-07-theme.webp', alt: added('App Store screenshot 7: Light or dark. Your choice sticks.', 'Скриншот 7 з App Store: світла чи темна тема. Твій вибір зберігається.') },
   ],
   // The listing's facts; the last one on ink.
   chips: [

@@ -4,7 +4,7 @@
 const same = (text) => ({ en: text, uk: text });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 // Three screenshots with their mocks, the reconstructed order form, the findings and the path.
 export const checkout = {
@@ -15,7 +15,7 @@ export const checkout = {
     {
       shot: {
         file: 'cart.png',
-        alt: draft('Cart drawer: Total and To pay identical, Often bought together cards without prices, Place order and Clear basket buttons', 'Бічна панель кошика: «Загалом» і «До оплати» однакові, картки «Часто беруть разом» без цін, кнопки «Оформити замовлення» й «Очистити корзину»'),
+        alt: added('Cart drawer: Total and To pay identical, Often bought together cards without prices, Place order and Clear basket buttons', 'Бічна панель кошика: «Загалом» і «До оплати» однакові, картки «Часто беруть разом» без цін, кнопки «Оформити замовлення» й «Очистити корзину»'),
         source: { en: 'FROM THE SITE · 08.2025', uk: 'З САЙТУ · 08.2025' },
         caption: { en: 'Cart: “Total” equals “To pay” — no delivery line; the second button says “basket”.', uk: 'Кошик: «Загалом» дорівнює «до оплати» — рядка доставки немає; друга кнопка каже «корзину».' },
         label: { en: 'WHAT THE MARKS POINT TO', uk: 'НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ' },
@@ -54,7 +54,7 @@ export const checkout = {
     {
       shot: {
         file: 'checkout-options.png',
-        alt: draft('Delivery and payment radio lists: pickup in Dnipro and cash on delivery preselected; unselected options drawn as filled circles', 'Списки доставки й оплати: самовивіз у Дніпрі й готівку під час отримання обрано заздалегідь; невибрані варіанти позначено залитими колами'),
+        alt: added('Delivery and payment radio lists: pickup in Dnipro and cash on delivery preselected; unselected options drawn as filled circles', 'Списки доставки й оплати: самовивіз у Дніпрі й готівку під час отримання обрано заздалегідь; невибрані варіанти позначено залитими колами'),
         source: { en: 'FROM THE SITE · 08.2025', uk: 'З САЙТУ · 08.2025' },
         caption: { en: 'Delivery and payment: pickup in Dnipro and cash preselected; the filled circles are the unselected ones.', uk: 'Доставка й оплата: самовивіз у Дніпрі й готівка обрані за замовчуванням; залиті кола — це невибрані варіанти.' },
         label: { en: 'WHAT THE MARKS POINT TO', uk: 'НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ' },
@@ -90,7 +90,7 @@ export const checkout = {
     {
       shot: {
         file: 'checkout-fields.png',
-        alt: draft('Order form: first name, last name, phone, email, additional information, Place order — no address fields', 'Форма замовлення: ім’я, прізвище, телефон, email, додаткова інформація, «Оформити замовлення» і жодного поля адреси'),
+        alt: added('Order form: first name, last name, phone, email, additional information, Place order — no address fields', 'Форма замовлення: ім’я, прізвище, телефон, email, додаткова інформація, «Оформити замовлення» і жодного поля адреси'),
         source: { en: 'FROM THE SITE · 08.2025', uk: 'З САЙТУ · 08.2025' },
         caption: { en: 'The whole form: first name, last name, phone, email, a note — no city, no parcel branch.', uk: 'Уся форма: ім’я, прізвище, телефон, email, примітка — ні міста, ні відділення.' },
         label: { en: 'WHAT THE MARKS POINT TO', uk: 'НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ' },

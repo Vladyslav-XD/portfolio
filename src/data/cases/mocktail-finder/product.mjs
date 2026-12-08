@@ -4,7 +4,7 @@
 const same = (text) => ({ en: text, uk: text });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), waiting for
 // Vlad's proofread.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 // A box of a path. `look`: ink, blue, teal, red or yellow ground, `line` (outlined) or `dashed` (outlined in blue);
 // `small`: one of a stack of choices.
@@ -78,14 +78,14 @@ export const screens = {
   title: { en: 'The product, screen by screen.', uk: 'Продукт, екран за екраном.' },
   lead: { en: 'Captured on my iPhone from the 1.1 build, in light and dark.', uk: 'Зняті на моєму iPhone зі збірки 1.1, у світлій і темній темах.' },
   shots: [
-    { file: 'mf11-home.webp', caption: { en: '01 · HOME', uk: '01 · ГОЛОВНА' }, alt: draft('Home screen, light theme: search, category chips, ingredient filters and a featured drink', 'Головний екран, світла тема: пошук, кнопки категорій, фільтри за інгредієнтами й напій із добірки') },
-    { file: 'mf11-home-dark.webp', caption: { en: '02 · HOME · DARK', uk: '02 · ГОЛОВНА · ТЕМНА' }, alt: draft('Home screen, dark theme', 'Головний екран, темна тема') },
-    { file: 'mf11-warm-dark.webp', caption: { en: '03 · FEATURED · DARK', uk: '03 · ДОБІРКА · ТЕМНА' }, alt: draft('Featured hot chocolates in the dark theme, one saved as a favourite', 'Добірка гарячого шоколаду в темній темі, один напій збережено в обране') },
-    { file: 'mf11-recipe.webp', caption: { en: '04 · RECIPE', uk: '04 · РЕЦЕПТ' }, alt: draft('Apple Berry Smoothie recipe: Berry and Fruity tags, ingredients and a preparation step', 'Рецепт Apple Berry Smoothie: теги Berry і Fruity, інгредієнти й крок приготування') },
-    { file: 'mf11-recipe-dark.webp', caption: { en: '05 · RECIPE · DARK', uk: '05 · РЕЦЕПТ · ТЕМНА' }, alt: draft('Chocolate Beverage recipe in the dark theme with Hot, Chocolate, Spiced and Creamy tags', 'Рецепт Chocolate Beverage у темній темі з тегами Hot, Chocolate, Spiced і Creamy') },
-    { file: 'mf11-recipe-actions.webp', caption: { en: '06 · SAVE & SHARE', uk: '06 · ЗБЕРЕГТИ Й ПОШИРИТИ' }, alt: draft('Recipe screen with Add to Favourites and Share Recipe buttons', 'Екран рецепта з кнопками Add to Favourites і Share Recipe') },
-    { file: 'mf11-favourites.webp', caption: { en: '07 · FAVOURITES', uk: '07 · ОБРАНЕ' }, alt: draft('Favourites tab with two saved drinks', 'Вкладка Favourites із двома збереженими напоями') },
-    { file: 'mf11-add.webp', caption: { en: '08 · ADD RECIPE', uk: '08 · ДОДАТИ РЕЦЕПТ' }, alt: draft('Add Recipe form: optional photo, name, description and up to three character tags', 'Форма Add Recipe: необов’язкове фото, назва, опис і до трьох тегів характеру') },
-    { file: 'mf11-add-steps.webp', caption: { en: '09 · ADD · INGREDIENTS & STEPS', uk: '09 · ДОДАТИ · ІНГРЕДІЄНТИ Й КРОКИ' }, alt: draft('Add Recipe form: ingredients with amounts, preparation steps and Save Recipe', 'Форма Add Recipe: інгредієнти з кількістю, кроки приготування й кнопка Save Recipe') },
+    { file: 'mf11-home.webp', caption: { en: '01 · HOME', uk: '01 · ГОЛОВНА' }, alt: added('Home screen, light theme: search, category chips, ingredient filters and a featured drink', 'Головний екран, світла тема: пошук, кнопки категорій, фільтри за інгредієнтами й напій із добірки') },
+    { file: 'mf11-home-dark.webp', caption: { en: '02 · HOME · DARK', uk: '02 · ГОЛОВНА · ТЕМНА' }, alt: added('Home screen, dark theme', 'Головний екран, темна тема') },
+    { file: 'mf11-warm-dark.webp', caption: { en: '03 · FEATURED · DARK', uk: '03 · ДОБІРКА · ТЕМНА' }, alt: added('Featured hot chocolates in the dark theme, one saved as a favourite', 'Добірка гарячого шоколаду в темній темі, один напій збережено в обране') },
+    { file: 'mf11-recipe.webp', caption: { en: '04 · RECIPE', uk: '04 · РЕЦЕПТ' }, alt: added('Apple Berry Smoothie recipe: Berry and Fruity tags, ingredients and a preparation step', 'Рецепт Apple Berry Smoothie: теги Berry і Fruity, інгредієнти й крок приготування') },
+    { file: 'mf11-recipe-dark.webp', caption: { en: '05 · RECIPE · DARK', uk: '05 · РЕЦЕПТ · ТЕМНА' }, alt: added('Chocolate Beverage recipe in the dark theme with Hot, Chocolate, Spiced and Creamy tags', 'Рецепт Chocolate Beverage у темній темі з тегами Hot, Chocolate, Spiced і Creamy') },
+    { file: 'mf11-recipe-actions.webp', caption: { en: '06 · SAVE & SHARE', uk: '06 · ЗБЕРЕГТИ Й ПОШИРИТИ' }, alt: added('Recipe screen with Add to Favourites and Share Recipe buttons', 'Екран рецепта з кнопками Add to Favourites і Share Recipe') },
+    { file: 'mf11-favourites.webp', caption: { en: '07 · FAVOURITES', uk: '07 · ОБРАНЕ' }, alt: added('Favourites tab with two saved drinks', 'Вкладка Favourites із двома збереженими напоями') },
+    { file: 'mf11-add.webp', caption: { en: '08 · ADD RECIPE', uk: '08 · ДОДАТИ РЕЦЕПТ' }, alt: added('Add Recipe form: optional photo, name, description and up to three character tags', 'Форма Add Recipe: необов’язкове фото, назва, опис і до трьох тегів характеру') },
+    { file: 'mf11-add-steps.webp', caption: { en: '09 · ADD · INGREDIENTS & STEPS', uk: '09 · ДОДАТИ · ІНГРЕДІЄНТИ Й КРОКИ' }, alt: added('Add Recipe form: ingredients with amounts, preparation steps and Save Recipe', 'Форма Add Recipe: інгредієнти з кількістю, кроки приготування й кнопка Save Recipe') },
   ],
 };

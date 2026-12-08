@@ -7,7 +7,7 @@ const same = (text) => ({ en: text, uk: text });
 const english = (text) => ({ ...same(text), english: true });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), waiting for
 // Vlad's proofread.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 export const meta = {
   title: { en: 'Bookworm Community — Case Study · Vlad Filon', uk: 'Bookworm Community · Кейс · Влад Філон' },
@@ -27,7 +27,7 @@ export const hero = {
   ],
   // The homepage in a browser window that leans towards the mouse.
   url: 'bookwormcommunity.com',
-  image: { file: 'bw-hero.webp', alt: draft('Bookworm Community homepage', 'Головна сторінка Bookworm Community') },
+  image: { file: 'bw-hero.webp', alt: added('Bookworm Community homepage', 'Головна сторінка Bookworm Community') },
 };
 
 export const overview = {

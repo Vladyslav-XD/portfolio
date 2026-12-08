@@ -4,7 +4,7 @@
 const same = (text) => ({ en: text, uk: text });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 // The origin line, the mock of three cards and the findings.
 export const data = {
@@ -12,7 +12,7 @@ export const data = {
   title: { en: 'The cheapest work — and the fastest effect on perceived quality.', uk: 'Найдешевша частина роботи — і найшвидший ефект на відчуття якості.' },
   shot: {
     file: 'wrong-country.webp',
-    alt: draft('Three catalogue cards, all captioned 100% arabica, Colombia', 'Три картки в каталозі, на всіх підпис 100% арабіка, Колумбія'),
+    alt: added('Three catalogue cards, all captioned 100% arabica, Colombia', 'Три картки в каталозі, на всіх підпис 100% арабіка, Колумбія'),
     source: { en: 'FROM THE SITE · 08.2025', uk: 'З САЙТУ · 08.2025' },
     caption: { en: '“Mix your flavours”: two Honduras lots and one Colombian — all three captioned “100% arabica, Colombia”.', uk: '«Комбінуй смаки»: два гондураські лоти й один колумбійський — усі три підписані «100% арабіка, Колумбія».' },
     label: { en: 'WHAT THE MARKS POINT TO', uk: 'НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ' },

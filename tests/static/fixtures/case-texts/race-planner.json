@@ -641,5 +641,111 @@
   "Register — tickets and entry",
   "Achievement — Marathon Master",
   "Achievements — rewards collection"
+ ],
+ "approved": [
+  {
+   "en": "Race Planner — Case Study · Vlad Filon",
+   "uk": "Race Planner · Кейс · Влад Філон"
+  },
+  {
+   "en": "Race Planner splash screen",
+   "uk": "Заставка Race Planner"
+  },
+  {
+   "en": "Previous",
+   "uk": "Попередній"
+  },
+  {
+   "en": "Next",
+   "uk": "Наступний"
+  },
+  {
+   "en": "Slide 1",
+   "uk": "Слайд 1"
+  },
+  {
+   "en": "Welcome",
+   "uk": "Ласкаво просимо"
+  },
+  {
+   "en": "Find race",
+   "uk": "Пошук забігу"
+  },
+  {
+   "en": "Event details",
+   "uk": "Деталі події"
+  },
+  {
+   "en": "Quick sign up",
+   "uk": "Швидка реєстрація"
+  },
+  {
+   "en": "Plan your season",
+   "uk": "Сплануй сезон"
+  },
+  {
+   "en": "Your perfect run",
+   "uk": "Твій ідеальний забіг"
+  },
+  {
+   "en": "Sign in",
+   "uk": "Вхід"
+  },
+  {
+   "en": "Create account",
+   "uk": "Створити акаунт"
+  },
+  {
+   "en": "Confirm phone",
+   "uk": "Підтвердити телефон"
+  },
+  {
+   "en": "Enter SMS code",
+   "uk": "Ввести SMS-код"
+  },
+  {
+   "en": "Wrong code state",
+   "uk": "Стан «неправильний код»"
+  },
+  {
+   "en": "Registration successful",
+   "uk": "Реєстрацію завершено"
+  },
+  {
+   "en": "Forgot password",
+   "uk": "Відновлення пароля"
+  },
+  {
+   "en": "Check email",
+   "uk": "Перевір пошту"
+  },
+  {
+   "en": "Key screens",
+   "uk": "Ключові екрани"
+  },
+  {
+   "en": "Discover races — home",
+   "uk": "Пошук забігів: головний екран"
+  },
+  {
+   "en": "Schedule — upcoming events calendar",
+   "uk": "Розклад: календар найближчих подій"
+  },
+  {
+   "en": "Event details — London Marathon",
+   "uk": "Деталі події: Лондонський марафон"
+  },
+  {
+   "en": "Register — tickets and entry",
+   "uk": "Реєстрація: квитки й участь"
+  },
+  {
+   "en": "Achievement — Marathon Master",
+   "uk": "Досягнення: Marathon Master"
+  },
+  {
+   "en": "Achievements — rewards collection",
+   "uk": "Досягнення: колекція нагород"
+  }
  ]
 }

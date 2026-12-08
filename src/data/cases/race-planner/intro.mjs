@@ -8,7 +8,7 @@ const same = (text) => ({ en: text, uk: text });
 export const english = (text) => ({ en: text, uk: text, lang: 'en' });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 export const meta = {
   title: { en: 'Race Planner — Case Study · Vlad Filon', uk: 'Race Planner · Кейс · Влад Філон' },
@@ -27,7 +27,7 @@ export const hero = {
     { label: { en: 'PLATFORM', uk: 'ПЛАТФОРМА' }, text: same('iOS · Android') },
     { label: { en: 'TYPE', uk: 'ТИП' }, text: { en: 'Product concept', uk: 'Концепт продукту' } },
   ],
-  splash: { file: 'rp-s-splash.webp', alt: draft('Race Planner splash screen', 'Заставка Race Planner') },
+  splash: { file: 'rp-s-splash.webp', alt: added('Race Planner splash screen', 'Заставка Race Planner') },
 };
 
 export const about = {

@@ -4,7 +4,7 @@
 const same = (text) => ({ en: text, uk: text });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 export const meta = {
   title: { en: 'Language Course Landing — Case Study · Vlad Filon', uk: 'Language Course Landing · Кейс · Влад Філон' },
@@ -24,7 +24,7 @@ export const hero = {
     { label: { en: 'DELIVERABLE', uk: 'ДЕЛІВЕРАБЛ' }, text: { en: 'Responsive landing · UI kit', uk: 'Адаптивний лендинг · UI-кіт' } },
     { label: { en: 'TOOLS', uk: 'ІНСТРУМЕНТИ' }, text: same('Figma · Relume · Photoshop') },
   ],
-  cover: { file: 'cover.png', alt: draft('Landing page design for language courses', 'Дизайн лендингу для мовних курсів') },
+  cover: { file: 'cover.png', alt: added('Landing page design for language courses', 'Дизайн лендингу для мовних курсів') },
 };
 
 export const brief = {

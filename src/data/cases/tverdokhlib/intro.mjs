@@ -1,15 +1,15 @@
 // Tverdokhlib Running Team case page: the title, the hero, 01 the story behind the logo and 02 the club. Texts,
 // hidden names and links are the legacy page's (tverdokhlib.html, its data-en / data-ua), word for word, in both
 // languages; tests/static/case-texts.test.mjs keeps them. An image description or hidden name the legacy page had in
-// English only gets new Ukrainian: draft() until Vlad has proofread it.
+// English only gets new Ukrainian: added() until Vlad has proofread it.
 
 export const same = (text) => ({ en: text, uk: text });
 /** New Ukrainian copy (rebuild step 4), not yet proofread by Vlad. */
-export const draft = (en, uk) => ({ en, uk });
+export const added = (en, uk) => ({ en, uk });
 
 export const meta = {
-  // The English title is the legacy page's; the Ukrainian one is new (draft).
-  title: draft('Tverdokhlib Running Team — Brand Identity · Vlad Filon', 'Tverdokhlib Running Team · Бренд-айдентика · Влад Філон'),
+  // The English title is the legacy page's; the Ukrainian one is new (added).
+  title: added('Tverdokhlib Running Team — Brand Identity · Vlad Filon', 'Tverdokhlib Running Team · Бренд-айдентика · Влад Філон'),
 };
 
 /** The four backgrounds of the hero's stage, in the order of its buttons; the emblem of each (design fixes E14, E24):
@@ -28,12 +28,12 @@ export const hero = {
     { label: { en: 'TOOLS', uk: 'ІНСТРУМЕНТИ' }, text: same('Illustrator · Photoshop · Figma') },
   ],
   hint: { en: '↻ TAP A BACKGROUND', uk: '↻ ОБЕРИ ФОН' },
-  emblemAlt: draft('Tverdokhlib Running Team — emblem', 'Емблема Tverdokhlib Running Team'),
+  emblemAlt: added('Tverdokhlib Running Team — emblem', 'Емблема Tverdokhlib Running Team'),
   backgrounds: [
-    { key: 'chalk', emblem: 'teal', name: draft('On chalk', 'На крейді') },
-    { key: 'teal', emblem: 'badge', name: draft('On teal', 'На бірюзі') },
-    { key: 'orange', emblem: 'full', name: draft('On orange', 'На помаранчі') },
-    { key: 'ink', emblem: 'badge', name: draft('On ink', 'На чорному') },
+    { key: 'chalk', emblem: 'teal', name: added('On chalk', 'На крейді') },
+    { key: 'teal', emblem: 'badge', name: added('On teal', 'На бірюзі') },
+    { key: 'orange', emblem: 'full', name: added('On orange', 'На помаранчі') },
+    { key: 'ink', emblem: 'badge', name: added('On ink', 'На чорному') },
   ],
 };
 
@@ -44,8 +44,8 @@ export const story = {
     en: 'The club was founded by a family of athletes across several generations, so the logo points to a specific historical moment. In 1994, in the men’s 400 m hurdles final at the European Championships in Helsinki, the founder’s father — Oleh Tverdokhlib — won the race and set a Ukrainian record of 48.06 seconds. That triumph became the foundation of the identity: the silhouette in the logo stands for victory, sporting heritage and the power of tradition the team was born from — a reminder that the club is built on a real history of records, races and years of work on the track.',
     uk: 'Клуб заснувала родина спортсменів кількох поколінь, тож логотип відсилає до конкретної історичної миті. 1994 року у фіналі бігу на 400 м з бар’єрами на Чемпіонаті Європи в Гельсінкі батько засновника — Олег Твердохліб — переміг і встановив рекорд України 48.06 секунди. Цей тріумф став основою ідентичності: силует у лого означає перемогу, спортивну спадщину й силу традиції, з якої народилася команда, — нагадування, що клуб стоїть на справжній історії рекордів, забігів і років роботи на доріжці.',
   },
-  photo: { alt: draft('Oleh Tverdokhlib winning, arm raised', 'Олег Твердохліб перемагає з піднятою рукою'), caption: { en: '01 — THE PHOTOGRAPH · 1994', uk: '01 — ФОТО · 1994' } },
-  silhouette: { alt: draft('Traced runner silhouette', 'Обведений силует бігуна'), caption: { en: '02 — TRACED TO THE SILHOUETTE', uk: '02 — ОБВЕДЕНО В СИЛУЕТ' } },
+  photo: { alt: added('Oleh Tverdokhlib winning, arm raised', 'Олег Твердохліб перемагає з піднятою рукою'), caption: { en: '01 — THE PHOTOGRAPH · 1994', uk: '01 — ФОТО · 1994' } },
+  silhouette: { alt: added('Traced runner silhouette', 'Обведений силует бігуна'), caption: { en: '02 — TRACED TO THE SILHOUETTE', uk: '02 — ОБВЕДЕНО В СИЛУЕТ' } },
   record: '48.06',
   recordText: { en: 'SECONDS — UKRAINIAN RECORD, 400 M HURDLES, 1994', uk: 'СЕКУНД — РЕКОРД УКРАЇНИ, 400 М З БАР’ЄРАМИ, 1994' },
 };
@@ -67,7 +67,7 @@ export const club = {
     label: { en: 'WHERE THE NAME COMES FROM', uk: 'ЗВІДКИ НАЗВА' },
     text: { en: 'It carries a champion’s surname — and the standard that comes with it.', uk: 'Вона несе прізвище чемпіона — і стандарт, що йде з ним.' },
   },
-  coach: { alt: draft('Anatoly Tverdokhlib, head coach', 'Анатолій Твердохліб, головний тренер'), caption: { en: 'ANATOLY TVERDOKHLIB · HEAD COACH', uk: 'АНАТОЛІЙ ТВЕРДОХЛІБ · ГОЛОВНИЙ ТРЕНЕР' } },
+  coach: { alt: added('Anatoly Tverdokhlib, head coach', 'Анатолій Твердохліб, головний тренер'), caption: { en: 'ANATOLY TVERDOKHLIB · HEAD COACH', uk: 'АНАТОЛІЙ ТВЕРДОХЛІБ · ГОЛОВНИЙ ТРЕНЕР' } },
   // The four values, each in its colour: teal, orange, ink, and an outline on the paper.
   values: [
     { tone: 'teal', text: { en: 'Professionalism', uk: 'Професіоналізм' } },

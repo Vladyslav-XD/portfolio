@@ -708,5 +708,35 @@
   "Teacher's journal — sortable table of students with group, homework, attendance, projects and mark columns",
   "Messenger in light theme — conversation list and thread",
   "Messenger in dark theme — conversation list and thread"
+ ],
+ "approved": [
+  {
+   "en": "IT Smart School — Case Study · Vlad Filon",
+   "uk": "IT Smart School · Кейс · Влад Філон"
+  },
+  {
+   "en": "Smart School dashboard — student, teacher and mentor profiles with schedule",
+   "uk": "Дашборд Smart School: профілі студента, викладача й ментора та розклад"
+  },
+  {
+   "en": "Smart School dashboard — student, teacher and mentor cards with progress bars, today's schedule and next events",
+   "uk": "Дашборд Smart School: картки студента, викладача й ментора зі шкалами прогресу, розклад на сьогодні та наступні події"
+  },
+  {
+   "en": "Week calendar with colour-coded time blocks for different session types",
+   "uk": "Календар на тиждень із кольоровими часовими блоками для різних типів сесій"
+  },
+  {
+   "en": "Teacher's journal — sortable table of students with group, homework, attendance, projects and mark columns",
+   "uk": "Журнал викладача: таблиця студентів із сортуванням і колонками групи, домашніх завдань, відвідуваності, проєктів та оцінки"
+  },
+  {
+   "en": "Messenger in light theme — conversation list and thread",
+   "uk": "Месенджер у світлій темі: список розмов і чат"
+  },
+  {
+   "en": "Messenger in dark theme — conversation list and thread",
+   "uk": "Месенджер у темній темі: список розмов і чат"
+  }
  ]
 }

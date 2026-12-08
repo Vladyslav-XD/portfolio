@@ -3,7 +3,7 @@
 
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 // The 18+ switch: a screenshot, its mock, the verdict and scores, findings, what switches; then the music.
 export const tone = {
@@ -11,7 +11,7 @@ export const tone = {
   title: { en: 'The site’s strongest idea — under-delivered.', uk: 'Найсильніша ідея сайту — не додавлена.' },
   shot: {
     file: 'tone-hero.webp',
-    alt: draft('Barista school hero in 18+ mode: a blunt headline and a button that both promises details and jokes', 'Перший екран школи бариста в режимі 18+: різкий заголовок і кнопка, що водночас обіцяє деталі й жартує'),
+    alt: added('Barista school hero in 18+ mode: a blunt headline and a button that both promises details and jokes', 'Перший екран школи бариста в режимі 18+: різкий заголовок і кнопка, що водночас обіцяє деталі й жартує'),
     source: { en: 'FROM THE SITE · 08.2025', uk: 'З САЙТУ · 08.2025' },
     caption: { en: '18+ mode, the school page: the button promises details and makes a joke in the same breath.', uk: 'Режим 18+, сторінка школи: кнопка одночасно обіцяє деталі й жартує.' },
     label: { en: 'WHAT THE MARKS POINT TO', uk: 'НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ' },

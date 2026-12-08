@@ -2849,5 +2849,87 @@
   "08 Delivery — Pickup preselected; solid circles read as chosen",
   "09 Form — Labels only as placeholders; the player sits on the phone field",
   "10 Submit — No address fields; “don’t call me” only under the button"
+ ],
+ "approved": [
+  {
+   "en": "E-commerce UX Audit — Vlad Filon",
+   "uk": "E-commerce UX Audit · Кейс · Влад Філон"
+  },
+  {
+   "en": "Catalogue card as it was on the site: price above the name, a wholesale line, the generic caption 100% arabica, Honduras",
+   "uk": "Картка в каталозі, якою вона була на сайті: ціна над назвою, рядок оптової ціни й однаковий підпис 100% арабіка, Гондурас"
+  },
+  {
+   "en": "Three catalogue cards, all captioned 100% arabica, Colombia",
+   "uk": "Три картки в каталозі, на всіх підпис 100% арабіка, Колумбія"
+  },
+  {
+   "en": "Desktop buy box: two equal prices, an unlabelled grind select, Add to cart merged with the quantity control",
+   "uk": "Блок покупки на комп’ютері: дві однакові ціни, вибір помелу без підпису, кнопка «Додати у кошик» злита з полем кількості"
+  },
+  {
+   "en": "More about the coffee: a single fifteen-line paragraph",
+   "uk": "Більше про каву: один абзац на п’ятнадцять рядків"
+  },
+  {
+   "en": "Cart drawer: Total and To pay identical, Often bought together cards without prices, Place order and Clear basket buttons",
+   "uk": "Бічна панель кошика: «Загалом» і «До оплати» однакові, картки «Часто беруть разом» без цін, кнопки «Оформити замовлення» й «Очистити корзину»"
+  },
+  {
+   "en": "Delivery and payment radio lists: pickup in Dnipro and cash on delivery preselected; unselected options drawn as filled circles",
+   "uk": "Списки доставки й оплати: самовивіз у Дніпрі й готівку під час отримання обрано заздалегідь; невибрані варіанти позначено залитими колами"
+  },
+  {
+   "en": "Order form: first name, last name, phone, email, additional information, Place order — no address fields",
+   "uk": "Форма замовлення: ім’я, прізвище, телефон, email, додаткова інформація, «Оформити замовлення» і жодного поля адреси"
+  },
+  {
+   "en": "Home page first screen: brand name, tagline, a product carousel — no button",
+   "uk": "Перший екран головної: назва бренду, підзаголовок, карусель товарів і жодної кнопки"
+  },
+  {
+   "en": "Barista school hero in 18+ mode: a blunt headline and a button that both promises details and jokes",
+   "uk": "Перший екран школи бариста в режимі 18+: різкий заголовок і кнопка, що водночас обіцяє деталі й жартує"
+  },
+  {
+   "en": "01 Home — The floating player covers the start of the product name",
+   "uk": "01 Головна: плеєр перекриває початок назви кави"
+  },
+  {
+   "en": "02 Product top — Half a screen of emptiness between the header and the name",
+   "uk": "02 Верх товару: пів екрана порожнього місця між шапкою і назвою"
+  },
+  {
+   "en": "03 Buy box — Two equal prices, an unlabelled grind select, the button glued to the quantity",
+   "uk": "03 Блок покупки: дві однакові ціни, помел без підпису, кнопка злита з кількістю"
+  },
+  {
+   "en": "04 Description — One paragraph with no end",
+   "uk": "04 Опис: один абзац без кінця"
+  },
+  {
+   "en": "05 Specs — Roast, process and variety only at the very bottom, before the footer",
+   "uk": "05 Характеристики: обсмаження, обробка й сорт лише в самому кінці, перед футером"
+  },
+  {
+   "en": "06 Cart — “Check promo” as heavy as “Place order” — and above it",
+   "uk": "06 Кошик: «Перевірка Промо» така ж помітна, як «Оформити замовлення», і стоїть вище"
+  },
+  {
+   "en": "07 Cart total — “Total” equals “To pay” — the delivery line doesn’t exist",
+   "uk": "07 Сума: «Загалом» дорівнює «до оплати», рядка доставки не існує"
+  },
+  {
+   "en": "08 Delivery — Pickup preselected; solid circles read as chosen",
+   "uk": "08 Доставка: самовивіз за замовчуванням; залиті кола читаються як обрані"
+  },
+  {
+   "en": "09 Form — Labels only as placeholders; the player sits on the phone field",
+   "uk": "09 Поля: підписи лише як підказки в полі; плеєр поверх поля телефону"
+  },
+  {
+   "en": "10 Submit — No address fields; “don’t call me” only under the button",
+   "uk": "10 Кінець форми: немає полів адреси; «не дзвонити» лише під кнопкою"
+  }
  ]
 }

@@ -7,7 +7,7 @@ const same = (text) => ({ en: text, uk: text });
 const english = (text) => ({ ...same(text), english: true });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), waiting for
 // Vlad's proofread.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 export const style = {
   kicker: english('09 / STYLE GUIDE'),
@@ -71,12 +71,12 @@ export const screens = {
   note: { en: 'Shown in the product’s own visual language', uk: 'У власній візуальній мові продукту' },
   title: { en: 'The product, screen by screen.', uk: 'Продукт, екран за екраном.' },
   list: [
-    { tone: 'red', label: { en: '01 · HOME', uk: '01 · ГОЛОВНА' }, text: { en: 'Landing — hero, trending books this week, and the “safe space” pillars for parents.', uk: 'Лендінг — герой, популярні книжки тижня та стовпи безпеки для батьків.' }, url: 'bookwormcommunity.com/', file: 'bw-home.webp', alt: draft('Bookworm — HOME', 'Bookworm: головна') },
-    { tone: 'blue', label: { en: '02 · DISCOVER', uk: '02 · ПОШУК' }, text: { en: 'Search and browse by genre; every book carries a community rating and the kid’s own rating.', uk: 'Пошук і перегляд за жанром; кожна книжка має оцінку спільноти та власну оцінку дитини.' }, url: 'bookwormcommunity.com/discover', file: 'bw-discover.webp', alt: draft('Bookworm — DISCOVER', 'Bookworm: пошук книжок') },
-    { tone: 'amber', label: { en: '03 · MY PROFILE', uk: '03 · ПРОФІЛЬ' }, text: { en: 'Personal bookshelf, books-read count, currently reading, and Book Buddies with achievement badges.', uk: 'Особиста полиця, лічильник прочитаного, поточна книжка та друзі з бейджами досягнень.' }, url: 'bookwormcommunity.com/profile', file: 'bw-profile.webp', alt: draft('Bookworm — MY PROFILE', 'Bookworm: мій профіль') },
-    { tone: 'green', label: { en: '04 · SIGN UP', uk: '04 · РЕЄСТРАЦІЯ' }, text: { en: 'Create an account via social or email, with a clear terms gate before joining.', uk: 'Реєстрація через соцмережі або email, з обов’язковою згодою з умовами.' }, url: 'bookwormcommunity.com/signup', file: 'bw-signup.webp', alt: draft('Bookworm — SIGN UP', 'Bookworm: реєстрація') },
-    { tone: 'magenta', label: { en: '05 · LOG IN', uk: '05 · ВХІД' }, text: { en: 'Quick return — social or username, plus a separate door for a parent account.', uk: 'Швидкий вхід — соцмережі або логін, плюс окремий вхід для батьківського акаунта.' }, url: 'bookwormcommunity.com/login', file: 'bw-login.webp', alt: draft('Bookworm — LOG IN', 'Bookworm: вхід') },
-    { tone: 'ink', label: { en: '06 · 404 STATE', uk: '06 · СТАН 404' }, text: { en: 'A playful empty state keeps young readers oriented and one tap from home.', uk: 'Грайливий порожній стан тримає юного читача зорієнтованим — і за один тап від дому.' }, url: 'bookwormcommunity.com/oops', file: 'bw-404.webp', alt: draft('Bookworm — 404 STATE', 'Bookworm: стан 404') },
+    { tone: 'red', label: { en: '01 · HOME', uk: '01 · ГОЛОВНА' }, text: { en: 'Landing — hero, trending books this week, and the “safe space” pillars for parents.', uk: 'Лендінг — герой, популярні книжки тижня та стовпи безпеки для батьків.' }, url: 'bookwormcommunity.com/', file: 'bw-home.webp', alt: added('Bookworm — HOME', 'Bookworm: головна') },
+    { tone: 'blue', label: { en: '02 · DISCOVER', uk: '02 · ПОШУК' }, text: { en: 'Search and browse by genre; every book carries a community rating and the kid’s own rating.', uk: 'Пошук і перегляд за жанром; кожна книжка має оцінку спільноти та власну оцінку дитини.' }, url: 'bookwormcommunity.com/discover', file: 'bw-discover.webp', alt: added('Bookworm — DISCOVER', 'Bookworm: пошук книжок') },
+    { tone: 'amber', label: { en: '03 · MY PROFILE', uk: '03 · ПРОФІЛЬ' }, text: { en: 'Personal bookshelf, books-read count, currently reading, and Book Buddies with achievement badges.', uk: 'Особиста полиця, лічильник прочитаного, поточна книжка та друзі з бейджами досягнень.' }, url: 'bookwormcommunity.com/profile', file: 'bw-profile.webp', alt: added('Bookworm — MY PROFILE', 'Bookworm: мій профіль') },
+    { tone: 'green', label: { en: '04 · SIGN UP', uk: '04 · РЕЄСТРАЦІЯ' }, text: { en: 'Create an account via social or email, with a clear terms gate before joining.', uk: 'Реєстрація через соцмережі або email, з обов’язковою згодою з умовами.' }, url: 'bookwormcommunity.com/signup', file: 'bw-signup.webp', alt: added('Bookworm — SIGN UP', 'Bookworm: реєстрація') },
+    { tone: 'magenta', label: { en: '05 · LOG IN', uk: '05 · ВХІД' }, text: { en: 'Quick return — social or username, plus a separate door for a parent account.', uk: 'Швидкий вхід — соцмережі або логін, плюс окремий вхід для батьківського акаунта.' }, url: 'bookwormcommunity.com/login', file: 'bw-login.webp', alt: added('Bookworm — LOG IN', 'Bookworm: вхід') },
+    { tone: 'ink', label: { en: '06 · 404 STATE', uk: '06 · СТАН 404' }, text: { en: 'A playful empty state keeps young readers oriented and one tap from home.', uk: 'Грайливий порожній стан тримає юного читача зорієнтованим — і за один тап від дому.' }, url: 'bookwormcommunity.com/oops', file: 'bw-404.webp', alt: added('Bookworm — 404 STATE', 'Bookworm: стан 404') },
   ],
 };
 

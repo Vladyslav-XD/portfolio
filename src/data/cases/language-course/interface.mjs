@@ -5,7 +5,7 @@
 
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 export const sections = [
   {
@@ -15,8 +15,8 @@ export const sections = [
     title: { en: 'The interface, top to bottom.', uk: 'Інтерфейс, згори донизу.' },
     lead: { en: 'The hero leads with a promise and a single action; below it, four reasons to choose the school, each one a tidy card.', uk: 'Герой починається з обіцянки й однієї дії; нижче — чотири причини обрати школу, кожна — акуратна картка.' },
     parts: [
-      { image: 'desktop-hero.webp', alt: draft('Desktop interface — landing hero', 'Інтерфейс для комп’ютера: перший екран лендингу'), caption: { en: 'HERO — UNLOCK YOUR POTENTIAL', uk: 'ГЕРОЙ — РОЗКРИЙ СВІЙ ПОТЕНЦІАЛ' } },
-      { image: 'about-us.webp', alt: draft('About us — four reasons to choose the school', 'Про нас: чотири причини обрати школу'), caption: { en: 'ABOUT US — WHY CHOOSE US', uk: 'ПРО НАС — ЧОМУ МИ' } },
+      { image: 'desktop-hero.webp', alt: added('Desktop interface — landing hero', 'Інтерфейс для комп’ютера: перший екран лендингу'), caption: { en: 'HERO — UNLOCK YOUR POTENTIAL', uk: 'ГЕРОЙ — РОЗКРИЙ СВІЙ ПОТЕНЦІАЛ' } },
+      { image: 'about-us.webp', alt: added('About us — four reasons to choose the school', 'Про нас: чотири причини обрати школу'), caption: { en: 'ABOUT US — WHY CHOOSE US', uk: 'ПРО НАС — ЧОМУ МИ' } },
     ],
   },
   {
@@ -27,7 +27,7 @@ export const sections = [
     lead: { en: 'Econome, Standard and Individual — priced plainly at $35, $60 and $99, with the recommended plan pulled forward in solid blue.', uk: 'Econome, Standard та Individual — прозорі ціни $35, $60 і $99, з рекомендованим тарифом, виділеним суцільним синім.' },
     parts: [
       { mock: 'pricing', caption: { en: 'PRICING — THREE TIERS', uk: 'ТАРИФИ — ТРИ РІВНІ' } },
-      { image: 'elevate.webp', alt: draft('Elevate your English — package highlight card', 'Elevate your English: акцентна картка тарифу'), caption: { en: 'HIGHLIGHT — ELEVATE YOUR ENGLISH', uk: 'АКЦЕНТ — ELEVATE YOUR ENGLISH' } },
+      { image: 'elevate.webp', alt: added('Elevate your English — package highlight card', 'Elevate your English: акцентна картка тарифу'), caption: { en: 'HIGHLIGHT — ELEVATE YOUR ENGLISH', uk: 'АКЦЕНТ — ELEVATE YOUR ENGLISH' } },
     ],
   },
   {
@@ -48,7 +48,7 @@ export const sections = [
     title: { en: 'One clear next step.', uk: 'Один зрозумілий наступний крок.' },
     lead: { en: 'Every section points to the same place: a short application form with a “choose your teacher” touch, anchored by a 10,000-lessons milestone.', uk: 'Кожна секція веде в одне місце: коротка форма заявки з вибором викладача, підкріплена віхою у 10 000 уроків.' },
     parts: [
-      { image: 'form.webp', alt: draft('Application form — leave an application, choose a teacher', 'Форма заявки: залишити заявку, обрати викладача'), caption: { en: 'APPLICATION — LEAVE AN APPLICATION', uk: 'ЗАЯВКА — ЗАЛИШИТИ ЗАЯВКУ' } },
+      { image: 'form.webp', alt: added('Application form — leave an application, choose a teacher', 'Форма заявки: залишити заявку, обрати викладача'), caption: { en: 'APPLICATION — LEAVE AN APPLICATION', uk: 'ЗАЯВКА — ЗАЛИШИТИ ЗАЯВКУ' } },
     ],
   },
 ];

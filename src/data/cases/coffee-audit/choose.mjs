@@ -4,7 +4,7 @@
 const same = (text) => ({ en: text, uk: text });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 // Every scenario: where it breaks and the fix.
 export const scenarios = {
@@ -142,7 +142,7 @@ export const card = {
   ],
   shot: {
     file: 'card.png',
-    alt: draft('Catalogue card as it was on the site: price above the name, a wholesale line, the generic caption 100% arabica, Honduras', 'Картка в каталозі, якою вона була на сайті: ціна над назвою, рядок оптової ціни й однаковий підпис 100% арабіка, Гондурас'),
+    alt: added('Catalogue card as it was on the site: price above the name, a wholesale line, the generic caption 100% arabica, Honduras', 'Картка в каталозі, якою вона була на сайті: ціна над назвою, рядок оптової ціни й однаковий підпис 100% арабіка, Гондурас'),
   },
   marks: {
     label: { en: 'WHAT THE MARKS POINT TO', uk: 'НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ' },

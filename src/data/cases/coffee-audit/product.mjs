@@ -4,7 +4,7 @@
 const same = (text) => ({ en: text, uk: text });
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 // The buy box, its mock, the findings and the description as it is and as it should be.
 export const product = {
@@ -12,7 +12,7 @@ export const product = {
   title: { en: 'Strong base, weak accents.', uk: 'Сильна база, слабкі акценти.' },
   shot: {
     file: 'buybox.png',
-    alt: draft('Desktop buy box: two equal prices, an unlabelled grind select, Add to cart merged with the quantity control', 'Блок покупки на комп’ютері: дві однакові ціни, вибір помелу без підпису, кнопка «Додати у кошик» злита з полем кількості'),
+    alt: added('Desktop buy box: two equal prices, an unlabelled grind select, Add to cart merged with the quantity control', 'Блок покупки на комп’ютері: дві однакові ціни, вибір помелу без підпису, кнопка «Додати у кошик» злита з полем кількості'),
     source: { en: 'FROM THE SITE · 08.2025', uk: 'З САЙТУ · 08.2025' },
     caption: { en: 'Buy box: two prices of equal weight, a grind select with no label, “Add to cart” merged with the quantity field.', uk: 'Блок покупки: дві однаково великі ціни, вибір помелу без підпису, «Додати у кошик» злита з полем кількості.' },
     label: { en: 'WHAT THE MARKS POINT TO', uk: 'НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ' },
@@ -91,7 +91,7 @@ export const product = {
     text: { en: '“More about the coffee”: one paragraph fifteen lines long — on a phone, the same paragraph has no end. The material is genuinely valuable — the farm, the region, 120 hours of dry fermentation, drying to 10–12% moisture. It’s what justifies a price above the supermarket. In this shape nobody reads it.', uk: '«Більше про каву»: один абзац на 15 рядків — на телефоні той самий абзац не має кінця. Матеріал справді цінний — ферма, регіон, суха ферментація 120 годин, сушіння до 10–12% вологості. Саме це виправдовує ціну вищу за супермаркет. Але в такому вигляді його не читають.' },
     shot: {
       file: 'descr.png',
-      alt: draft('More about the coffee: a single fifteen-line paragraph', 'Більше про каву: один абзац на п’ятнадцять рядків'),
+      alt: added('More about the coffee: a single fifteen-line paragraph', 'Більше про каву: один абзац на п’ятнадцять рядків'),
       source: { en: 'FROM THE SITE · 08.2025', uk: 'З САЙТУ · 08.2025' },
       items: [
         { en: '“More about the coffee” — the farm Las Delicias in Montecillos, La Paz; cherry flotation; 120 hours of dry fermentation; drying to 10–12% moisture — one heading, one paragraph', uk: '«Більше про каву» — ферма Las Delicias у Montecillos, Ла-Пас; флотація вишень; 120 годин сухої ферментації; сушіння до 10–12% — один заголовок, один абзац' },

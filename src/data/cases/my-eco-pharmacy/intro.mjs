@@ -1,19 +1,19 @@
 // My Eco Pharmacy case page: the title, the logo, the hero, 01 the concept and 02 naming and the logo. Texts, hidden
 // names and links are the legacy page's (my-eco-pharmacy.html and its logo board, their data-en / data-ua), word for
 // word, in both languages; tests/static/case-texts.test.mjs keeps them. An image description or hidden name the
-// legacy page had in English only gets new Ukrainian: draft() until Vlad has proofread it.
+// legacy page had in English only gets new Ukrainian: added() until Vlad has proofread it.
 
 export const same = (text) => ({ en: text, uk: text });
 /** New Ukrainian copy (rebuild step 4), not yet proofread by Vlad. */
-export const draft = (en, uk) => ({ en, uk });
+export const added = (en, uk) => ({ en, uk });
 
 export const meta = {
-  // The English title is the legacy page's; the Ukrainian one is new (draft). The product's name stays as it is.
-  title: draft('My Eco Pharmacy — Case Study · Vlad Filon', 'My Eco Pharmacy · Кейс · Влад Філон'),
+  // The English title is the legacy page's; the Ukrainian one is new (added). The product's name stays as it is.
+  title: added('My Eco Pharmacy — Case Study · Vlad Filon', 'My Eco Pharmacy · Кейс · Влад Філон'),
 };
 
 /** The logo, in each of its four versions: one description (the legacy logo board's; the Ukrainian is the story's). */
-export const logo = { alt: draft('My Eco Pharmacy logo', 'Логотип «Моя Еко Аптека»') };
+export const logo = { alt: added('My Eco Pharmacy logo', 'Логотип «Моя Еко Аптека»') };
 
 /** The four backgrounds of the hero's stage, in the order of its buttons, and the version of the logo on each. */
 export const hero = {
@@ -32,10 +32,10 @@ export const hero = {
   ],
   hint: { en: '↻ TAP A BACKGROUND', uk: '↻ ОБЕРИ ФОН' },
   backgrounds: [
-    { key: 'chalk', logo: 'colour', name: draft('On chalk', 'На крейді') },
-    { key: 'green', logo: 'badge', name: draft('On green', 'На зеленому') },
-    { key: 'orange', logo: 'badge', name: draft('On orange', 'На помаранчевому') },
-    { key: 'ink', logo: 'badge', name: draft('On ink', 'На чорному') },
+    { key: 'chalk', logo: 'colour', name: added('On chalk', 'На крейді') },
+    { key: 'green', logo: 'badge', name: added('On green', 'На зеленому') },
+    { key: 'orange', logo: 'badge', name: added('On orange', 'На помаранчевому') },
+    { key: 'ink', logo: 'badge', name: added('On ink', 'На чорному') },
   ],
 };
 

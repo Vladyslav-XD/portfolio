@@ -3,7 +3,7 @@
 
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 // 10 · Findings before the first purchase and after it, and what a returning buyer is worth.
 export const trust = {
@@ -61,7 +61,7 @@ export const structure = {
   title: { en: 'A hero without an action, a catalogue without a page.', uk: 'Перший екран без дії, каталог без сторінки.' },
   shot: {
     file: 'hero.jpg',
-    alt: draft('Home page first screen: brand name, tagline, a product carousel — no button', 'Перший екран головної: назва бренду, підзаголовок, карусель товарів і жодної кнопки'),
+    alt: added('Home page first screen: brand name, tagline, a product carousel — no button', 'Перший екран головної: назва бренду, підзаголовок, карусель товарів і жодної кнопки'),
     source: { en: 'FROM THE SITE · CURRENT', uk: 'З САЙТУ · ЗАРАЗ' },
     caption: { en: 'The first screen: brand name, a tagline, a carousel — and nothing to press.', uk: 'Перший екран: назва бренду, підзаголовок, карусель — і нічого натиснути.' },
     label: { en: 'WHAT THE MARKS POINT TO', uk: 'НА ЩО ВКАЗУЮТЬ ПОЗНАЧКИ' },

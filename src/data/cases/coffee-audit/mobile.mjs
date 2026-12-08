@@ -2,7 +2,7 @@
 
 // An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
 // proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 // Ten screens, as seen (screenshots), as a schematic and as they should be; the captions are shared by the three views.
 export const mobile = {
@@ -17,7 +17,7 @@ export const mobile = {
   screens: [
     {
       file: 'm-01-home.jpg',
-      alt: draft('01 Home — The floating player covers the start of the product name', '01 Головна: плеєр перекриває початок назви кави'),
+      alt: added('01 Home — The floating player covers the start of the product name', '01 Головна: плеєр перекриває початок назви кави'),
       title: { en: '01 Home', uk: '01 Головна' },
       text: { en: 'The floating player covers the start of the product name', uk: 'Плеєр перекриває початок назви кави' },
       reads: { en: 'READS: The dark circle bottom-left is the music player; it sits on a coffee name', uk: 'НА ЕКРАНІ: Темне коло внизу зліва — плеєр; він стоїть на назві кави' },
@@ -25,7 +25,7 @@ export const mobile = {
     },
     {
       file: 'm-02-product-top.jpg',
-      alt: draft('02 Product top — Half a screen of emptiness between the header and the name', '02 Верх товару: пів екрана порожнього місця між шапкою і назвою'),
+      alt: added('02 Product top — Half a screen of emptiness between the header and the name', '02 Верх товару: пів екрана порожнього місця між шапкою і назвою'),
       title: { en: '02 Product top', uk: '02 Верх товару' },
       text: { en: 'Half a screen of emptiness between the header and the name', uk: 'Пів екрана пустоти між шапкою і назвою' },
       reads: { en: 'READS: “HOME ‹ COFFEE ‹” breadcrumbs, then blank space, then the name', uk: 'НА ЕКРАНІ: «ГОЛОВНА ‹ КАВА ‹», далі порожнє місце, далі назва' },
@@ -33,7 +33,7 @@ export const mobile = {
     },
     {
       file: 'm-03-buybox.jpg',
-      alt: draft('03 Buy box — Two equal prices, an unlabelled grind select, the button glued to the quantity', '03 Блок покупки: дві однакові ціни, помел без підпису, кнопка злита з кількістю'),
+      alt: added('03 Buy box — Two equal prices, an unlabelled grind select, the button glued to the quantity', '03 Блок покупки: дві однакові ціни, помел без підпису, кнопка злита з кількістю'),
       title: { en: '03 Buy box', uk: '03 Блок покупки' },
       text: { en: 'Two equal prices, an unlabelled grind select, the button glued to the quantity', uk: 'Дві однакові ціни, помел без підпису, кнопка злита з кількістю' },
       reads: { en: 'READS: “Rwanda Kayumbu · Honey, jasmine, bergamot · Regular price 385 ₴ / Wholesale price (from 3 kg) 308 ₴ · Whole bean · 250 g / 1 kg · Add to cart”', uk: 'НА ЕКРАНІ: «Руанда Каюмбу · Мед, жасмин, бергамот · Звичайна ціна 385 ₴ / Оптова ціна (від 3 кг) 308 ₴ · У зерні · 250 гр / 1 кг · Додати у кошик»' },
@@ -41,7 +41,7 @@ export const mobile = {
     },
     {
       file: 'm-04-description.jpg',
-      alt: draft('04 Description — One paragraph with no end', '04 Опис: один абзац без кінця'),
+      alt: added('04 Description — One paragraph with no end', '04 Опис: один абзац без кінця'),
       title: { en: '04 Description', uk: '04 Опис' },
       text: { en: 'One paragraph with no end', uk: 'Один абзац без кінця' },
       reads: { en: 'READS: “More about the coffee” — one paragraph about the farm, fermentation and drying', uk: 'НА ЕКРАНІ: «Більше про каву» — один абзац про ферму, ферментацію і сушіння' },
@@ -49,7 +49,7 @@ export const mobile = {
     },
     {
       file: 'm-05-specs.jpg',
-      alt: draft('05 Specs — Roast, process and variety only at the very bottom, before the footer', '05 Характеристики: обсмаження, обробка й сорт лише в самому кінці, перед футером'),
+      alt: added('05 Specs — Roast, process and variety only at the very bottom, before the footer', '05 Характеристики: обсмаження, обробка й сорт лише в самому кінці, перед футером'),
       title: { en: '05 Specs', uk: '05 Характеристики' },
       text: { en: 'Roast, process and variety only at the very bottom, before the footer', uk: 'Обсмаження, обробка й сорт — лише в самому кінці, перед футером' },
       reads: { en: 'READS: “Roast type · Process · Variety” — the specs table, right above the footer', uk: 'НА ЕКРАНІ: «Тип обсмажки · Обробка · Сорт» — таблиця характеристик над футером' },
@@ -57,7 +57,7 @@ export const mobile = {
     },
     {
       file: 'm-06-cart.jpg',
-      alt: draft('06 Cart — “Check promo” as heavy as “Place order” — and above it', '06 Кошик: «Перевірка Промо» така ж помітна, як «Оформити замовлення», і стоїть вище'),
+      alt: added('06 Cart — “Check promo” as heavy as “Place order” — and above it', '06 Кошик: «Перевірка Промо» така ж помітна, як «Оформити замовлення», і стоїть вище'),
       title: { en: '06 Cart', uk: '06 Кошик' },
       text: { en: '“Check promo” as heavy as “Place order” — and above it', uk: '«Перевірка Промо» така ж важка, як «Оформити замовлення», і стоїть вище' },
       reads: { en: 'READS: “Check promo” above “Place order” — both black', uk: 'НА ЕКРАНІ: «Перевірка Промо» над «Оформити замовлення» — обидві чорні' },
@@ -65,7 +65,7 @@ export const mobile = {
     },
     {
       file: 'm-07-cart-total.jpg',
-      alt: draft('07 Cart total — “Total” equals “To pay” — the delivery line doesn’t exist', '07 Сума: «Загалом» дорівнює «до оплати», рядка доставки не існує'),
+      alt: added('07 Cart total — “Total” equals “To pay” — the delivery line doesn’t exist', '07 Сума: «Загалом» дорівнює «до оплати», рядка доставки не існує'),
       title: { en: '07 Cart total', uk: '07 Сума' },
       text: { en: '“Total” equals “To pay” — the delivery line doesn’t exist', uk: '«Загалом» дорівнює «до оплати» — рядка доставки не існує' },
       reads: { en: 'READS: “Total” and “To pay” — identical amounts, no delivery line', uk: 'НА ЕКРАНІ: «Загалом» і «до оплати» — однакові суми, рядка доставки немає' },
@@ -73,7 +73,7 @@ export const mobile = {
     },
     {
       file: 'm-08-delivery.jpg',
-      alt: draft('08 Delivery — Pickup preselected; solid circles read as chosen', '08 Доставка: самовивіз за замовчуванням; залиті кола читаються як обрані'),
+      alt: added('08 Delivery — Pickup preselected; solid circles read as chosen', '08 Доставка: самовивіз за замовчуванням; залиті кола читаються як обрані'),
       title: { en: '08 Delivery', uk: '08 Доставка' },
       text: { en: 'Pickup preselected; solid circles read as chosen', uk: 'Самовивіз за замовчуванням; залиті кола читаються як обрані' },
       reads: { en: 'READS: “Delivery: Pickup (Dnipro…) · Courier (Dnipro only) · Nova Poshta · Rozetka Delivery”', uk: 'НА ЕКРАНІ: «Доставка: Самовивіз (м. Дніпро…) · Кур’єр (тільки по Дніпру) · Нова Пошта · Rozetka Delivery»' },
@@ -81,7 +81,7 @@ export const mobile = {
     },
     {
       file: 'm-09-form.jpg',
-      alt: draft('09 Form — Labels only as placeholders; the player sits on the phone field', '09 Поля: підписи лише як підказки в полі; плеєр поверх поля телефону'),
+      alt: added('09 Form — Labels only as placeholders; the player sits on the phone field', '09 Поля: підписи лише як підказки в полі; плеєр поверх поля телефону'),
       title: { en: '09 Form', uk: '09 Поля' },
       text: { en: 'Labels only as placeholders; the player sits on the phone field', uk: 'Підписи лише як підказки в полі; плеєр — поверх поля телефону' },
       reads: { en: 'READS: “First name* · Last name* · Phone* · Email*” — written inside the fields', uk: 'НА ЕКРАНІ: «Ім’я* · Прізвище* · Номер телефону* · Email*» — всередині полів' },
@@ -89,7 +89,7 @@ export const mobile = {
     },
     {
       file: 'm-10-submit.jpg',
-      alt: draft('10 Submit — No address fields; “don’t call me” only under the button', '10 Кінець форми: немає полів адреси; «не дзвонити» лише під кнопкою'),
+      alt: added('10 Submit — No address fields; “don’t call me” only under the button', '10 Кінець форми: немає полів адреси; «не дзвонити» лише під кнопкою'),
       title: { en: '10 Submit', uk: '10 Кінець форми' },
       text: { en: 'No address fields; “don’t call me” only under the button', uk: 'Немає полів адреси; «не дзвонити» — лише під кнопкою' },
       reads: { en: 'READS: “Place order”, then below it: “Call me after ordering / You don’t have to call me”', uk: 'НА ЕКРАНІ: «Оформити замовлення», а під нею: «Зателефонувати після замовлення / Можете мені не дзвонити»' },

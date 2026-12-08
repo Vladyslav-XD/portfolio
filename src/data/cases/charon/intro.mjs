@@ -4,7 +4,8 @@
 export const same = (text) => ({ en: text, uk: text });
 // An image description or hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild
 // step 4), waiting for Vlad's proofread. Once he has approved it, it becomes added() and goes into the fixture.
-export const draft = (en, uk) => ({ en, uk });
+export const added = (en, uk) => ({ en, uk });
+const draft = (en, uk) => ({ en, uk });
 
 /** The live concept site, embedded in the hero as on the legacy page (Vlad's decision 7 of rebuild step 4). */
 export const LIVE_SITE = 'https://charon-beta.vercel.app/';

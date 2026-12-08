@@ -1,8 +1,8 @@
 // CHARON case page, sections 07 (the send-off cart), 08 (the rest of the page) and 09 (what I learned), the call
 // to action and the next project. The legacy page's texts, word for word, in both languages; its image descriptions
-// get new Ukrainian (draft()).
+// get new Ukrainian (added()).
 
-import { draft, same } from './intro.mjs';
+import { added, same } from './intro.mjs';
 
 export const cart = {
   kicker: { en: '07 / THE SEND-OFF CART', uk: '07 / КОШИК ПРОВОДІВ' },
@@ -19,7 +19,7 @@ export const cart = {
   // The three steps, each a screenshot of the site; the third stands beside the text, the first two below it.
   review: {
     n: '3', title: { en: 'Review', uk: 'Переглянь' }, image: 'charon-cart.png',
-    alt: draft(
+    alt: added(
       'Send-off cart drawer: Cremation €2 500, Human Composting €4 800, Cryonics €62 000; 3 items; estimated total €69 300; button Arrange the send-off',
       'Кошик проводів: Cremation €2 500, Human Composting €4 800, Cryonics €62 000; 3 позиції; орієнтовний підсумок €69 300; кнопка Arrange the send-off',
     ),
@@ -28,7 +28,7 @@ export const cart = {
   steps: [
     {
       n: '1', title: { en: 'Pick a ceremony', uk: 'Обери церемонію' }, image: 'charon-services-lit.webp',
-      alt: draft(
+      alt: added(
         'Services grid: fifteen ceremony cards with tag, price and Add; Cremation, Human Composting and Cryonics selected with lit candles',
         'Сітка послуг: п’ятнадцять карток церемоній із тегом, ціною й кнопкою Add; Cremation, Human Composting і Cryonics обрані, на них горять свічки',
       ),
@@ -36,7 +36,7 @@ export const cart = {
     },
     {
       n: '2', title: { en: 'Stack a tier', uk: 'Додай тариф' }, image: 'charon-pricing.png',
-      alt: draft('Three add-on tiers: Quiet Exit +€800, Final Chord +€4 500 (popular), Total Darkness +€13 000', 'Три тарифи-доповнення: Quiet Exit +€800, Final Chord +€4 500 (популярний), Total Darkness +€13 000'),
+      alt: added('Three add-on tiers: Quiet Exit +€800, Final Chord +€4 500 (popular), Total Darkness +€13 000', 'Три тарифи-доповнення: Quiet Exit +€800, Final Chord +€4 500 (популярний), Total Darkness +€13 000'),
       caption: { en: '“+ €4 500” ON TOP OF THE CEREMONY PRICE — THE PLUS SIGN IS THE PRICING MODEL', uk: '«+ €4 500» ДО ЦІНИ ЦЕРЕМОНІЇ — ЗНАК «ПЛЮС» І Є ЦІНОВА МОДЕЛЬ' },
     },
   ],
@@ -49,7 +49,7 @@ export const screens = {
   items: [
     {
       title: { en: 'Philosophy', uk: 'Філософія' }, image: 'charon-about.png',
-      alt: draft(
+      alt: added(
         'Philosophy section: “We don’t bury. We see off.” with the manifesto and three stats — 340+ souls ferried, 0 client complaints, 100% without the pomp',
         'Секція філософії: «We don’t bury. We see off.», маніфест і три цифри: 340+ souls ferried, 0 client complaints, 100% without the pomp',
       ),
@@ -57,7 +57,7 @@ export const screens = {
     },
     {
       title: { en: 'Contact', uk: 'Контакт' }, image: 'charon-contacts.png',
-      alt: draft(
+      alt: added(
         'Contact section “Write into the dark”: phone, email, address, 24/7 hours and a three-field form with the button “Send across the Styx →”',
         'Секція контактів «Write into the dark»: телефон, email, адреса, години 24/7 і форма з трьох полів із кнопкою «Send across the Styx →»',
       ),
@@ -65,7 +65,7 @@ export const screens = {
     },
     {
       title: same('FAQ'), image: 'charon-faq.png', crop: true,
-      alt: draft(
+      alt: added(
         'FAQ “Frequently asked”: Isn’t this a bit too dark? Are you a serious company? Can I plan everything in advance? Do you offer instalments? Do you really do eco-burials? Do you work at night? Is CHARON a real agency?',
         'FAQ «Frequently asked» із запитаннями: Isn’t this a bit too dark? Are you a serious company? Can I plan everything in advance? Do you offer instalments? Do you really do eco-burials? Do you work at night? Is CHARON a real agency?',
       ),
@@ -73,7 +73,7 @@ export const screens = {
     },
     {
       title: { en: 'Footer', uk: 'Футер' }, image: 'charon-footer.png',
-      alt: draft(
+      alt: added(
         'Footer: an oversized outlined CHARON wordmark, © 2026 CHARON · design protected, All souls ferried on time, Memento mori, memento vivere, crafted by Filon Experience Design',
         'Футер: великий контурний логотип CHARON, © 2026 CHARON · design protected, All souls ferried on time, Memento mori, memento vivere, crafted by Filon Experience Design',
       ),

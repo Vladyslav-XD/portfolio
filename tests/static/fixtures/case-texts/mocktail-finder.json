@@ -776,5 +776,83 @@
   "App Store screenshot 5: Warm ones too",
   "App Store screenshot 6: Add your own, take or pick a photo",
   "App Store screenshot 7: Light or dark. Your choice sticks."
+ ],
+ "approved": [
+  {
+   "en": "Mocktail Finder — Case Study · Vlad Filon",
+   "uk": "Mocktail Finder · Кейс · Влад Філон"
+  },
+  {
+   "en": "Mocktail Finder launch screen",
+   "uk": "Заставка застосунку Mocktail Finder"
+  },
+  {
+   "en": "Home screen, light theme: search, category chips, ingredient filters and a featured drink",
+   "uk": "Головний екран, світла тема: пошук, кнопки категорій, фільтри за інгредієнтами й напій із добірки"
+  },
+  {
+   "en": "Home screen, dark theme",
+   "uk": "Головний екран, темна тема"
+  },
+  {
+   "en": "Featured hot chocolates in the dark theme, one saved as a favourite",
+   "uk": "Добірка гарячого шоколаду в темній темі, один напій збережено в обране"
+  },
+  {
+   "en": "Apple Berry Smoothie recipe: Berry and Fruity tags, ingredients and a preparation step",
+   "uk": "Рецепт Apple Berry Smoothie: теги Berry і Fruity, інгредієнти й крок приготування"
+  },
+  {
+   "en": "Chocolate Beverage recipe in the dark theme with Hot, Chocolate, Spiced and Creamy tags",
+   "uk": "Рецепт Chocolate Beverage у темній темі з тегами Hot, Chocolate, Spiced і Creamy"
+  },
+  {
+   "en": "Recipe screen with Add to Favourites and Share Recipe buttons",
+   "uk": "Екран рецепта з кнопками Add to Favourites і Share Recipe"
+  },
+  {
+   "en": "Favourites tab with two saved drinks",
+   "uk": "Вкладка Favourites із двома збереженими напоями"
+  },
+  {
+   "en": "Add Recipe form: optional photo, name, description and up to three character tags",
+   "uk": "Форма Add Recipe: необов’язкове фото, назва, опис і до трьох тегів характеру"
+  },
+  {
+   "en": "Add Recipe form: ingredients with amounts, preparation steps and Save Recipe",
+   "uk": "Форма Add Recipe: інгредієнти з кількістю, кроки приготування й кнопка Save Recipe"
+  },
+  {
+   "en": "App Store screenshots",
+   "uk": "Скриншоти з App Store"
+  },
+  {
+   "en": "App Store screenshot 1: Real alcohol-free recipes, with photos",
+   "uk": "Скриншот 1 з App Store: справжні безалкогольні рецепти з фото"
+  },
+  {
+   "en": "App Store screenshot 2: Ingredients and steps. Nothing else.",
+   "uk": "Скриншот 2 з App Store: інгредієнти й кроки. Більше нічого."
+  },
+  {
+   "en": "App Store screenshot 3: Share it in one tap",
+   "uk": "Скриншот 3 з App Store: поділись одним дотиком"
+  },
+  {
+   "en": "App Store screenshot 4: Keep the ones you love",
+   "uk": "Скриншот 4 з App Store: зберігай улюблені"
+  },
+  {
+   "en": "App Store screenshot 5: Warm ones too",
+   "uk": "Скриншот 5 з App Store: теплі напої теж"
+  },
+  {
+   "en": "App Store screenshot 6: Add your own, take or pick a photo",
+   "uk": "Скриншот 6 з App Store: додай свій рецепт, зніми або обери фото"
+  },
+  {
+   "en": "App Store screenshot 7: Light or dark. Your choice sticks.",
+   "uk": "Скриншот 7 з App Store: світла чи темна тема. Твій вибір зберігається."
+  }
  ]
 }

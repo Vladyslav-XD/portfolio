@@ -7,24 +7,24 @@ import { english } from './intro.mjs';
 
 // An image description or hidden name the legacy page had in English only (or not at all): its Ukrainian is new copy
 // (rebuild step 4), not yet proofread by Vlad.
-const draft = (en, uk) => ({ en, uk });
+const added = (en, uk) => ({ en, uk });
 
 const APP_LANGUAGE = { en: 'Shown in the app’s own visual language', uk: 'У власній візуальній мові застосунку' };
 
 export const onboarding = {
   kicker: english('06 / ONBOARDING'),
   note: APP_LANGUAGE,
-  previous: draft('Previous', 'Попередній'),
-  next: draft('Next', 'Наступний'),
+  previous: added('Previous', 'Попередній'),
+  next: added('Next', 'Наступний'),
   // The name of a dot, before its number: "Slide 1".
-  slide: draft('Slide', 'Слайд'),
+  slide: added('Slide', 'Слайд'),
   slides: [
-    { file: 'rp-s-welcome.webp', alt: draft('Welcome', 'Ласкаво просимо'), title: { en: 'Welcome aboard', uk: 'Ласкаво просимо' }, text: { en: 'Your personal assistant for discovering and registering for races worldwide.', uk: 'Твій персональний асистент для пошуку й реєстрації на забіги по всьому світу.' } },
-    { file: 'rp-s-find.webp', alt: draft('Find race', 'Пошук забігу'), title: { en: 'Find your race', uk: 'Знайди свій забіг' }, text: { en: 'Search for races that suit you. Filter by distance, location, date and event type.', uk: 'Шукай забіги, що пасують саме тобі. Фільтри за дистанцією, локацією, датою та типом.' } },
-    { file: 'rp-s-event.webp', alt: draft('Event details', 'Деталі події'), title: { en: 'Know every detail', uk: 'Знай усі деталі' }, text: { en: 'Routes, entry conditions and reviews from other runners — all in one place.', uk: 'Маршрути, умови участі та відгуки інших бігунів — усе в одному місці.' } },
-    { file: 'rp-s-signup.webp', alt: draft('Quick sign up', 'Швидка реєстрація'), title: { en: 'Sign up in a tap', uk: 'Реєстрація в один тап' }, text: { en: 'Register for your favourite events in just a few taps. No hassle, just running.', uk: 'Реєструйся на улюблені події за кілька тапів. Жодних складнощів — лише біг.' } },
-    { file: 'rp-s-season.webp', alt: draft('Plan your season', 'Сплануй сезон'), title: { en: 'Plan your season', uk: 'Сплануй сезон' }, text: { en: 'Create a personal race calendar and get ready for new achievements.', uk: 'Створи персональний календар забігів і готуйся до нових досягнень.' } },
-    { file: 'rp-s-splash.webp', alt: draft('Your perfect run', 'Твій ідеальний забіг'), title: { en: 'Your perfect run', uk: 'Твій ідеальний забіг' }, text: { en: 'Just a tap away. Engaging animation and bold type reflect unstoppable momentum.', uk: 'Лише один тап. Жива анімація та сміливий шрифт передають невпинний рух.' } },
+    { file: 'rp-s-welcome.webp', alt: added('Welcome', 'Ласкаво просимо'), title: { en: 'Welcome aboard', uk: 'Ласкаво просимо' }, text: { en: 'Your personal assistant for discovering and registering for races worldwide.', uk: 'Твій персональний асистент для пошуку й реєстрації на забіги по всьому світу.' } },
+    { file: 'rp-s-find.webp', alt: added('Find race', 'Пошук забігу'), title: { en: 'Find your race', uk: 'Знайди свій забіг' }, text: { en: 'Search for races that suit you. Filter by distance, location, date and event type.', uk: 'Шукай забіги, що пасують саме тобі. Фільтри за дистанцією, локацією, датою та типом.' } },
+    { file: 'rp-s-event.webp', alt: added('Event details', 'Деталі події'), title: { en: 'Know every detail', uk: 'Знай усі деталі' }, text: { en: 'Routes, entry conditions and reviews from other runners — all in one place.', uk: 'Маршрути, умови участі та відгуки інших бігунів — усе в одному місці.' } },
+    { file: 'rp-s-signup.webp', alt: added('Quick sign up', 'Швидка реєстрація'), title: { en: 'Sign up in a tap', uk: 'Реєстрація в один тап' }, text: { en: 'Register for your favourite events in just a few taps. No hassle, just running.', uk: 'Реєструйся на улюблені події за кілька тапів. Жодних складнощів — лише біг.' } },
+    { file: 'rp-s-season.webp', alt: added('Plan your season', 'Сплануй сезон'), title: { en: 'Plan your season', uk: 'Сплануй сезон' }, text: { en: 'Create a personal race calendar and get ready for new achievements.', uk: 'Створи персональний календар забігів і готуйся до нових досягнень.' } },
+    { file: 'rp-s-splash.webp', alt: added('Your perfect run', 'Твій ідеальний забіг'), title: { en: 'Your perfect run', uk: 'Твій ідеальний забіг' }, text: { en: 'Just a tap away. Engaging animation and bold type reflect unstoppable momentum.', uk: 'Лише один тап. Жива анімація та сміливий шрифт передають невпинний рух.' } },
   ],
 };
 
@@ -60,14 +60,14 @@ export const signIn = {
     },
   ],
   screens: [
-    { name: 'signin', file: 'rp-r-signin.webp', alt: draft('Sign in', 'Вхід') },
-    { name: 'create', file: 'rp-r-create.webp', alt: draft('Create account', 'Створити акаунт') },
-    { name: 'phone', file: 'rp-r-phone.webp', alt: draft('Confirm phone', 'Підтвердити телефон') },
-    { name: 'code', file: 'rp-r-code.webp', alt: draft('Enter SMS code', 'Ввести SMS-код') },
-    { name: 'codeerr', file: 'rp-r-codeerr.webp', alt: draft('Wrong code state', 'Стан «неправильний код»') },
-    { name: 'success', file: 'rp-r-success.webp', alt: draft('Registration successful', 'Реєстрацію завершено') },
-    { name: 'forgot', file: 'rp-r-forgot.webp', alt: draft('Forgot password', 'Відновлення пароля') },
-    { name: 'checkemail', file: 'rp-r-checkemail.webp', alt: draft('Check email', 'Перевір пошту') },
+    { name: 'signin', file: 'rp-r-signin.webp', alt: added('Sign in', 'Вхід') },
+    { name: 'create', file: 'rp-r-create.webp', alt: added('Create account', 'Створити акаунт') },
+    { name: 'phone', file: 'rp-r-phone.webp', alt: added('Confirm phone', 'Підтвердити телефон') },
+    { name: 'code', file: 'rp-r-code.webp', alt: added('Enter SMS code', 'Ввести SMS-код') },
+    { name: 'codeerr', file: 'rp-r-codeerr.webp', alt: added('Wrong code state', 'Стан «неправильний код»') },
+    { name: 'success', file: 'rp-r-success.webp', alt: added('Registration successful', 'Реєстрацію завершено') },
+    { name: 'forgot', file: 'rp-r-forgot.webp', alt: added('Forgot password', 'Відновлення пароля') },
+    { name: 'checkemail', file: 'rp-r-checkemail.webp', alt: added('Check email', 'Перевір пошту') },
   ],
 };
 
@@ -81,15 +81,15 @@ export const keyScreens = {
   },
   hint: { en: '↔ scroll to explore', uk: '↔ гортай, щоб переглянути' },
   // The row scrolls sideways, so it takes the keyboard's focus and has a name (the story's words for these screens).
-  name: draft('Key screens', 'Ключові екрани'),
+  name: added('Key screens', 'Ключові екрани'),
   // `tone`: the colour of the number.
   screens: [
-    { file: 'rp-k-home.webp', tone: 'red', alt: draft('Discover races — home', 'Пошук забігів: головний екран'), title: { en: 'Find your perfect race', uk: 'Знайди свій ідеальний забіг' }, text: { en: 'Search and filter by distance, location and event type.', uk: 'Пошук і фільтри за дистанцією, локацією й типом події.' } },
-    { file: 'rp-k-schedule.webp', tone: 'blue', alt: draft('Schedule — upcoming events calendar', 'Розклад: календар найближчих подій'), title: { en: 'Stay organised', uk: 'Тримай усе під контролем' }, text: { en: 'A personal race calendar with reminders so you never miss a start.', uk: 'Персональний календар забігів із нагадуваннями, щоб не пропустити старт.' } },
-    { file: 'rp-k-event.webp', tone: 'magenta', alt: draft('Event details — London Marathon', 'Деталі події: Лондонський марафон'), title: { en: 'Know every detail', uk: 'Знай усі деталі' }, text: { en: 'Routes, entry conditions and reviews from other runners.', uk: 'Маршрути, умови участі та відгуки інших бігунів.' } },
-    { file: 'rp-k-register.webp', tone: 'ink', alt: draft('Register — tickets and entry', 'Реєстрація: квитки й участь'), title: { en: 'Fast event signup', uk: 'Швидка реєстрація на подію' }, text: { en: 'Register in-app and see exactly what your entry includes.', uk: 'Реєстрація прямо в застосунку — і чітко видно, що входить у пакет.' } },
-    { file: 'rp-k-congrats.webp', tone: 'red', alt: draft('Achievement — Marathon Master', 'Досягнення: Marathon Master'), title: { en: 'Achieve your goals', uk: 'Досягай своїх цілей' }, text: { en: 'Personalised milestones celebrate every finish line.', uk: 'Персональні віхи святкують кожну фінішну пряму.' } },
-    { file: 'rp-k-achievements.webp', tone: 'blue', alt: draft('Achievements — rewards collection', 'Досягнення: колекція нагород'), title: { en: 'Stay inspired', uk: 'Лишайся натхненним' }, text: { en: 'A growing collection of rewards keeps the motivation alive.', uk: 'Зростаюча колекція нагород тримає мотивацію живою.' } },
+    { file: 'rp-k-home.webp', tone: 'red', alt: added('Discover races — home', 'Пошук забігів: головний екран'), title: { en: 'Find your perfect race', uk: 'Знайди свій ідеальний забіг' }, text: { en: 'Search and filter by distance, location and event type.', uk: 'Пошук і фільтри за дистанцією, локацією й типом події.' } },
+    { file: 'rp-k-schedule.webp', tone: 'blue', alt: added('Schedule — upcoming events calendar', 'Розклад: календар найближчих подій'), title: { en: 'Stay organised', uk: 'Тримай усе під контролем' }, text: { en: 'A personal race calendar with reminders so you never miss a start.', uk: 'Персональний календар забігів із нагадуваннями, щоб не пропустити старт.' } },
+    { file: 'rp-k-event.webp', tone: 'magenta', alt: added('Event details — London Marathon', 'Деталі події: Лондонський марафон'), title: { en: 'Know every detail', uk: 'Знай усі деталі' }, text: { en: 'Routes, entry conditions and reviews from other runners.', uk: 'Маршрути, умови участі та відгуки інших бігунів.' } },
+    { file: 'rp-k-register.webp', tone: 'ink', alt: added('Register — tickets and entry', 'Реєстрація: квитки й участь'), title: { en: 'Fast event signup', uk: 'Швидка реєстрація на подію' }, text: { en: 'Register in-app and see exactly what your entry includes.', uk: 'Реєстрація прямо в застосунку — і чітко видно, що входить у пакет.' } },
+    { file: 'rp-k-congrats.webp', tone: 'red', alt: added('Achievement — Marathon Master', 'Досягнення: Marathon Master'), title: { en: 'Achieve your goals', uk: 'Досягай своїх цілей' }, text: { en: 'Personalised milestones celebrate every finish line.', uk: 'Персональні віхи святкують кожну фінішну пряму.' } },
+    { file: 'rp-k-achievements.webp', tone: 'blue', alt: added('Achievements — rewards collection', 'Досягнення: колекція нагород'), title: { en: 'Stay inspired', uk: 'Лишайся натхненним' }, text: { en: 'A growing collection of rewards keeps the motivation alive.', uk: 'Зростаюча колекція нагород тримає мотивацію живою.' } },
   ],
 };
 

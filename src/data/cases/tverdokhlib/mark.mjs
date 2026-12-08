@@ -1,12 +1,12 @@
 // Tverdokhlib Running Team case page: 03 the anatomy of the mark, 04 clear space and minimum size, 05 colour,
 // 06 typography and 07 the mark system. Texts are the legacy page's, word for word, in both languages.
 
-import { draft, same } from './intro.mjs';
+import { added, same } from './intro.mjs';
 
-const PRIMARY = draft('Primary emblem', 'Основна емблема');
-const COMPACT = draft('Compact mark', 'Компактний знак');
-const TOP = draft('Clear-space module measuring the top margin', 'Модуль охоронного поля відмірює верхній відступ');
-const SIDE = draft('Clear-space module measuring the side margin', 'Модуль охоронного поля відмірює бічний відступ');
+const PRIMARY = added('Primary emblem', 'Основна емблема');
+const COMPACT = added('Compact mark', 'Компактний знак');
+const TOP = added('Clear-space module measuring the top margin', 'Модуль охоронного поля відмірює верхній відступ');
+const SIDE = added('Clear-space module measuring the side margin', 'Модуль охоронного поля відмірює бічний відступ');
 
 /** Each part of the emblem: its dot on the emblem (a button with a hidden name) and its card. `colour`: the dot and
     the number. */
@@ -16,10 +16,10 @@ export const anatomy = {
   hint: { en: '↳ HOVER OR TAP A PART OR A LABEL TO CONNECT THEM', uk: '↳ НАВЕДИ АБО ТОРКНИСЬ ЧАСТИНИ ЧИ ПІДПИСУ, ЩОБ ЗВ’ЯЗАТИ ЇХ' },
   emblemAlt: PRIMARY,
   parts: [
-    { region: 'name', colour: 'blue', dot: draft('The name on the arc', 'Назва по дузі'), title: { en: 'The name on the arc', uk: 'Назва по дузі' }, text: { en: 'TVERDOKHLIB RUNNING TEAM curves along the outer oval.', uk: 'TVERDOKHLIB RUNNING TEAM вигинається по зовнішньому овалу.' } },
-    { region: 'track', colour: 'orange', dot: draft('The running track', 'Бігова доріжка'), title: { en: 'The running track', uk: 'Бігова доріжка' }, text: { en: 'Stylised lanes loop like a stadium oval — unity and the shared path.', uk: 'Стилізовані доріжки замикаються в овал — єдність і спільний шлях.' } },
-    { region: 'finish', colour: 'ink', dot: draft('The silhouette at the finish', 'Силует на фініші'), title: { en: 'The silhouette at the finish', uk: 'Силует на фініші' }, text: { en: 'The runner crossing the line — the 1994 moment, at the centre.', uk: 'Бігун на фініші — мить 1994 року, у центрі.' } },
-    { region: 'since', colour: 'teal', dot: draft('Since 2018 markers', 'Маркери «Since 2018»'), title: { en: '“Since 2018”', uk: '«Since 2018»' }, text: { en: 'Founding markers anchor the left and right of the badge.', uk: 'Маркери заснування закріплюють боки бейджа.' } },
+    { region: 'name', colour: 'blue', dot: added('The name on the arc', 'Назва по дузі'), title: { en: 'The name on the arc', uk: 'Назва по дузі' }, text: { en: 'TVERDOKHLIB RUNNING TEAM curves along the outer oval.', uk: 'TVERDOKHLIB RUNNING TEAM вигинається по зовнішньому овалу.' } },
+    { region: 'track', colour: 'orange', dot: added('The running track', 'Бігова доріжка'), title: { en: 'The running track', uk: 'Бігова доріжка' }, text: { en: 'Stylised lanes loop like a stadium oval — unity and the shared path.', uk: 'Стилізовані доріжки замикаються в овал — єдність і спільний шлях.' } },
+    { region: 'finish', colour: 'ink', dot: added('The silhouette at the finish', 'Силует на фініші'), title: { en: 'The silhouette at the finish', uk: 'Силует на фініші' }, text: { en: 'The runner crossing the line — the 1994 moment, at the centre.', uk: 'Бігун на фініші — мить 1994 року, у центрі.' } },
+    { region: 'since', colour: 'teal', dot: added('Since 2018 markers', 'Маркери «Since 2018»'), title: { en: '“Since 2018”', uk: '«Since 2018»' }, text: { en: 'Founding markers anchor the left and right of the badge.', uk: 'Маркери заснування закріплюють боки бейджа.' } },
   ],
 };
 
@@ -76,7 +76,7 @@ export const marks = {
   title: { en: 'Three marks, one badge.', uk: 'Три знаки, один бейдж.' },
   items: [
     { ground: 'chalk', emblem: 'teal', alt: PRIMARY, label: { en: 'PRIMARY EMBLEM', uk: 'ОСНОВНА ЕМБЛЕМА' }, text: { en: 'Full track, name and detailed silhouette — tees, windbreakers, posters, print.', uk: 'Повна доріжка, назва й деталізований силует — футболки, вітровки, постери, друк.' } },
-    { ground: 'teal', emblem: 'simplified', alt: draft('Simplified emblem', 'Спрощена емблема'), label: { en: 'SIMPLIFIED EMBLEM', uk: 'СПРОЩЕНА ЕМБЛЕМА' }, text: { en: 'Text removed, cleaner silhouette — smaller merch where shape wins over detail.', uk: 'Без тексту, чистіший силует — дрібний мерч, де форма важливіша за деталь.' } },
+    { ground: 'teal', emblem: 'simplified', alt: added('Simplified emblem', 'Спрощена емблема'), label: { en: 'SIMPLIFIED EMBLEM', uk: 'СПРОЩЕНА ЕМБЛЕМА' }, text: { en: 'Text removed, cleaner silhouette — smaller merch where shape wins over detail.', uk: 'Без тексту, чистіший силует — дрібний мерч, де форма важливіша за деталь.' } },
     { ground: 'orange', emblem: 'compact', alt: COMPACT, label: { en: 'COMPACT MARK', uk: 'КОМПАКТНИЙ ЗНАК' }, text: { en: 'Circular cut for social avatars and small digital — never below 24 px.', uk: 'Кругла форма для аватарів і дрібної цифри — не менше 24 px.' } },
   ],
 };

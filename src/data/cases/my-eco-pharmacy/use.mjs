@@ -1,7 +1,7 @@
 // My Eco Pharmacy case page: 07 on any background, 08 forbidden variations, 09 applications, the call to action and
 // the next project. Texts are the legacy page's, word for word, in both languages.
 
-import { draft } from './intro.mjs';
+import { added } from './intro.mjs';
 
 /** The logo on the four backgrounds: full colour on chalk, the version on the white pill on green, orange and ink. */
 export const grounds = {
@@ -45,25 +45,25 @@ export const applications = {
   landing: {
     video: 'mep-landing.mp4',
     poster: 'mep-laptop.webp',
-    name: draft('The landing page on a laptop', 'Лендинг на ноутбуці'),
+    name: added('The landing page on a laptop', 'Лендинг на ноутбуці'),
     label: { en: 'DIGITAL — LANDING PAGE', uk: 'ЦИФРА — ЛЕНДИНГ' },
   },
   pair: [
-    { file: 'mep-sign.webp', alt: draft('Illuminated round shop sign with the emblem', 'Кругла світлова вивіска з емблемою'), label: { en: 'RETAIL — ILLUMINATED SIGN', uk: 'РИТЕЙЛ — СВІТЛОВА ВИВІСКА' } },
-    { file: 'mep-billboard.webp', alt: draft('Digital citylight inviting pharmacists to join', 'Цифровий сітілайт, що запрошує фармацевтів у команду'), label: { en: 'RECRUITMENT — DIGITAL CITYLIGHT', uk: 'HR — ЦИФРОВИЙ СІТІЛАЙТ' } },
+    { file: 'mep-sign.webp', alt: added('Illuminated round shop sign with the emblem', 'Кругла світлова вивіска з емблемою'), label: { en: 'RETAIL — ILLUMINATED SIGN', uk: 'РИТЕЙЛ — СВІТЛОВА ВИВІСКА' } },
+    { file: 'mep-billboard.webp', alt: added('Digital citylight inviting pharmacists to join', 'Цифровий сітілайт, що запрошує фармацевтів у команду'), label: { en: 'RECRUITMENT — DIGITAL CITYLIGHT', uk: 'HR — ЦИФРОВИЙ СІТІЛАЙТ' } },
   ],
   wide: [
     {
       kind: 'charity',
       file: 'mep-busstop.webp',
-      alt: draft('Charity citylight supporting Ukraine\'s defenders', 'Благодійний сітілайт на підтримку Сил оборони України'),
+      alt: added('Charity citylight supporting Ukraine\'s defenders', 'Благодійний сітілайт на підтримку Сил оборони України'),
       label: { en: 'SOCIAL — CHARITY CAMPAIGN', uk: 'СОЦІАЛЬНЕ — БЛАГОДІЙНІСТЬ' },
       text: { en: 'With the Serhiy Prytula Foundation — ₴5 from every pack to Ukraine’s defenders.', uk: 'Спільно з Фондом Сергія Притули — 5 ₴ з кожної упаковки на Сили оборони України.' },
     },
     {
       kind: 'merch',
       file: 'mep-merch.webp',
-      alt: draft('Tote bag, mug and eco paper bag with the logo', 'Шопер, чашка й паперовий екопакет з логотипом'),
+      alt: added('Tote bag, mug and eco paper bag with the logo', 'Шопер, чашка й паперовий екопакет з логотипом'),
       label: { en: 'MERCH — TOTE · MUG · ECO-BAG', uk: 'МЕРЧ — ШОПЕР · ЧАШКА · ЕКО-ПАКЕТ' },
       text: { en: '“Plastic? No, thanks!” — sustainability carried into everyday objects.', uk: '«Пластик? Ні, дякую!» — сталість, перенесена у щоденні речі.' },
     },

@@ -8,11 +8,11 @@ export const same = (text) => ({ en: text, uk: text });
 export const english = (text) => ({ ...same(text), english: true });
 /** New Ukrainian copy (rebuild step 4), not yet proofread by Vlad: an image description the legacy page had in
     English only, and the page's Ukrainian title. */
-export const draft = (en, uk) => ({ en, uk });
+export const added = (en, uk) => ({ en, uk });
 
 export const meta = {
   // The English title is the legacy page's; the Ukrainian one is new.
-  title: draft('IT Smart School — Case Study · Vlad Filon', 'IT Smart School · Кейс · Влад Філон'),
+  title: added('IT Smart School — Case Study · Vlad Filon', 'IT Smart School · Кейс · Влад Філон'),
 };
 
 export const hero = {
@@ -30,7 +30,7 @@ export const hero = {
   ],
   picture: {
     file: 'ss-dashboard.webp',
-    alt: draft('Smart School dashboard — student, teacher and mentor profiles with schedule', 'Дашборд Smart School: профілі студента, викладача й ментора та розклад'),
+    alt: added('Smart School dashboard — student, teacher and mentor profiles with schedule', 'Дашборд Smart School: профілі студента, викладача й ментора та розклад'),
   },
 };
 
