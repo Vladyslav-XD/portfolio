@@ -16,8 +16,8 @@ How vladfilon.com is built. Read this before changing anything; `docs/maintenanc
 build/            the build script and its helpers (Node, standard library only)
   build.mjs       entry point: node build/build.mjs  →  dist/
   serve.mjs       local preview of dist/ with the same headers, redirects and 404 as Vercel
-  legacy.json     pages and folders still copied unchanged (empty at the end of step 4)
-  lib/            html tag, i18n, image sizes, fingerprints, sitemap, HTML reader, static server, legacy kit
+  lib/            html tag, i18n, image sizes, fingerprints, sitemap, HTML reader, static server, hosting (the copied apps
+                  that stay outside the Content-Security-Policy)
 src/
   pages/          one module per page: metadata + a render function; cases/ (one module per case page)
   components/     functions (props) → HTML string (the banner, Privacy panel and Privacy control render in the browser too);
@@ -28,14 +28,15 @@ src/
                   stories/*.css (the frame, the shared slides, one file per story), case/*.css (the case pages)
   scripts/        browser code: boot.js, app.js, analytics.js, page-events.js, pages/*.js (one entry per page), features/*.js,
                   navigation/*.js, consent/*.js (answer, banner, Privacy panel), story/ (touch on a slide), case/ (a case page's demos), hero/, about/, talk/ (arithmetic and texts
-                  without DOM, unit-tested), legacy/*.js (the legacy pages' share, until step 4)
-public/           static files copied as they are (fonts, images, audio, favicon)
-tests/            quality/, unit/, static/, browser/, legacy/, lib/
+                  without DOM, unit-tested)
+public/           static files copied as they are (fonts, images, audio, video, the CV, favicon) and one finished app,
+                  pace-tape/widgetbook/ (the Pace Tape component catalog, a Flutter web build, never edited here)
+tests/            quality/, unit/, static/, browser/, pages/, stories/, live/, lib/
 docs/             this file and maintenance.md
 dist/             build output, git-ignored
 ```
 
-Since rebuild step 4, part 2 (8 Dec 2026) no page is legacy: `build/legacy.json` lists no page and every page is built from `src/`. The legacy files (the old pages, the React runtime, their scripts) still sit in the repository root, unpublished, until the clean-up of part 3; the build still copies the folders in `paths` (`assets`, `pace-tape`) into `dist/`. What this document says about legacy pages below (their bridge, their analytics kit, their soft navigation) describes code that is no longer reached and goes with that clean-up.
+Since the clean-up of rebuild step 4 (part 3, 8 Dec 2026) nothing of the legacy site is in the repository: every page is built from `src/`, and the old pages, the React runtime, their scripts, styles and fonts, the `.dc.html` drafts, `build/legacy.json` and `tests/legacy/` are gone (Git history keeps them). "The legacy page" in this document, in comments and in tests means the page as it was before the rebuild: the source of a text, a size or a behaviour. One folder is copied and not built: the Pace Tape Widgetbook (`public/pace-tape/widgetbook/`, answered at `/pace-tape/widgetbook/`). It is a finished Flutter web app that compiles WebAssembly, which the site's Content-Security-Policy refuses, so it is the one folder outside that rule (`APPS` in `build/lib/hosting.mjs`; `tests/unit/hosting.test.mjs` keeps `vercel.json` in step, and `tests/lib/references.mjs` counts its files as used once a page links to the folder).
 
 ## The build
 
@@ -43,13 +44,12 @@ Since rebuild step 4, part 2 (8 Dec 2026) no page is legacy: `build/legacy.json`
 
 1. Empties `dist/`.
 2. Copies `public/` into `dist/`.
-3. Copies every page and path in `build/legacy.json` into `dist/`. A path that exists in both `public/` and a legacy folder stops the build.
+3. Publishes the link preview picture under a name with a hash of its content.
 4. Checks `src/data`: every `{ en, uk }` value has both languages, non-empty.
 5. Bundles CSS: each page lists its style sheets; they are joined in that order, comments and blank lines are dropped, the result is written as `/assets/site/<name>.<hash>.css`.
 6. Publishes JavaScript: each page has one entry module in `src/scripts/pages/`. The build follows its `import` statements and `import()` calls, drops whole-line comments, indentation and empty lines, writes every module as `/assets/site/js/<name>.<hash>.js` and rewrites the import paths to the hashed names. A shared `.mjs` module (a component or data the browser renders too) is published as `.js`. Nothing is transpiled or merged: the browser loads real ES modules, with `modulepreload` links for the static imports so they arrive in parallel; a module loaded with `import()` is fetched when it is needed. (The comment stripper never touches a line of code; a static test parses every published script.)
 7. Renders every page in every language and writes `dist/<file>` (English) and `dist/uk/<file>` (Ukrainian).
 8. Writes `sitemap.xml` (with `hreflang` alternates) and `robots.txt`.
-9. For the legacy pages: writes `assets/js/vf-analytics.js` and `legacy-kit.<hash>.css` (see "Consent").
 
 Hashes are the first 10 hex characters of the SHA-256 of the file content, so a file name changes only when its content does and can be cached for a year.
 
@@ -166,12 +166,11 @@ Storage keys, with the names and meaning the legacy pages gave them: `vf-theme`,
 
 Links are real links. With scripts running, a plain click on a link to a rebuilt page swaps that page in place instead of loading it, so the music does not stop. `src/scripts/features/soft-navigation.js` decides, the modules in `src/scripts/navigation/` do the work.
 
-- **What it handles:** same-origin links whose path is in `<meta name="vf-pages">`, and Back / Forward between such pages. **What it leaves to the browser:** legacy pages, downloads, `target="_blank"`, clicks with a modifier key or another mouse button, `#anchors` on the current page, any page that fails to load or swap (then it is a normal page load), and a page of another build (below, "A new deployment while a page is open").
+- **What it handles:** same-origin links whose path is in `<meta name="vf-pages">`, and Back / Forward between such pages. **What it leaves to the browser:** the Widgetbook, downloads, `target="_blank"`, clicks with a modifier key or another mouse button, `#anchors` on the current page, any page that fails to load or swap (then it is a normal page load), and a page of another build (below, "A new deployment while a page is open").
 - **A swap:** fetch the page (it is fetched as soon as the pointer reaches the link); load its style sheet without applying it and import its entry module; close open dialogs and stop the features of the old page; `history.pushState`; update `<html lang>` and the other attributes of `<html>`, the title, description, canonical, hreflang, Open Graph and robots tags; switch the style sheet in the same step as the content; replace the content of `<body>`; start the features of the new page.
 - **The music** is an `Audio` object held by `features/music.js`, not an element in the page, so it is outside everything that is swapped. A swap only gives it new buttons to follow.
 - **Accessibility:** after a swap, focus moves to the page's `h1` and the new title is put into a polite live region (it stays in `<body>`, marked `data-persist`, as do the consent banner and the Privacy panel; a swap closes the panel, and the banner opens again until it has an answer). A new page starts at the top; Back and Forward return to where the page was scrolled. Nothing is animated: the entrance animation of a page plays on a real load only (`<html data-navigation="soft">` switches it off).
-- **Back to a legacy page:** the legacy pages' own soft navigation can leave a history entry that the browser treats as part of the current document. When Back or Forward lands on an address that is not on the list, the page is loaded for real.
-- **From a legacy page:** the legacy pages have a soft navigation of their own (`assets/js/vf-nav.js`, deleted with them). It swaps in only pages of the legacy runtime and changes the address only when it can; a rebuilt page is a normal load, also when the link names a section (`index.html#about`). The legacy pages link to the home page as `index.html`: a rebuilt page that was reached by a folder's file name shows the folder's address instead (`/index.html` becomes `/`, with `history.replaceState` in `app.js`), so its own links, the events' `page` and the language switch work as at `/`.
+- **Back to an address outside the list:** when Back or Forward lands on an address that is not on the list, the page is loaded for real.
 - **Back and Forward bring back what was open**, on every rebuilt page: when a history entry is left, the attributes of its `data-keep` elements are noted for it, and they are written into the page again when Back or Forward returns to it. So Back from a story shows Selected Work with the row that led there still open, and Forward returns to the slide that was left (a story keeps its slide in `data-keep="data-at"`).
 - **A page of another kind** (other style sheet, other entry module) is handled by the same steps: Paintings and the home page swap this way, in both languages.
 - **A link with a `#section`** to another rebuilt page arrives at that section (`/#works` from Paintings); the features of the new page act on the address as on a real load (`#about` opens More about me, `#cta` opens Let's Talk).
@@ -179,7 +178,7 @@ Links are real links. With scripts running, a plain click on a link to a rebuilt
 
 ### Analytics
 
-Every page measures with three services, the rebuilt pages and the legacy pages through the same modules, with the custom events the legacy pages always sent, so the reports continue across the rebuild. The services are Vlad's decision and the only third-party code the site runs; they are loaded at run time and nothing of theirs is in the repository.
+Every page measures with three services, with the custom events the legacy pages always sent, so the reports continue across the rebuild. The services are Vlad's decision and the only third-party code the site runs; they are loaded at run time and nothing of theirs is in the repository.
 
 - **Vercel Web Analytics** runs for everyone: it sets no cookies. `/_vercel/insights/script.js`, served by Vercel from the site's own origin. It counts a page view when it loads, on every `history.pushState` that changes the address and on Back / Forward. A swap is one `pushState`, so one view.
 - **Microsoft Clarity** runs only after "Allow" (below). The tag of the site's project, `https://www.clarity.ms/tag/<project>`, from Clarity's own host. Before the tag arrives the module queues `clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' })`, Clarity's Consent API v2: analytics storage granted, ad storage denied (the site shows no ads). On GitHub's runner in the USA Clarity still asked its MUID sync pixel after "Allow" (below, "Microsoft's own cookies"). Clarity watches the address as well: when it changes, Clarity stops and starts again as a new page a quarter of a second later, and calls made in between wait in its queue (this is in Clarity's source, `clarity-js`: `core/history.ts` and `queue.ts`; its documentation says nothing about pages that change without a reload and offers no call for it). So a swap needs no call of ours.
@@ -218,7 +217,7 @@ Every page measures with three services, the rebuilt pages and the legacy pages 
 
 An event goes to Vercel as `va('event', { name, data })`, to Clarity as `clarity('event', name)` and to Google Analytics as `gtag('event', name, data)`, the same names and data; the last two only after "Allow".
 
-The click and pointer events of the rebuilt pages are in `src/scripts/page-events.js` (`CLICKS`: a selector, the event name, how its data is read from the element); `app.js` starts it for every page view. When a control is added or rebuilt, add its event there. The legacy pages (the case pages not rebuilt yet) send theirs through `src/scripts/legacy/events.js`: `theme_toggle`, `lang_toggle`, `privacy_open` and the link events (`cv_download`, `contact_click`, `outbound_click`), which it takes from `page-events.js`.
+The click and pointer events of the rebuilt pages are in `src/scripts/page-events.js` (`CLICKS`: a selector, the event name, how its data is read from the element); `app.js` starts it for every page view. When a control is added or rebuilt, add its event there.
 
 `privacy_open` was sent by the home page only, for its own Privacy link; the shared Privacy control now sends it on every page that has one. Three differences from the legacy script, all on purpose: a Ukrainian page reports the same `page` as the English one (the language is in `lang`, as before, when both languages shared one address); `lang_toggle` is sent on the click, before the other page arrives; the 404 page reports its real theme (the legacy one always said `light`). A fourth, a fix: a legacy page keeps its theme on its own root (`#vf-root`, `#pt-root` …); the legacy runtime's `#dc-root` comes first in the page and has no theme, so the old script reported `light` on dark case pages. `themeRoot()` takes the root that has a `data-theme`.
 
@@ -242,14 +241,13 @@ Decided by Vlad on 2 Dec 2026 (canvas, Decisions page, board "Consent · decided
 - **The banner** (`src/scripts/consent/banner.js`, look in `src/styles/components/consent-banner.css`) is not on the first screen. It opens on the first scroll of a page (counted from after the load, so a restored scroll position is not one) or at once on the first change to another page: a soft navigation, or a new load of another page in the same tab (sessionStorage `vf-consent-first-page` holds the first page). A page that cannot scroll asks on the first page change. It asks only where the analytics run. It is a modal `<dialog>` (`showModal()`): the page behind is dimmed with `--veil-55`, inert, and does not scroll (`html:has(.consent[open]) { overflow: hidden }`); `cancel` is prevented, so Escape does nothing; focus starts on its heading (`tabindex="-1"`), and Tab goes round the Privacy link and the two answers only. Anything else that closes it (a soft navigation closes every dialog) opens it again. Its link opens the Privacy panel on top of it, scrolled to "Your choice"; closing the panel returns focus to the link; an answer there closes the banner too. On the home page the composition hint is hidden while the banner is open and comes back after the answer if it has not been seen (CSS).
 - **Only when needed.** `consent/consent.js` (2.1 KB) is on every page; it only watches, and applies an answer given on a choice button. The banner, the Privacy panel, their components, data and style sheet load with `import()` and a `<link>` when one of them is first needed (about 16 KB of modules and 6 KB of CSS); the budgets do not count them.
 - **The Privacy panel** is a shared component (`src/components/privacy-panel.mjs`, texts in `src/data/privacy.mjs`), rendered in the browser when it is first opened (`consent/privacy-dialog.js`). Its "Your choice" row has two pills with `aria-pressed`; the current answer is filled, and before an answer neither is. A press applies at once. Every footer has a Privacy control (`src/components/privacy-open.mjs`), an underlined button, shown only with JavaScript. The home page uses the shared panel too (its own panel went with the legacy page); `tests/static/privacy.test.mjs` keeps the sentences that were decided.
-- **Legacy pages** get all of it from the same modules. They load `assets/js/vf-analytics.js` as they always did; the build writes that file now (`build/lib/legacy-kit.mjs`): a classic script that adds the `<meta>` settings of a rebuilt page and imports the hashed entry `src/scripts/pages/legacy.js`. That entry starts the analytics with the legacy events, watches for consent, and puts a Privacy control at the start of each footer's place line (`src/scripts/legacy/footer.js`). Its style sheet, `legacy-kit.<hash>.css`, holds the tokens scoped to `.vf-kit` (the control and the two dialogs), so nothing of the rebuilt site touches a legacy page's own look; the dialogs take the legacy page's theme. The four `*.dc.html` fragments that case pages embed are not pages and load nothing.
 
 **Modules loaded later.** The build follows `import('./x.js')` as well as static imports (`build/lib/assets.mjs`): a lazy module gets its content hash like any other, is not preloaded, and is not counted in the budgets. Because a file name is the hash of its code, which holds the names it imports, no module may import another (even lazily) that imports it back: `consent/answer.js` holds what the banner and the panel both need for that reason.
 
 **A new deployment while a page is open.** A deployment replaces every file: the hashed names of the build before are gone (404). A page that stayed open still runs the old code, so two things can fail, and each has its answer:
 - *The next page.* Its entry module has a new name, and importing it would start a second copy of all the code (two of every analytics script, two sets of listeners). So soft navigation swaps in only a page whose `<meta name="vf-build">` is the one the running code came with (`navigation/page-loader.js`); any other page is a normal load. Back and Forward do the same.
-- *A lazy part* (the banner, the Privacy panel, the answer, their style sheet). `src/scripts/lazy.js` runs it; when it fails, the page is loaded again from the server, once, and the fresh page does what the visitor asked for: the banner opens, or the Privacy panel (an answer that failed opens the panel, where it is given again). sessionStorage `vf-reload` holds the time, the page and that wish, only after such a reload. A second failure within a minute, a failure while the browser is offline or with storage blocked, does not reload: it goes to the console. The legacy pages use the same modules, so they behave the same; their runtime never imports the kit a second time (`window.__vfKit`).
-- A fresh page always names files that exist: no page and not `assets/js/vf-analytics.js` has a `Cache-Control` of its own in `vercel.json`, so Vercel's default (`public, max-age=0, must-revalidate`) asks the server on every visit. Only `/assets/site/` is cached for a year, under names that never change their content. `tests/unit/hosting.test.mjs` checks the headers; `tests/browser/new-deployment.test.mjs` switches the test server to a second build under an open page (`tests/lib/deployment.mjs` makes it from `dist/` with every hashed name changed).
+- *A lazy part* (the banner, the Privacy panel, the answer, their style sheet). `src/scripts/lazy.js` runs it; when it fails, the page is loaded again from the server, once, and the fresh page does what the visitor asked for: the banner opens, or the Privacy panel (an answer that failed opens the panel, where it is given again). sessionStorage `vf-reload` holds the time, the page and that wish, only after such a reload. A second failure within a minute, a failure while the browser is offline or with storage blocked, does not reload: it goes to the console.
+- A fresh page always names files that exist: no page has a `Cache-Control` of its own in `vercel.json`, so Vercel's default (`public, max-age=0, must-revalidate`) asks the server on every visit. Only `/assets/site/` is cached for a year, under names that never change their content. `tests/unit/hosting.test.mjs` checks the headers; `tests/browser/new-deployment.test.mjs` switches the test server to a second build under an open page (`tests/lib/deployment.mjs` makes it from `dist/` with every hashed name changed).
 
 ### Without JavaScript
 
@@ -323,9 +321,9 @@ Vercel serves `/404.html` for every unknown address. That file contains the copy
 
 ## Hosting
 
-`vercel.json` sets the build command (`build` then the quality, unit, static and legacy checks: a failing check stops the deploy), the output directory `dist`, security headers and cache rules.
+`vercel.json` sets the build command (`build` then the quality, unit and static checks: a failing check stops the deploy), the output directory `dist`, security headers and cache rules.
 
-- **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity, the three Google documents for Google Analytics and, for connections only, the two services of the home page's distance line (below). The home page is under the policy since it was rebuilt. Legacy pages are excluded from this header (they need inline code until they are rebuilt); the exclusion list in `vercel.json` must match `build/legacy.json`, and a unit test checks it.
+- **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity, the three Google documents for Google Analytics and, for connections only, the two services of the home page's distance line (below). Every address gets this header except the Pace Tape Widgetbook (`/pace-tape/widgetbook/`, its files, and the folder's address without the slash, which answers with the app too): that copied Flutter app compiles WebAssembly, which `script-src 'self'` refuses, and it did not start under the policy when that was tried on 8 Dec 2026. The rule's `source` in `vercel.json` must match `cspSource()` of `build/lib/hosting.mjs`, and a unit test checks it. Whether the Widgetbook gets a policy of its own is an open question for Vlad.
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` that allows motion sensors and autoplay for this site only and switches camera, microphone, location and payment off.
 - `/assets/site/*` (hashed CSS and JS): cached for a year, immutable. Fonts: 30 days. HTML: always revalidated.
 
@@ -398,7 +396,6 @@ A nested function's branches and nesting are its own, not its parent's. A body w
 
 Where a rule could not be decided reliably it is narrower rather than noisy: an import used only as an object key counts as used; a colour word in a property whose value is a name (`font-family`, `animation`, `grid-area`, …) is not a colour; an `else` without braces inside a loop without braces may be counted one level too shallow. `tests/quality/rules.test.mjs` shows every rule finding what it should and staying quiet on near misses; `tests/quality/tokenizer.test.mjs` does the same for the tokenizer.
 
-`tests/legacy/` is not checked: it goes away with the last legacy page (step 4).
 
 ## Size budgets
 
@@ -425,7 +422,7 @@ History of the JS budgets: +6 KB with consent and +2 KB with the reload after a 
 
 ## How to…
 
-**Add a page.** Create `src/data/<page>.mjs` (copy, with a title and a description), `src/pages/<page>.mjs` (metadata + `render`), `src/styles/pages/<page>.css`, and `src/scripts/pages/<page>.js` (it exports `features` and calls `mount(features)`). Add the page to `src/pages/index.mjs`; soft navigation then handles links to it (set `soft: false` on a page that must always be a real load). Add budgets in `tests/static/budgets.test.mjs`. If it replaces a legacy page, remove that page from `build/legacy.json` and from the exclusion list in `vercel.json`, and delete the old file.
+**Add a page.** Create `src/data/<page>.mjs` (copy, with a title and a description), `src/pages/<page>.mjs` (metadata + `render`), `src/styles/pages/<page>.css`, and `src/scripts/pages/<page>.js` (it exports `features` and calls `mount(features)`). Add the page to `src/pages/index.mjs`; soft navigation then handles links to it (set `soft: false` on a page that must always be a real load). Add budgets in `tests/static/budgets.test.mjs`.
 
 **Add a story.** Write `src/data/stories/<id>.mjs` from the boards (the kinds of slide in `components/story/slides.mjs`; a slide of its own goes into `components/story/<id>.mjs` and is added to `KINDS`), put its pictures into `public/assets/images/stories/<id>/`, add it to `stories` in `src/data/stories.mjs` and add `styles/stories/<id>.css` (its colours as tokens in `styles/tokens/<id>.css`). The page, the phone link of its work row, "Next story" of the story before it, the sitemap and the tests follow.
 

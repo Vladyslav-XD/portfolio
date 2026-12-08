@@ -1,13 +1,8 @@
-// The analytics answer as kept in localStorage (src/scripts/consent/choice.js), and what the build gives the
-// legacy pages (build/lib/legacy-kit.mjs).
+// The analytics answer as kept in localStorage (src/scripts/consent/choice.js).
 
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { legacyLoader, scopeTokens } from '../../build/lib/legacy-kit.mjs';
 import { readChoice, saveChoice } from '../../src/scripts/consent/choice.js';
-import { ROOT } from '../lib/site.mjs';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.parse('2026-12-02T12:00:00.000Z');
@@ -68,19 +63,4 @@ test('blocked storage reads as "blocked" and keeps nothing', () => {
   useStorage({ blocked: true });
   assert.equal(readChoice(NOW), 'blocked');
   assert.equal(saveChoice('granted', new Date(NOW)), false);
-});
-
-test('scopeTokens() gives the tokens to the kit only, light and dark', () => {
-  const css = scopeTokens(readFileSync(path.join(ROOT, 'src/styles/tokens.css'), 'utf8'));
-  assert.ok(!css.includes(':root'), 'nothing on the legacy page\'s own root');
-  assert.ok(css.includes('.vf-kit {'));
-  assert.ok(css.includes('.vf-kit[data-theme="dark"], [data-theme="dark"] .vf-kit {'));
-  assert.throws(() => scopeTokens('body { color: red; }'), /were not found/);
-});
-
-test('legacyLoader() adds the settings once, then imports the entry module', () => {
-  const code = legacyLoader({ settings: { 'vf-clarity': 'https://www.clarity.ms/tag/x' }, entry: '/assets/site/js/legacy.0123456789.js' });
-  assert.match(code, /if \(window\.__vfKit\) return;/);
-  assert.ok(code.includes('{"vf-clarity":"https://www.clarity.ms/tag/x"}'));
-  assert.ok(code.includes('import("/assets/site/js/legacy.0123456789.js");'));
 });

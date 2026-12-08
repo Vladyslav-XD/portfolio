@@ -1,10 +1,7 @@
-// What the banner and the Privacy panel share: their style sheet, their language and theme, their markup, and Tab
-// going round their own controls. Loaded with them, only when one of them is needed.
+// What the banner and the Privacy panel share: their style sheet, their language, their markup, and Tab going
+// round their own controls. Loaded with them, only when one of them is needed.
 
-import { theme, themeRoot } from '../analytics.js';
-
-// The style sheet of the two dialogs. Its address is in <meta name="vf-consent-css">: on rebuilt pages it holds
-// their components; on legacy pages it also holds the tokens, scoped to them (build/lib/legacy-kit.mjs).
+// The style sheet of the two dialogs. Its address is in <meta name="vf-consent-css">.
 let styles = null;
 
 /**
@@ -33,7 +30,7 @@ export function loadStyles() {
   return styles;
 }
 
-/** The language of the page now: a legacy page switches it in place. */
+/** The language of the page now. */
 export const currentLang = () => (document.documentElement.lang === 'uk' ? 'uk' : 'en');
 
 /** Picks the page's language from a { en, uk } text. */
@@ -46,11 +43,6 @@ export function render(markup) {
   const holder = document.createElement('template');
   holder.innerHTML = String(markup).trim();
   return holder.content.firstElementChild;
-}
-
-/** A legacy page keeps its theme on its own root, not on <html>: the dialog takes it over. */
-export function matchTheme(dialog) {
-  if (themeRoot()) dialog.setAttribute('data-theme', theme());
 }
 
 /** Tab and Shift+Tab go round `controls()` only, starting from wherever focus is in the dialog. */

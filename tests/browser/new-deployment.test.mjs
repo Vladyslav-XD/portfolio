@@ -7,11 +7,10 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn } from '../lib/browser.mjs';
 import { STUBS, startAnalyticsBrowser, tagsAsked } from '../lib/analytics.mjs';
-import { BANNER_OPEN, LEGACY_CONTROL, PANEL_OPEN, wheel } from '../lib/consent.mjs';
+import { BANNER_OPEN, PANEL_OPEN, wheel } from '../lib/consent.mjs';
 import { nextBuild } from '../lib/deployment.mjs';
 import { QUIET_MS, until, waitFor } from '../lib/wait.mjs';
 import { site } from '../../src/data/site.mjs';
-import { legacy, readDist } from '../lib/site.mjs';
 
 let browser;
 const builds = [];
@@ -23,9 +22,6 @@ after(async () => {
 
 const options = { timeout: 60000 };
 const FOOTER_PRIVACY = 'footer [data-js="privacy-open"]';
-// A legacy page with the analytics kit, while one is left (rebuild step 4 rebuilds them all).
-const legacyPage = legacy.pages.find((item) => readDist(item.file).includes('vf-analytics.js'));
-const legacyPath = legacyPage && `/${encodeURI(legacyPage.file)}`;
 
 /**
  * A page of dist/ on the public address; then go() puts the next build live under it. `loads` lists the addresses
@@ -89,17 +85,6 @@ test('the first scroll on a page of the old build, with no answer yet: the page 
   assert.deepEqual(loads, ['/art.html'], 'loaded once more');
   assert.deepEqual((await modules(page, build)).old, [], 'the fresh page runs the next build');
   onlyOldFilesMissing(page, build, 'the banner');
-});
-
-test('a legacy page of the old build: Privacy loads the page again once, and the Privacy panel opens', { ...options, skip: !legacyPage && 'no legacy page left' }, async () => {
-  const { page, build, loads, go } = await openThenDeploy(legacyPath, { consent: 'denied' });
-  await until(page, `${LEGACY_CONTROL} === 1`);
-  go();
-  await clickOn(page, FOOTER_PRIVACY);
-  await until(page, PANEL_OPEN);
-  assert.deepEqual(loads, [legacyPath], 'loaded once more');
-  assert.deepEqual((await modules(page, build)).old, [], 'the fresh page runs the next build');
-  onlyOldFilesMissing(page, build, 'Privacy on a legacy page');
 });
 
 test('when the fresh page cannot load the part either, it does not load again: the failure is in the console', options, async () => {

@@ -1,14 +1,12 @@
 // Analytics of the rebuilt pages, what loads where: nothing on a local address or inside a frame; on a public
 // address Vercel always, Clarity and Google Analytics only after "Allow", each from the hosts the
-// Content-Security-Policy lets through and nothing else; one page view per soft navigation; legacy pages report to
-// the same Clarity and Google Analytics projects. The stand-ins and helpers: tests/lib/analytics.mjs.
+// Content-Security-Policy lets through and nothing else; one page view per soft navigation. The stand-ins and helpers: tests/lib/analytics.mjs.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn } from '../lib/browser.mjs';
-import { builtPages, legacy, mayAsk, readDist } from '../lib/site.mjs';
-import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, analyticsStarted, asked, count, hostsOf, isClarityHost, isGoogleHost, scrolledTo, startAnalyticsBrowser, tagsAsked } from '../lib/analytics.mjs';
-import { LEGACY_CONTROL } from '../lib/consent.mjs';
+import { builtPages, mayAsk } from '../lib/site.mjs';
+import { CLARITY_TAG, FRAMING_PAGE, GOOGLE_ID, GOOGLE_TAG, STUBS, analyticsStarted, count, hostsOf, isClarityHost, isGoogleHost, scrolledTo, startAnalyticsBrowser } from '../lib/analytics.mjs';
 import { QUIET_MS, until } from '../lib/wait.mjs';
 import { site } from '../../src/data/site.mjs';
 
@@ -85,8 +83,8 @@ for (const built of builtPages) {
   });
 }
 
-test('inside a frame a rebuilt page loads no analytics', options, async () => {
-  const page = await browser.open('/framed.html', { width: 1280, origin: browser.publicUrl, consent: 'granted' });
+test('inside a frame a page loads no analytics', options, async () => {
+  const page = await browser.open(FRAMING_PAGE, { width: 1280, origin: browser.publicUrl, consent: 'granted' });
   // Loaded: its module scripts have run, so had they started anything, it would be asked for in the quiet while.
   await until(page, 'document.querySelector("iframe").contentDocument?.readyState === "complete"');
   await page.sleep(QUIET_MS);
@@ -177,38 +175,4 @@ test('the Content-Security-Policy lets the Clarity and Google hosts through wher
   assert.deepEqual(result.refused, expected, 'what the policy refused');
   assert.equal(result.inline, false, 'an inline script does not run');
   page.disconnect();
-});
-
-const legacyWithAnalytics = legacy.pages.filter((item) => readDist(item.file).includes('vf-analytics.js'));
-/**
- * The Clarity and Google addresses a legacy page asked for, once each, sorted. After "Allow" it waits for both tags;
- * before, for the kit's Privacy control in the footer. Then a quiet while, in which anything more would be asked for.
- */
-async function askedByLegacyPage(legacyPage, consent) {
-  const pathname = `/${encodeURI(legacyPage.file)}`;
-  const page = await browser.open(pathname, { width: 1280, origin: browser.publicUrl, consent });
-  if (consent === 'granted') {
-    await tagsAsked(page, legacyPage.file);
-  } else {
-    await until(page, `${LEGACY_CONTROL} === 1`);
-    await page.sleep(QUIET_MS);
-  }
-  // The legacy runtime re-inserts the scripts of <head>; the loader runs once (assets/js/vf-analytics.js).
-  const result = asked(page);
-  page.disconnect();
-  return result;
-}
-
-const noLegacy = { ...options, skip: !legacyWithAnalytics.length && 'no legacy page left' };
-test('a legacy page asks Clarity and Google for nothing before "Allow"', noLegacy, async () => {
-  for (const legacyPage of legacyWithAnalytics) assert.deepEqual(await askedByLegacyPage(legacyPage), [], legacyPage.file);
-});
-
-test('after "Allow" a legacy page asks Clarity and Google for the project tags and nothing else', noLegacy, async () => {
-  for (const legacyPage of legacyWithAnalytics) assert.deepEqual(await askedByLegacyPage(legacyPage, 'granted'), [CLARITY_TAG, GOOGLE_TAG].sort(), legacyPage.file);
-});
-
-test('legacy and rebuilt pages report to the same Clarity and Google Analytics projects', { skip: noLegacy.skip }, () => {
-  const loader = readDist('assets/js/vf-analytics.js');
-  for (const address of [site.analyticsScript, CLARITY_TAG, GOOGLE_TAG]) assert.ok(loader.includes(JSON.stringify(address)), address);
 });

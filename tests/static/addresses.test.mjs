@@ -50,8 +50,8 @@ test('the og:image address of every page answers 200 with an image of 1200 × 63
   const images = new Map(); // address -> the first page that names it
   for (const page of [...pages, ...['stories', 'uk/stories'].flatMap((folder) => readdirSync(path.join(DIST, folder)).map((name) => path.join(folder, name)))]) {
     const found = [...readDist(page).matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]*)">/g)].map((match) => local(match[1]));
-    // The design canvases kept from the old site (*.dc.html) and the 404 page are not shared, and name none.
-    if (!/\.dc\.html$|404\.html$/.test(page)) assert.ok(found.length > 0, `${page} names no preview picture`);
+    // The 404 page is not shared, and names none.
+    if (!/404\.html$/.test(page)) assert.ok(found.length > 0, `${page} names no preview picture`);
     for (const address of found) if (!images.has(address)) images.set(address, page);
   }
   images.set(site.ogImage, 'its first address');

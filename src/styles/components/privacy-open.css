@@ -1,4 +1,4 @@
-/* The Privacy control of the footers: it looks like the home page's Privacy link (index.html, #vf-privacy-open). */
+/* The Privacy control of the footers: it looks like the legacy home page's Privacy link. */
 
 .privacy-open {
   display: inline-flex;
@@ -17,12 +17,6 @@
   transition: color var(--time-hover);
 }
 .privacy-open:hover { color: var(--red-text); }
-/* In a legacy footer it sits at the start of the place line, 16 px before the place. */
-.privacy-open--inline { margin-right: var(--space-16); }
-/* On laptops its 24 px target reaches past the 17 px line, so the legacy footer keeps its height. */
-@media (min-width: 900px) {
-  .privacy-open--inline { margin-block: -4px; }
-}
 .privacy-open:focus-visible {
   outline: var(--focus-width) solid var(--focus-colour);
   outline-offset: var(--focus-offset);

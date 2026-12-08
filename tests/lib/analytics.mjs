@@ -16,6 +16,7 @@ export const GOOGLE_ID = new URL(GOOGLE_TAG).searchParams.get('id');
 export const isClarityHost = (host) => host.endsWith('.clarity.ms') || host === 'c.bing.com';
 export const isGoogleHost = (host) => host === 'www.googletagmanager.com' || host.endsWith('.google-analytics.com') || host.endsWith('.google.com');
 const PUBLIC_HOST = 'vladfilon.test';
+export const FRAMING_PAGE = '/pace-tape/widgetbook/framing.html';
 
 // Counts page views the way Vercel's script documents: on load, on history.pushState and on Back / Forward.
 const VERCEL_STAND_IN = `(() => {
@@ -29,7 +30,9 @@ const VERCEL_STAND_IN = `(() => {
 `;
 const overrides = new Map([
   [site.analyticsScript, VERCEL_STAND_IN],
-  ['/framed.html', '<!doctype html><title>Frame</title><iframe src="/art.html" width="900" height="700"></iframe>'],
+  // A page that frames Paintings. It stands in the one folder outside the Content-Security-Policy rule: since the
+  // policy names CHARON's host in frame-src (8 Dec 2026), no page under it can frame a page of the site.
+  [FRAMING_PAGE, '<!doctype html><title>Frame</title><iframe src="/art.html" width="900" height="700"></iframe>'],
 ]);
 
 // Runs before the page's own scripts. window.va, window.clarity and window.gtag record every call with the address

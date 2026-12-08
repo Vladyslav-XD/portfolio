@@ -1,12 +1,14 @@
-// Files every page shares: the link preview image, the icon in the site root, robots.txt, and (while legacy pages
-// remain) React from the site itself. These checks lived in tests/legacy/check-home.mjs until the home page was rebuilt.
+// Files every page shares: the link preview image, the icon in the site root and robots.txt; and that nothing of the
+// legacy runtime is deployed any more.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { DIST, legacy, readDist, requireDist } from '../lib/site.mjs';
+import { APPS } from '../../build/lib/hosting.mjs';
+import { filesUnder } from '../lib/references.mjs';
+import { DIST, readDist, requireDist } from '../lib/site.mjs';
 import { site } from '../../src/data/site.mjs';
 
 requireDist();
@@ -39,23 +41,15 @@ test('favicon.ico in the site root holds 16, 32 and 48 px images, so a page with
 });
 
 // Search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and the others) may read the site.
-test('robots.txt has one group, for every crawler; it keeps out only the listed legacy drafts and blocks no search engine or AI crawler', () => {
+test('robots.txt has one group, for every crawler; it keeps nothing out and blocks no search engine or AI crawler', () => {
   const lines = readDist('robots.txt').split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
   assert.deepEqual(lines.filter((line) => /^user-agent:/i.test(line)), ['User-agent: *']);
   assert.deepEqual(lines.filter((line) => /^allow:/i.test(line)), ['Allow: /']);
-  assert.deepEqual(lines.filter((line) => /^disallow:/i.test(line)), legacy.robotsDisallow.map((rule) => `Disallow: ${rule}`));
-  for (const rule of legacy.robotsDisallow) assert.match(rule, /^\/\*\.dc\.html\$$/, 'only drafts of legacy pages are kept out');
+  assert.deepEqual(lines.filter((line) => /^disallow:/i.test(line)), []);
 });
 
-// React comes from the site itself, for the legacy case pages. Delete with the last legacy page (rebuild step 4).
-test('legacy pages: React is served by the site and matches the hashes support.js carries', { skip: !existsSync(path.join(DIST, 'assets/js/support.js')) }, () => {
-  const js = readDist('assets/js/support.js');
-  for (const [address, hash] of [['REACT_URL', 'REACT_SRI'], ['REACT_DOM_URL', 'REACT_DOM_SRI']]) {
-    const url = (js.match(new RegExp(`var ${address} = "([^"]*)";`)) || [])[1] || '';
-    const sri = (js.match(new RegExp(`var ${hash} = "([^"]*)";`)) || [])[1] || '';
-    assert.ok(url.startsWith('./assets/js/vendor/'), `${address} is "${url}"`);
-    assert.equal(`sha384-${createHash('sha384').update(bytes(url)).digest('base64')}`, sri, url);
-  }
-  assert.ok(!/unpkg\.com\/react/.test(js), 'React must not come from unpkg.com');
-  assert.ok(existsSync(path.join(DIST, 'assets/js/vendor/LICENSE-react.txt')), "React's MIT licence sits next to the files");
+// The legacy site (React, the Claude Design runtime, its drafts) left with the clean-up of rebuild step 4.
+test('nothing of the legacy runtime is deployed: no React, no support.js, no .dc.html draft, no legacy script', () => {
+  const left = filesUnder(DIST).filter((file) => /(^|\/)(react[\w.-]*\.js|support\.js|vf-(nav|shared|analytics)\.js|image-slot\.js)$|\.dc\.html$/.test(file) && !APPS.some((app) => file.startsWith(`${app}/`)));
+  assert.deepEqual(left, []);
 });

@@ -1,5 +1,5 @@
 // Pace Tape case page: the title, the hero and the opening of the case study. Texts, hidden names and links are the
-// legacy page's (pace-tape.html), word for word, in both languages; tests/legacy/case-texts.test.mjs keeps them.
+// legacy page's (pace-tape.html), word for word, in both languages; tests/static/case-texts.test.mjs keeps them.
 
 const same = (text) => ({ en: text, uk: text });
 // An image description or hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),

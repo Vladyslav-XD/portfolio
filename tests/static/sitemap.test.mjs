@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { LANGS, pagePath } from '../../build/lib/i18n.mjs';
-import { builtPages, DIST, legacy, readDist, requireDist } from '../lib/site.mjs';
+import { builtPages, DIST, readDist, requireDist } from '../lib/site.mjs';
 import { site } from '../../src/data/site.mjs';
 
 requireDist();
@@ -25,10 +25,7 @@ test('the sitemap lists every indexable rebuilt page in every language, with alt
   }
 });
 
-test('the sitemap keeps the legacy pages that were in it and leaves the 404 page out', () => {
-  for (const page of legacy.pages.filter((entry) => entry.lastmod)) {
-    assert.ok(entries.some((entry) => entry.loc === site.origin + pagePath(page.file, LANGS[0].code)), `${page.file} left the sitemap`);
-  }
+test('the sitemap leaves the 404 page out', () => {
   assert.ok(!entries.some((entry) => entry.loc.includes('404')));
 });
 

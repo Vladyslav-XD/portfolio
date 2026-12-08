@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node build/build.mjs && node --test \"tests/quality/*.test.mjs\" \"tests/unit/*.test.mjs\" \"tests/static/*.test.mjs\" \"tests/legacy/*.test.mjs\"",
+  "buildCommand": "node build/build.mjs && node --test \"tests/quality/*.test.mjs\" \"tests/unit/*.test.mjs\" \"tests/static/*.test.mjs\"",
   "outputDirectory": "dist",
   "cleanUrls": false,
   "headers": [
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "source": "/((?!assets/|pace-tape/).*)",
+      "source": "/((?!(?:pace-tape/widgetbook)(?:/|$)).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",

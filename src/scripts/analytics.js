@@ -1,6 +1,5 @@
-// Analytics of every page: the rebuilt ones (app.js) and the legacy ones (pages/legacy.js). Three services, and the
-// custom events the legacy pages always sent, so the reports continue across the rebuild: track() sends one, the
-// events of the page's controls are in page-events.js (legacy pages: legacy/events.js).
+// Analytics of every page (app.js). Three services, and the custom events the legacy pages always sent, so the
+// reports continue across the rebuild: track() sends one, the events of the page's controls are in page-events.js.
 //
 // - Vercel Web Analytics runs for everyone: it sets no cookies. Its script is served by Vercel from the site's own
 //   origin.
@@ -124,10 +123,8 @@ export function tag(key, value) {
 /** The page as the events name it (see pageName()). */
 export const currentPage = () => page;
 
-/** A legacy page keeps its theme on its own root (#vf-root, #pt-root …), not on the runtime's #dc-root, which has none. */
-export const themeRoot = () => document.querySelector('[id$="-root"][data-theme]');
-/** The theme on screen: a legacy page's root, or <html> on a rebuilt page. */
-export const theme = () => ((themeRoot() || document.documentElement).getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+/** The theme on screen, which <html> carries. */
+export const theme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 // Ukrainian pages declare lang="uk"; the reports keep the "ua" label they always had.
 export const reported = (lang) => (lang === 'uk' ? 'ua' : lang || 'en');
 

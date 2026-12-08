@@ -1,4 +1,4 @@
-# Builds the site and runs every test: quality, unit, static, legacy and browser (headless Chrome on the runner),
+# Builds the site and runs every test: quality, unit, static and browser (headless Chrome on the runner),
 # the page checks (tests/pages/) in six parts and the phone stories slide by slide (tests/stories/) in four groups,
 # side by side, so each job ends well inside its time limit. Together they are `npm test`. Runs on every push and pull
 # request, on the current Node LTS.

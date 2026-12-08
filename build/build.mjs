@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 // Builds the site into dist/. Standard library only. See docs/architecture.md.
 
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DEFAULT_LANG, LANGS, missingLanguages, pageFile, pagePath, pick } from './lib/i18n.mjs';
 import { bundleCss, fingerprint, hashedName, moduleGraph, publishModules, squeezeJs, staticClosure } from './lib/assets.mjs';
-import { legacyLoader, scopeTokens } from './lib/legacy-kit.mjs';
 import { imageSize } from './lib/images.mjs';
 import { robotsTxt, sitemapXml } from './lib/sitemap.mjs';
 
@@ -41,24 +40,6 @@ function publishShareImage(site) {
   const address = path.posix.join(path.posix.dirname(site.ogImage), hashedName(site.ogImage, content));
   write(address.slice(1), content);
   return address;
-}
-
-/**
- * Copies the legacy pages and folders. A file that public/ already provided stops the build. A legacy page that
- * names the link preview picture at its first address names the fingerprinted one (`share`: { from, to }).
- */
-function copyLegacy(legacy, share) {
-  for (const relative of legacy.paths) {
-    const from = path.join(ROOT, relative);
-    const files = statSync(from).isDirectory() ? filesUnder(from) : [from];
-    const clash = files.map((file) => path.relative(ROOT, file)).find((file) => existsSync(path.join(DIST, file)));
-    if (clash) throw new Error(`"${clash}" exists both in public/ and as a legacy file. Keep one.`);
-    cpSync(from, path.join(DIST, relative), { recursive: true, filter: notJunk });
-  }
-  for (const page of legacy.pages) {
-    if (existsSync(path.join(DIST, page.file))) throw new Error(`Legacy page "${page.file}" is already in dist/.`);
-    write(page.file, readFileSync(path.join(ROOT, page.file), 'utf8').replaceAll(share.from, share.to));
-  }
 }
 
 /** Every text in src/data and its folders (src/data/stories) must exist in every language. */
@@ -107,17 +88,6 @@ function publishScripts(page, known) {
   return { boot: `/${SITE}/${bootName}`, ...publishEntry(page.script, known) };
 }
 
-/**
- * The legacy pages' share of the rebuilt site (build/lib/legacy-kit.mjs): their entry module, a style sheet with
- * the tokens scoped to the kit, and assets/js/vf-analytics.js, which loads them.
- */
-function publishLegacyKit({ site, known }) {
-  const css = publishSheet('legacy-kit', ['tokens.css', 'components/privacy-open.css', ...CONSENT_STYLES], scopeTokens);
-  const { entry } = publishEntry('pages/legacy.js', known);
-  const settings = { 'vf-analytics': site.analyticsScript, 'vf-clarity': site.clarityTag, 'vf-google': site.googleTag, 'vf-consent-css': css };
-  write('assets/js/vf-analytics.js', legacyLoader({ settings, entry }));
-}
-
 function imageReader() {
   const cache = new Map();
   return (src) => {
@@ -127,12 +97,11 @@ function imageReader() {
 }
 
 /** What a page template gets: language, texts, addresses, hashed assets, image sizes. */
-function context({ page, lang, pages, site, legacyRoutes, assets, image, shareImage }) {
+function context({ page, lang, pages, site, assets, image, shareImage }) {
   // The page's own language, unless a block in another language asks for its own (the 404 file carries both).
   const href = (id, hash = '', language = lang) => {
     const target = pages.find((entry) => entry.id === id);
     if (target) return pagePath(target.file, language) + hash;
-    if (id in legacyRoutes) return legacyRoutes[id] + hash;
     throw new Error(`href(): unknown page "${id}"`);
   };
   const other = LANGS.find((entry) => entry.code !== lang).code;
@@ -156,29 +125,26 @@ function context({ page, lang, pages, site, legacyRoutes, assets, image, shareIm
   };
 }
 
-function sitemapEntries({ pages, legacy, site }) {
-  const old = legacy.pages.filter((page) => page.lastmod).map((page) => ({ loc: site.origin + pagePath(page.file, DEFAULT_LANG), lastmod: page.lastmod }));
-  const rebuilt = pages.filter((page) => page.sitemap).flatMap((page) => LANGS.map((entry) => ({
+function sitemapEntries({ pages, site }) {
+  const entries = pages.filter((page) => page.sitemap).flatMap((page) => LANGS.map((entry) => ({
     loc: site.origin + pagePath(page.file, entry.code),
     alternates: [
       ...LANGS.map((alt) => ({ lang: alt.code, href: site.origin + pagePath(page.file, alt.code) })),
       { lang: 'x-default', href: site.origin + pagePath(page.file, DEFAULT_LANG) },
     ],
   })));
-  return [...old, ...rebuilt].sort((a, b) => a.loc.localeCompare(b.loc));
+  return entries.sort((a, b) => a.loc.localeCompare(b.loc));
 }
 
 export async function build({ log = console.log } = {}) {
   const started = Date.now();
-  const legacy = JSON.parse(readFileSync(path.join(ROOT, 'build/legacy.json'), 'utf8'));
   const { pages } = await import(pathToFileURL(path.join(SRC, 'pages/index.mjs')).href);
-  const { site, legacyRoutes } = await import(pathToFileURL(path.join(SRC, 'data/site.mjs')).href);
+  const { site } = await import(pathToFileURL(path.join(SRC, 'data/site.mjs')).href);
 
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
   cpSync(PUBLIC, DIST, { recursive: true, filter: notJunk });
   const shareImage = publishShareImage(site);
-  copyLegacy(legacy, { from: site.origin + site.ogImage, to: site.origin + shareImage });
   await checkData();
 
   const image = imageReader();
@@ -190,15 +156,14 @@ export async function build({ log = console.log } = {}) {
   const build = fingerprint([...known.values()].map((module) => module.name).sort().join(' '));
   for (const { page, assets } of published) {
     for (const { code } of LANGS) {
-      const ctx = context({ page, lang: code, pages, site, legacyRoutes, assets: { ...assets, build }, image, shareImage });
+      const ctx = context({ page, lang: code, pages, site, assets: { ...assets, build }, image, shareImage });
       write(pageFile(page.file, code), String(page.render(ctx)));
     }
   }
 
-  if (legacy.pages.length) publishLegacyKit({ site, known });
-  write('sitemap.xml', sitemapXml(sitemapEntries({ pages, legacy, site })));
-  write('robots.txt', robotsTxt({ origin: site.origin, disallow: legacy.robotsDisallow }));
-  log(`Built ${pages.length * LANGS.length} pages, copied ${legacy.pages.length} legacy pages, in ${Date.now() - started} ms → dist/`);
+  write('sitemap.xml', sitemapXml(sitemapEntries({ pages, site })));
+  write('robots.txt', robotsTxt({ origin: site.origin }));
+  log(`Built ${pages.length * LANGS.length} pages in ${Date.now() - started} ms → dist/`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

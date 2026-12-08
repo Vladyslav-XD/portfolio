@@ -15,9 +15,9 @@ test('sitemapXml() writes locations, dates and language alternates', () => {
 });
 
 test('robotsTxt() allows everything, lists what is kept out and names the sitemap', () => {
-  const txt = robotsTxt({ origin: 'https://example.com', disallow: ['/*.dc.html$'] });
+  const txt = robotsTxt({ origin: 'https://example.com', disallow: ['/drafts/'] });
   assert.ok(txt.includes('User-agent: *\nAllow: /'));
-  assert.ok(txt.includes('Disallow: /*.dc.html$'));
+  assert.ok(txt.includes('Disallow: /drafts/'));
   assert.ok(txt.endsWith('Sitemap: https://example.com/sitemap.xml\n'));
   assert.ok(!robotsTxt({ origin: 'https://example.com' }).includes('Disallow'));
 });

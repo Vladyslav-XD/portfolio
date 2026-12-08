@@ -1,6 +1,6 @@
-// Soft navigation between rebuilt pages: a link is still a real link, but a plain click swaps the page in
+// Soft navigation between the site's pages: a link is still a real link, but a plain click swaps the page in
 // place, so the music keeps playing. The addresses it may handle are listed in <meta name="vf-pages">.
-// Everything else (legacy pages, downloads, new tabs, modified clicks, #anchors) is left to the browser,
+// Everything else (the Widgetbook, downloads, new tabs, modified clicks, #anchors) is left to the browser,
 // and so is any page that fails to load or swap, or comes from another build (a deployment since this page loaded).
 // Each swap calls history.pushState with the new address, which Vercel Web Analytics counts as a page view.
 // A new page starts at its top, or at the element its address names (/#works). A switch to the other language of
@@ -132,7 +132,7 @@ export function init({ startPage, stopPage }) {
     if (keyOf(location) === shown) return; // a #anchor on this page
     parts.set(scroll.entry(), openParts());
     scroll.traverse();
-    // A legacy page's soft navigation may have left an entry that belongs to another page: load it for real.
+    // An entry whose address is not on the list belongs to another page: load it for real.
     if (pages.has(location.pathname)) show(new URL(location.href), { push: false });
     else location.reload();
   });

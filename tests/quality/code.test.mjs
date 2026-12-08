@@ -1,5 +1,5 @@
 // The code quality checks on the repository: the JavaScript of the site, the build and the tests, and the style
-// sheets (tests/legacy is left out: it goes away with the last legacy page, in step 4). One test per rule, so a red
+// sheets. One test per rule, so a red
 // run names the rule; its message lists every place, "file:line what". The rules and their limits:
 // tests/lib/js-rules.mjs and tests/lib/css-rules.mjs.
 

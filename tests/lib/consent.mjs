@@ -7,9 +7,6 @@ import { QUIET_MS } from './wait.mjs';
 export const BANNER_OPEN = 'document.querySelector("dialog.consent[open]") !== null';
 export const PANEL_OPEN = 'document.querySelector("dialog.privacy[open]") !== null';
 export const DAY = 24 * 60 * 60 * 1000;
-// How many Privacy controls a legacy page shows in its footer (the runtime's hidden templates aside). The kit adds
-// it after it has started the analytics and the banner: one means the kit has run.
-export const LEGACY_CONTROL = '[...document.querySelectorAll("footer [data-js=\\"privacy-open\\"], #vf-privacy-open")].filter((el) => !el.closest("x-dc") && el.getClientRects().length > 0).length';
 
 /**
  * A turn of the mouse wheel near the left edge of the window, as a visitor scrolls (not over a case page's

@@ -5,7 +5,7 @@
 
 import { privacyPanel } from '../../components/privacy-panel.mjs';
 import { showChoice } from './answer.js';
-import { currentLang, isOutside, keepTabIn, loadStyles, matchTheme, render, textPicker } from './kit.js';
+import { currentLang, isOutside, keepTabIn, loadStyles, render, textPicker } from './kit.js';
 
 let dialog = null;
 let lang = '';
@@ -38,7 +38,6 @@ export async function open(from, options = {}) {
   if (!dialog || lang !== currentLang()) create();
   opener = from;
   fallback = options.fallback || null;
-  matchTheme(dialog);
   showChoice();
   dialog.showModal();
   if (options.at === 'choice') {

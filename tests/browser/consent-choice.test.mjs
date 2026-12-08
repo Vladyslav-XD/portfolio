@@ -1,14 +1,13 @@
 // The answers: what "Don't allow" and "Allow" do and how long they are kept; the "Your choice" row of the Privacy
-// panel, withdrawal included; the banner's link to it; the legacy pages. The banner itself: consent-banner.test.mjs.
+// panel, withdrawal included; the banner's link to it. The banner itself: consent-banner.test.mjs.
 // Helpers: tests/lib/consent.mjs, tests/lib/analytics.mjs.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { clickOn, contrast, phoneTargets, problems } from '../lib/browser.mjs';
 import { CLARITY_TAG, GOOGLE_ID, GOOGLE_TAG, STUBS, analyticsStarted, asked, startAnalyticsBrowser, tagsAsked } from '../lib/analytics.mjs';
-import { BANNER_OPEN, DAY, LEGACY_CONTROL, PANEL_OPEN, focused, stored, wheel } from '../lib/consent.mjs';
-import { QUIET_MS, until, untilEqual, waitFor } from '../lib/wait.mjs';
-import { legacy, readDist } from '../lib/site.mjs';
+import { BANNER_OPEN, DAY, PANEL_OPEN, focused, stored, wheel } from '../lib/consent.mjs';
+import { QUIET_MS, until, waitFor } from '../lib/wait.mjs';
 import { privacy } from '../../src/data/privacy.mjs';
 
 let browser;
@@ -226,40 +225,3 @@ for (const width of [390, 1280]) {
     page.disconnect();
   });
 }
-
-const legacyWithAnalytics = legacy.pages.filter((item) => readDist(item.file).includes('vf-analytics.js'));
-
-test('legacy pages: a Privacy control in the footer, the banner on the first scroll, nothing from Clarity or Google before "Allow"', { timeout: 300000, skip: !legacyWithAnalytics.length && 'no legacy page left' }, async () => {
-  for (const legacyPage of legacyWithAnalytics) {
-    const page = await visit(`/${encodeURI(legacyPage.file)}`);
-    await until(page, `${LEGACY_CONTROL} === 1`);
-    await wheel(page);
-    await until(page, BANNER_OPEN);
-    assert.deepEqual(asked(page), [], legacyPage.file);
-    assert.deepEqual(page.errors, [], legacyPage.file);
-    page.disconnect();
-  }
-});
-
-test('a legacy case page: the control follows the language switch, opens the shared panel in its theme; "Allow" starts both', { ...options, skip: !legacyWithAnalytics.some((item) => item.file === 'mocktail-finder.html') }, async () => {
-  const page = await visit('/mocktail-finder.html', { consent: 'denied', theme: 'dark' });
-  await until(page, `${LEGACY_CONTROL} === 1`);
-  await clickOn(page, '[id$="-lang"]');
-  await untilEqual(page, 'document.querySelector("footer [data-js=\\"privacy-open\\"]").textContent', privacy.open.uk, 'the control follows the language');
-  await clickOn(page, 'footer [data-js="privacy-open"]');
-  await until(page, PANEL_OPEN);
-  assert.equal(await page.evaluate('document.getElementById("privacy-title").textContent'), privacy.title.uk);
-  // The legacy runtime's own #dc-root comes first and has no theme; the page's #mf-root has it.
-  assert.equal(await page.evaluate('document.querySelector("dialog.privacy").dataset.theme'), 'dark', 'the panel takes the page\'s dark theme');
-  await clickOn(page, 'dialog.privacy [data-choice="granted"]');
-  await tagsAsked(page, 'mocktail-finder.html, "Allow"');
-  assert.deepEqual(asked(page), [CLARITY_TAG, GOOGLE_TAG].sort());
-  page.disconnect();
-
-  const first = await visit('/mocktail-finder.html', { theme: 'dark' });
-  await until(first, `${LEGACY_CONTROL} === 1`); // the kit has run: the banner waits for the first scroll from here
-  await wheel(first);
-  await until(first, BANNER_OPEN);
-  assert.equal(await first.evaluate('document.querySelector("dialog.consent").dataset.theme'), 'dark', 'the banner takes it too');
-  first.disconnect();
-});

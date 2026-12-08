@@ -30,7 +30,6 @@ export function readTree(relative) {
   return parsed.get(relative);
 }
 
-export const legacy = JSON.parse(readFileSync(path.join(ROOT, 'build/legacy.json'), 'utf8'));
 export const hosting = JSON.parse(readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
 
 // Hosts a page may ask besides the site and the analytics (docs/architecture.md, "Other hosts in the policy"): the two

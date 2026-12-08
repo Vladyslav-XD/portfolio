@@ -2,10 +2,10 @@
 
 The site is built into `dist/` and only `dist/` is deployed. Vercel reads `vercel.json`:
 
-- **Build command**: `node build/build.mjs`, then the unit, static and legacy tests. If the build or a test fails, nothing is deployed and the live site stays as it was.
+- **Build command**: `node build/build.mjs`, then the quality, unit and static tests. If the build or a test fails, nothing is deployed and the live site stays as it was.
 - **Output directory**: `dist`.
 - **Node**: the version in `engines` (`package.json`), the same as `.nvmrc`.
-- **Headers**: Content-Security-Policy (not on legacy pages), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, cache rules.
+- **Headers**: Content-Security-Policy (on every address but the Pace Tape Widgetbook, a copied Flutter app), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, cache rules.
 
 `main` is the production branch. Every other pushed branch gets a preview deployment.
 
@@ -20,8 +20,8 @@ The site is built into `dist/` and only `dist/` is deployed. Vercel reads `verce
 ## Important constraints
 
 - Every public address keeps working. A rebuilt page keeps its file name; its Ukrainian version is the same name under `/uk/`.
-- A page that is not rebuilt yet stays in `build/legacy.json` and in the exclusion list of the Content-Security-Policy rule in `vercel.json` (a unit test keeps the two in step).
-- Social-sharing images live in `public/assets/meta/`.
+- Every page is built from `src/`. The one copied folder is `public/pace-tape/widgetbook/`; it stays outside the Content-Security-Policy rule in `vercel.json` (a unit test keeps the rule in step with `build/lib/hosting.mjs`).
+- Social-sharing images live in `public/assets/meta/`. `og-image.png` and `og-cover.png` are earlier addresses of the preview picture that old posts may still link to: keep them.
 - Do not commit `dist/`, caches, local server files or credentials.
 
 More: [architecture.md](architecture.md) (how the site is built) and [maintenance.md](maintenance.md) (what runs by itself, what a red run means).

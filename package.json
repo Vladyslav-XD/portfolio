@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node build/build.mjs",
     "test": "npm run test:site && npm run test:pages && npm run test:stories",
-    "test:site": "node build/build.mjs && node --test \"tests/quality/*.test.mjs\" \"tests/unit/*.test.mjs\" \"tests/static/*.test.mjs\" \"tests/legacy/*.test.mjs\" && node --test --test-concurrency=2 \"tests/browser/*.test.mjs\"",
+    "test:site": "node build/build.mjs && node --test \"tests/quality/*.test.mjs\" \"tests/unit/*.test.mjs\" \"tests/static/*.test.mjs\" && node --test --test-concurrency=2 \"tests/browser/*.test.mjs\"",
     "test:pages": "node build/build.mjs && node --test \"tests/pages/*.test.mjs\"",
     "test:stories": "node build/build.mjs && node --test --test-concurrency=2 \"tests/stories/*.test.mjs\""
   }
