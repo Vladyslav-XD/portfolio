@@ -151,6 +151,27 @@
   --mep-green: #4F8A2C;
   --mep-orange: #FB5410;
 
+  /* Language Course Landing case page: the legacy page's dark theme (cooler than the site's), the cover's ground,
+     the brief's light blues and lines, the UI kit's chalk cards and notes, the shadow of a part that lifts; the
+     landing page's own colours in its three mocks (edge, two text inks, two light blues, the recommended plan's glow). */
+  --lc-night: #0b0c10;
+  --lc-night-surface: #15161d;
+  --lc-night-rule: #5b5f72;
+  --lc-night-muted: #9a9bab;
+  --lc-cover: #21418E;
+  --lc-sky: #eaefff;
+  --lc-sky-soft: #c5d0ff;
+  --lc-cream-28: rgba(244, 241, 232, .28);
+  --lc-chalk: #FCFCFC;
+  --lc-note: #6b6a64;
+  --lc-lift: rgba(20, 17, 11, .16);
+  --lc-edge: #E4E7EF;
+  --lc-ink: #3a4a78;
+  --lc-ink-deep: #23335f;
+  --lc-mist: #cdd7ef;
+  --lc-mist-soft: #aebbe0;
+  --lc-glow: rgba(18, 42, 102, .28);
+
   /* Type: families */
   --font-display: Archivo, 'Fixel Display', 'Hanken Grotesk', sans-serif;
   --font-body: 'Hanken Grotesk', 'Fixel Text', sans-serif;

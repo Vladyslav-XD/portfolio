@@ -1,0 +1,189 @@
+/* Language Course Landing case page: the three mocks of the landing page (pricing, teachers, reviews), in the
+   landing page's own look. Every length is a multiple of --lc-px, and every length the legacy page tied to the
+   window a multiple of --lc-vw. On laptops they are 1px and 1vw: the legacy layout. Below 900 px (Vlad's decision 6,
+   option A) the frame is a container and --lc-px is 1/806 of its width: the layout of a 900 px laptop window (where
+   the frame is 806 px wide) scaled down to the frame, like a screenshot, its text still text. The 12 px rule does not
+   apply inside (data-scaled-mock). */
+
+.lc-mock {
+  --lc-px: 1px;
+  --lc-vw: 1vw;
+}
+@media (max-width: 899.98px) {
+  .lc-mock { container-type: inline-size; }
+  .lc-mock__page {
+    --lc-px: calc(100cqw / 806);
+    --lc-vw: calc(9 * var(--lc-px));
+  }
+}
+.lc-mock__page {
+  padding: clamp(calc(32 * var(--lc-px)), calc(3.8 * var(--lc-vw)), calc(62 * var(--lc-px))) clamp(calc(24 * var(--lc-px)), calc(3.4 * var(--lc-vw)), calc(58 * var(--lc-px)));
+  background: var(--lc-chalk);
+  font-family: var(--lc-font);
+  line-height: normal;
+}
+.lc-mock ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lc-mock li { min-width: 0; }
+.lc-mock p { margin: 0; }
+.lc-mock__title {
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(calc(25 * var(--lc-px)), calc(3.3 * var(--lc-vw)), calc(46 * var(--lc-px)));
+  letter-spacing: -.01em;
+  color: var(--lc-navy);
+}
+.lc-mock__mark {
+  padding: 0 calc(3 * var(--lc-px));
+  background: linear-gradient(transparent 60%, var(--lc-red) 60%, var(--lc-red) 86%, transparent 86%);
+}
+.lc-mock .lc-mock__lead {
+  max-width: calc(720 * var(--lc-px));
+  margin: calc(16 * var(--lc-px)) auto clamp(calc(26 * var(--lc-px)), calc(3 * var(--lc-vw)), calc(42 * var(--lc-px)));
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(calc(14 * var(--lc-px)), calc(1.25 * var(--lc-vw)), calc(18 * var(--lc-px)));
+  line-height: 1.5;
+  color: var(--lc-royal);
+}
+.lc-mock--teachers .lc-mock__lead { margin-bottom: clamp(calc(28 * var(--lc-px)), calc(3.2 * var(--lc-vw)), calc(46 * var(--lc-px))); }
+.lc-mock--reviews .lc-mock__lead { max-width: calc(700 * var(--lc-px)); }
+
+/* Pricing: three plans, the recommended one in solid navy. */
+.lc-plans {
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(calc(14 * var(--lc-px)), calc(1.6 * var(--lc-vw)), calc(22 * var(--lc-px)));
+}
+.lc-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(14 * var(--lc-px));
+  padding: clamp(calc(22 * var(--lc-px)), calc(2.2 * var(--lc-vw)), calc(34 * var(--lc-px)));
+  border: calc(2 * var(--lc-px)) solid var(--lc-edge);
+  border-radius: calc(20 * var(--lc-px));
+  background: var(--lc-white);
+  text-align: center;
+  color: var(--lc-navy);
+}
+.lc-plan--chosen {
+  border-color: var(--lc-navy);
+  background: var(--lc-navy);
+  color: var(--lc-white);
+  box-shadow: 0 calc(20 * var(--lc-px)) calc(44 * var(--lc-px)) var(--lc-glow);
+}
+.lc-plan__name {
+  font-weight: 800;
+  font-size: clamp(calc(17 * var(--lc-px)), calc(1.5 * var(--lc-vw)), calc(21 * var(--lc-px)));
+}
+.lc-plan__price {
+  font-weight: 800;
+  font-size: clamp(calc(24 * var(--lc-px)), calc(2.6 * var(--lc-vw)), calc(36 * var(--lc-px)));
+}
+.lc-plan__unit {
+  font-weight: 700;
+  font-size: .6em;
+}
+.lc-plan__text {
+  font-weight: 500;
+  font-size: clamp(calc(12 * var(--lc-px)), calc(1.05 * var(--lc-vw)), calc(14.5 * var(--lc-px)));
+  line-height: 1.5;
+  color: var(--lc-ink);
+}
+.lc-plan--chosen .lc-plan__text { color: var(--lc-mist); }
+.lc-plan__button {
+  align-self: stretch;
+  margin-top: auto;
+  padding: calc(13 * var(--lc-px)) calc(18 * var(--lc-px));
+  border-radius: calc(10 * var(--lc-px));
+  background: var(--lc-navy);
+  color: var(--lc-white);
+  font-weight: 700;
+  font-size: clamp(calc(12 * var(--lc-px)), calc(1.05 * var(--lc-vw)), calc(15 * var(--lc-px)));
+}
+.lc-plan--chosen .lc-plan__button {
+  background: var(--lc-white);
+  color: var(--lc-navy);
+}
+
+/* Teachers: four portraits with a line each. */
+.lc-teachers {
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(calc(14 * var(--lc-px)), calc(1.8 * var(--lc-vw)), calc(28 * var(--lc-px)));
+}
+.lc-teacher {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(14 * var(--lc-px));
+  text-align: center;
+}
+.lc-teacher__photo {
+  width: clamp(calc(96 * var(--lc-px)), calc(11 * var(--lc-vw)), calc(150 * var(--lc-px)));
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+}
+.lc-teacher__name {
+  font-weight: 800;
+  font-size: clamp(calc(16 * var(--lc-px)), calc(1.5 * var(--lc-vw)), calc(21 * var(--lc-px)));
+  color: var(--lc-navy);
+}
+.lc-teacher__text {
+  font-weight: 500;
+  font-size: clamp(calc(12 * var(--lc-px)), var(--lc-vw), calc(14 * var(--lc-px)));
+  line-height: 1.5;
+  color: var(--lc-ink);
+}
+
+/* Reviews: three students, each a navy name card over the quote. */
+.lc-reviews {
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(calc(14 * var(--lc-px)), calc(1.6 * var(--lc-vw)), calc(22 * var(--lc-px)));
+}
+.lc-review {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(calc(12 * var(--lc-px)), calc(1.2 * var(--lc-vw)), calc(16 * var(--lc-px)));
+  border-radius: calc(18 * var(--lc-px));
+  background: var(--lc-cloud);
+}
+.lc-review__head {
+  display: flex;
+  align-items: center;
+  gap: calc(13 * var(--lc-px));
+  padding: clamp(calc(12 * var(--lc-px)), calc(1.2 * var(--lc-vw)), calc(16 * var(--lc-px)));
+  border-radius: calc(12 * var(--lc-px));
+  background: var(--lc-royal);
+}
+.lc-review__photo {
+  width: clamp(calc(40 * var(--lc-px)), calc(3.6 * var(--lc-vw)), calc(52 * var(--lc-px)));
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+}
+.lc-review__name {
+  font-weight: 800;
+  font-size: clamp(calc(15 * var(--lc-px)), calc(1.3 * var(--lc-vw)), calc(19 * var(--lc-px)));
+  color: var(--lc-white);
+}
+.lc-review__role {
+  font-weight: 600;
+  font-size: clamp(calc(11 * var(--lc-px)), calc(.95 * var(--lc-vw)), calc(13 * var(--lc-px)));
+  color: var(--lc-mist-soft);
+}
+.lc-mock .lc-review__text {
+  margin: clamp(calc(14 * var(--lc-px)), calc(1.5 * var(--lc-vw)), calc(20 * var(--lc-px))) clamp(calc(6 * var(--lc-px)), calc(.8 * var(--lc-vw)), calc(10 * var(--lc-px))) clamp(calc(8 * var(--lc-px)), var(--lc-vw), calc(14 * var(--lc-px)));
+  font-weight: 500;
+  font-size: clamp(calc(12 * var(--lc-px)), calc(1.05 * var(--lc-vw)), calc(15 * var(--lc-px)));
+  line-height: 1.55;
+  color: var(--lc-ink-deep);
+}
