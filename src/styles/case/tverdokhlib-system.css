@@ -1,0 +1,214 @@
+/* Tverdokhlib case page: 05 colour, 06 typography, 07 the mark system and 08 backgrounds and misuse, in the legacy
+   page's look. Grids of cells with 5 px rules between them.
+   K5: the hex and the line of the teal swatch are white, of the orange swatch black; the specimen's letters are the
+   light theme's muted grey in both themes (they stand on chalk); the misuse tags are cream on a red mark. */
+
+/* 05: three swatches; a click copies the hex (scripts/case/tverdokhlib.js). */
+.trt-colour .trt-title { margin-bottom: 8px; }
+.trt-colour .trt-hint { margin-bottom: 30px; }
+.trt-colour__swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.trt-colour__swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 240px;
+  padding: 26px;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s;
+  --focus-offset: var(--focus-offset-inside);
+}
+.trt-colour__swatch--teal { background: var(--trt-teal); color: var(--cream); --focus-colour: var(--black); }
+.trt-colour__swatch--orange { background: var(--trt-orange); color: var(--cream); --focus-colour: var(--black); }
+.trt-colour__swatch--chalk { background: var(--trt-chalk); color: var(--black); --focus-colour: var(--focus-on-light); }
+.trt-colour__head { display: block; }
+.trt-colour__name {
+  font-weight: 800;
+  font-size: 22px;
+}
+.trt-colour__hex {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--text-13);
+}
+.trt-colour__text {
+  display: block;
+  font-weight: 500;
+  font-size: var(--text-15);
+  line-height: 1.55;
+}
+.trt-colour__swatch--teal .trt-colour__hex,
+.trt-colour__swatch--teal .trt-colour__text { color: var(--trt-white); }
+.trt-colour__swatch--orange .trt-colour__hex,
+.trt-colour__swatch--orange .trt-colour__text { color: var(--black); }
+.trt-colour__swatch--chalk .trt-colour__text { color: var(--fixed-muted); }
+@media (hover: hover) {
+  .trt-colour__swatch:hover { transform: scale(1.015); }
+}
+
+/* 06: the specimen on chalk, beside the text and the two weights. */
+.trt-font .trt-title { max-width: 820px; }
+.trt-font__grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 48px;
+  align-items: center;
+}
+.trt-font__grid > * { min-width: 0; }
+.trt-font__specimen {
+  padding: clamp(28px, 3vw, 46px);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--trt-chalk);
+}
+.trt-font__sample,
+.trt-font__letters {
+  font-family: var(--font-trt);
+  letter-spacing: .02em;
+}
+.trt-font__sample {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 58px);
+  line-height: 1;
+  color: var(--black);
+}
+.trt-font__letters {
+  margin: 18px 0 0;
+  font-weight: 500;
+  font-size: clamp(18px, 1.8vw, 26px);
+  line-height: 1.3;
+  color: var(--fixed-muted);
+}
+.trt-font__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.trt-font__weights {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  font-size: var(--text-12);
+}
+.trt-font__weight { padding: 9px 15px; }
+.trt-font__weight--display { background: var(--black); color: var(--cream); }
+.trt-font__weight--text {
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--surface);
+}
+
+/* 07: the three marks, each on its ground, with a caption under it. */
+.trt-marks__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.trt-marks__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  background: var(--surface);
+}
+.trt-marks__ground {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+.trt-marks__image {
+  display: block;
+  width: auto;
+  height: 210px;
+}
+.trt-marks__image--simplified { height: 230px; }
+.trt-marks__caption {
+  padding: 18px var(--space-22);
+  border-top: var(--rule-hair) solid var(--rule);
+}
+.trt-marks__text {
+  margin: 8px 0 0;
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* 08: the emblem on the four backgrounds, then the four misuses. */
+.trt-rules__columns {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 48px;
+  align-items: start;
+}
+.trt-rules__columns > * { min-width: 0; }
+.trt-rules__label { margin-bottom: var(--space-14); }
+.trt-rules__label--dont { color: var(--red-text); }
+.trt-rules__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.trt-rules__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-24);
+}
+.trt-rules__emblem {
+  width: auto;
+  height: 100%;
+  max-height: 150px;
+}
+.trt-rules__cell--misuse {
+  position: relative;
+  padding: var(--space-20);
+  overflow: hidden;
+}
+.trt-rules__misuse {
+  width: auto;
+  height: 120px;
+}
+.trt-rules__misuse--stretch {
+  width: 150px;
+  height: 90px;
+  object-fit: fill;
+}
+.trt-rules__misuse--recolour { filter: grayscale(1) sepia(1) hue-rotate(250deg) saturate(4); }
+.trt-rules__misuse--rotate { transform: rotate(18deg); }
+.trt-rules__misuse--contrast { opacity: .5; }
+.trt-rules__tag {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 0 4px;
+  background: var(--red);
+  color: var(--cream);
+  font-size: var(--text-12);
+}
+
+@media (max-width: 860px) {
+  .trt-colour__swatches,
+  .trt-font__grid,
+  .trt-marks__grid,
+  .trt-rules__columns,
+  .trt-rules__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .trt-colour__swatches,
+  .trt-marks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,455 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+ "texts": [
+  {
+   "en": "BRAND IDENTITY · LOGOBOOK",
+   "uk": "БРЕНД-АЙДЕНТИКА · ЛОГОБУК"
+  },
+  {
+   "both": "2024"
+  },
+  {
+   "both": "Tverdokhlib"
+  },
+  {
+   "both": "Running Team"
+  },
+  {
+   "en": "A complete identity for a running club — one emblem, built to hold its meaning from a stadium banner down to a profile avatar.",
+   "uk": "Повна ідентичність для бігового клубу — одна емблема, що тримає свій сенс від банера на стадіоні до аватарки профілю."
+  },
+  {
+   "en": "ROLE",
+   "uk": "РОЛЬ"
+  },
+  {
+   "en": "Brand Identity",
+   "uk": "Бренд-айдентика"
+  },
+  {
+   "en": "DELIVERABLE",
+   "uk": "ДЕЛІВЕРАБЛ"
+  },
+  {
+   "en": "Logo system · Guidelines",
+   "uk": "Лого-система · Гайдлайни"
+  },
+  {
+   "en": "TOOLS",
+   "uk": "ІНСТРУМЕНТИ"
+  },
+  {
+   "both": "Illustrator · Photoshop · Figma"
+  },
+  {
+   "en": "↻ TAP A BACKGROUND",
+   "uk": "↻ ОБЕРИ ФОН"
+  },
+  {
+   "en": "01 / THE STORY BEHIND THE LOGO",
+   "uk": "01 / ІСТОРІЯ ЗА ЛОГОТИПОМ"
+  },
+  {
+   "en": "Helsinki, 1994 — the moment in the mark.",
+   "uk": "Гельсінкі, 1994 — мить, що стала знаком."
+  },
+  {
+   "en": "The club was founded by a family of athletes across several generations, so the logo points to a specific historical moment. In 1994, in the men’s 400 m hurdles final at the European Championships in Helsinki, the founder’s father — Oleh Tverdokhlib — won the race and set a Ukrainian record of 48.06 seconds. That triumph became the foundation of the identity: the silhouette in the logo stands for victory, sporting heritage and the power of tradition the team was born from — a reminder that the club is built on a real history of records, races and years of work on the track.",
+   "uk": "Клуб заснувала родина спортсменів кількох поколінь, тож логотип відсилає до конкретної історичної миті. 1994 року у фіналі бігу на 400 м з бар’єрами на Чемпіонаті Європи в Гельсінкі батько засновника — Олег Твердохліб — переміг і встановив рекорд України 48.06 секунди. Цей тріумф став основою ідентичності: силует у лого означає перемогу, спортивну спадщину й силу традиції, з якої народилася команда, — нагадування, що клуб стоїть на справжній історії рекордів, забігів і років роботи на доріжці."
+  },
+  {
+   "en": "01 — THE PHOTOGRAPH · 1994",
+   "uk": "01 — ФОТО · 1994"
+  },
+  {
+   "en": "02 — TRACED TO THE SILHOUETTE",
+   "uk": "02 — ОБВЕДЕНО В СИЛУЕТ"
+  },
+  {
+   "both": "48.06"
+  },
+  {
+   "en": "SECONDS — UKRAINIAN RECORD, 400 M HURDLES, 1994",
+   "uk": "СЕКУНД — РЕКОРД УКРАЇНИ, 400 М З БАР’ЄРАМИ, 1994"
+  },
+  {
+   "en": "02 / THE CLUB",
+   "uk": "02 / КЛУБ"
+  },
+  {
+   "en": "A running club built on real history.",
+   "uk": "Біговий клуб на справжній історії."
+  },
+  {
+   "en": "Tverdokhlib Team brings together people who train under experienced coaches and want to grow in a structured, safe way — from complete beginners to marathon athletes. The coaching team blends years of experience, modern methods and an individual approach to every runner.",
+   "uk": "Tverdokhlib Team об’єднує людей, які тренуються під керівництвом досвідчених тренерів і хочуть розвиватися структуровано й безпечно — від новачків до марафонців. Тренери поєднують багаторічний досвід, сучасні методики та індивідуальний підхід до кожного бігуна."
+  },
+  {
+   "en": "The name comes from the surname of the co-founder’s father — a European champion and record holder. It stands for sporting heritage, perseverance and high standards in every training session.",
+   "uk": "Назва походить від прізвища батька співзасновника — чемпіона Європи й рекордсмена. Вона означає спортивну спадщину, наполегливість і високі стандарти на кожному тренуванні."
+  },
+  {
+   "en": "WHERE THE NAME COMES FROM",
+   "uk": "ЗВІДКИ НАЗВА"
+  },
+  {
+   "en": "It carries a champion’s surname — and the standard that comes with it.",
+   "uk": "Вона несе прізвище чемпіона — і стандарт, що йде з ним."
+  },
+  {
+   "en": "ANATOLY TVERDOKHLIB · HEAD COACH",
+   "uk": "АНАТОЛІЙ ТВЕРДОХЛІБ · ГОЛОВНИЙ ТРЕНЕР"
+  },
+  {
+   "en": "Professionalism",
+   "uk": "Професіоналізм"
+  },
+  {
+   "en": "Safe progress",
+   "uk": "Безпечний прогрес"
+  },
+  {
+   "en": "Focus on results",
+   "uk": "Орієнтація на результат"
+  },
+  {
+   "en": "Team spirit",
+   "uk": "Командний дух"
+  },
+  {
+   "en": "03 / ANATOMY OF THE MARK",
+   "uk": "03 / АНАТОМІЯ ЗНАКА"
+  },
+  {
+   "en": "An emblem you read at a glance.",
+   "uk": "Емблема, яку зчитуєш миттєво."
+  },
+  {
+   "en": "↳ HOVER OR TAP A PART OR A LABEL TO CONNECT THEM",
+   "uk": "↳ НАВЕДИ АБО ТОРКНИСЬ ЧАСТИНИ ЧИ ПІДПИСУ, ЩОБ ЗВ’ЯЗАТИ ЇХ"
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "The name on the arc",
+   "uk": "Назва по дузі"
+  },
+  {
+   "en": "TVERDOKHLIB RUNNING TEAM curves along the outer oval.",
+   "uk": "TVERDOKHLIB RUNNING TEAM вигинається по зовнішньому овалу."
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "The running track",
+   "uk": "Бігова доріжка"
+  },
+  {
+   "en": "Stylised lanes loop like a stadium oval — unity and the shared path.",
+   "uk": "Стилізовані доріжки замикаються в овал — єдність і спільний шлях."
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "The silhouette at the finish",
+   "uk": "Силует на фініші"
+  },
+  {
+   "en": "The runner crossing the line — the 1994 moment, at the centre.",
+   "uk": "Бігун на фініші — мить 1994 року, у центрі."
+  },
+  {
+   "both": "04"
+  },
+  {
+   "en": "“Since 2018”",
+   "uk": "«Since 2018»"
+  },
+  {
+   "en": "Founding markers anchor the left and right of the badge.",
+   "uk": "Маркери заснування закріплюють боки бейджа."
+  },
+  {
+   "en": "04 / CLEAR SPACE & MINIMUM SIZE",
+   "uk": "04 / ОХОРОННЕ ПОЛЕ ТА МІН. РОЗМІР"
+  },
+  {
+   "en": "Room to breathe — measured by the runner.",
+   "uk": "Простір, що дихає — мірою бігуна."
+  },
+  {
+   "en": "Minimum clear space keeps the logo legible and stops it blending into other elements. The spacing module is the runner figure itself — keep at least its height free on every side. Below the minimum size the text, track and figure lose clarity and merge together, so it counts as incorrect use.",
+   "uk": "Мінімальне охоронне поле тримає лого читабельним і не дає йому зливатися з іншими елементами. Модуль відступу — сама фігура бігуна: лишай не менше її висоти з кожного боку. Менше за мінімальний розмір текст, доріжка й фігура втрачають чіткість і зливаються — це вважається некоректним використанням."
+  },
+  {
+   "en": "PRIMARY EMBLEM — CLEAR SPACE",
+   "uk": "ОСНОВНА ЕМБЛЕМА — ОХОРОННЕ ПОЛЕ"
+  },
+  {
+   "both": "X"
+  },
+  {
+   "both": "3 cm"
+  },
+  {
+   "both": "4 cm"
+  },
+  {
+   "en": "Clear space X = the runner figure’s height — keep at least that free on every side. Minimum size 30 mm / 320 px.",
+   "uk": "Охоронне поле X = висота фігури бігуна — лишай не менше з кожного боку. Мінімальний розмір 30 мм / 320 px."
+  },
+  {
+   "en": "COMPACT MARK — CLEAR SPACE",
+   "uk": "КОМПАКТНИЙ ЗНАК — ОХОРОННЕ ПОЛЕ"
+  },
+  {
+   "both": "min 320 px"
+  },
+  {
+   "en": "Same module at small scale. Minimum size 15 mm / 320 px.",
+   "uk": "Той самий модуль на малому масштабі. Мінімальний розмір 15 мм / 320 px."
+  },
+  {
+   "en": "05 / COLOUR",
+   "uk": "05 / КОЛІР"
+  },
+  {
+   "en": "Track teal, lane orange, chalk.",
+   "uk": "Бірюза доріжки, помаранч ліній, крейда."
+  },
+  {
+   "en": "↳ CLICK A SWATCH TO COPY ITS HEX",
+   "uk": "↳ КЛІКНИ ПЛАШКУ, ЩОБ СКОПІЮВАТИ HEX"
+  },
+  {
+   "both": "Track Teal"
+  },
+  {
+   "both": "#188294"
+  },
+  {
+   "en": "Stability, confidence, a systematic approach — the cool morning air of the stadium.",
+   "uk": "Стабільність, упевненість, системність — прохолодне ранкове повітря стадіону."
+  },
+  {
+   "both": "Lane Orange"
+  },
+  {
+   "both": "#E25737"
+  },
+  {
+   "en": "The colour of the track itself: energy, speed, the acceleration when seconds matter.",
+   "uk": "Колір самої доріжки: енергія, швидкість, прискорення, коли вирішують секунди."
+  },
+  {
+   "both": "Chalk"
+  },
+  {
+   "both": "#FEFEFE"
+  },
+  {
+   "en": "Clarity and structure — sharp type and the lightness after a long run.",
+   "uk": "Чіткість і структура — гострий шрифт і легкість після довгого бігу."
+  },
+  {
+   "en": "06 / TYPOGRAPHY",
+   "uk": "06 / ТИПОГРАФІКА"
+  },
+  {
+   "en": "Space Grotesk — clean, structured, modern.",
+   "uk": "Space Grotesk — чистий, структурований, сучасний."
+  },
+  {
+   "both": "Aa Bb Cc"
+  },
+  {
+   "both": "ABCDEFGHIJKLM"
+  },
+  {
+   "both": "NOPQRSTUVWXYZ"
+  },
+  {
+   "both": "0123456789"
+  },
+  {
+   "en": "Space Grotesk carries the identity: a geometric grotesk with no unnecessary decoration, legible at small sizes and in digital interfaces. It reinforces the structured, rational approach to training.",
+   "uk": "Айдентику несе Space Grotesk: геометричний гротеск без зайвого декору, читабельний на малих розмірах і в цифрі. Він підсилює структурований, раціональний підхід до тренувань."
+  },
+  {
+   "both": "Display · 700"
+  },
+  {
+   "both": "Text · 500"
+  },
+  {
+   "en": "07 / THE MARK SYSTEM",
+   "uk": "07 / СИСТЕМА ЗНАКІВ"
+  },
+  {
+   "en": "Three marks, one badge.",
+   "uk": "Три знаки, один бейдж."
+  },
+  {
+   "en": "PRIMARY EMBLEM",
+   "uk": "ОСНОВНА ЕМБЛЕМА"
+  },
+  {
+   "en": "Full track, name and detailed silhouette — tees, windbreakers, posters, print.",
+   "uk": "Повна доріжка, назва й деталізований силует — футболки, вітровки, постери, друк."
+  },
+  {
+   "en": "SIMPLIFIED EMBLEM",
+   "uk": "СПРОЩЕНА ЕМБЛЕМА"
+  },
+  {
+   "en": "Text removed, cleaner silhouette — smaller merch where shape wins over detail.",
+   "uk": "Без тексту, чистіший силует — дрібний мерч, де форма важливіша за деталь."
+  },
+  {
+   "en": "COMPACT MARK",
+   "uk": "КОМПАКТНИЙ ЗНАК"
+  },
+  {
+   "en": "Circular cut for social avatars and small digital — never below 24 px.",
+   "uk": "Кругла форма для аватарів і дрібної цифри — не менше 24 px."
+  },
+  {
+   "en": "08 / BACKGROUNDS & MISUSE",
+   "uk": "08 / ФОНИ ТА ПОМИЛКИ"
+  },
+  {
+   "en": "Correct on any surface — and what to never do.",
+   "uk": "Коректно на будь-якій поверхні — і чого ніколи не робити."
+  },
+  {
+   "en": "ON BACKGROUNDS",
+   "uk": "НА ФОНАХ"
+  },
+  {
+   "en": "Full colour on light and on the lane orange; the reversed badge on teal and ink. Always keep strong contrast.",
+   "uk": "Повний колір на світлому й на помаранчі; реверсний бейдж на бірюзі та чорному. Завжди тримай контраст."
+  },
+  {
+   "en": "DON’T",
+   "uk": "НЕ МОЖНА"
+  },
+  {
+   "en": "✗ stretch",
+   "uk": "✗ розтягувати"
+  },
+  {
+   "en": "✗ recolour",
+   "uk": "✗ перефарбовувати"
+  },
+  {
+   "en": "✗ rotate",
+   "uk": "✗ обертати"
+  },
+  {
+   "en": "✗ low contrast",
+   "uk": "✗ слабкий контраст"
+  },
+  {
+   "en": "Never stretch, recolour, rotate, add effects or place the mark on a busy, low-contrast surface.",
+   "uk": "Ніколи не розтягуй, не перефарбовуй, не обертай, не додавай ефектів і не став знак на строкатий, малоконтрастний фон."
+  },
+  {
+   "en": "09 / APPLICATIONS",
+   "uk": "09 / ЗАСТОСУВАННЯ"
+  },
+  {
+   "en": "On kit, on walls, on the feed.",
+   "uk": "На формі, на стінах, у стрічці."
+  },
+  {
+   "en": "RINGER TEE — PRIMARY EMBLEM",
+   "uk": "ФУТБОЛКА — ОСНОВНА ЕМБЛЕМА"
+  },
+  {
+   "en": "CLUB SOCKS — COMPACT MARK",
+   "uk": "ШКАРПЕТКИ — КОМПАКТНИЙ ЗНАК"
+  },
+  {
+   "both": "TVERDOKHLIB"
+  },
+  {
+   "both": "RUNNING"
+  },
+  {
+   "both": "TEAM"
+  },
+  {
+   "en": "EST. 2018 · DNIPRO",
+   "uk": "ЗАСН. 2018 · ДНІПРО"
+  },
+  {
+   "en": "SOCIAL — @tverdokhlebteam",
+   "uk": "СОЦМЕРЕЖІ — @tverdokhlebteam"
+  },
+  {
+   "en": "One avatar, full recognition.",
+   "uk": "Один аватар — повне впізнавання."
+  },
+  {
+   "en": "The circular mark holds its shape down to a thumbnail — the silhouette stays legible at every size the feed demands.",
+   "uk": "Круглий знак тримає форму аж до мініатюри — силует лишається читабельним на будь-якому розмірі, якого вимагає стрічка."
+  },
+  {
+   "both": "84px"
+  },
+  {
+   "both": "54px"
+  },
+  {
+   "both": "36px"
+  },
+  {
+   "both": "22px"
+  },
+  {
+   "en": "NEED AN IDENTITY THAT RUNS?",
+   "uk": "ПОТРІБНА АЙДЕНТИКА, ЩО БІЖИТЬ?"
+  },
+  {
+   "en": "Let’s build your mark.",
+   "uk": "Зробімо твій знак."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "Bookworm Community"
+  }
+ ],
+ "alts": [
+  "Tverdokhlib Running Team — emblem",
+  "Oleh Tverdokhlib winning, arm raised",
+  "Traced runner silhouette",
+  "Anatoly Tverdokhlib, head coach",
+  "Primary emblem",
+  "Clear-space module measuring the top margin",
+  "Clear-space module measuring the side margin",
+  "Compact mark",
+  "Simplified emblem",
+  "On chalk",
+  "On teal",
+  "On orange",
+  "On ink",
+  "Don't stretch",
+  "Don't recolor",
+  "Don't rotate",
+  "Don't low contrast",
+  "Ringer tee with primary emblem on the track",
+  "Club socks with compact mark on the track",
+  "Club emblem",
+  "@tverdokhlebteam Instagram profile"
+ ]
+}

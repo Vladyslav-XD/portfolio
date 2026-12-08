@@ -5,4 +5,16 @@
   --trt-chalk: #FEFEFE;
   --trt-teal: #188294;
   --trt-orange: #E25737;
+  /* Tverdokhlib case page: white text on the teal (K5: cream holds 3.99:1 there, white 4.51:1); the deep teal behind
+     the story's pictures; the label on the blue name box; the grey of the low-contrast misuse; the shadows of a lifted
+     card and of a linked part; the shade of the banner's cloth; the dark room behind the phone. */
+  --trt-white: #FFFFFF;
+  --trt-deep: #0e5c5f;
+  --trt-on-blue: #c3cdf6;
+  --trt-grey: #9aa0a6;
+  --trt-shade-16: rgba(20, 17, 11, .16);
+  --trt-shade-12: rgba(20, 17, 11, .12);
+  --trt-fold: rgba(0, 0, 0, .1);
+  --trt-room: #1c1b16;
+  --trt-room-edge: #100f0b;
 }
