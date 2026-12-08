@@ -1,3 +1,11 @@
+# Step 4, before part 1: the stall time box (2026-12-08)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's rule: after two more monthly checks, fix the cause if the recording names it; if not, drop the debugger setting of cc78689 and keep tab closing and the new recording.
+
+- The four runs of 0977e35 (8 jobs) had no stall, so the recording names no cause. They were red only because of the new `test-library` test: on Linux a stopped process reads "stopped in do_signal_stop", and the test expected "stopped". The test now accepts where the kernel holds it.
+- The debugger is no longer switched on in every tab. A page without an answer now says only whether a page process is busy (a script, layout or drawing that does not end: the page's fault, never run again) or not (a stall: in `pages` the test runs once more). It can no longer say where a running script is. Tab closing and the recording of Chrome's processes and log stay.
+- Tests (`test-library`): busy scripts keep a page process busy and are not a stall; a stopped page process is a stall, on Linux too. `no-answer` (unit) reads the new texts.
+
 # After the release: why the stalls on GitHub got more frequent (2026-12-07)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad said yes to looking into it. Nothing on the site changes.

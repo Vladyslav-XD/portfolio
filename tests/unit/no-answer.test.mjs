@@ -56,13 +56,12 @@ test('Chrome\'s log: only lines of the last minutes, at most 12, each cut short'
 });
 
 test('the whole error: a busy page process is the page\'s fault (no second run); a waiting one is a stall', async () => {
-  // A page that answers nothing and whose script the debugger cannot stop; two looks at Chrome's processes.
+  // A page that answers nothing; two looks at Chrome's processes.
   const fake = (after) => {
     const looks = [BEFORE, after];
     return {
       ask: (method) => (method === 'Runtime.evaluate' ? Promise.reject(new Error('no answer')) : Promise.resolve({})),
       state: { crashed: false },
-      listeners: new Set(),
       chrome: { tabs: async () => ['a', 'b'], processes: () => looks.shift(), log: () => ['[1:2:1207/212233.1:ERROR:x.cc(1)] a line'] },
     };
   };
@@ -71,7 +70,7 @@ test('the whole error: a busy page process is the page\'s fault (no second run);
     whatThePageDoes(fake([proc(1, 'browser', 'S', 10), { ...proc(3, 'renderer', 'S', 4), waits: 'futex_wait_queue' }]), 'Runtime.evaluate', { expression: 'document.title' }),
   ]);
   assert.notEqual(busy.stalled, true);
-  assert.match(busy.text, /^ Asked: document\.title\. The page answers nothing at all and runs no script, but a page process is busy: layout or drawing that does not end\. Chrome itself still answers, with 2 tabs open; .*renderer 3 running, 2\.\d\d s\. Chrome's own log, last 2 minutes: \[1:2:1207\/212233\.1:ERROR:x\.cc\(1\)\] a line\.$/);
+  assert.match(busy.text, /^ Asked: document\.title\. The page answers nothing at all and a page process is busy: a script, layout or drawing that does not end\. Chrome itself still answers, with 2 tabs open; .*renderer 3 running, 2\.\d\d s\. Chrome's own log, last 2 minutes: \[1:2:1207\/212233\.1:ERROR:x\.cc\(1\)\] a line\.$/);
   assert.equal(waits.stalled, true);
   assert.match(waits.text, /no page process is busy: it has stalled on this machine\. .*renderer 3 waiting in futex_wait_queue, 0\.00 s/);
 });

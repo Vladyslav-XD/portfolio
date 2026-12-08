@@ -1,6 +1,6 @@
 // The test library itself, against real Chrome: when Chrome gives no answer, the error says what was asked and what
-// the page was doing (a script of its own that runs, with where it is; or a process that stalled on this machine,
-// the one case a test may run once more, with the processor time of Chrome's processes and Chrome's own log), and a
+// the page was doing (a page process that is busy, the page's fault; or a process that stalled on this machine, the
+// one case a test may run once more; both with the processor time of Chrome's processes and Chrome's own log), and a
 // page that never settles is an error with a reason. So a red run
 // names its cause. A test's tab closes when the test lets go of it. And a moment the page notes stands exactly among
 // its requests.
@@ -30,13 +30,13 @@ test('no answer, a promise that never settles: the error names the expression an
   } finally { page.disconnect(); }
 });
 
-test('no answer, busy scripts: the error says a script of the page is running and where; it is not a stall', options, async () => {
+test('no answer, busy scripts: the error says a page process is busy; it is not a stall', options, async () => {
   const page = await browser.open('/404.html', { width: 390 });
   try {
     page.answerWithin(1000);
     // Busy for longer than the wait for the answer and the questions after it take together.
     await assert.rejects(page.evaluate('(() => { const end = Date.now() + 9000; while (Date.now() < end); return 1; })()'), (error) => {
-      assert.match(error.message, /Asked: \(\(\) => \{ const end .* The page answers nothing at all: a script of the page is running, at \(anonymous\) \(evaluated:1:\d+\)/);
+      assert.match(error.message, /Asked: \(\(\) => \{ const end .* The page answers nothing at all and a page process is busy: a script, layout or drawing that does not end\. .*renderer \d+ running( in \w+)?, [1-9]\.\d\d s/);
       assert.equal(error.stalled, false);
       return true;
     });
@@ -59,7 +59,7 @@ test('Chrome\'s processes: Chrome itself and its renderers, each with its state 
   } finally { page.disconnect(); }
 });
 
-test('no answer, a page process that stalled: the error says no script runs and no page process is busy, and marks it stalled', options, async () => {
+test('no answer, a page process that stalled: the error says no page process is busy, and marks it stalled', options, async () => {
   const page = await browser.open('/404.html', { width: 390 });
   const stopped = renderers();
   assert.ok(stopped.length > 0, 'Chrome has renderer processes');
@@ -68,8 +68,9 @@ test('no answer, a page process that stalled: the error says no script runs and 
     // As on GitHub's runner on 4 and 7 Dec 2026: the page's process does nothing at all for a while.
     for (const pid of stopped) process.kill(pid, 'SIGSTOP');
     await assert.rejects(page.evaluate('document.title'), (error) => {
-      assert.match(error.message, /The page answers nothing at all, runs no script of its own and no page process is busy: it has stalled on this machine\. Chrome itself still answers, with \d+ tabs open; free memory [\d.]+ of [\d.]+ GB, load [\d. ]+\./);
-      assert.match(error.message, new RegExp(`Processor time of Chrome's processes in [\\d.]+ s: .*renderer ${stopped[0]} stopped, 0\\.00 s`));
+      assert.match(error.message, /The page answers nothing at all and no page process is busy: it has stalled on this machine\. Chrome itself still answers, with \d+ tabs open; free memory [\d.]+ of [\d.]+ GB, load [\d. ]+\./);
+      // On Linux the state also says where the kernel holds the process: "stopped in do_signal_stop".
+      assert.match(error.message, new RegExp(`Processor time of Chrome's processes in [\\d.]+ s: .*renderer ${stopped[0]} stopped( in \\w+)?, 0\\.00 s`));
       assert.match(error.message, /Chrome's own log, last 2 minutes: /);
       assert.equal(error.stalled, true);
       return true;

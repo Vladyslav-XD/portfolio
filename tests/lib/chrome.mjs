@@ -190,7 +190,7 @@ async function connect(url, chrome) {
   // The error says what was asked and what the page was doing, so a red run names its cause.
   const send = (method, params = {}) => ask(method, params, state.answerMs).catch(async (error) => {
     if (!error.unanswered) throw error;
-    const found = await whatThePageDoes({ ask, state, listeners, chrome }, method, params);
+    const found = await whatThePageDoes({ ask, state, chrome }, method, params);
     throw Object.assign(new Error(`${error.message}${found.text}`), { stalled: found.stalled === true });
   });
   const page = pageApi(send, listeners, () => socket.close());
@@ -205,9 +205,6 @@ async function connect(url, chrome) {
   await send('Emulation.setFocusEmulationEnabled', { enabled: true });
   await send('Network.enable');
   await send('Log.enable');
-  // On from the start: only then can the debugger stop a script that is already running and say where it is
-  // (whatThePageDoes). No page of the site has a debugger statement.
-  await send('Debugger.enable');
   return page;
 }
 
