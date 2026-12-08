@@ -10,6 +10,7 @@ import { mocktailFinder } from './cases/mocktail-finder.mjs';
 import { charon } from './cases/charon.mjs';
 import { tverdokhlib } from './cases/tverdokhlib.mjs';
 import { languageCourse } from './cases/language-course.mjs';
+import { myEcoPharmacy } from './cases/my-eco-pharmacy.mjs';
 import { stories } from '../data/stories.mjs';
 
-export const pages = [home, art, notFound, ...stories.map(storyPage), ...appPages, paceTape, mocktailFinder, charon, tverdokhlib, languageCourse];
+export const pages = [home, art, notFound, ...stories.map(storyPage), ...appPages, paceTape, mocktailFinder, charon, tverdokhlib, languageCourse, myEcoPharmacy];

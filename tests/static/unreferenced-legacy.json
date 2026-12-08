@@ -3,6 +3,7 @@
   "files": [
     "assets/css/fonts-charon.css",
     "assets/css/fonts-language-course.css",
+    "assets/css/fonts-my-eco-pharmacy.css",
     "assets/css/fonts-pace-tape.css",
     "assets/css/fonts-tverdokhlib.css",
     "assets/fonts/FixelText-Bold.woff2",
@@ -13,6 +14,7 @@
     "assets/images/bookworm-community/bw-login.png",
     "assets/images/bookworm-community/bw-profile.png",
     "assets/images/bookworm-community/bw-signup.png",
+    "assets/images/brand/logo-mono-rev.svg",
     "assets/images/charon/charon-hero.png",
     "assets/images/charon/charon-horizon.png",
     "assets/images/charon/charon-services-lit.png",
@@ -39,6 +41,7 @@
     "assets/images/my-eco-pharmacy/mep-laptop.png",
     "assets/images/my-eco-pharmacy/mep-merch.png",
     "assets/images/my-eco-pharmacy/mep-sign.png",
+    "assets/images/my-eco-pharmacy/pharm-logo.svg",
     "assets/images/pace-tape/app-store/en/1.png",
     "assets/images/pace-tape/app-store/en/2.png",
     "assets/images/pace-tape/app-store/en/3.png",

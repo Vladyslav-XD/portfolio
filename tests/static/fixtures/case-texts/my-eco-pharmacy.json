@@ -1,0 +1,369 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+ "texts": [
+  {
+   "en": "BRAND IDENTITY · LOGOBOOK",
+   "uk": "БРЕНД-АЙДЕНТИКА · ЛОГОБУК"
+  },
+  {
+   "both": "2021"
+  },
+  {
+   "both": "My Eco"
+  },
+  {
+   "both": "Pharmacy"
+  },
+  {
+   "en": "A sustainability-led identity and brand marketing for a Ukrainian pharmacy chain — “Моя Еко Аптека”. One warm, eco-minded mark — and the campaigns that carried it — built to hold from a shop sign to a charity citylight.",
+   "uk": "Айдентика та бренд-маркетинг української аптечної мережі «Моя Еко Аптека», побудовані на принципах сталого розвитку. Один теплий, еко-орієнтований знак — і кампанії, що його понесли, — від вивіски до благодійного сітілайту."
+  },
+  {
+   "en": "ROLE",
+   "uk": "РОЛЬ"
+  },
+  {
+   "en": "Brand Identity & Graphic Designer · Brand Marketer",
+   "uk": "Дизайнер бренд-айдентики та графіки · Бренд-маркетолог"
+  },
+  {
+   "en": "DELIVERABLE",
+   "uk": "ДЕЛІВЕРАБЛ"
+  },
+  {
+   "en": "Logo system · Guidelines",
+   "uk": "Лого-система · Гайдлайни"
+  },
+  {
+   "en": "TOOLS",
+   "uk": "ІНСТРУМЕНТИ"
+  },
+  {
+   "both": "Illustrator · Photoshop · Figma · Trello"
+  },
+  {
+   "en": "↻ TAP A BACKGROUND",
+   "uk": "↻ ОБЕРИ ФОН"
+  },
+  {
+   "en": "01 / THE CONCEPT",
+   "uk": "01 / КОНЦЕПТ"
+  },
+  {
+   "en": "A pharmacy built on sustainable development.",
+   "uk": "Аптека, побудована на сталому розвитку."
+  },
+  {
+   "en": "The brief was an identity for a Ukrainian pharmacy that builds the principles of sustainable development into how it actually operates — not as a slogan, but as a structure. The whole image had to combine natural elements, a modern minimalist style and a clear association with eco-consciousness and care for health. It rests on three pillars.",
+   "uk": "Завдання — айдентика української аптеки, що вбудовує принципи сталого розвитку у свою реальну діяльність — не як гасло, а як структуру. Увесь образ мав поєднати природні елементи, сучасний мінімалізм і чітку асоціацію з екосвідомістю та турботою про здоров’я. Він стоїть на трьох стовпах."
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "Economy",
+   "uk": "Економіка"
+  },
+  {
+   "en": "Responsibility in running the business and fair treatment of partners and clients.",
+   "uk": "Відповідальність у веденні бізнесу та справедливе ставлення до партнерів і клієнтів."
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "Environment",
+   "uk": "Довкілля"
+  },
+  {
+   "en": "Ecological awareness, a smaller footprint and support for a healthy way of living.",
+   "uk": "Екологічна свідомість, менший вплив на природу та підтримка здорового способу життя."
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "Society",
+   "uk": "Соціум"
+  },
+  {
+   "en": "Tolerance, care for people and strengthening the health of the community.",
+   "uk": "Толерантність, турбота про людей і зміцнення суспільного здоров’я."
+  },
+  {
+   "en": "Three pillars, one outcome — sustainable development.",
+   "uk": "Три стовпи, один результат — сталий розвиток."
+  },
+  {
+   "en": "02 / NAMING & THE LOGO",
+   "uk": "02 / НЕЙМІНГ І ЛОГОТИП"
+  },
+  {
+   "en": "“Моя Еко Аптека” — a capsule that grows leaves.",
+   "uk": "«Моя Еко Аптека» — капсула, що проростає листям."
+  },
+  {
+   "en": "The mark fuses the two halves of the idea: a pharmaceutical capsule for medicine and trust, with stylised plant leaves inside it for nature and the organic. Together they say “a pharmacy that cares — for you and for the world.”",
+   "uk": "Знак поєднує дві половини ідеї: фармацевтичну капсулу — про ліки й довіру — зі стилізованим листям усередині, про природу й органічність. Разом вони кажуть: «аптека, що дбає — про тебе й про світ»."
+  },
+  {
+   "both": "Моя"
+  },
+  {
+   "en": "“My” — personal involvement. Every client, pharmacist or partner can say: this is my pharmacy.",
+   "uk": "«Моя» — особиста залученість. Кожен клієнт, фармацевт чи партнер може сказати: це моя аптека."
+  },
+  {
+   "both": "Еко"
+  },
+  {
+   "en": "“Eco” — sustainability in practice: smart use of resources, fair prices and accessible medicine.",
+   "uk": "«Еко» — сталість на практиці: розумне споживання ресурсів, чесні ціни й доступні ліки."
+  },
+  {
+   "both": "Аптека"
+  },
+  {
+   "en": "“Pharmacy” — not just a place to buy medicine, but a symbol of trust, reliability and professionalism.",
+   "uk": "«Аптека» — не просто місце продажу ліків, а символ довіри, надійності та професіоналізму."
+  },
+  {
+   "en": "03 / COLOUR",
+   "uk": "03 / КОЛІР"
+  },
+  {
+   "en": "Living green, energetic orange, clean white.",
+   "uk": "Живий зелений, енергійний помаранч, чиста білизна."
+  },
+  {
+   "en": "↳ CLICK A SWATCH TO COPY ITS HEX",
+   "uk": "↳ КЛІКНИ ПЛАШКУ, ЩОБ СКОПІЮВАТИ HEX"
+  },
+  {
+   "both": "Green"
+  },
+  {
+   "both": "#4F8A2C"
+  },
+  {
+   "en": "Nature, life and harmony — eco-consciousness, trust, calm and health.",
+   "uk": "Природа, життя й гармонія — екосвідомість, довіра, спокій і здоров’я."
+  },
+  {
+   "both": "Orange"
+  },
+  {
+   "both": "#FB5410"
+  },
+  {
+   "en": "Energy, optimism and innovation — progress, openness, warmth and friendliness.",
+   "uk": "Енергія, оптимізм та інновації — прогрес, відкритість, тепло й дружність."
+  },
+  {
+   "both": "White"
+  },
+  {
+   "both": "#FCFCFC"
+  },
+  {
+   "en": "Cleanliness, simplicity and transparency — honesty, quality and a sense of lightness.",
+   "uk": "Чистота, простота й прозорість — чесність, якість і відчуття легкості."
+  },
+  {
+   "en": "04 / TYPOGRAPHY",
+   "uk": "04 / ТИПОГРАФІКА"
+  },
+  {
+   "en": "Nunito — rounded, friendly, reliable.",
+   "uk": "Nunito — округлий, дружній, надійний."
+  },
+  {
+   "both": "Aa Bb Cc"
+  },
+  {
+   "both": "ABCDEFGHIJKLM"
+  },
+  {
+   "both": "NOPQRSTUVWXYZ"
+  },
+  {
+   "both": "0123456789 — АБВГ"
+  },
+  {
+   "en": "Nunito carries the identity: soft, rounded forms read as friendliness, trust and openness — exactly the welcome an eco pharmacy wants. It stays clear at small sizes across screen and print, and its balance of strict geometry and softness mirrors the brand itself: ecological, yet dependable.",
+   "uk": "Айдентику несе Nunito: м’які округлі форми читаються як доброзичливість, довіра й відкритість — саме той прийом, якого хоче еко-аптека. Він лишається чітким на малих розмірах в екрані й друці, а баланс суворої геометрії та м’якості віддзеркалює сам бренд: екологічний, але надійний."
+  },
+  {
+   "both": "Display · 900"
+  },
+  {
+   "both": "Text · 600"
+  },
+  {
+   "en": "05 / CLEAR SPACE & MINIMUM SIZE",
+   "uk": "05 / ОХОРОННЕ ПОЛЕ ТА МІН. РОЗМІР"
+  },
+  {
+   "en": "Room to breathe, a floor it can’t cross.",
+   "uk": "Простір, щоб дихати, і межа, яку не можна переходити."
+  },
+  {
+   "en": "Clear space keeps the logo legible and stops it merging with other elements: keep at least the height of the letter “А” from the wordmark free on every side. Below the minimum size the wordmark and the leaves lose clarity — so it has a hard floor.",
+   "uk": "Охоронне поле тримає лого читабельним і не дає зливатися з іншими елементами: лишай не менше висоти літери «А» з напису з кожного боку. Менше за мінімальний розмір напис і листя втрачають чіткість — тож є жорстка межа."
+  },
+  {
+   "en": "CLEAR SPACE = А",
+   "uk": "ОХОРОННЕ ПОЛЕ = А"
+  },
+  {
+   "en": "The clear space equals the height of the letter “А” — one grid unit free on every side.",
+   "uk": "Охоронне поле дорівнює висоті літери «А» — одна клітинка сітки з кожного боку."
+  },
+  {
+   "en": "MINIMUM SIZE",
+   "uk": "МІНІМАЛЬНИЙ РОЗМІР"
+  },
+  {
+   "both": "20 mm / 120 px — full logo"
+  },
+  {
+   "en": "Never reproduce the full logo below 20 mm in print or 120 px on screen.",
+   "uk": "Ніколи не відтворюй повне лого менше за 20 мм у друці або 120 px на екрані."
+  },
+  {
+   "en": "06 / BLACK & WHITE",
+   "uk": "06 / ЧОРНО-БІЛИЙ"
+  },
+  {
+   "en": "One ink, two sides.",
+   "uk": "Один колір, два боки."
+  },
+  {
+   "en": "When colour isn’t an option — engraving, a stamp, single-colour print, a fax or an official document — the logo holds as one solid ink. Positive for light surfaces, knocked out for dark ones, with the leaves always reading as the negative space inside the capsule.",
+   "uk": "Коли колір недоступний — гравіювання, печатка, одноколірний друк, факс чи офіційний документ — лого тримається одним суцільним кольором. Позитив для світлих поверхонь, вивідка для темних, а листя завжди читається як негативний простір усередині капсули."
+  },
+  {
+   "en": "POSITIVE · INK",
+   "uk": "ПОЗИТИВ · ЧОРНИЙ"
+  },
+  {
+   "en": "REVERSE · KNOCKOUT",
+   "uk": "ВИВІДКА · РЕВЕРС"
+  },
+  {
+   "en": "Use a single brand ink or pure black; never mix tones or introduce a second colour in the one-colour lockup.",
+   "uk": "Використовуй один брендовий колір або чистий чорний; ніколи не змішуй відтінки й не додавай другий колір в одноколірному варіанті."
+  },
+  {
+   "en": "07 / ON ANY BACKGROUND",
+   "uk": "07 / НА БУДЬ-ЯКОМУ ФОНІ"
+  },
+  {
+   "en": "Full colour on light, reversed on brand surfaces.",
+   "uk": "Повний колір на світлому, реверс на брендових поверхнях."
+  },
+  {
+   "en": "Full colour on chalk and light surfaces; a single-colour cream version on green, orange and ink. Always keep strong contrast — never place the mark on a busy, low-contrast photo.",
+   "uk": "Повний колір на крейді й світлих поверхнях; одноколірна кремова версія на зеленому, помаранчевому й чорному. Завжди тримай контраст — ніколи не став знак на строкате, малоконтрастне фото."
+  },
+  {
+   "en": "08 / FORBIDDEN VARIATIONS",
+   "uk": "08 / ЗАБОРОНЕНІ ВАРІАЦІЇ"
+  },
+  {
+   "en": "Six ways to break the logo.",
+   "uk": "Шість способів зламати лого."
+  },
+  {
+   "en": "Examples of incorrect use — changing the proportions or colours, adding shadows, effects or distortions, or any other element that breaks the identity. When in doubt, place the master files exactly as they are.",
+   "uk": "Приклади неправильного використання — зміна пропорцій чи кольорів, додавання тіней, ефектів чи спотворень, або будь-який інший елемент, що порушує айдентику. Якщо сумніваєшся — став майстер-файли точно як є."
+  },
+  {
+   "en": "DON’T STRETCH",
+   "uk": "НЕ РОЗТЯГУЙ"
+  },
+  {
+   "en": "DON’T RECOLOUR",
+   "uk": "НЕ ЗМІНЮЙ КОЛІР"
+  },
+  {
+   "en": "DON’T ADD SHADOWS",
+   "uk": "НЕ ДОДАВАЙ ТІНІ"
+  },
+  {
+   "en": "DON’T ROTATE",
+   "uk": "НЕ НАХИЛЯЙ"
+  },
+  {
+   "en": "DON’T ADD EFFECTS",
+   "uk": "НЕ ДОДАВАЙ ЕФЕКТИ"
+  },
+  {
+   "en": "KEEP STRONG CONTRAST",
+   "uk": "ТРИМАЙ КОНТРАСТ"
+  },
+  {
+   "en": "09 / APPLICATIONS",
+   "uk": "09 / ЗАСТОСУВАННЯ"
+  },
+  {
+   "en": "On screen, on the street, on the shelf.",
+   "uk": "На екрані, на вулиці, на полиці."
+  },
+  {
+   "en": "DIGITAL — LANDING PAGE",
+   "uk": "ЦИФРА — ЛЕНДИНГ"
+  },
+  {
+   "en": "RETAIL — ILLUMINATED SIGN",
+   "uk": "РИТЕЙЛ — СВІТЛОВА ВИВІСКА"
+  },
+  {
+   "en": "RECRUITMENT — DIGITAL CITYLIGHT",
+   "uk": "HR — ЦИФРОВИЙ СІТІЛАЙТ"
+  },
+  {
+   "en": "SOCIAL — CHARITY CAMPAIGN",
+   "uk": "СОЦІАЛЬНЕ — БЛАГОДІЙНІСТЬ"
+  },
+  {
+   "en": "With the Serhiy Prytula Foundation — ₴5 from every pack to Ukraine’s defenders.",
+   "uk": "Спільно з Фондом Сергія Притули — 5 ₴ з кожної упаковки на Сили оборони України."
+  },
+  {
+   "en": "MERCH — TOTE · MUG · ECO-BAG",
+   "uk": "МЕРЧ — ШОПЕР · ЧАШКА · ЕКО-ПАКЕТ"
+  },
+  {
+   "en": "“Plastic? No, thanks!” — sustainability carried into everyday objects.",
+   "uk": "«Пластик? Ні, дякую!» — сталість, перенесена у щоденні речі."
+  },
+  {
+   "en": "WANT A BRAND THAT MEANS IT?",
+   "uk": "ПОТРІБЕН БРЕНД ІЗ СЕНСОМ?"
+  },
+  {
+   "en": "Let’s build your identity.",
+   "uk": "Зробімо твою айдентику."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "Tverdokhlib Running Team"
+  }
+ ],
+ "alts": [
+  "Моя Еко Аптека logo",
+  "Clear-space construction grid — the margin around the logo equals the height of the letter А",
+  "Illuminated round shop sign with the emblem",
+  "Digital citylight inviting pharmacists to join",
+  "Charity citylight supporting Ukraine's defenders",
+  "Tote bag, mug and eco paper bag with the logo"
+ ]
+}
