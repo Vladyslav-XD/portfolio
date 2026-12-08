@@ -2,14 +2,14 @@
 // (four pillars). Texts are the legacy page's, word for word, in both languages. Decision 8 of rebuild step 4: the
 // flow keeps "Telegram", as the 2024 design had it.
 
-import { draft } from './intro.mjs';
+import { added, english } from './intro.mjs';
 
 const same = (text) => ({ en: text, uk: text });
 const STRENGTH = { en: 'STRENGTH', uk: 'СИЛЬНО' };
 const GAP = { en: 'GAP', uk: 'ПРОГАЛИНА' };
 
 export const research = {
-  kicker: draft('03 / RESEARCH · COMPETITOR ANALYSIS', '03 / ДОСЛІДЖЕННЯ · АНАЛІЗ КОНКУРЕНТІВ'),
+  kicker: added('03 / RESEARCH · COMPETITOR ANALYSIS', '03 / ДОСЛІДЖЕННЯ · АНАЛІЗ КОНКУРЕНТІВ'),
   title: { en: 'I benchmarked the apps runners already use.', uk: 'Я порівняв застосунки, якими бігуни вже користуються.' },
   lead: {
     en: 'Before designing, I analysed leading event and activity apps across user experience, content, functionality and reviews — to find the gap none of them filled for runners.',
@@ -58,7 +58,7 @@ const NO = { en: 'NO', uk: 'НІ' };
  * diamond), `branch` (YES and NO, each to a box), `via` (the three ways to authorise), `done` (the stamp).
  */
 export const flow = {
-  kicker: draft('04 / USER FLOW', '04 / ШЛЯХ КОРИСТУВАЧА'),
+  kicker: english('04 / USER FLOW'),
   title: { en: 'From “I want to run a race” to a confirmed spot.', uk: 'Від «хочу пробігти забіг» до підтвердженого місця.' },
   lead: {
     en: 'I mapped the full journey — discovery, registration and verification — including every decision and branch, so onboarding and event participation stay seamless.',
@@ -100,14 +100,14 @@ export const flow = {
         { kind: 'question', text: { en: 'Code correct?', uk: 'Код вірний?' } },
         { kind: 'red', text: { en: 'Confirmation', uk: 'Підтвердження' }, tick: '✓' },
         // The stamp at the end follows the confirmation without an arrow, as on the legacy page.
-        { kind: 'done', text: draft('DONE!', 'ГОТОВО!') },
+        { kind: 'done', text: added('DONE!', 'ГОТОВО!') },
       ],
     },
   ],
 };
 
 export const solution = {
-  kicker: draft('05 / THE SOLUTION', '05 / РІШЕННЯ'),
+  kicker: added('05 / THE SOLUTION', '05 / РІШЕННЯ'),
   title: { en: ['Four pillars.', 'Discover, register, motivate, manage.'], uk: ['Чотири опори.', 'Знайти, зареєструвати, мотивувати, керувати.'] },
   lead: {
     en: 'Race Planner addresses every challenge with four connected jobs — so a runner always knows where discovery ends and registration begins.',

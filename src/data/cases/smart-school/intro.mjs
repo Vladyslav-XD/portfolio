@@ -1,18 +1,16 @@
 // IT Smart School case page: the title, the hero, 01 About the project, 02 Design process, 03 User personas and the
 // blue band of 04 Problem definition. Texts are the legacy page's (smart-school.html, its data-en / data-ua), word for
 // word, in both languages; tests/static/case-texts.test.mjs keeps them. A label the legacy page had in English only
-// got Ukrainian on 8 Dec 2026 (Vlad's answer: the portfolio's own words; draft() until he has proofread them). The
+// got Ukrainian on 8 Dec 2026 (Vlad's answer: the portfolio's own words; he approved them that day). The
 // product's own words (the screen names of the user flow, the weights of its typeface) and the method name "user flow"
 // stay English on the Ukrainian page (english(): marked lang="en" there).
 
 export const same = (text) => ({ en: text, uk: text });
 /** A text the legacy page shows in English in both languages. */
 export const english = (text) => ({ ...same(text), english: true });
-/** New Ukrainian copy (rebuild step 4), approved by Vlad on 8 Dec 2026: an image description the legacy page had in
-    English only, and the page's Ukrainian title. */
+/** New Ukrainian copy (rebuild step 4), approved by Vlad on 8 Dec 2026: an image description or a label the legacy
+    page had in English only, and the page's Ukrainian title. */
 export const added = (en, uk) => ({ en, uk });
-/** New Ukrainian copy that waits for Vlad's proofread; added() once he has approved it. */
-export const draft = (en, uk) => ({ en, uk });
 
 export const meta = {
   // The English title is the legacy page's; the Ukrainian one is new.
@@ -20,7 +18,7 @@ export const meta = {
 };
 
 export const hero = {
-  kicker: draft('EDUCATIONAL SAAS · 2024', 'ОСВІТНІЙ SAAS · 2024'),
+  kicker: added('EDUCATIONAL SAAS · 2024', 'ОСВІТНІЙ SAAS · 2024'),
   // The product's name, in two lines.
   title: ['IT Smart', 'School'],
   lead: {
@@ -28,9 +26,9 @@ export const hero = {
     uk: 'Високощільна SaaS-платформа для AI та IT-освіти — модульний дашборд і централізований календар, що перетворюють складні навчальні дані на єдиний зрозумілий, масштабований інтерфейс.',
   },
   facts: [
-    { label: draft('ROLE', 'РОЛЬ'), text: draft('UX / UI Design', 'UX / UI-дизайн') },
-    { label: draft('PLATFORM', 'ПЛАТФОРМА'), text: draft('Web · SaaS', 'Веб · SaaS') },
-    { label: draft('TOOLS', 'ІНСТРУМЕНТИ'), text: same('Figma') },
+    { label: added('ROLE', 'РОЛЬ'), text: added('UX / UI Design', 'UX / UI-дизайн') },
+    { label: added('PLATFORM', 'ПЛАТФОРМА'), text: added('Web · SaaS', 'Веб · SaaS') },
+    { label: added('TOOLS', 'ІНСТРУМЕНТИ'), text: same('Figma') },
   ],
   picture: {
     file: 'ss-dashboard.webp',
@@ -39,17 +37,17 @@ export const hero = {
 };
 
 export const about = {
-  kicker: draft('01 / ABOUT THE PROJECT', '01 / ПРО ПРОЄКТ'),
+  kicker: added('01 / ABOUT THE PROJECT', '01 / ПРО ПРОЄКТ'),
   title: { en: 'Engineering order out of academic overload.', uk: 'Порядок замість навчального перевантаження.' },
   overview: {
-    label: draft('PROJECT OVERVIEW', 'ОГЛЯД ПРОЄКТУ'),
+    label: added('PROJECT OVERVIEW', 'ОГЛЯД ПРОЄКТУ'),
     text: {
       en: 'Smart School is a technical UI/UX project focused on designing a high-density SaaS platform for AI and IT education. My task was to engineer a modular dashboard system that organises complex academic data, grading matrices and intensive schedules into a clear, scalable interface.',
       uk: 'Smart School — технічний UI/UX-проєкт зі створення високощільної SaaS-платформи для AI та IT-освіти. Моїм завданням було спроєктувати модульну дашборд-систему, що впорядковує складні навчальні дані, матриці оцінок та інтенсивні розклади в зрозумілий масштабований інтерфейс.',
     },
   },
   objectives: {
-    label: draft('KEY OBJECTIVES', 'КЛЮЧОВІ ЦІЛІ'),
+    label: added('KEY OBJECTIVES', 'КЛЮЧОВІ ЦІЛІ'),
     // `tone`: the colour of the square before it.
     items: [
       { tone: 'red', title: { en: 'Student Hub', uk: 'Хаб студента' }, text: { en: 'Performance, attendance and scheduling in one view.', uk: 'Успішність, відвідуваність і розклад в одному екрані.' } },
@@ -60,7 +58,7 @@ export const about = {
 };
 
 export const process = {
-  kicker: draft('02 / DESIGN PROCESS', '02 / ДИЗАЙН-ПРОЦЕС'),
+  kicker: added('02 / DESIGN PROCESS', '02 / ДИЗАЙН-ПРОЦЕС'),
   title: { en: 'A full cycle — from empathy to execution.', uk: 'Повний цикл — від емпатії до реалізації.' },
   // `tone`: the colour of the step's number.
   steps: [
@@ -88,10 +86,10 @@ export const process = {
 };
 
 export const personas = {
-  kicker: draft('03 / USER PERSONAS', '03 / ПЕРСОНИ КОРИСТУВАЧІВ'),
+  kicker: added('03 / USER PERSONAS', '03 / ПЕРСОНИ КОРИСТУВАЧІВ'),
   title: { en: 'Two users. Two very different jobs.', uk: 'Двоє користувачів. Дві різні задачі.' },
-  painLabel: draft('PAIN POINT', 'БІЛЬ'),
-  goalLabel: draft('GOAL', 'ЦІЛЬ'),
+  painLabel: added('PAIN POINT', 'БІЛЬ'),
+  goalLabel: added('GOAL', 'ЦІЛЬ'),
   // `tone`: the colour of the square with the initials. `about`: age, role, city; only the role has a Ukrainian text.
   people: [
     {
@@ -126,7 +124,7 @@ export const personas = {
 };
 
 export const problem = {
-  kicker: draft('04 / PROBLEM DEFINITION', '04 / ВИЗНАЧЕННЯ ПРОБЛЕМИ'),
+  kicker: added('04 / PROBLEM DEFINITION', '04 / ВИЗНАЧЕННЯ ПРОБЛЕМИ'),
   title: { en: 'Four frictions standing between users and their goals.', uk: 'Чотири тертя між користувачами та їхніми цілями.' },
   frictions: [
     {

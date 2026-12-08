@@ -233,7 +233,7 @@
   },
   {
    "en": "≈1.5 s fixed · P0 fix from testing",
-   "uk": "≈1.5 с стабільно · виправлення P0 після тестування"
+   "uk": "≈1,5 с стабільно · виправлення P0 після тестування"
   },
   {
    "en": "LAW 03",
@@ -333,7 +333,7 @@
   },
   {
    "en": "4 lids = 4 times of day",
-   "uk": "4 кришки = 4 часи доби"
+   "uk": "4 кришки = 4 пори доби"
   },
   {
    "en": "LAW 08",
@@ -830,7 +830,7 @@
   },
   {
    "en": "EVENT LOG",
-   "uk": "ЛОГ ПОДІЙ"
+   "uk": "ЖУРНАЛ ПОДІЙ"
   },
   {
    "en": "events + timestamps + risk ratings. NO medication names, NO diagnoses.",

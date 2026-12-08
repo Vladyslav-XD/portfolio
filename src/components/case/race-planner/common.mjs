@@ -1,5 +1,5 @@
-// Small parts the Race Planner case page uses in many sections: its pictures, a text in an element of its own, the
-// kicker of a section, a number in its colour and the frame of a phone.
+// Small parts the Race Planner case page uses in many sections: its pictures, a text that may stay English on the
+// Ukrainian page, the kicker of a section, a number in its colour and the frame of a phone.
 
 import { html, attrs } from '../../../../build/lib/html.mjs';
 
@@ -12,9 +12,12 @@ export function picture(ctx, { file, alt, name, eager = false, extra = {} }) {
   return html`<img${attrs({ class: name, src: image.src, width: image.width, height: image.height, alt: ctx.t(alt), loading, decoding: 'async', draggable: 'false', ...extra })}>`;
 }
 
-/** A text in an element of its own. Every label of the page has Ukrainian since 8 Dec 2026, so none is marked. */
+/** lang="en" for a text that stays English on the Ukrainian page too (data: english(), the method name of 04). */
+const langOf = (ctx, text) => (text.lang && text.lang !== ctx.lang ? text.lang : null);
+
+/** A text in an element of its own, marked as English on the Ukrainian page when it stays English there. */
 export function say(ctx, tag, name, text) {
-  return html`<${tag} class="${name}">${ctx.t(text)}</${tag}>`;
+  return html`<${tag}${attrs({ class: name, lang: langOf(ctx, text) })}>${ctx.t(text)}</${tag}>`;
 }
 
 /**

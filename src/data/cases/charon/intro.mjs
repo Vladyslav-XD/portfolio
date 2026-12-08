@@ -3,9 +3,8 @@
 
 export const same = (text) => ({ en: text, uk: text });
 // An image description or hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild
-// step 4), approved by Vlad on 8 Dec 2026 (the fixture lists it). New copy that still waits for his proofread is draft().
+// step 4), approved by Vlad on 8 Dec 2026 (the fixture lists it), the frame's name with it.
 export const added = (en, uk) => ({ en, uk });
-const draft = (en, uk) => ({ en, uk });
 
 /** The live concept site, embedded in the hero as on the legacy page (Vlad's decision 7 of rebuild step 4). */
 export const LIVE_SITE = 'https://charon-beta.vercel.app/';
@@ -30,7 +29,7 @@ export const hero = {
   live: { en: 'LIVE · SCROLL, HOVER OR TAP, ADD TO CART', uk: 'ЖИВИЙ САЙТ · СКРОЛЬ, НАВОДЬ АБО ТИЦЯЙ, ДОДАВАЙ У КОШИК' },
   open: { en: 'OPEN FULL SITE ↗', uk: 'ВІДКРИТИ САЙТ ↗' },
   // The frame's name (its title). The legacy page had it in English only.
-  frame: draft('CHARON — live concept site', 'CHARON: живий сайт концепту'),
+  frame: added('CHARON — live concept site', 'CHARON: живий сайт концепту'),
 };
 
 export const brief = {

@@ -3,13 +3,9 @@
 // keeps them. The legacy page has no meta description: casePage takes the work row's (decision 4).
 
 const same = (text) => ({ en: text, uk: text });
-// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
-// approved by Vlad on 8 Dec 2026.
-const added = (en, uk) => ({ en, uk });
-
-// New Ukrainian for a label the legacy page had in English on both pages (Vlad's answer of 8 Dec 2026): a draft until he
-// has proofread it, then added().
-export const draft = (en, uk) => ({ en, uk });
+// An image description the legacy page had in English only, or a label it had in English on both pages (Vlad's answer
+// of 8 Dec 2026): its Ukrainian is new copy (rebuild step 4), approved by Vlad on 8 Dec 2026.
+export const added = (en, uk) => ({ en, uk });
 
 export const meta = {
   title: { en: 'Bookworm Community — Case Study · Vlad Filon', uk: 'Bookworm Community · Кейс · Влад Філон' },
@@ -33,7 +29,7 @@ export const hero = {
 };
 
 export const overview = {
-  kicker: draft('00 / PRODUCT OVERVIEW', '00 / ОГЛЯД ПРОДУКТУ'),
+  kicker: added('00 / PRODUCT OVERVIEW', '00 / ОГЛЯД ПРОДУКТУ'),
   title: { en: 'A joyful place where kids fall in love with reading.', uk: 'Радісне місце, де діти закохуються в читання.' },
   text: {
     en: 'Bookworm Community is a book-discovery community built for children aged 7–12. It’s where kids recommend, rate and discuss books they’ve read — with age-tuned picks, a colourful shelf of their own and a safe space to share reviews with friends, all under gentle parental oversight. (The reading itself happens off-screen — here they find, log and talk about books.)',
@@ -47,13 +43,13 @@ export const overview = {
 };
 
 export const problem = {
-  kicker: draft('01 / THE PROBLEM', '01 / ПРОБЛЕМА'),
+  kicker: added('01 / THE PROBLEM', '01 / ПРОБЛЕМА'),
   title: { en: 'Reading apps aren’t built for young readers.', uk: 'Застосунки для читання не створені для юних читачів.' },
   text: {
     en: 'Most reading platforms are designed for adults — dense catalogues, e-commerce flows and grown-up reviews. Children find them confusing and unsafe, while parents worry about privacy, screen time and who their kids talk to. Young readers need a space that feels like play, keeps them safe, and gently builds the habit of reading.',
     uk: 'Більшість платформ для читання створені для дорослих — переобтяжені каталоги, е-комерція та «дорослі» відгуки. Дітям у них незрозуміло й небезпечно, а батьки переживають за приватність, екранний час і те, з ким спілкується дитина. Юним читачам потрібен простір, що відчувається як гра, береже їх і м’яко формує звичку читати.',
   },
-  goalsLabel: draft('01 / GOALS', '01 / ЦІЛІ'),
+  goalsLabel: added('01 / GOALS', '01 / ЦІЛІ'),
   goals: [
     { en: 'Make discovery feel like play, tuned to a child’s age and interests.', uk: 'Зробити пошук грою, підлаштованою під вік та інтереси дитини.' },
     { en: 'Design a friendly, colourful interface a 7-year-old can navigate alone.', uk: 'Створити дружній барвистий інтерфейс, у якому впорається й семирічна дитина.' },

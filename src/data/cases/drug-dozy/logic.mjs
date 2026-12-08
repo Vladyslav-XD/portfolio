@@ -1,15 +1,15 @@
 // Drug Dozy case page: 03 State logic and 04 Physical prototype. Texts are the legacy page's, word for word; a plain
 // string is English on both pages (a state, a part, a value), as on the legacy page.
 
-// New Ukrainian for a label the legacy page had in English on both pages (Vlad's answer of 8 Dec 2026): a draft until he
-// has proofread it, then added().
-const draft = (en, uk) => ({ en, uk });
+// New Ukrainian for a label the legacy page had in English on both pages (Vlad's answer of 8 Dec 2026), approved by
+// him that day.
+const added = (en, uk) => ({ en, uk });
 
 // The colour of each state: its square in the list, its ring in the demo and in the scenario frames.
 // grey · yellow · blue · purple · green · red · sky.
 
 export const logic = {
-  kicker: draft('03 / STATE LOGIC', '03 / ЛОГІКА СТАНІВ'),
+  kicker: added('03 / STATE LOGIC', '03 / ЛОГІКА СТАНІВ'),
   title: { en: 'Twelve states. Rules first, AI only for the grey zone.', uk: 'Дванадцять станів. Спершу правила, AI — лише для сірої зони.' },
   // The main path, then its three branches.
   flow: ['IDLE', 'REMINDER_PENDING', 'GUIDED_OPEN'],
@@ -61,7 +61,7 @@ export const logic = {
 };
 
 export const prototype = {
-  kicker: draft('04 / PHYSICAL PROTOTYPE', '04 / ФІЗИЧНИЙ ПРОТОТИП'),
+  kicker: added('04 / PHYSICAL PROTOTYPE', '04 / ФІЗИЧНИЙ ПРОТОТИП'),
   title: { en: 'The organiser as a physical object.', uk: 'Органайзер як фізичний об’єкт.' },
   // Parts in two cards; `tone` colours the part's name (blue, yellow, or muted for an optional part).
   sensors: {

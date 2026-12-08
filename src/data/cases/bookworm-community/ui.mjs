@@ -1,16 +1,13 @@
 // Bookworm Community case page: 09 (the style guide), 10 (user testing), 11 (the key screens), the call to action and
 // the next project. The legacy page's texts, word for word, in both languages. The labels and the type specimen's
-// names the legacy page had in English only got Ukrainian on 8 Dec 2026 (Vlad's answer; draft() until his proofread).
+// names the legacy page had in English only got Ukrainian on 8 Dec 2026 (Vlad's answer; approved that day).
 
-import { draft } from './intro.mjs';
+import { added } from './intro.mjs';
 
 const same = (text) => ({ en: text, uk: text });
-// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
-// approved by Vlad on 8 Dec 2026.
-const added = (en, uk) => ({ en, uk });
 
 export const style = {
-  kicker: draft('09 / STYLE GUIDE', '09 / СТАЙЛГАЙД'),
+  kicker: added('09 / STYLE GUIDE', '09 / СТАЙЛГАЙД'),
   note: { en: 'The UI section opens with the system that holds it together', uk: 'Розділ UI відкривається системою, що його тримає' },
   title: { en: 'A warm system, built for young eyes.', uk: 'Тепла система — для юних очей.' },
   lead: {
@@ -28,16 +25,16 @@ export const style = {
     uk: 'Чому теплі тони для дитячого сайту читання? Теплі коричневі й медові відтінки відсилають до казок, бібліотек і читання вголос — це безпека й комфорт. Холодні сині чи стерильно-білий читаються як «додаток» чи «контрольна»; тепло — це гра й причетність, що кличе дитину повертатися.',
   },
   type: {
-    label: draft('TYPEFACE', 'ШРИФТ'),
+    label: added('TYPEFACE', 'ШРИФТ'),
     sample: 'Aa',
     face: 'Roboto',
     about: { en: 'Rounded, highly legible, friendly — easy for new readers.', uk: 'Округлий, дуже читабельний, дружній — легкий для початківців.' },
     // kind: the specimen's look (h1, h2, body, button).
     scale: [
-      { kind: 'h1', name: draft('Heading 1', 'Заголовок 1'), size: '24 / 36' },
-      { kind: 'h2', name: draft('Heading 2', 'Заголовок 2'), size: '20 / 28' },
+      { kind: 'h1', name: added('Heading 1', 'Заголовок 1'), size: '24 / 36' },
+      { kind: 'h2', name: added('Heading 2', 'Заголовок 2'), size: '20 / 28' },
       { kind: 'body', name: { en: 'Body — Regular', uk: 'Основний' }, size: '16 / 24' },
-      { kind: 'button', name: draft('Button', 'Кнопка'), size: '16 / 24' },
+      { kind: 'button', name: added('Button', 'Кнопка'), size: '16 / 24' },
     ],
   },
   components: {
@@ -50,7 +47,7 @@ export const style = {
 };
 
 export const testing = {
-  kicker: draft('10 / USER TESTING & ITERATION', '10 / ТЕСТУВАННЯ З КОРИСТУВАЧАМИ ТА ІТЕРАЦІЇ'),
+  kicker: added('10 / USER TESTING & ITERATION', '10 / ТЕСТУВАННЯ З КОРИСТУВАЧАМИ ТА ІТЕРАЦІЇ'),
   title: { en: 'Testing turned feedback into fixes.', uk: 'Тестування перетворило фідбек на правки.' },
   lead: {
     en: 'Testing sessions probed navigation, readability and access to core features. Each issue became a targeted change — here are the ones that mattered most.',
@@ -67,7 +64,7 @@ export const testing = {
 
 // tone: the label's colour (red, blue, ink) or the colour of the line under it (amber, green, magenta; K5).
 export const screens = {
-  kicker: draft('11 / KEY SCREENS', '11 / КЛЮЧОВІ ЕКРАНИ'),
+  kicker: added('11 / KEY SCREENS', '11 / КЛЮЧОВІ ЕКРАНИ'),
   note: { en: 'Shown in the product’s own visual language', uk: 'У власній візуальній мові продукту' },
   title: { en: 'The product, screen by screen.', uk: 'Продукт, екран за екраном.' },
   list: [

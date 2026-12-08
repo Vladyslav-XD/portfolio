@@ -9,12 +9,12 @@ const EVENT = {
   reason: 'wrong_slot_and_unusual_sequence', action: 'RISK_WARNING', fallback: false,
 };
 
-// New Ukrainian for a label the legacy page had in English on both pages (Vlad's answer of 8 Dec 2026): a draft until he
-// has proofread it, then added().
-const draft = (en, uk) => ({ en, uk });
+// New Ukrainian for a label the legacy page had in English on both pages (Vlad's answer of 8 Dec 2026), approved by
+// him that day.
+const added = (en, uk) => ({ en, uk });
 
 export const ai = {
-  kicker: draft('05 / AI ROLE & ARCHITECTURE', '05 / РОЛЬ AI ТА АРХІТЕКТУРА'),
+  kicker: added('05 / AI ROLE & ARCHITECTURE', '05 / РОЛЬ AI ТА АРХІТЕКТУРА'),
   title: { en: 'The AI has a limited, justified role. It rates behaviour — it never reads medicine.', uk: 'AI має обмежену, обґрунтовану роль. Він оцінює поведінку — а не читає медицину.' },
   lead: {
     en: 'Its input is a short structured event (expected slot, opened slot, time delta, opens in 10 min, whether there was a miss); its output is one of three verdicts with a confidence and a reason. Rule gates run BEFORE the AI; it only runs when the case isn’t trivially right or wrong. On low confidence it asks the person — it never secretly decides.',
@@ -28,13 +28,13 @@ export const ai = {
   architecture: {
     label: { en: 'ARCHITECTURE — EDGE-FIRST', uk: 'АРХІТЕКТУРА — EDGE-FIRST' },
     note: { en: '“Edge” means the logic runs on the device itself — locally and offline — instead of in the cloud.', uk: '«Edge» означає, що логіка працює на самому пристрої — локально й офлайн — а не в хмарі.' },
-    edge: { name: draft('EDGE LEVEL', 'РІВЕНЬ EDGE'), text: { en: 'RTC trigger · reed reading · LED/buzzer feedback · SAFE_MODE (rule-only) · local event log', uk: 'RTC-тригер · зчитування reed · фідбек LED/buzzer · SAFE_MODE (лише правила) · локальний лог' } },
+    edge: { name: added('EDGE LEVEL', 'РІВЕНЬ EDGE'), text: { en: 'RTC trigger · reed reading · LED/buzzer feedback · SAFE_MODE (rule-only) · local event log', uk: 'RTC-тригер · зчитування reed · фідбек LED/buzzer · SAFE_MODE (лише правила) · локальний лог' } },
     both: '⇅',
-    level: { name: draft('AI LEVEL', 'РІВЕНЬ AI'), text: { en: 'lightweight classifier · local or Node-RED/Python · normal/risky/uncertain + confidence + reason · runs after the gates', uk: 'легкий класифікатор · локально або Node-RED/Python · normal/risky/uncertain + впевненість + причина · після гейтів' } },
+    level: { name: added('AI LEVEL', 'РІВЕНЬ AI'), text: { en: 'lightweight classifier · local or Node-RED/Python · normal/risky/uncertain + confidence + reason · runs after the gates', uk: 'легкий класифікатор · локально або Node-RED/Python · normal/risky/uncertain + впевненість + причина · після гейтів' } },
     down: '↓',
     outputs: [
-      { name: draft('EVENT LOG', 'ЛОГ ПОДІЙ'), text: { en: 'events + timestamps + risk ratings. NO medication names, NO diagnoses.', uk: 'події + час + оцінки ризику. БЕЗ назв ліків, БЕЗ діагнозів.' } },
-      { name: draft('CAREGIVER', 'ДОГЛЯДАЛЬНИЦЯ'), text: { en: 'push only for MISSED_DOSE / repeated RISK — not every dose.', uk: 'push лише для MISSED_DOSE / повторного RISK — не кожна доза.' } },
+      { name: added('EVENT LOG', 'ЖУРНАЛ ПОДІЙ'), text: { en: 'events + timestamps + risk ratings. NO medication names, NO diagnoses.', uk: 'події + час + оцінки ризику. БЕЗ назв ліків, БЕЗ діагнозів.' } },
+      { name: added('CAREGIVER', 'ДОГЛЯДАЛЬНИЦЯ'), text: { en: 'push only for MISSED_DOSE / repeated RISK — not every dose.', uk: 'push лише для MISSED_DOSE / повторного RISK — не кожна доза.' } },
     ],
   },
   contract: {
@@ -59,7 +59,7 @@ export const ai = {
 const partly = { en: 'partly', uk: 'частково' };
 
 export const testing = {
-  kicker: draft('07 / TESTING & EVALUATION', '07 / ТЕСТУВАННЯ ТА ОЦІНКА'),
+  kicker: added('07 / TESTING & EVALUATION', '07 / ТЕСТУВАННЯ ТА ОЦІНКА'),
   title: { en: 'Usability test with 3 people — no explanations given.', uk: 'Юзабіліті-тест з 3 людьми — без жодних пояснень.' },
   lead: { en: 'Each participant got 4 tasks (normal intake, wrong compartment, repeat, offline) and had to act with no instruction. I recorded success, time, errors, repeats and whether they understood the state.', uk: 'Кожен учасник отримав 4 задачі (звичайний прийом, не той відсік, повтор, офлайн) і мав діяти без інструкції. Я фіксував успіх, час, помилки, повтори й чи зрозумів стан.' },
   columns: [
@@ -78,7 +78,7 @@ export const testing = {
     { name: 'Sashko', success: '3/4', tone: 'yellow', time: '~18 s', wrong: '2', repeats: '1', understood: partly, confidence: '3' },
   ],
   jitter: {
-    label: draft('LATENCY · JITTER · CONSISTENCY', 'ЗАТРИМКА · JITTER · СТАБІЛЬНІСТЬ'),
+    label: added('LATENCY · JITTER · CONSISTENCY', 'ЗАТРИМКА · JITTER · СТАБІЛЬНІСТЬ'),
     text: { en: 'A ~1.5 s average delay is fine on its own. The key thing: when RISK_EVALUATION occasionally took longer, people started pressing again. It’s not the average but the variability of response (jitter) that most destroys the sense of control — so the evaluation time must stay steady, even if that means showing progress.', uk: 'Середня затримка ~1.5 с сама по собі нормальна. Головне: коли RISK_EVALUATION часом тривала довше, люди починали тиснути знову. Руйнує відчуття контролю не середнє, а варіативність відгуку (jitter) — тож час оцінки має лишатися сталим, навіть ціною показу прогресу.' },
   },
   insights: {

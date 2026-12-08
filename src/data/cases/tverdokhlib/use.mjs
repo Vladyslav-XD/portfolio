@@ -1,7 +1,7 @@
 // Tverdokhlib Running Team case page: 08 backgrounds and misuse, 09 applications, the call to action and the next
 // project. Texts are the legacy page's, word for word, in both languages.
 
-import { added, draft } from './intro.mjs';
+import { added } from './intro.mjs';
 
 /** The emblem on the four backgrounds (the teal-filled badge on chalk, design fixes E24; the badge without its
     shadow on teal and ink, E14), then the four misuses. A misuse on chalk shows the teal-filled badge too; the one on
@@ -19,7 +19,7 @@ export const rules = {
     ],
     // Rewritten to match the cells after design fixes E24 (Vlad's answer of 8 Dec 2026); the legacy note said "Full
     // colour on light and on the lane orange". New copy, waiting for his proofread.
-    note: draft('The teal badge on chalk; full colour on the lane orange; the reversed badge on teal and ink. Always keep strong contrast.', 'Бірюзовий бейдж на крейді; повний колір на помаранчі; реверсний бейдж на бірюзі та чорному. Завжди тримай контраст.'),
+    note: added('The teal badge on chalk; full colour on the lane orange; the reversed badge on teal and ink. Always keep strong contrast.', 'Бірюзовий бейдж на крейді; повнокольорова емблема на помаранчі ліній; реверсний бейдж на бірюзі та чорному. Завжди тримай сильний контраст.'),
   },
   misuse: {
     label: { en: 'DON’T', uk: 'НЕ МОЖНА' },

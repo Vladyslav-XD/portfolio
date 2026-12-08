@@ -3,12 +3,12 @@
 // English on both pages, as on the legacy page. The page's script (src/scripts/case/drug-dozy-demo.js) reads the same
 // texts, so the page shows the demo's first state before the script runs, and without it.
 
-// New Ukrainian for a label the legacy page had in English on both pages (Vlad's answer of 8 Dec 2026): a draft until he
-// has proofread it, then added().
-const draft = (en, uk) => ({ en, uk });
+// New Ukrainian for a label the legacy page had in English on both pages (Vlad's answer of 8 Dec 2026), approved by
+// him that day.
+const added = (en, uk) => ({ en, uk });
 
 export const demo = {
-  kicker: draft('06 / INTERACTIVE PROTOTYPE', '06 / ІНТЕРАКТИВНИЙ ПРОТОТИП'),
+  kicker: added('06 / INTERACTIVE PROTOTYPE', '06 / ІНТЕРАКТИВНИЙ ПРОТОТИП'),
   title: { en: 'Click — the state machine really runs.', uk: 'Клікай — стейт-машина справді працює.' },
   lead: { en: 'Pick the active time of day, fire the reminder and open a compartment. The verdict and confidence are computed deterministically by the rules above. Try the five scenarios in the hints.', uk: 'Обери активний час доби, запусти нагадування й відкрий відсік. Вердикт і впевненість рахуються детерміновано за правилами вище. Спробуй п’ять сценаріїв із підказок.' },
   // `tone`: the colour of the hint's top edge and label.

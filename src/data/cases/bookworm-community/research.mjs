@@ -1,10 +1,10 @@
 // Bookworm Community case page: 02 (the research), 03 (the two personas), 04 (jobs to be done) and the band "Safety by
 // design". The legacy page's texts, word for word, in both languages. The texts the legacy page showed in English on
 // its Ukrainian page too (the kickers, two devices, the personas' details, the people's names) got Ukrainian on
-// 8 Dec 2026 (Vlad's answer; draft() until his proofread). The method name "04 / JOBS TO BE DONE" stays English,
+// 8 Dec 2026 (Vlad's answer; approved that day). The method name "04 / JOBS TO BE DONE" stays English,
 // marked lang="en".
 
-import { draft } from './intro.mjs';
+import { added } from './intro.mjs';
 
 const same = (text) => ({ en: text, uk: text });
 /** A text the legacy page shows in English in both languages: marked lang="en" on the Ukrainian page. */
@@ -14,7 +14,7 @@ const english = (text) => ({ ...same(text), english: true });
 const bar = (label, width) => ({ label, width });
 
 export const research = {
-  kicker: draft('02 / USER RESEARCH', '02 / ДОСЛІДЖЕННЯ КОРИСТУВАЧІВ'),
+  kicker: added('02 / USER RESEARCH', '02 / ДОСЛІДЖЕННЯ КОРИСТУВАЧІВ'),
   title: { en: 'I researched with both kids and their parents.', uk: 'Я досліджував і дітей, і їхніх батьків.' },
   lead: {
     en: 'A survey of 25 families, plus interviews with children (7–12) and their parents, captured how kids find books today — and what parents need to feel safe letting them explore online.',
@@ -23,22 +23,22 @@ export const research = {
   // Three bars each, in red, yellow and blue.
   charts: [
     { label: { en: 'HOW OFTEN KIDS READ', uk: 'ЯК ЧАСТО ЧИТАЮТЬ ДІТИ' }, bars: [bar({ en: 'Daily', uk: 'Щодня' }, 90), bar({ en: 'Weekly', uk: 'Щотижня' }, 62), bar({ en: 'Occasionally', uk: 'Інколи' }, 40)] },
-    { label: { en: 'DEVICE KIDS USE', uk: 'ПРИСТРІЙ ДИТИНИ' }, bars: [bar(draft('Tablet', 'Планшет'), 88), bar({ en: 'Phone', uk: 'Телефон' }, 55), bar(draft('Computer', 'Комп’ютер'), 42)] },
+    { label: { en: 'DEVICE KIDS USE', uk: 'ПРИСТРІЙ ДИТИНИ' }, bars: [bar(added('Tablet', 'Планшет'), 88), bar({ en: 'Phone', uk: 'Телефон' }, 55), bar(added('Computer', 'Комп’ютер'), 42)] },
     { label: { en: 'HOW KIDS FIND BOOKS', uk: 'ЯК ДІТИ ЗНАХОДЯТЬ КНИЖКИ' }, bars: [bar({ en: 'Parents & teachers', uk: 'Батьки й вчителі' }, 84), bar({ en: 'School library', uk: 'Шкільна бібліотека' }, 58), bar({ en: 'Friends at school', uk: 'Друзі у школі' }, 46)] },
     { label: { en: 'PREFERRED FORMAT', uk: 'ФОРМАТ ЧИТАННЯ' }, bars: [bar({ en: 'Print books', uk: 'Паперові' }, 82), bar({ en: 'E-books', uk: 'Е-книги' }, 64), bar({ en: 'Audiobooks', uk: 'Аудіокниги' }, 38)] },
   ],
   note: { en: 'Relative preference across surveyed families · n = 25', uk: 'Відносні вподобання серед опитаних родин · n = 25' },
   // who: the name as the legacy page writes it in both languages, then the role.
   quotes: [
-    { text: { en: '“She loves stories, but I worry about what she finds online. I need to see what she reads and who she talks to.”', uk: '«Вона обожнює історії, але я хвилююся, що вона знайде онлайн. Мені треба бачити, що вона читає і з ким спілкується.»' }, who: draft('Olena', 'Олена'), role: { en: 'Parent', uk: 'Мама' } },
-    { text: { en: '“I want my own bookshelf with cool covers — and a badge every time I finish a book!”', uk: '«Хочу власну поличку з класними обкладинками — і бейдж щоразу, як дочитаю книжку!»' }, who: draft('Sofia, 9', 'Софія, 9'), role: { en: 'Young reader', uk: 'Юна читачка' } },
-    { text: { en: '“If it’s safe and helps her learn without nagging, I’m happy to let her explore on her own.”', uk: '«Якщо це безпечно й допомагає їй вчитися без нудних повчань — я радо відпущу її досліджувати самій.»' }, who: draft('Marko', 'Марко'), role: { en: 'Parent', uk: 'Тато' } },
-    { text: { en: '“I like talking about books with my friends — but only my friends.”', uk: '«Люблю говорити про книжки з друзями — але тільки з друзями.»' }, who: draft('Danylo, 11', 'Данило, 11'), role: { en: 'Young reader', uk: 'Юний читач' } },
+    { text: { en: '“She loves stories, but I worry about what she finds online. I need to see what she reads and who she talks to.”', uk: '«Вона обожнює історії, але я хвилююся, що вона знайде онлайн. Мені треба бачити, що вона читає і з ким спілкується.»' }, who: added('Olena', 'Олена'), role: { en: 'Parent', uk: 'Мама' } },
+    { text: { en: '“I want my own bookshelf with cool covers — and a badge every time I finish a book!”', uk: '«Хочу власну поличку з класними обкладинками — і бейдж щоразу, як дочитаю книжку!»' }, who: added('Sofia, 9', 'Софія, 9'), role: { en: 'Young reader', uk: 'Юна читачка' } },
+    { text: { en: '“If it’s safe and helps her learn without nagging, I’m happy to let her explore on her own.”', uk: '«Якщо це безпечно й допомагає їй вчитися без нудних повчань — я радо відпущу її досліджувати самій.»' }, who: added('Marko', 'Марко'), role: { en: 'Parent', uk: 'Тато' } },
+    { text: { en: '“I like talking about books with my friends — but only my friends.”', uk: '«Люблю говорити про книжки з друзями — але тільки з друзями.»' }, who: added('Danylo, 11', 'Данило, 11'), role: { en: 'Young reader', uk: 'Юний читач' } },
   ],
 };
 
 export const personas = {
-  kicker: draft('03 / USER PERSONAS', '03 / ПЕРСОНИ КОРИСТУВАЧІВ'),
+  kicker: added('03 / USER PERSONAS', '03 / ПЕРСОНИ КОРИСТУВАЧІВ'),
   title: { en: 'Two people decide: the child and the parent.', uk: 'Рішення ухвалюють двоє: дитина і батьки.' },
   lead: {
     en: 'A child is the everyday user, but a parent grants access and trust. I designed for both — the explorer and the gatekeeper. Hover a card to bring it forward.',
@@ -48,9 +48,9 @@ export const personas = {
   cards: [
     {
       tone: 'child',
-      letter: draft('S', 'С'),
-      name: draft('Sofia Koval', 'Софія Коваль'),
-      about: draft('9 · 3rd grade · Kyiv', '9 · 3-й клас · Київ'),
+      letter: added('S', 'С'),
+      name: added('Sofia Koval', 'Софія Коваль'),
+      about: added('9 · 3rd grade · Kyiv', '9 · 3-й клас · Київ'),
       role: { en: 'THE YOUNG READER', uk: 'ЮНА ЧИТАЧКА' },
       quote: { en: '“I want my own shelf with cool covers — and to read more books than my best friend!”', uk: '«Хочу власну поличку з класними обкладинками — і прочитати більше книжок, ніж моя найкраща подруга!»' },
       meter: { label: { en: 'BOOKS REVIEWED', uk: 'ВІДГУКІВ НАПИСАНО' }, count: '12', unit: { en: 'books', uk: 'книжок' }, width: 80 },
@@ -61,9 +61,9 @@ export const personas = {
     },
     {
       tone: 'parent',
-      letter: draft('O', 'О'),
-      name: draft('Olena Koval', 'Олена Коваль'),
-      about: draft('36 · HR manager · Sofia’s mum', '36 · HR-менеджерка · мама Софії'),
+      letter: added('O', 'О'),
+      name: added('Olena Koval', 'Олена Коваль'),
+      about: added('36 · HR manager · Sofia’s mum', '36 · HR-менеджерка · мама Софії'),
       role: { en: 'THE GATEKEEPER', uk: '«ВОРОТАР»' },
       quote: { en: '“I want her to love reading — but I need to know it’s safe and not just more screen time.”', uk: '«Хочу, щоб вона полюбила читати — але мені треба знати, що це безпечно й не просто ще один екран.»' },
       meter: { label: { en: 'TRUST IN APP (BEFORE → AFTER)', uk: 'ДОВІРА (ДО → ПІСЛЯ)' }, value: { en: 'high', uk: 'висока' }, width: 88 },
