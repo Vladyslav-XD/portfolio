@@ -52,7 +52,7 @@ The eleven Ukrainian titles (the English ones are the legacy pages', unchanged):
 
 Changed texts on Mocktail Finder (decision J11): "LIVE ON THE APP STORE · 1.2" / «ВЖЕ В APP STORE · 1.2»; the tile "3 · APP STORE RELEASES: 1.0 · 1.1 · 1.2" / «3 · РЕЛІЗИ В APP STORE: 1.0 · 1.1 · 1.2».
 
-Image descriptions and hidden names the legacy pages had in English only (`draft()` in the data; the Ukrainian is new, 148 texts; Drug Dozy has none). Where a line shows only Ukrainian, the English is the legacy text or a name.
+Image descriptions and hidden names the legacy pages had in English only (`draft()` in the data; the Ukrainian is new, 145 texts; Drug Dozy has none). Where a line shows only Ukrainian, the English is the legacy text or a name.
 
 Mocktail Finder (18):
 - Mocktail Finder launch screen → Сплеш застосунку Mocktail Finder
