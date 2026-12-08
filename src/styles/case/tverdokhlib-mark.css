@@ -1,0 +1,231 @@
+/* Tverdokhlib case page: 03 the anatomy of the mark and 04 clear space and minimum size, in the legacy page's look.
+   The emblem on chalk is the teal-filled badge (design fixes E24). K5: the numbers on teal are white and on orange
+   black; the sizes of the clear-space drawing are ink and black (teal had 4:1 on the surface, 4.5:1 on chalk at 11 px). */
+
+/* 03: the emblem with a dot on each part, beside a card for each part. */
+.trt-anatomy .trt-title { margin-bottom: 8px; }
+.trt-anatomy__grid {
+  display: grid;
+  grid-template-columns: .82fr 1.18fr;
+  gap: 54px;
+  align-items: center;
+}
+.trt-anatomy__grid > * { min-width: 0; }
+.trt-anatomy__emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+  padding: 42px;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--trt-chalk);
+  --focus-colour: var(--focus-on-light);
+}
+.trt-anatomy__image {
+  display: block;
+  width: auto;
+  height: 400px;
+  max-height: 100%;
+}
+/* A dot is 24 px, in a 44 px button around it; its middle is where the legacy page's dot was. */
+.trt-anatomy__dot {
+  position: absolute;
+  width: var(--target);
+  height: var(--target);
+  margin: -10px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  cursor: pointer;
+}
+.trt-anatomy__dot::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--trt-chalk);
+  border-radius: var(--radius-round);
+  background: var(--trt-dot);
+  box-shadow: 0 2px 8px var(--veil-35);
+}
+.trt-anatomy__dot--name { left: 50%; top: 9%; --trt-dot: var(--blue); }
+.trt-anatomy__dot--track { left: 75%; top: 27%; --trt-dot: var(--trt-orange); }
+.trt-anatomy__dot--finish { left: 50%; top: 51%; --trt-dot: var(--black); }
+.trt-anatomy__dot--since { left: 85%; top: 53%; --trt-dot: var(--trt-teal); }
+.trt-anatomy__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+.trt-anatomy__card {
+  display: flex;
+  gap: var(--space-20);
+  align-items: flex-start;
+  padding: var(--space-20) var(--space-22);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--surface);
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+.trt-anatomy__number {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: var(--cream);
+  font-size: 18px;
+  transition: transform .2s;
+}
+.trt-anatomy__number--blue { background: var(--blue); }
+.trt-anatomy__number--orange { background: var(--trt-orange); color: var(--black); }
+.trt-anatomy__number--ink { background: var(--black); }
+.trt-anatomy__number--teal { background: var(--trt-teal); color: var(--trt-white); }
+.trt-anatomy__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -.01em;
+}
+.trt-anatomy__text {
+  margin: 5px 0 0;
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+/* A linked part (data-on, scripts/case/tverdokhlib.js): its dot grows, its card moves out, the other cards fade. */
+.trt-anatomy__grid[data-on] .trt-anatomy__card { opacity: .4; }
+.trt-anatomy__grid[data-on="name"] .trt-anatomy__dot--name::before,
+.trt-anatomy__grid[data-on="track"] .trt-anatomy__dot--track::before,
+.trt-anatomy__grid[data-on="finish"] .trt-anatomy__dot--finish::before,
+.trt-anatomy__grid[data-on="since"] .trt-anatomy__dot--since::before {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 6px var(--trt-shade-12), 0 2px 8px var(--veil-35);
+}
+.trt-anatomy__grid[data-on="name"] .trt-anatomy__card[data-region="name"],
+.trt-anatomy__grid[data-on="track"] .trt-anatomy__card[data-region="track"],
+.trt-anatomy__grid[data-on="finish"] .trt-anatomy__card[data-region="finish"],
+.trt-anatomy__grid[data-on="since"] .trt-anatomy__card[data-region="since"] {
+  opacity: 1;
+  transform: translateX(6px);
+  box-shadow: 0 8px 22px var(--trt-shade-12);
+}
+.trt-anatomy__grid[data-on="name"] [data-region="name"] .trt-anatomy__number,
+.trt-anatomy__grid[data-on="track"] [data-region="track"] .trt-anatomy__number,
+.trt-anatomy__grid[data-on="finish"] [data-region="finish"] .trt-anatomy__number,
+.trt-anatomy__grid[data-on="since"] [data-region="since"] .trt-anatomy__number { transform: scale(1.12); }
+
+/* 04: the emblem and the compact mark on a grid of modules, the runner figure measuring the margins. */
+.trt-space .trt-title {
+  max-width: 820px;
+  margin-bottom: 8px;
+}
+.trt-space__lead {
+  max-width: 820px;
+  margin-bottom: 30px;
+}
+.trt-space__panels {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.trt-space__panels > * { min-width: 0; }
+.trt-space__panel {
+  padding: 36px;
+  background: var(--surface);
+}
+.trt-space__grid {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  margin: 24px auto 0;
+  border: 1px solid var(--hair);
+  background-color: var(--trt-chalk);
+  background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+  background-size: 25% 25%;
+}
+.trt-space__grid--compact {
+  max-width: 300px;
+  background-size: 33.333% 33.333%;
+}
+.trt-space__module,
+.trt-space__box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trt-space__grid--primary .trt-space__module--top { left: 25%; right: 25%; top: 0; height: 25%; }
+.trt-space__grid--primary .trt-space__module--side { left: 0; top: 37.5%; width: 25%; height: 25%; }
+.trt-space__grid--compact .trt-space__module--top { left: 33.333%; right: 33.333%; top: 0; height: 33.333%; }
+.trt-space__grid--compact .trt-space__module--side { left: 0; top: 33.333%; width: 33.333%; height: 33.333%; }
+.trt-space__figure {
+  width: auto;
+  height: 100%;
+  opacity: .5;
+}
+.trt-space__module--side .trt-space__figure { transform: rotate(-90deg); }
+.trt-space__box {
+  inset: 25%;
+  border: var(--rule-hair) dashed var(--blue);
+}
+.trt-space__grid--compact .trt-space__box { inset: 33.333%; }
+.trt-space__emblem {
+  width: auto;
+  height: 94%;
+}
+.trt-space__grid--compact .trt-space__emblem { height: 100%; }
+.trt-space__x,
+.trt-space__size,
+.trt-space__min {
+  position: absolute;
+  font-size: var(--text-12);
+}
+.trt-space__x {
+  padding: 1px 6px;
+  transform: translate(-50%, -50%);
+  background: var(--surface);
+  color: var(--blue-text);
+}
+.trt-space__x--top { left: 50%; top: 11.5%; }
+.trt-space__x--side { left: 11.5%; top: 50%; }
+.trt-space__grid--compact .trt-space__x--top { top: 16.666%; }
+.trt-space__line {
+  position: absolute;
+  background: var(--trt-teal);
+}
+.trt-space__line--width { left: 25%; right: 25%; bottom: 13%; height: 1px; }
+.trt-space__line--height { right: 13%; top: 25%; bottom: 25%; width: 1px; }
+.trt-space__size {
+  padding: 0 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.trt-space__size--width { left: 50%; bottom: 14.5%; transform: translateX(-50%); }
+.trt-space__size--height { right: 9.5%; top: 50%; transform: translateY(-50%) rotate(90deg); }
+.trt-space__min {
+  right: 13%;
+  bottom: 7%;
+  color: var(--black);
+}
+.trt-space__note {
+  margin: 18px 0 0;
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .trt-anatomy__grid,
+  .trt-space__panels { grid-template-columns: minmax(0, 1fr); }
+}

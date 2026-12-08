@@ -18,7 +18,7 @@ export const site = {
 };
 
 /** Pages that are not rebuilt yet (the case pages): each has one address for both languages. */
-const LEGACY_PAGES = ['mocktail-finder', 'charon', 'drug-dozy', 'coffee-audit', 'tverdokhlib', 'language-course', 'race-planner', 'bookworm-community', 'smart-school', 'my-eco-pharmacy'];
+const LEGACY_PAGES = ['mocktail-finder', 'charon', 'drug-dozy', 'coffee-audit', 'language-course', 'race-planner', 'bookworm-community', 'smart-school', 'my-eco-pharmacy'];
 export const legacyRoutes = Object.fromEntries(LEGACY_PAGES.map((id) => [id, `/${id}.html`]));
 
 /** Header navigation: the same items, in this order, in the laptop header and in the phone menu of every page. */

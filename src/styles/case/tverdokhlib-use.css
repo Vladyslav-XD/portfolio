@@ -1,0 +1,210 @@
+/* Tverdokhlib case page: 09 applications, the call to action and the next project, in the legacy page's look.
+   K5: the banner's place line and the call to action's kicker are black on the orange (the legacy page's pale orange
+   had 3:1); the social panel's small text is white on the teal; the next card's label is white on its teal hover. */
+
+/* The tee and the socks. */
+.trt-apply__photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.trt-apply__photo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+}
+.trt-apply__frame { overflow: hidden; }
+.trt-apply__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.trt-apply__caption {
+  padding: var(--space-16) var(--space-20);
+  border-top: var(--rule-hair) solid var(--rule);
+}
+
+/* The club's banner: the emblem and the name on the lane orange, a dashed seam inside, light and shade of the cloth. */
+.trt-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(28px, 3.8vw, 56px);
+  margin: 0;
+  padding: clamp(46px, 5.4vw, 82px) clamp(48px, 6vw, 96px);
+  overflow: hidden;
+  border: var(--rule-mid) solid var(--rule);
+  border-top: 0;
+  outline: 1px dashed var(--cream-40);
+  outline-offset: -16px;
+  background: var(--trt-orange);
+}
+.trt-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(96deg, var(--trt-fold) 0%, transparent 14%, transparent 50%, var(--trt-fold) 72%, transparent 88%, var(--trt-fold) 100%);
+  mix-blend-mode: multiply;
+}
+.trt-banner__emblem,
+.trt-banner__words {
+  position: relative;
+  z-index: 1;
+}
+/* As on the legacy page, the words take what room is left: on a phone the name runs past it and the banner cuts it. */
+.trt-banner__words { min-width: 0; }
+.trt-banner__emblem {
+  flex: none;
+  width: auto;
+  height: clamp(120px, 14vw, 180px);
+}
+.trt-banner__name {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: .92;
+  letter-spacing: -.01em;
+  color: var(--cream);
+}
+.trt-banner__place {
+  margin: 16px 0 0;
+  font-size: var(--text-13);
+  letter-spacing: .2em;
+  color: var(--black);
+}
+
+/* The profile on a phone, beside the social panel with the avatar at four sizes. */
+.trt-apply__social {
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  border-top: 0;
+  background: var(--rule);
+}
+.trt-apply__social > * { min-width: 0; }
+.trt-apply__phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: clamp(26px, 3.4vw, 44px) clamp(16px, 2.4vw, 32px);
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, var(--trt-room) 0%, var(--trt-room-edge) 100%);
+}
+.trt-apply__screen {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  filter: drop-shadow(0 26px 50px var(--veil-55));
+}
+.trt-social {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 3.2vw, 46px);
+  background: var(--trt-teal);
+  color: var(--cream);
+}
+.trt-social__label {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--trt-white);
+}
+.trt-social__title {
+  margin: 14px 0 0;
+  font-weight: 800;
+  font-size: clamp(22px, 2.4vw, 33px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.trt-social__text {
+  max-width: 440px;
+  margin: 14px 0 0;
+  font-weight: 500;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--trt-white);
+}
+.trt-social__ladder {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 2.4vw, 30px);
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--cream-20);
+}
+.trt-social__avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-10);
+}
+.trt-social__image {
+  display: block;
+  border-radius: var(--radius-round);
+  box-shadow: 0 0 0 2px var(--cream);
+  transition: transform .25s;
+}
+.trt-social__image--84 { width: 84px; height: 84px; }
+.trt-social__image--54 { width: 54px; height: 54px; }
+.trt-social__image--36 { width: 36px; height: 36px; }
+.trt-social__image--22 { width: 22px; height: 22px; }
+.trt-social__size {
+  font-size: var(--text-12);
+  letter-spacing: .08em;
+  color: var(--trt-white);
+}
+@media (hover: hover) {
+  .trt-social__image:hover { transform: scale(1.12); }
+}
+
+/* The call to action: the lane orange, a black square button, and no wipe (the legacy page had none). */
+.case-page--tverdokhlib .case-cta {
+  padding: clamp(56px, 6vw, 92px) clamp(20px, 5vw, 64px);
+  background: var(--trt-orange);
+  animation: none;
+}
+.case-page--tverdokhlib .case-cta__kicker { color: var(--black); }
+.case-page--tverdokhlib .case-cta__title { font-size: clamp(30px, 5vw, 66px); }
+.case-page--tverdokhlib .case-cta__start {
+  padding: var(--space-16) 30px;
+  border: var(--rule-mid) solid var(--black);
+  border-radius: 0;
+  background: var(--black);
+  color: var(--cream);
+  font-size: var(--text-15);
+}
+
+/* The next project: the card turns teal under the pointer. */
+.case-page--tverdokhlib .case-next { padding: clamp(48px, 5vw, 64px) clamp(20px, 5vw, 64px); }
+.case-page--tverdokhlib .case-next__card {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.case-page--tverdokhlib .case-next__name { margin-top: 6px; }
+@media (hover: hover) {
+  .case-page--tverdokhlib .case-next__card:hover {
+    border-color: var(--trt-teal);
+    background: var(--trt-teal);
+    color: var(--cream);
+  }
+  .case-page--tverdokhlib .case-next__card:hover .case-next__label { color: var(--trt-white); }
+}
+
+@media (max-width: 860px) {
+  .trt-apply__photos,
+  .trt-apply__social { grid-template-columns: minmax(0, 1fr); }
+}
