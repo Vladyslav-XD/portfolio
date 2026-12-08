@@ -1,0 +1,213 @@
+/* My Eco Pharmacy case page: 03 colour, 04 typography, 05 clear space and minimum size, 06 black and white, in the
+   legacy page's look. Grids of cells with 5 px rules between them; a cell on the brand's white keeps dark text in both
+   themes.
+   K5: on the green swatch the hex and the line are pure black, on the orange one black and its name the brand's white
+   (cream held 2.92:1); the specimen's letters and the tag on chalk are the light theme's muted grey in both themes;
+   the labels of section 05 are black after an orange square, the size under the smallest logo after a green one. */
+
+/* 03: three swatches; a click copies the hex (scripts/case/my-eco-pharmacy.js). */
+.mep-colour { --mep-title-width: 760px; }
+.mep-colour__hint {
+  margin: 0 0 30px;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.mep-colour__swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.mep-colour__swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 250px;
+  padding: 26px;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s;
+  --focus-offset: var(--focus-offset-inside);
+}
+.mep-colour__swatch--green { background: var(--mep-green); color: var(--cream); --focus-colour: var(--black); }
+.mep-colour__swatch--orange { background: var(--mep-orange); color: var(--mep-white); --focus-colour: var(--black); }
+.mep-colour__swatch--white { background: var(--mep-white); color: var(--black); --focus-colour: var(--focus-on-light); }
+.mep-colour__head { display: block; }
+.mep-colour__name {
+  font-weight: 800;
+  font-size: 22px;
+}
+.mep-colour__hex {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--text-13);
+}
+.mep-colour__text {
+  display: block;
+  font-weight: 500;
+  font-size: var(--text-15);
+  line-height: 1.55;
+}
+.mep-colour__swatch--green .mep-colour__hex,
+.mep-colour__swatch--green .mep-colour__text { color: var(--mep-on-green); }
+.mep-colour__swatch--orange .mep-colour__hex,
+.mep-colour__swatch--orange .mep-colour__text { color: var(--black); }
+.mep-colour__swatch--white .mep-colour__text { color: var(--fixed-muted); }
+@media (hover: hover) {
+  .mep-colour__swatch:hover { transform: scale(1.015); }
+}
+
+/* 04: the specimen on chalk, beside the text and the two weights. */
+.mep-font { --mep-title-gap: 30px; }
+.mep-font__grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 48px;
+  align-items: center;
+}
+.mep-font__grid > * { min-width: 0; }
+.mep-font__specimen {
+  padding: clamp(28px, 3vw, 46px);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--mep-white);
+}
+.mep-font__sample,
+.mep-font__letters {
+  margin: 0;
+  font-family: var(--mep-font);
+}
+.mep-font__sample {
+  font-weight: 900;
+  font-size: clamp(34px, 4.4vw, 64px);
+  line-height: 1;
+  color: var(--black);
+}
+.mep-font__letters {
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: clamp(17px, 1.7vw, 24px);
+  line-height: 1.35;
+  color: var(--fixed-muted);
+}
+.mep-font__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.mep-font__weights {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  font-size: var(--text-12);
+}
+.mep-font__weight { padding: 9px 15px; }
+.mep-font__weight--display { background: var(--black); color: var(--cream); }
+.mep-font__weight--text {
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--surface);
+}
+
+/* 05: the construction grid and the smallest logo, each on the brand's white. */
+.mep-space__panels {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.mep-space__panel {
+  min-width: 0;
+  padding: 36px;
+  background: var(--mep-white);
+  color: var(--black);
+}
+.mep-space__panel--minimum {
+  display: flex;
+  flex-direction: column;
+}
+.mep-space__sheet {
+  max-width: 540px;
+  margin: var(--space-24) auto 0;
+  border: 1px solid var(--hair);
+  background: var(--mep-sheet);
+}
+.mep-space__grid {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mep-space__smallest {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-14);
+  padding: var(--space-20) 0;
+}
+.mep-space__logo {
+  display: block;
+  width: 170px;
+  height: auto;
+}
+.mep-space__size {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--text-12);
+}
+.mep-space__note {
+  margin: 18px 0 0;
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--fixed-muted);
+  text-align: center;
+}
+.mep-space__panel--minimum .mep-space__note { margin-top: 0; }
+
+/* 06: the one-colour logo, in ink on chalk and in cream on ink. */
+.mep-mono__sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.mep-mono__side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 300px;
+  padding: clamp(34px, 5vw, 68px);
+}
+.mep-mono__tag {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+}
+.mep-mono__side--chalk .mep-mono__tag { color: var(--fixed-muted); }
+.mep-mono__side--ink .mep-mono__tag { color: var(--muted-on-black); }
+.mep-mono__logo {
+  display: block;
+  width: 84%;
+  max-width: 420px;
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  .mep-colour__swatches,
+  .mep-font__grid,
+  .mep-space__panels,
+  .mep-mono__sides { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .mep-colour__swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

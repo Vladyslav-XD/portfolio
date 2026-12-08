@@ -5,4 +5,12 @@
   --mep-white: #FCFCFC;
   --mep-green: #4F8A2C;
   --mep-orange: #FB5410;
+  /* My Eco Pharmacy case page. Small text on the green (K5): cream holds 3.72:1 there, white 4.20:1 and the site's
+     ink 4.49:1; pure black holds 5:1. Then the lines between the pillars on the green; the sheet under the
+     construction grid; the shadows of a lifted card and of the misused logo. */
+  --mep-on-green: #000000;
+  --mep-line: rgba(244, 241, 232, .28);
+  --mep-sheet: #FFFFFF;
+  --mep-shade-16: rgba(20, 17, 11, .16);
+  --mep-shade-45: rgba(20, 17, 11, .45);
 }
