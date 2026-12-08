@@ -59,7 +59,7 @@ export const screens = {
       title: { en: 'Contact', uk: 'Контакт' }, image: 'charon-contacts.png',
       alt: draft(
         'Contact section “Write into the dark”: phone, email, address, 24/7 hours and a three-field form with the button “Send across the Styx →”',
-        'Секція контакту «Write into the dark»: телефон, email, адреса, години 24/7 і форма з трьох полів із кнопкою «Send across the Styx →»',
+        'Секція контактів «Write into the dark»: телефон, email, адреса, години 24/7 і форма з трьох полів із кнопкою «Send across the Styx →»',
       ),
       caption: { en: 'THREE FIELDS ONLY · THE CART LIST IS PRE-FILLED INTO THE MESSAGE ON CHECKOUT', uk: 'ЛИШЕ ТРИ ПОЛЯ · СПИСОК ІЗ КОШИКА ПІДСТАВЛЯЄТЬСЯ В ПОВІДОМЛЕННЯ ПРИ ОФОРМЛЕННІ' },
     },

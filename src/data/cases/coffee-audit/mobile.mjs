@@ -25,7 +25,7 @@ export const mobile = {
     },
     {
       file: 'm-02-product-top.jpg',
-      alt: draft('02 Product top — Half a screen of emptiness between the header and the name', '02 Верх товару: пів екрана пустоти між шапкою і назвою'),
+      alt: draft('02 Product top — Half a screen of emptiness between the header and the name', '02 Верх товару: пів екрана порожнього місця між шапкою і назвою'),
       title: { en: '02 Product top', uk: '02 Верх товару' },
       text: { en: 'Half a screen of emptiness between the header and the name', uk: 'Пів екрана пустоти між шапкою і назвою' },
       reads: { en: 'READS: “HOME ‹ COFFEE ‹” breadcrumbs, then blank space, then the name', uk: 'НА ЕКРАНІ: «ГОЛОВНА ‹ КАВА ‹», далі порожнє місце, далі назва' },
@@ -57,7 +57,7 @@ export const mobile = {
     },
     {
       file: 'm-06-cart.jpg',
-      alt: draft('06 Cart — “Check promo” as heavy as “Place order” — and above it', '06 Кошик: «Перевірка Промо» така ж важка, як «Оформити замовлення», і стоїть вище'),
+      alt: draft('06 Cart — “Check promo” as heavy as “Place order” — and above it', '06 Кошик: «Перевірка Промо» така ж помітна, як «Оформити замовлення», і стоїть вище'),
       title: { en: '06 Cart', uk: '06 Кошик' },
       text: { en: '“Check promo” as heavy as “Place order” — and above it', uk: '«Перевірка Промо» така ж важка, як «Оформити замовлення», і стоїть вище' },
       reads: { en: 'READS: “Check promo” above “Place order” — both black', uk: 'НА ЕКРАНІ: «Перевірка Промо» над «Оформити замовлення» — обидві чорні' },

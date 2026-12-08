@@ -15,7 +15,7 @@ export const sections = [
     title: { en: 'The interface, top to bottom.', uk: 'Інтерфейс, згори донизу.' },
     lead: { en: 'The hero leads with a promise and a single action; below it, four reasons to choose the school, each one a tidy card.', uk: 'Герой починається з обіцянки й однієї дії; нижче — чотири причини обрати школу, кожна — акуратна картка.' },
     parts: [
-      { image: 'desktop-hero.webp', alt: draft('Desktop interface — landing hero', 'Інтерфейс для комп’ютера: герой лендингу'), caption: { en: 'HERO — UNLOCK YOUR POTENTIAL', uk: 'ГЕРОЙ — РОЗКРИЙ СВІЙ ПОТЕНЦІАЛ' } },
+      { image: 'desktop-hero.webp', alt: draft('Desktop interface — landing hero', 'Інтерфейс для комп’ютера: перший екран лендингу'), caption: { en: 'HERO — UNLOCK YOUR POTENTIAL', uk: 'ГЕРОЙ — РОЗКРИЙ СВІЙ ПОТЕНЦІАЛ' } },
       { image: 'about-us.webp', alt: draft('About us — four reasons to choose the school', 'Про нас: чотири причини обрати школу'), caption: { en: 'ABOUT US — WHY CHOOSE US', uk: 'ПРО НАС — ЧОМУ МИ' } },
     ],
   },

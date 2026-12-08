@@ -13,7 +13,7 @@ export const meta = {
 };
 
 /** The logo, in each of its four versions: one description (the legacy logo board's; the Ukrainian is the story's). */
-export const logo = { alt: draft('Моя Еко Аптека logo', 'Логотип «Моя Еко Аптека»') };
+export const logo = { alt: draft('My Eco Pharmacy logo', 'Логотип «Моя Еко Аптека»') };
 
 /** The four backgrounds of the hero's stage, in the order of its buttons, and the version of the logo on each. */
 export const hero = {

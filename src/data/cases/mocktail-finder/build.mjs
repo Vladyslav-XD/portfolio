@@ -55,20 +55,20 @@ export const stack = {
     { name: same('TheCocktailDB API (v2)'), text: { en: 'Curated drink data with a non-alcoholic filter. Recipe details are cached on the device for 30 days.', uk: 'Курована база напоїв із фільтром безалкогольних. Деталі рецептів кешуються на пристрої на 30 днів.' } },
     { name: same('expo-image-picker'), text: { en: 'The iOS photo picker hands the app only the chosen photo, so no library permission is needed. The camera asks for access only when used.', uk: 'Системний вибір фото iOS передає застосунку лише обране фото, тож доступ до бібліотеки не потрібен. Камера просить доступ лише під час використання.' } },
     { name: same('TestFlight · App Store Connect · GitHub · Vercel'), text: { en: 'Testing, release and source control. Vercel hosts this site, including the app’s privacy and support pages.', uk: 'Тестування, реліз і контроль версій. Vercel хостить цей сайт, зокрема сторінки приватності й підтримки застосунку.' } },
-    { name: same('Claude Code · Cowork · Claude Design'), text: { en: 'AI tools for the code, release operations and the App Store screenshots.', uk: 'ШІ-інструменти для коду, релізних операцій і скріншотів App Store.' } },
+    { name: same('Claude Code · Cowork · Claude Design'), text: { en: 'AI tools for the code, release operations and the App Store screenshots.', uk: 'ШІ-інструменти для коду, релізних операцій і скриншотів App Store.' } },
   ],
 };
 
 export const store = {
   kicker: { en: '10 / ON THE APP STORE', uk: '10 / В APP STORE' },
-  title: { en: 'Seven screenshots, one panorama.', uk: 'Сім скріншотів, одна панорама.' },
-  lead: { en: 'The listing screenshots run edge to edge, so swiping through them reads as one continuous picture.', uk: 'Скріншоти сторінки йдуть край у край, тож гортання читається як одна суцільна картина.' },
+  title: { en: 'Seven screenshots, one panorama.', uk: 'Сім скриншотів, одна панорама.' },
+  lead: { en: 'The listing screenshots run edge to edge, so swiping through them reads as one continuous picture.', uk: 'Скриншоти сторінки йдуть край у край, тож гортання читається як одна суцільна картина.' },
   // The strip scrolls sideways on phones, so it takes the keyboard's focus and has a name.
   name: draft('App Store screenshots', 'Скриншоти з App Store'),
   shots: [
     { file: 'mf11-store-01-hero.webp', alt: draft('App Store screenshot 1: Real alcohol-free recipes, with photos', 'Скриншот 1 з App Store: справжні безалкогольні рецепти з фото') },
     { file: 'mf11-store-02-recipe.webp', alt: draft('App Store screenshot 2: Ingredients and steps. Nothing else.', 'Скриншот 2 з App Store: інгредієнти й кроки. Більше нічого.') },
-    { file: 'mf11-store-03-share.webp', alt: draft('App Store screenshot 3: Share it in one tap', 'Скриншот 3 з App Store: поширити одним тапом') },
+    { file: 'mf11-store-03-share.webp', alt: draft('App Store screenshot 3: Share it in one tap', 'Скриншот 3 з App Store: поділись одним дотиком') },
     { file: 'mf11-store-04-favourites.webp', alt: draft('App Store screenshot 4: Keep the ones you love', 'Скриншот 4 з App Store: зберігай улюблені') },
     { file: 'mf11-store-05-warm.webp', alt: draft('App Store screenshot 5: Warm ones too', 'Скриншот 5 з App Store: теплі напої теж') },
     { file: 'mf11-store-06-add.webp', alt: draft('App Store screenshot 6: Add your own, take or pick a photo', 'Скриншот 6 з App Store: додай свій рецепт, зніми або обери фото') },

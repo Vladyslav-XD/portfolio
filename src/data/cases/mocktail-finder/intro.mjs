@@ -17,7 +17,7 @@ export const meta = {
 export const hero = {
   meta: { en: 'MOBILE APP · 2026', uk: 'МОБІЛЬНИЙ ЗАСТОСУНОК · 2026' },
   // J11: "Live on the App Store · 1.2", as the story's cover says it.
-  status: { en: 'LIVE ON THE APP STORE · 1.2', uk: 'ВЖЕ В APP STORE · 1.2' },
+  status: { en: 'LIVE ON THE APP STORE · 1.2', uk: 'УЖЕ В APP STORE · 1.2' },
   title: same(['Mocktail', 'Finder']),
   lead: {
     en: 'An iOS app for finding, saving and making alcohol-free drinks. I took it from a course project to the App Store — design, code and release.',
@@ -35,7 +35,7 @@ export const hero = {
   ],
   // The app's launch screen, drawn: its glass, five bubbles, its name and the loading bar.
   launch: {
-    name: draft('Mocktail Finder launch screen', 'Сплеш застосунку Mocktail Finder'),
+    name: draft('Mocktail Finder launch screen', 'Заставка застосунку Mocktail Finder'),
     glyph: 'mf11-glyph.png',
     word: 'Mocktail Finder',
   },
@@ -46,7 +46,7 @@ export const context = {
   title: { en: ['Drinking culture changed.', 'The tools didn’t follow.'], uk: ['Культура пиття змінилась.', 'Інструменти — ні.'] },
   lead: {
     en: 'A growing “sober-curious” audience wants the ritual of a cocktail without the alcohol, but recipes still live in scattered blog posts, screenshots and bar menus. There was no calm, dedicated place for the alcohol-free drink.',
-    uk: 'Дедалі більше людей «sober-curious» хочуть ритуалу коктейлю без алкоголю, але рецепти досі розкидані по блогах, скріншотах і барних меню. Не було спокійного, окремого місця для безалкогольного напою.',
+    uk: 'Дедалі більше людей «sober-curious» хочуть ритуалу коктейлю без алкоголю, але рецепти досі розкидані по блогах, скриншотах і барних меню. Не було спокійного, окремого місця для безалкогольного напою.',
   },
   signals: [
     {

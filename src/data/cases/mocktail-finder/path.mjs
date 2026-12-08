@@ -71,7 +71,7 @@ export const role = {
   kicker: { en: '04 / MY ROLE: DESIGN ENGINEER', uk: '04 / МОЯ РОЛЬ: ДИЗАЙН-ІНЖЕНЕР' },
   title: { en: 'One person, from research to release.', uk: 'Одна людина — від дослідження до релізу.' },
   leads: [
-    { en: 'I worked with Claude, Anthropic’s AI, as a build partner: Claude Code for the code, Cowork for release operations and QA, Claude Design for the App Store screenshots.', uk: 'Я працював із Claude, ШІ від Anthropic, як із партнером зі збірки: Claude Code — для коду, Cowork — для релізних операцій і QA, Claude Design — для скріншотів App Store.' },
+    { en: 'I worked with Claude, Anthropic’s AI, as a build partner: Claude Code for the code, Cowork for release operations and QA, Claude Design for the App Store screenshots.', uk: 'Я працював із Claude, ШІ від Anthropic, як із партнером зі збірки: Claude Code — для коду, Cowork — для релізних операцій і QA, Claude Design — для скриншотів App Store.' },
     { en: 'I owned the product decisions, the UX and the UI, reviewed and tested every change on the device, and ran the release myself: the Apple Developer account, the App Store Connect listing, the privacy answers and App Review.', uk: 'Продуктові рішення, UX і UI були на мені; кожну зміну я переглядав і тестував на пристрої, а реліз провів сам: акаунт Apple Developer, сторінка в App Store Connect, відповіді про приватність і App Review.' },
   ],
   // `tone`: the ground of the card's head.
@@ -83,7 +83,7 @@ export const role = {
     ] },
     { tone: 'blue', title: { en: 'Design', uk: 'Дизайн' }, items: [
       { en: 'UI system in light and dark.', uk: 'UI-система у світлій і темній темах.' },
-      { en: 'Flows and states; App Store screenshots.', uk: 'Флоу й стани; скріншоти для App Store.' },
+      { en: 'Flows and states; App Store screenshots.', uk: 'Флоу й стани; скриншоти для App Store.' },
       { en: 'Drink photos in one studio style, generated from my own brief.', uk: 'Фото напоїв в одному студійному стилі, згенеровані за моїм брифом.' },
     ] },
     { tone: 'yellow', title: { en: 'Build', uk: 'Збірка' }, items: [

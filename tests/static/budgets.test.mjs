@@ -29,7 +29,9 @@ const BUDGETS = {
   app: { html: 32 * KB, css: 28 * KB, js: 40 * KB },
   // Every case page, rebuild step 4. Pace Tape, the longest case with seven demos: 76.4 KB HTML (94.2 KB in
   // Ukrainian), 59.7 KB CSS, 40.2 KB JS. Pictures load lazily.
-  case: { html: 120 * KB, css: 72 * KB, js: 48 * KB },
+  // HTML 120 → 136 KB after part 2 (Vlad's answer of 8 Dec 2026): the longest page, the Ukrainian E-commerce UX Audit,
+  // is 120.0 KB (two thirds of it is the text itself, and a Cyrillic letter takes two bytes); the budget keeps headroom.
+  case: { html: 136 * KB, css: 72 * KB, js: 48 * KB },
 };
 /** A page's own budget, else the one of its kind (case, app) or of the stories. */
 const budgetOf = ({ id, page }) => BUDGETS[id] || BUDGETS[page.kind] || (id.startsWith('story-') ? BUDGETS.story : undefined);

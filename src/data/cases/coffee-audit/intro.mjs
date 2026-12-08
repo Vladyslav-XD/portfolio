@@ -5,7 +5,7 @@ const same = (text) => ({ en: text, uk: text });
 
 // The English title and description are the legacy page's; the Ukrainian title is new (rebuild step 4).
 export const meta = {
-  title: { en: 'E-commerce UX Audit — Vlad Filon', uk: 'UX-аудит e-commerce · Влад Філон' },
+  title: { en: 'E-commerce UX Audit — Vlad Filon', uk: 'E-commerce UX Audit · Кейс · Влад Філон' },
   description: 'UX audit of a specialty coffee roaster’s online shop — from an Instagram tap to the order confirmation — and a three-iteration plan. Case study by Vlad Filon.',
 };
 

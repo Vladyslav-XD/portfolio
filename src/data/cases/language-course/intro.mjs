@@ -24,7 +24,7 @@ export const hero = {
     { label: { en: 'DELIVERABLE', uk: 'ДЕЛІВЕРАБЛ' }, text: { en: 'Responsive landing · UI kit', uk: 'Адаптивний лендинг · UI-кіт' } },
     { label: { en: 'TOOLS', uk: 'ІНСТРУМЕНТИ' }, text: same('Figma · Relume · Photoshop') },
   ],
-  cover: { file: 'cover.png', alt: draft('Designe landing page for language courses', 'Дизайн лендингу для мовних курсів') },
+  cover: { file: 'cover.png', alt: draft('Landing page design for language courses', 'Дизайн лендингу для мовних курсів') },
 };
 
 export const brief = {

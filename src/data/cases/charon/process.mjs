@@ -68,7 +68,7 @@ export const journey = {
     {
       title: { en: 'Land', uk: 'Прибуття' },
       text: { en: 'Prove the tone in 3 seconds: preloader joke → headline → “1 OBOL”. If the humour offends, better it happens here, for free.', uk: 'Довести тон за 3 секунди: жарт прелоадера → заголовок → «1 OBOL». Якщо гумор не зайде — краще тут, на першому екрані.' },
-      image: 'charon-hero.webp', alt: draft('Hero: Everyone boards the boat, 1 OBOL coin', 'Hero: Everyone boards the boat, монета 1 OBOL'),
+      image: 'charon-hero.webp', alt: draft('Hero: Everyone boards the boat, 1 OBOL coin', 'Перший екран: Everyone boards the boat, монета 1 OBOL'),
     },
     {
       title: { en: 'Trust', uk: 'Довіра' },
@@ -88,7 +88,7 @@ export const journey = {
     {
       title: { en: 'Hand over', uk: 'Передача' },
       text: { en: 'Cart → three-field form, message pre-filled with the list. Objections are pre-answered in FAQ just above it.', uk: 'Кошик → форма з трьох полів, повідомлення вже містить список. Заперечення зняті у FAQ одразу над нею.' },
-      image: 'charon-contacts.png', alt: draft('Contact form Write into the dark', 'Форма контакту Write into the dark'),
+      image: 'charon-contacts.png', alt: draft('Contact form Write into the dark', 'Форма зв’язку Write into the dark'),
     },
   ],
 };
@@ -125,7 +125,7 @@ export const wireframes = {
     text: { en: 'Two columns: claim + primary action on the left, one object of curiosity on the right. The object became the obol — the coin for the ferryman.', uk: 'Дві колонки: заголовок + головна дія зліва, один об’єкт цікавості справа. Об’єкт став оболом — монетою для перевізника.' },
     final: { en: 'HERO · FINAL', uk: 'HERO · ФІНАЛ' },
     image: 'charon-hero.webp',
-    alt: draft('Final hero: Everyone boards the boat, 1 OBOL coin, three metrics', 'Фінальний hero: Everyone boards the boat, монета 1 OBOL, три цифри'),
+    alt: draft('Final hero: Everyone boards the boat, 1 OBOL coin, three metrics', 'Фінальний перший екран: Everyone boards the boat, монета 1 OBOL, три цифри'),
   },
   services: {
     low: { en: 'SERVICES · LOW-FI', uk: 'ПОСЛУГИ · LOW-FI' },

@@ -54,7 +54,7 @@ export const signIn = {
       id: 'rec',
       tab: { en: 'PASSWORD RECOVERY', uk: 'ВІДНОВЛЕННЯ' },
       steps: [
-        { screen: 'forgot', title: { en: 'Forgot password', uk: 'Забутий пароль' }, text: { en: 'Enter the email associated with your account.', uk: 'Введи email, прив’язаний до акаунта.' } },
+        { screen: 'forgot', title: { en: 'Forgot password', uk: 'Відновлення пароля' }, text: { en: 'Enter the email associated with your account.', uk: 'Введи email, прив’язаний до акаунта.' } },
         { screen: 'checkemail', title: { en: 'Check email', uk: 'Перевір пошту' }, text: { en: 'Enter the code we sent to verify and reset.', uk: 'Введи код, який ми надіслали, щоб підтвердити й скинути.' } },
       ],
     },
@@ -66,7 +66,7 @@ export const signIn = {
     { name: 'code', file: 'rp-r-code.webp', alt: draft('Enter SMS code', 'Ввести SMS-код') },
     { name: 'codeerr', file: 'rp-r-codeerr.webp', alt: draft('Wrong code state', 'Стан «неправильний код»') },
     { name: 'success', file: 'rp-r-success.webp', alt: draft('Registration successful', 'Реєстрацію завершено') },
-    { name: 'forgot', file: 'rp-r-forgot.webp', alt: draft('Forgot password', 'Забутий пароль') },
+    { name: 'forgot', file: 'rp-r-forgot.webp', alt: draft('Forgot password', 'Відновлення пароля') },
     { name: 'checkemail', file: 'rp-r-checkemail.webp', alt: draft('Check email', 'Перевір пошту') },
   ],
 };
