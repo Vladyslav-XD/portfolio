@@ -158,7 +158,7 @@ function browserApi(started) {
 }
 
 function keyEvent(type, key, modifiers) {
-  const codes = { Tab: 9, Enter: 13, Escape: 27, ' ': 32, ArrowLeft: 37, ArrowRight: 39 };
+  const codes = { Tab: 9, Enter: 13, Escape: 27, ' ': 32, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
   return { type, key, code: key === ' ' ? 'Space' : key, windowsVirtualKeyCode: codes[key] || 0, modifiers, ...(key === 'Enter' ? { text: '\r' } : {}) };
 }
 

@@ -154,13 +154,25 @@ const HELPERS = `
   const srOnly = (el) => !!el.closest('.u-sr-only');
 `;
 
+/**
+ * The page is no wider than the window and no text runs past its edges. Text inside a box that scrolls or clips
+ * sideways on its own (a wide table, a timeline on a phone, a moving ticker band) may: then the box must fit in it.
+ */
 export const noSidewaysScroll = `() => { ${HELPERS}
+  // Not innerWidth: with touch emulation Chrome widens it to a page that is too wide (900 px in a 390 px window).
   const out = [];
-  if (document.documentElement.scrollWidth > innerWidth + 1) out.push('the page is ' + document.documentElement.scrollWidth + ' px wide in a ' + innerWidth + ' px window');
+  const view = document.documentElement.clientWidth;
+  if (document.documentElement.scrollWidth > view + 1) out.push('the page is ' + document.documentElement.scrollWidth + ' px wide in a ' + view + ' px window');
+  const scroller = (el) => {
+    for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowX !== 'visible') return e;
+    return null;
+  };
+  const outside = (box) => { const r = box.getBoundingClientRect(); return r.right > view + 1 || r.left < -1; };
   for (const el of textElements()) {
     if (srOnly(el)) continue;
-    const r = el.getBoundingClientRect();
-    if (r.right > innerWidth + 1 || r.left < -1) out.push(label(el) + ' runs outside the window');
+    const box = scroller(el);
+    if (box && outside(box)) out.push(label(box) + ', which scrolls or clips sideways, runs outside the window');
+    else if (!box && outside(el)) out.push(label(el) + ' runs outside the window');
   }
   return out;
 }`;

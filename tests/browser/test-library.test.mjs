@@ -2,12 +2,13 @@
 // the page was doing (a page process that is busy, the page's fault; or a process that stalled on this machine, the
 // one case a test may run once more; both with the processor time of Chrome's processes and Chrome's own log), and a
 // page that never settles is an error with a reason. So a red run
-// names its cause. A test's tab closes when the test lets go of it. And a moment the page notes stands exactly among
+// names its cause. A test's tab closes when the test lets go of it. The sideways check lets text run past the window
+// only inside a box that scrolls or clips sideways and fits in it. And a moment the page notes stands exactly among
 // its requests.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { NOTE_MOMENT, onceMoreIfStalled, settle, startBrowser, watchMoments } from '../lib/browser.mjs';
+import { NOTE_MOMENT, noSidewaysScroll, onceMoreIfStalled, problems, settle, startBrowser, watchMoments } from '../lib/browser.mjs';
 import { chromeProcesses } from '../lib/chrome-processes.mjs';
 
 let browser;
@@ -109,6 +110,32 @@ test('settle: a page that grows faster than it is scrolled is an error with its 
     // A block at the end of the page that gets 2000 px higher every 20 ms: faster than settle() scrolls.
     await page.evaluate(`(() => { const more = document.body.appendChild(document.createElement('div')); let high = 0; setInterval(() => { more.style.height = (high += 2000) + 'px'; }, 20); })()`);
     await assert.rejects(settle(page), /The page did not settle: its end was not reached in 200 screens \(height \d+ px at first, \d+ px now, window 664 px high\)/);
+  } finally { page.disconnect(); }
+});
+
+test('the sideways check: text may run past the window inside a box that scrolls or clips sideways, if that box fits in it', options, async () => {
+  const page = await browser.open('/404.html', { width: 390, height: 664 });
+  try {
+    await page.evaluate(`(() => {
+      const add = (className, overflowX, width, text) => {
+        const box = document.body.appendChild(document.createElement('div'));
+        box.className = className;
+        if (overflowX) Object.assign(box.style, { overflowX, width });
+        const line = box.appendChild(document.createElement('p'));
+        Object.assign(line.style, { width: '900px', margin: '0' });
+        line.textContent = text;
+        return line;
+      };
+      add('scrolls', 'auto', '300px', 'In a table that scrolls');
+      add('clips', 'hidden', '300px', 'In a ticker band that clips').style.transform = 'translateX(-700px)';
+      add('wide-band', 'hidden', '600px', 'In a band wider than the window');
+      add('plain', '', '', 'Too wide on its own');
+    })()`);
+    assert.deepEqual(await problems(page, noSidewaysScroll), [
+      'the page is 900 px wide in a 390 px window',
+      '<div.wide-band> "In a band wider than the window", which scrolls or clips sideways, runs outside the window',
+      '<p> "Too wide on its own" runs outside the window',
+    ]);
   } finally { page.disconnect(); }
 });
 
