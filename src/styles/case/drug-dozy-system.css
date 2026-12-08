@@ -1,0 +1,230 @@
+/* Drug Dozy case page: 05 AI role & architecture, 07 Testing & evaluation and what I learned, in the legacy page's
+   look. K5: the event contract stays dark in the dark theme (the legacy page turned its ground cream under pale text);
+   the P2 tag is paper on ink (cream on cream in the legacy page's dark theme). */
+
+/* 05: three verdicts, the architecture beside the event it reads, six privacy risks. */
+.dd-ai {
+  --case-title-width: 820px;
+  --dd-lead-width: 820px;
+}
+.dd-verdicts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 36px;
+}
+.dd-verdict {
+  padding: var(--space-22);
+  background: var(--surface);
+}
+.dd-verdict__name {
+  margin: 0;
+  font-size: var(--text-12);
+}
+.dd-verdict__text {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.dd-arch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+  margin-top: 48px;
+}
+.dd-arch__label {
+  margin: 0 0 8px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--blue-text);
+}
+.dd-arch__label--contract { margin-bottom: var(--space-16); }
+.dd-arch__note {
+  max-width: 440px;
+  margin: 0 0 var(--space-16);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.dd-arch__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.dd-arch__arrow {
+  margin: 0;
+  font-size: var(--text-14);
+  color: var(--muted);
+  text-align: center;
+}
+.dd-arch__outputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+.dd-level {
+  padding: var(--space-16) 18px;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--paper);
+}
+.dd-level--ai { border-color: var(--blue); }
+.dd-level--ai .dd-level__name { color: var(--blue-text); }
+.dd-level__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-14);
+}
+.dd-level__text {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.dd-level--small { padding: var(--space-14) var(--space-16); }
+.dd-level--small .dd-level__name { font-size: var(--text-13); }
+.dd-level--small .dd-level__text { font-size: var(--text-12); }
+/* A dark box of code: its name on a hairline, then the JSON, which scrolls sideways when it must. */
+.dd-code,
+.dd-event {
+  overflow: hidden;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--black);
+}
+.dd-code__name {
+  margin: 0;
+  padding: var(--space-10) var(--space-16);
+  border-bottom: var(--rule-hair) solid var(--dd-cream-15);
+  font-size: var(--text-12);
+  color: var(--muted-on-black);
+}
+.dd-code__json {
+  margin: 0;
+  padding: 18px var(--space-20);
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--dd-night);
+}
+.dd-code__json:focus-visible,
+.dd-event__json:focus-visible {
+  outline: var(--focus-width) solid var(--focus-on-dark);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.dd-subtitle--privacy { margin: 48px 0 8px; }
+.dd-privacy__lead {
+  max-width: 720px;
+  margin: 0 0 var(--space-24);
+  font-size: var(--text-15);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.dd-risks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dd-risk {
+  padding: var(--space-22);
+  background: var(--surface);
+}
+.dd-risk__name {
+  margin: 0;
+  font-size: var(--text-12);
+  color: var(--red-text);
+}
+.dd-risk__text {
+  margin: 8px 0 0;
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+
+/* 07: the results, the jitter finding, five insights beside four changes. */
+.dd-testing {
+  --case-title-width: 760px;
+  --dd-lead-margin: 20px 0 30px;
+  --dd-lead-line: 1.6;
+}
+.dd-table--results {
+  min-width: 720px;
+  font-size: 13.5px;
+}
+.dd-results__name { font-weight: 600; }
+.dd-jitter {
+  margin-top: var(--space-24);
+  padding: 26px 28px;
+  border: var(--rule-mid) solid var(--blue);
+  background: var(--paper);
+}
+.dd-jitter__label {
+  margin: 0 0 var(--space-10);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--blue-text);
+}
+.dd-jitter__text {
+  max-width: 820px;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.dd-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  margin-top: 44px;
+}
+.dd-subtitle--flush { margin: 0 0 var(--space-16); }
+.dd-notes__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.dd-note {
+  display: flex;
+  gap: var(--space-14);
+  padding: var(--space-16) 18px;
+  background: var(--surface);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.dd-note--change { align-items: baseline; }
+.dd-note__number {
+  font-size: var(--text-12);
+  color: var(--blue-text);
+}
+.dd-note__tag {
+  flex: none;
+  padding: 3px 8px;
+  font-weight: 700;
+  font-size: var(--text-12);
+}
+.dd-note__tag--red { background: var(--red); color: var(--cream); }
+.dd-note__tag--yellow { background: var(--yellow); color: var(--black); }
+.dd-note__tag--ink { background: var(--ink); color: var(--paper); }
+
+/* What I learned: a smaller title, three points. */
+.dd-learned { --case-title-width: 900px; }
+.dd-learned .case-title {
+  font-size: clamp(26px, 4vw, 48px);
+  line-height: 1.02;
+}
+.dd-learned__list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 40px;
+}
+.dd-learned__item {
+  padding: 26px;
+  background: var(--surface);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .dd-arch,
+  .dd-notes { grid-template-columns: minmax(0, 1fr); }
+  .dd-verdicts,
+  .dd-learned__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dd-risks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

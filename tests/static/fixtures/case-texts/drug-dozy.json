@@ -1,0 +1,1230 @@
+{
+ "about": "The texts of the legacy case page, taken from it in rebuild step 4 before it was deleted: { en, uk }, or { both } for a text the same in both languages, and the image descriptions (English only on the legacy page). tests/static/case-texts.test.mjs keeps every one of them on the rebuilt page.",
+ "texts": [
+  {
+   "both": "PHYSICAL UI · AI · CONCEPT PROTOTYPE · 2026"
+  },
+  {
+   "both": "Drug"
+  },
+  {
+   "both": "Dozy"
+  },
+  {
+   "en": "A smart pill organiser that reads the physical act of taking medication — and an AI layer that rates it normal, risky or uncertain without ever deciding for the person.",
+   "uk": "Розумний органайзер таблеток, що зчитує сам фізичний акт прийому ліків — і AI-шар, який оцінює його як normal, risky чи uncertain, ніколи не вирішуючи за людину."
+  },
+  {
+   "both": "ROLE"
+  },
+  {
+   "en": "Interaction Design · Prototyping",
+   "uk": "Interaction Design · Прототипування"
+  },
+  {
+   "both": "TYPE"
+  },
+  {
+   "en": "Physical device concept",
+   "uk": "Концепт фізичного пристрою"
+  },
+  {
+   "both": "CONTEXT"
+  },
+  {
+   "en": "CS coursework · Physical Interface",
+   "uk": "Курсова, CS · Фізичний інтерфейс"
+  },
+  {
+   "both": "TOOLS"
+  },
+  {
+   "both": "Figma, Wokwi, Raspberry Pi Pico + MicroPython, HTML/CSS/JS"
+  },
+  {
+   "both": "DRUG DOZY"
+  },
+  {
+   "en": "TOP VIEW",
+   "uk": "ВИГЛЯД ЗВЕРХУ"
+  },
+  {
+   "both": "MORNING"
+  },
+  {
+   "both": "08:00"
+  },
+  {
+   "both": "NOON"
+  },
+  {
+   "both": "13:00"
+  },
+  {
+   "both": "EVENING"
+  },
+  {
+   "both": "19:00"
+  },
+  {
+   "both": "NIGHT"
+  },
+  {
+   "both": "22:00"
+  },
+  {
+   "both": "◉ ENCODER + “TAKEN”"
+  },
+  {
+   "both": "♪ BUZZER"
+  },
+  {
+   "en": "EVENING pulses → open → verdict → feedback",
+   "uk": "EVENING пульсує → відкрити → вердикт → фідбек"
+  },
+  {
+   "both": "01 / CONTEXT & PROBLEM"
+  },
+  {
+   "en": "Older adults rarely get the dose wrong. They get the sequence and timing wrong.",
+   "uk": "Люди старшого віку рідко помиляються в дозі. Вони помиляються в послідовності та часі."
+  },
+  {
+   "en": "They open the wrong compartment, take a dose twice “just in case”, or skip it and can’t recall whether they took it. A normal pill box senses none of this; a medical app demands screen attention that isn’t there in the moment. What’s needed is a physical object that understands the interaction itself — and responds clearly, without becoming a box that decides for the person.",
+   "uk": "Відкривають не той відсік, приймають дозу двічі «про всяк випадок» або пропускають і не пам’ятають, чи вже прийняли. Звичайна таблетниця цього не відчуває; медичний застосунок вимагає уваги до екрана, якої в цей момент немає. Потрібен фізичний об’єкт, що розуміє саму взаємодію — і реагує зрозуміло, не перетворюючись на коробку, яка вирішує за людину."
+  },
+  {
+   "both": "N"
+  },
+  {
+   "both": "Nina, 72"
+  },
+  {
+   "en": "Primary user",
+   "uk": "Основна користувачка"
+  },
+  {
+   "en": "Takes 4 medications, 4 times a day.",
+   "uk": "Приймає 4 ліки, 4 рази на день."
+  },
+  {
+   "en": "Reduced vision and motor control — can’t read small text.",
+   "uk": "Знижений зір і моторика — не читає дрібний текст."
+  },
+  {
+   "en": "Barely uses a smartphone. Main pain: “did I already take it?”",
+   "uk": "Майже не користується смартфоном. Головний біль: «чи я вже прийняла?»"
+  },
+  {
+   "both": "O"
+  },
+  {
+   "both": "Olia"
+  },
+  {
+   "en": "Daughter · caregiver (secondary)",
+   "uk": "Донька · доглядальниця (вторинна)"
+  },
+  {
+   "en": "Notified only about a risk or a missed dose — not every dose.",
+   "uk": "Отримує сповіщення лише про ризик чи пропуск — не про кожну дозу."
+  },
+  {
+   "en": "Doesn’t want to check every intake by hand.",
+   "uk": "Не хоче перевіряти кожен прийом вручну."
+  },
+  {
+   "en": "Wants peace of mind, and to step in only when needed.",
+   "uk": "Хоче спокій і долучатися лише за потреби."
+  },
+  {
+   "en": "HAPPY PATH · normal",
+   "uk": "ОСНОВНИЙ СЦЕНАРІЙ · normal"
+  },
+  {
+   "en": "19:00 — evening intake time.",
+   "uk": "19:00 — час вечірнього прийому."
+  },
+  {
+   "en": "The “Evening” compartment pulses with light + a soft sound.",
+   "uk": "Відсік «Evening» пульсує світлом + м’який звук."
+  },
+  {
+   "en": "Nina opens the highlighted compartment.",
+   "uk": "Ніна відкриває підсвічений відсік."
+  },
+  {
+   "en": "Right compartment, right window → green confirmation, dose logged.",
+   "uk": "Правильний відсік, правильне вікно → зелене підтвердження, доза в лозі."
+  },
+  {
+   "en": "RISKY · wrong compartment",
+   "uk": "RISKY · не той відсік"
+  },
+  {
+   "en": "At 19:00 “Morning” is opened instead of “Evening”. The AI sees wrong_slot + a large time delta → RISK_WARNING, and asks for confirmation rather than hard-blocking.",
+   "uk": "О 19:00 відкрито «Morning» замість «Evening». AI бачить wrong_slot + велику різницю в часі → RISK_WARNING і просить підтвердження, а не жорстко блокує."
+  },
+  {
+   "en": "UNCERTAIN · repeat",
+   "uk": "UNCERTAIN · повтор"
+  },
+  {
+   "en": "40 s later the same compartment is opened again. She may have forgotten she already took it → CONFIRMATION_REQUIRED: “You already took this. Take it again?”",
+   "uk": "Через 40 с той самий відсік відкривають знову. Можливо, забула, що вже прийняла → CONFIRMATION_REQUIRED: «Ви вже це прийняли. Прийняти ще раз?»"
+  },
+  {
+   "both": "02 / THE LAWS BEHIND THE BUTTONS"
+  },
+  {
+   "en": "The AI should ask — never decide silently. Every choice here follows a known interaction-design law.",
+   "uk": "AI має питати — а не вирішувати мовчки. Кожне рішення тут спирається на відомий закон дизайну взаємодії."
+  },
+  {
+   "en": "Naming a law is easy. Below, each one is small print — the weight is on the exact decision it shaped in Drug Dozy, with the state, number or test result that proves it.",
+   "uk": "Назвати закон легко. Нижче кожен — це дрібний шрифт; вага — на конкретному рішенні, яке він сформував у Drug Dozy, з реальним станом, числом чи результатом тесту, що це доводить."
+  },
+  {
+   "both": "LAW 01"
+  },
+  {
+   "en": "Visibility of system status",
+   "uk": "Видимість стану системи"
+  },
+  {
+   "en": "Always show the current state.",
+   "uk": "Завжди показуй поточний стан."
+  },
+  {
+   "en": "HOW I APPLIED IT",
+   "uk": "ЯК Я ЗАСТОСУВАВ"
+  },
+  {
+   "en": "At 19:00 the EVENING lid physically pulses — light plus a soft buzzer tone — and the device ring carries one colour per state: amber “reminding”, purple “Checking…”, green “taken”. Nina reads status with no screen at all.",
+   "uk": "О 19:00 кришка EVENING фізично пульсує — світло плюс м’який тон буззера — а кільце пристрою має свій колір на кожен стан: бурштин «нагадую», фіолетовий «Checking…», зелений «прийнято». Ніна читає стан узагалі без екрана."
+  },
+  {
+   "both": "REMINDER_PENDING → LED pulse + tone"
+  },
+  {
+   "both": "LAW 02"
+  },
+  {
+   "both": "Doherty Threshold"
+  },
+  {
+   "en": "Keep response fast and, above all, steady.",
+   "uk": "Тримай відгук швидким і, головне, сталим."
+  },
+  {
+   "en": "I pinned RISK_EVALUATION to a fixed ~1.5 s and captioned it “Checking…”. My usability test proved why it matters: when that time drifted, people tapped again — so the top P0 change I logged was a steady timer with a progress cue.",
+   "uk": "Я зафіксував RISK_EVALUATION на сталих ~1.5 с і підписав «Checking…». Мій юзабіліті-тест довів, чому це важливо: коли час «плавав», люди тиснули знову — тож головною зміною P0 я записав сталий таймер із індикатором прогресу."
+  },
+  {
+   "both": "≈1.5 s fixed · P0 fix from testing"
+  },
+  {
+   "both": "LAW 03"
+  },
+  {
+   "both": "Hick’s Law"
+  },
+  {
+   "en": "More options, slower decisions.",
+   "uk": "Більше варіантів — повільніші рішення."
+  },
+  {
+   "en": "Of four compartments, only the one that’s due lights up; the other three stay dim. At intake time there is exactly one obvious action — nothing to read, nothing to choose between.",
+   "uk": "З чотирьох відсіків світиться лише той, чий час настав; інші три лишаються тьмяними. У момент прийому є рівно одна очевидна дія — нічого читати, ні між чим обирати."
+  },
+  {
+   "both": "1 of 4 lit at a time"
+  },
+  {
+   "both": "LAW 04"
+  },
+  {
+   "both": "Fitts’s Law"
+  },
+  {
+   "en": "Bigger, closer targets are faster and safer to hit.",
+   "uk": "Більші, ближчі цілі влучаються швидше й безпечніше."
+  },
+  {
+   "en": "The hit targets are the physical lids themselves, plus oversized “Yes / Cancel” buttons on the device. Testing with a reduced-vision participant pushed me to enlarge and boost their contrast further — logged as a P1 change.",
+   "uk": "Цілі влучання — це самі фізичні кришки плюс збільшені кнопки «Yes / Cancel» на пристрої. Тест з учасником зі зниженим зором підштовхнув ще збільшити їх і підняти контраст — записано як зміну P1."
+  },
+  {
+   "both": "Full lids + P1 · larger buttons"
+  },
+  {
+   "both": "LAW 05"
+  },
+  {
+   "en": "Recognition over recall",
+   "uk": "Впізнавання, не пригадування"
+  },
+  {
+   "en": "Don’t make people remember; let them recognise.",
+   "uk": "Не змушуй пам’ятати; дай упізнавати."
+  },
+  {
+   "en": "The box remembers “did I take it?” for her. Re-open the same compartment within 60 s and it asks “You already took this — take it again?” instead of leaning on Nina’s memory. Try it in the demo below.",
+   "uk": "Коробка пам’ятає «чи я прийняла?» замість неї. Відкрий той самий відсік упродовж 60 с — і вона питає «Ви вже це прийняли — прийняти ще раз?», а не покладається на пам’ять Ніни. Спробуй у демо нижче."
+  },
+  {
+   "both": "repeat_open < 60 s → CONFIRM"
+  },
+  {
+   "both": "LAW 06"
+  },
+  {
+   "en": "Error prevention & recovery",
+   "uk": "Запобігання й відновлення"
+  },
+  {
+   "en": "Prevent slips; when they happen, offer a way back.",
+   "uk": "Запобігай похибкам; коли стались — дай шлях назад."
+  },
+  {
+   "en": "A wrong compartment never hard-blocks. It flows RISK_WARNING → CONFIRMATION_REQUIRED, and “Cancel” returns to REMINDER_PENDING — the dose simply isn’t counted. An error is a fork, never a dead end.",
+   "uk": "Не той відсік ніколи не блокує намертво. Це потік RISK_WARNING → CONFIRMATION_REQUIRED, а «Cancel» повертає до REMINDER_PENDING — доза просто не зараховується. Помилка — це розвилка, а не глухий кут."
+  },
+  {
+   "both": "wrong slot → ask → back, never blocked"
+  },
+  {
+   "both": "LAW 07"
+  },
+  {
+   "en": "Natural mapping",
+   "uk": "Природна відповідність"
+  },
+  {
+   "en": "Match controls to the real world.",
+   "uk": "Узгодь елементи керування з реальним світом."
+  },
+  {
+   "en": "Four physical compartments map one-to-one to MORNING / NOON / EVENING / NIGHT, laid out top-left to bottom-right in reading order. The layout is the schedule — there is nothing to decode.",
+   "uk": "Чотири фізичні відсіки відповідають один-до-одного MORNING / NOON / EVENING / NIGHT, розкладені зліва-згори направо-вниз у порядку читання. Розкладка і є розкладом — нічого декодувати."
+  },
+  {
+   "both": "4 lids = 4 times of day"
+  },
+  {
+   "both": "LAW 08"
+  },
+  {
+   "en": "Graceful degradation",
+   "uk": "Кероване спрощення"
+  },
+  {
+   "en": "When the smart layer fails, the core must keep working.",
+   "uk": "Коли розумний шар падає, ядро має працювати далі."
+  },
+  {
+   "en": "Flip “AI offline” in the live demo: the device drops to SAFE_MODE and the on-board RTC still reminds on schedule. The base safety of intake never depends on the cloud or the AI.",
+   "uk": "Перемкни «AI offline» у живому демо: пристрій переходить у SAFE_MODE, а вбудований RTC все одно нагадує за розкладом. Базова безпека прийому ніколи не залежить від хмари чи AI."
+  },
+  {
+   "both": "SAFE_MODE · try it in the demo ↓"
+  },
+  {
+   "both": "03 / STATE LOGIC"
+  },
+  {
+   "en": "Twelve states. Rules first, AI only for the grey zone.",
+   "uk": "Дванадцять станів. Спершу правила, AI — лише для сірої зони."
+  },
+  {
+   "both": "IDLE"
+  },
+  {
+   "both": "REMINDER_PENDING"
+  },
+  {
+   "both": "GUIDED_OPEN"
+  },
+  {
+   "both": "RISK_EVALUATION"
+  },
+  {
+   "en": "→ branch:",
+   "uk": "→ гілка:"
+  },
+  {
+   "both": "normal"
+  },
+  {
+   "both": "risky"
+  },
+  {
+   "both": "uncertain"
+  },
+  {
+   "en": "Calm. Waits for the time trigger, dim light.",
+   "uk": "Спокій. Чекає тригер часу, тьмяне світло."
+  },
+  {
+   "en": "It’s time: the active compartment pulses + soft sound.",
+   "uk": "Час: активний відсік пульсує + м’який звук."
+  },
+  {
+   "en": "The highlight guides the hand to the correct lid.",
+   "uk": "Підсвітка веде руку до правильної кришки."
+  },
+  {
+   "en": "The AI rates the sequence: normal / risky / uncertain.",
+   "uk": "AI оцінює послідовність: normal / risky / uncertain."
+  },
+  {
+   "both": "OPEN_CORRECT"
+  },
+  {
+   "en": "Right compartment in window — green confirmation.",
+   "uk": "Правильний відсік у вікні — зелене підтвердження."
+  },
+  {
+   "both": "OPEN_WRONG_COMPARTMENT"
+  },
+  {
+   "en": "A different intake was opened — enters risk evaluation.",
+   "uk": "Відкрито інший прийом — переходить в оцінку ризику."
+  },
+  {
+   "both": "RISK_WARNING"
+  },
+  {
+   "en": "Red signal: the action looks risky, attention needed.",
+   "uk": "Червоний сигнал: дія виглядає ризикованою, потрібна увага."
+  },
+  {
+   "both": "CONFIRMATION_REQUIRED"
+  },
+  {
+   "en": "Unsure — asks the person to confirm intent.",
+   "uk": "Невпевнена — просить підтвердити намір."
+  },
+  {
+   "both": "MISSED_DOSE"
+  },
+  {
+   "en": "Reminder ignored past grace — a miss is recorded.",
+   "uk": "Нагадування проігнороване понад grace — фіксується пропуск."
+  },
+  {
+   "both": "SAFE_MODE"
+  },
+  {
+   "en": "AI/network unavailable — only the base rule reminder.",
+   "uk": "AI/мережа недоступні — лише базове нагадування."
+  },
+  {
+   "both": "MANUAL_OVERRIDE"
+  },
+  {
+   "en": "The person controls directly; dose marked manually.",
+   "uk": "Людина керує напряму; доза позначена вручну."
+  },
+  {
+   "both": "SYNC_LOG"
+  },
+  {
+   "en": "Event (without PII) written to the local log.",
+   "uk": "Подія (без PII) записана в локальний лог."
+  },
+  {
+   "en": "Safe mode",
+   "uk": "Безпечний режим"
+  },
+  {
+   "en": "Not “the system shut down”, but deliberate safe behaviour: a simple time-based reminder stays. The screen says “Running without AI — reminding on schedule.”",
+   "uk": "Не «система вимкнулась», а свідома безпечна поведінка: просте нагадування за часом лишається. Екран каже «Працюю без AI — нагадую за розкладом»."
+  },
+  {
+   "en": "Manual override",
+   "uk": "Ручне керування"
+  },
+  {
+   "en": "The “Taken manually” button is available in any state. The person can always record a dose themselves; the log stores manual_confirmed: true.",
+   "uk": "Кнопка «Прийнято вручну» доступна в будь-якому стані. Людина завжди може сама зафіксувати дозу; у лозі manual_confirmed: true."
+  },
+  {
+   "en": "Error recovery",
+   "uk": "Відновлення після помилки"
+  },
+  {
+   "en": "An error is never a dead end. After a warning or a failed confirmation, the system returns to a clear state and explains the next step instead of silently blocking.",
+   "uk": "Помилка ніколи не глухий кут. Після попередження чи невдалого підтвердження система повертається в зрозумілий стан і пояснює наступний крок, а не блокує мовчки."
+  },
+  {
+   "en": "Logic table — input → check → decision → action",
+   "uk": "Таблиця логіки — вхід → перевірка → рішення → дія"
+  },
+  {
+   "en": "Input (event)",
+   "uk": "Вхід (подія)"
+  },
+  {
+   "en": "Check",
+   "uk": "Перевірка"
+  },
+  {
+   "en": "Decision",
+   "uk": "Рішення"
+  },
+  {
+   "en": "Action (state + feedback)",
+   "uk": "Дія (стан + фідбек)"
+  },
+  {
+   "both": "reminder_time(evening)"
+  },
+  {
+   "en": "RTC timer, no AI",
+   "uk": "RTC-таймер, без AI"
+  },
+  {
+   "both": "trigger"
+  },
+  {
+   "both": "REMINDER_PENDING · pulse + sound"
+  },
+  {
+   "both": "lid_opened(evening)"
+  },
+  {
+   "en": "rule: right slot + window",
+   "uk": "правило: слот + вікно"
+  },
+  {
+   "both": "OPEN_CORRECT · green, logged"
+  },
+  {
+   "both": "lid_opened(morning) @19:00"
+  },
+  {
+   "both": "AI: wrong_slot, Δ −660"
+  },
+  {
+   "both": "risky ≈ 0.91"
+  },
+  {
+   "both": "RISK_WARNING → CONFIRMATION"
+  },
+  {
+   "both": "multiple_slots <10s"
+  },
+  {
+   "both": "AI: unusual_sequence"
+  },
+  {
+   "both": "uncertain ≈ 0.58"
+  },
+  {
+   "both": "CONFIRMATION · amber"
+  },
+  {
+   "both": "lid_opened(evening) +40s"
+  },
+  {
+   "en": "rule: cooldown/debounce",
+   "uk": "правило: cooldown/debounce"
+  },
+  {
+   "both": "“Already took this. Again?”"
+  },
+  {
+   "both": "reminder_ignored > grace"
+  },
+  {
+   "en": "rule: minutes elapsed",
+   "uk": "правило: хвилини минули"
+  },
+  {
+   "both": "missed"
+  },
+  {
+   "both": "MISSED_DOSE · notify daughter"
+  },
+  {
+   "both": "confirm_pressed"
+  },
+  {
+   "en": "person confirmed intent",
+   "uk": "людина підтвердила намір"
+  },
+  {
+   "both": "override"
+  },
+  {
+   "both": "MANUAL_OVERRIDE → OPEN_CORRECT"
+  },
+  {
+   "both": "ai_unavailable / offline"
+  },
+  {
+   "en": "gate: health-check failed",
+   "uk": "gate: health-check провалено"
+  },
+  {
+   "both": "fallback"
+  },
+  {
+   "both": "SAFE_MODE · base reminder"
+  },
+  {
+   "both": "manual_override (anytime)"
+  },
+  {
+   "en": "person controls directly",
+   "uk": "людина керує напряму"
+  },
+  {
+   "both": "MANUAL_OVERRIDE · dose marked"
+  },
+  {
+   "both": "04 / PHYSICAL PROTOTYPE"
+  },
+  {
+   "en": "The organiser as a physical object.",
+   "uk": "Органайзер як фізичний об’єкт."
+  },
+  {
+   "en": "SENSORS (INPUT)",
+   "uk": "СЕНСОРИ (ВХІД)"
+  },
+  {
+   "both": "reed × 4"
+  },
+  {
+   "en": "magnetic sensor for each lid opening",
+   "uk": "магнітний сенсор на кожне відкриття кришки"
+  },
+  {
+   "both": "RTC DS3231"
+  },
+  {
+   "en": "accurate time → intake-time trigger",
+   "uk": "точний час → тригер часу прийому"
+  },
+  {
+   "both": "encoder+btn"
+  },
+  {
+   "en": "manual confirmation / override",
+   "uk": "ручне підтвердження / override"
+  },
+  {
+   "both": "ToF (opt.)"
+  },
+  {
+   "en": "presence near the organiser",
+   "uk": "присутність біля органайзера"
+  },
+  {
+   "en": "ACTUATORS (FEEDBACK)",
+   "uk": "АКТУАТОРИ (ФІДБЕК)"
+  },
+  {
+   "both": "WS2812 × 4"
+  },
+  {
+   "en": "RGB highlight (green / amber / red)",
+   "uk": "RGB-підсвітка (зелений / бурштин / червоний)"
+  },
+  {
+   "both": "buzzer"
+  },
+  {
+   "en": "sound patterns: reminder / error",
+   "uk": "звукові патерни: нагадування / помилка"
+  },
+  {
+   "both": "vibro (opt.)"
+  },
+  {
+   "en": "haptic pattern for reduced hearing",
+   "uk": "тактильний патерн для зниженого слуху"
+  },
+  {
+   "en": "enclosure",
+   "uk": "корпус"
+  },
+  {
+   "en": "~14×14×5 cm, 3D-printed (PLA); each compartment a hinged lid with a magnet.",
+   "uk": "~14×14×5 см, 3D-друк (PLA); кожен відсік — відкидна кришка з магнітом."
+  },
+  {
+   "en": "Bill of materials — estimated budget ≈ €28",
+   "uk": "Специфікація — орієнтовний бюджет ≈ €28"
+  },
+  {
+   "both": "Raspberry Pi Pico W"
+  },
+  {
+   "both": "€7"
+  },
+  {
+   "both": "€2"
+  },
+  {
+   "en": "Reed sensors + magnets ×4",
+   "uk": "Reed-сенсори + магніти ×4"
+  },
+  {
+   "both": "WS2812 RGB LED ×4"
+  },
+  {
+   "both": "€1.5"
+  },
+  {
+   "en": "Piezo buzzer",
+   "uk": "П’єзо-буззер"
+  },
+  {
+   "both": "€0.5"
+  },
+  {
+   "en": "Encoder + button",
+   "uk": "Енкодер + кнопка"
+  },
+  {
+   "both": "Li-ion 18650 + TP4056"
+  },
+  {
+   "both": "€5"
+  },
+  {
+   "en": "3D-printed enclosure (PLA)",
+   "uk": "Корпус 3D-друк (PLA)"
+  },
+  {
+   "both": "€6"
+  },
+  {
+   "en": "Wires, small parts",
+   "uk": "Дроти, дрібні деталі"
+  },
+  {
+   "en": "Six scenario frames: what the person sees",
+   "uk": "Шість кадрів сценарію: що бачить людина"
+  },
+  {
+   "both": "01 IDLE"
+  },
+  {
+   "en": "Dim, waiting for the time.",
+   "uk": "Тьмяно, чекає час."
+  },
+  {
+   "both": "02 REMINDER"
+  },
+  {
+   "en": "Compartment pulses + sound.",
+   "uk": "Відсік пульсує + звук."
+  },
+  {
+   "both": "03 GUIDED"
+  },
+  {
+   "en": "A hand reaches the lit lid.",
+   "uk": "Рука тягнеться до кришки."
+  },
+  {
+   "both": "04 CHECKING"
+  },
+  {
+   "en": "Purple: system evaluating.",
+   "uk": "Фіолетовий: система оцінює."
+  },
+  {
+   "both": "05 CORRECT"
+  },
+  {
+   "en": "Green: dose counted.",
+   "uk": "Зелений: доза зарахована."
+  },
+  {
+   "both": "06 WARNING"
+  },
+  {
+   "en": "Red + clarify: wrong slot.",
+   "uk": "Червоний + уточнення: не той слот."
+  },
+  {
+   "both": "05 / AI ROLE & ARCHITECTURE"
+  },
+  {
+   "en": "The AI has a limited, justified role. It rates behaviour — it never reads medicine.",
+   "uk": "AI має обмежену, обґрунтовану роль. Він оцінює поведінку — а не читає медицину."
+  },
+  {
+   "en": "Its input is a short structured event (expected slot, opened slot, time delta, opens in 10 min, whether there was a miss); its output is one of three verdicts with a confidence and a reason. Rule gates run BEFORE the AI; it only runs when the case isn’t trivially right or wrong. On low confidence it asks the person — it never secretly decides.",
+   "uk": "Вхід — короткий структурований івент (очікуваний слот, відкритий слот, різниця в часі, відкриттів за 10 хв, чи був пропуск); вихід — один із трьох вердиктів з упевненістю й причиною. Правила-гейти працюють ПЕРЕД AI; він запускається лише коли випадок не тривіально правильний чи хибний. За низької впевненості — питає людину, ніколи не вирішує потай."
+  },
+  {
+   "en": "Confirms quietly, green.",
+   "uk": "Тихо підтверджує, зелений."
+  },
+  {
+   "en": "Warns + requires confirmation.",
+   "uk": "Попереджає + вимагає підтвердження."
+  },
+  {
+   "en": "Asks — doesn’t decide alone.",
+   "uk": "Питає — не вирішує сам."
+  },
+  {
+   "en": "ARCHITECTURE — EDGE-FIRST",
+   "uk": "АРХІТЕКТУРА — EDGE-FIRST"
+  },
+  {
+   "en": "“Edge” means the logic runs on the device itself — locally and offline — instead of in the cloud.",
+   "uk": "«Edge» означає, що логіка працює на самому пристрої — локально й офлайн — а не в хмарі."
+  },
+  {
+   "both": "EDGE LEVEL"
+  },
+  {
+   "en": "RTC trigger · reed reading · LED/buzzer feedback · SAFE_MODE (rule-only) · local event log",
+   "uk": "RTC-тригер · зчитування reed · фідбек LED/buzzer · SAFE_MODE (лише правила) · локальний лог"
+  },
+  {
+   "both": "AI LEVEL"
+  },
+  {
+   "en": "lightweight classifier · local or Node-RED/Python · normal/risky/uncertain + confidence + reason · runs after the gates",
+   "uk": "легкий класифікатор · локально або Node-RED/Python · normal/risky/uncertain + впевненість + причина · після гейтів"
+  },
+  {
+   "both": "EVENT LOG"
+  },
+  {
+   "en": "events + timestamps + risk ratings. NO medication names, NO diagnoses.",
+   "uk": "події + час + оцінки ризику. БЕЗ назв ліків, БЕЗ діагнозів."
+  },
+  {
+   "both": "CAREGIVER"
+  },
+  {
+   "en": "push only for MISSED_DOSE / repeated RISK — not every dose.",
+   "uk": "push лише для MISSED_DOSE / повторного RISK — не кожна доза."
+  },
+  {
+   "en": "EVENT CONTRACT — schema v1",
+   "uk": "КОНТРАКТ ПОДІЇ — schema v1"
+  },
+  {
+   "both": "message schema v1"
+  },
+  {
+   "both": "{ \"schema_version\": \"v1\", \"event\": \"COMPARTMENT_OPENED\", \"expected_slot\": \"EVENING\", \"opened_slot\": \"MORNING\", \"time_delta_min\": -660, \"open_count_last_10_min\": 2, \"ai_result\": \"risky\", \"confidence\": 0.91, \"reason\": \"wrong_slot_and_unusual_sequence\", \"action\": \"RISK_WARNING\", \"fallback\": false }"
+  },
+  {
+   "en": "Privacy & security — a threat per risk, a mitigation per threat",
+   "uk": "Приватність і безпека — загроза на ризик, мітигація на загрозу"
+  },
+  {
+   "en": "Medication-intake data is sensitive, so each threat gets a concrete mitigation — not just “encrypt everything”.",
+   "uk": "Дані про прийом ліків чутливі, тож кожна загроза отримує конкретну мітигацію — а не просто «зашифрувати все»."
+  },
+  {
+   "both": "R1 ·"
+  },
+  {
+   "en": "data sensitivity",
+   "uk": "чутливість даних"
+  },
+  {
+   "en": "The log stores only slot-id + time + risk rating. No medication names, dosages or diagnoses — data minimisation.",
+   "uk": "Лог зберігає лише slot-id + час + оцінку ризику. Без назв ліків, доз чи діагнозів — мінімізація даних."
+  },
+  {
+   "both": "R2 ·"
+  },
+  {
+   "en": "cloud / transfer",
+   "uk": "хмара / передача"
+  },
+  {
+   "en": "Edge-first — all base logic on the device. Sync is optional, anonymised, over TLS. Offline it’s fully functional.",
+   "uk": "Edge-first — уся базова логіка на пристрої. Синхронізація опційна, анонімна, через TLS. Офлайн повністю робочий."
+  },
+  {
+   "both": "R3 ·"
+  },
+  {
+   "en": "caregiver disclosure",
+   "uk": "розкриття доглядальниці"
+  },
+  {
+   "en": "Explicit consent at setup; the push carries the minimum — “evening intake missed”, no medication details.",
+   "uk": "Явна згода при налаштуванні; push несе мінімум — «вечірній прийом пропущено», без деталей ліків."
+  },
+  {
+   "both": "R4 ·"
+  },
+  {
+   "en": "physical access",
+   "uk": "фізичний доступ"
+  },
+  {
+   "en": "The log is anonymised and low-value alone; the key stays on-device, retention limited (~30 days) with auto-purge.",
+   "uk": "Лог анонімний і сам по собі малоцінний; ключ лишається на пристрої, зберігання обмежене (~30 днів) з авто-очищенням."
+  },
+  {
+   "both": "R5 ·"
+  },
+  {
+   "en": "AI false positives",
+   "uk": "хибні спрацювання AI"
+  },
+  {
+   "en": "Thresholds + a confirmation step, no auto-escalation; escalation only on repeated risk or a miss.",
+   "uk": "Пороги + крок підтвердження, без авто-ескалації; ескалація лише при повторному ризику чи пропуску."
+  },
+  {
+   "both": "R6 ·"
+  },
+  {
+   "en": "user control",
+   "uk": "контроль користувача"
+  },
+  {
+   "en": "The right to view and delete the log, and to turn off caregiver notifications and sync at any time.",
+   "uk": "Право переглядати й видаляти лог, а також вимкнути сповіщення й синхронізацію будь-коли."
+  },
+  {
+   "both": "06 / INTERACTIVE PROTOTYPE"
+  },
+  {
+   "en": "Click — the state machine really runs.",
+   "uk": "Клікай — стейт-машина справді працює."
+  },
+  {
+   "en": "Pick the active time of day, fire the reminder and open a compartment. The verdict and confidence are computed deterministically by the rules above. Try the five scenarios in the hints.",
+   "uk": "Обери активний час доби, запусти нагадування й відкрий відсік. Вердикт і впевненість рахуються детерміновано за правилами вище. Спробуй п’ять сценаріїв із підказок."
+  },
+  {
+   "both": "· expected"
+  },
+  {
+   "both": "Ready"
+  },
+  {
+   "both": "Waiting for the next intake time"
+  },
+  {
+   "both": "other time"
+  },
+  {
+   "both": "active intake"
+  },
+  {
+   "both": "Taken manually (manual override)"
+  },
+  {
+   "both": "CONTROLS"
+  },
+  {
+   "both": "It’s intake time"
+  },
+  {
+   "both": "Ignore reminder"
+  },
+  {
+   "both": "AI: online ✓"
+  },
+  {
+   "both": "Reset"
+  },
+  {
+   "both": "Active time:"
+  },
+  {
+   "both": "WHAT THE AI SEES (INPUT)"
+  },
+  {
+   "both": "expected"
+  },
+  {
+   "both": "opened"
+  },
+  {
+   "both": "Δ min"
+  },
+  {
+   "both": "0"
+  },
+  {
+   "both": "opens/10m"
+  },
+  {
+   "both": "false"
+  },
+  {
+   "both": "result"
+  },
+  {
+   "both": "analyzing"
+  },
+  {
+   "both": "last event → log"
+  },
+  {
+   "both": "live"
+  },
+  {
+   "both": "{ \"schema_version\": \"v1\", \"event\": \"IDLE\", \"expected_slot\": \"EVENING\", \"opened_slot\": null, \"time_delta_min\": 0, \"open_count_last_10_min\": 0, \"ai_result\": \"—\", \"confidence\": null, \"reason\": \"—\", \"action\": \"WAIT\", \"fallback\": false }"
+  },
+  {
+   "both": "CAREGIVER (OLIA)"
+  },
+  {
+   "both": "Quiet — all on schedule"
+  },
+  {
+   "both": "RECENT EVENTS"
+  },
+  {
+   "both": "no events yet"
+  },
+  {
+   "both": "① normal"
+  },
+  {
+   "en": "Time “Evening” → “It’s intake time” → open Evening.",
+   "uk": "Час «Evening» → «It’s intake time» → відкрий Evening."
+  },
+  {
+   "both": "② risky"
+  },
+  {
+   "en": "Time “Evening” → open Morning → RISK_WARNING.",
+   "uk": "Час «Evening» → відкрий Morning → RISK_WARNING."
+  },
+  {
+   "both": "③ uncertain"
+  },
+  {
+   "en": "Open the correct compartment twice in a row.",
+   "uk": "Відкрий правильний відсік двічі поспіль."
+  },
+  {
+   "both": "④ missed"
+  },
+  {
+   "en": "“It’s intake time” → “Ignore” → MISSED_DOSE.",
+   "uk": "«It’s intake time» → «Ignore» → MISSED_DOSE."
+  },
+  {
+   "both": "⑤ offline"
+  },
+  {
+   "en": "Turn on “Offline” → open a compartment → rule flow.",
+   "uk": "Увімкни «Offline» → відкрий відсік → потік правил."
+  },
+  {
+   "both": "07 / TESTING & EVALUATION"
+  },
+  {
+   "en": "Usability test with 3 people — no explanations given.",
+   "uk": "Юзабіліті-тест з 3 людьми — без жодних пояснень."
+  },
+  {
+   "en": "Each participant got 4 tasks (normal intake, wrong compartment, repeat, offline) and had to act with no instruction. I recorded success, time, errors, repeats and whether they understood the state.",
+   "uk": "Кожен учасник отримав 4 задачі (звичайний прийом, не той відсік, повтор, офлайн) і мав діяти без інструкції. Я фіксував успіх, час, помилки, повтори й чи зрозумів стан."
+  },
+  {
+   "en": "Participant",
+   "uk": "Учасник"
+  },
+  {
+   "en": "Success",
+   "uk": "Успіх"
+  },
+  {
+   "en": "Time",
+   "uk": "Час"
+  },
+  {
+   "en": "Wrong opens",
+   "uk": "Хибні відкр."
+  },
+  {
+   "en": "Repeats",
+   "uk": "Повтори"
+  },
+  {
+   "en": "Understood?",
+   "uk": "Зрозумів?"
+  },
+  {
+   "en": "Confidence",
+   "uk": "Впевненість"
+  },
+  {
+   "both": "Mari"
+  },
+  {
+   "both": "4/4"
+  },
+  {
+   "both": "~7 s"
+  },
+  {
+   "en": "yes",
+   "uk": "так"
+  },
+  {
+   "both": "5"
+  },
+  {
+   "both": "Pavlo"
+  },
+  {
+   "both": "~12 s"
+  },
+  {
+   "both": "1"
+  },
+  {
+   "en": "partly",
+   "uk": "частково"
+  },
+  {
+   "both": "4"
+  },
+  {
+   "both": "Sashko"
+  },
+  {
+   "both": "3/4"
+  },
+  {
+   "both": "~18 s"
+  },
+  {
+   "both": "2"
+  },
+  {
+   "both": "3"
+  },
+  {
+   "both": "LATENCY · JITTER · CONSISTENCY"
+  },
+  {
+   "en": "A ~1.5 s average delay is fine on its own. The key thing: when RISK_EVALUATION occasionally took longer, people started pressing again. It’s not the average but the variability of response (jitter) that most destroys the sense of control — so the evaluation time must stay steady, even if that means showing progress.",
+   "uk": "Середня затримка ~1.5 с сама по собі нормальна. Головне: коли RISK_EVALUATION часом тривала довше, люди починали тиснути знову. Руйнує відчуття контролю не середнє, а варіативність відгуку (jitter) — тож час оцінки має лишатися сталим, навіть ціною показу прогресу."
+  },
+  {
+   "en": "5 key insights",
+   "uk": "5 ключових інсайтів"
+  },
+  {
+   "both": "01"
+  },
+  {
+   "en": "Purple RISK_EVALUATION with no caption reads as an error — it needs “Checking…”.",
+   "uk": "Фіолетова RISK_EVALUATION без підпису читається як помилка — потрібне «Checking…»."
+  },
+  {
+   "both": "02"
+  },
+  {
+   "en": "People want a tactile response to touch, not light alone — vibro/click matter for older adults.",
+   "uk": "Люди хочуть тактильний відгук на дотик, не лише світло — вібро/клік важливі для старших."
+  },
+  {
+   "both": "03"
+  },
+  {
+   "en": "CONFIRMATION_REQUIRED is clear, but the Yes/Cancel buttons need to be larger and higher-contrast.",
+   "uk": "CONFIRMATION_REQUIRED зрозуміла, але кнопки Yes/Cancel мають бути більшими й контрастнішими."
+  },
+  {
+   "both": "04"
+  },
+  {
+   "en": "No one read offline mode as “broken” — the SAFE_MODE banner worked, trust held.",
+   "uk": "Ніхто не сприйняв офлайн як «поломку» — банер SAFE_MODE спрацював, довіра втрималась."
+  },
+  {
+   "both": "05"
+  },
+  {
+   "en": "Steady evaluation time matters more than speed: jitter → repeated presses.",
+   "uk": "Сталий час оцінки важливіший за швидкість: jitter → повторні натискання."
+  },
+  {
+   "en": "Prioritised changes for v2",
+   "uk": "Пріоритезовані зміни для v2"
+  },
+  {
+   "both": "P0"
+  },
+  {
+   "en": "Caption RISK_EVALUATION + a steady evaluation time with progress (remove jitter).",
+   "uk": "Підписати RISK_EVALUATION + сталий час оцінки з прогресом (прибрати jitter)."
+  },
+  {
+   "both": "P1"
+  },
+  {
+   "en": "Add a tactile click/vibro to every opening and confirmation.",
+   "uk": "Додати тактильний клік/вібро на кожне відкриття й підтвердження."
+  },
+  {
+   "en": "Enlarge the confirmation buttons, raise contrast for reduced vision.",
+   "uk": "Збільшити кнопки підтвердження, підняти контраст для зниженого зору."
+  },
+  {
+   "both": "P2"
+  },
+  {
+   "en": "Add a “guest” mode for the caregiver: a short intake history on her phone.",
+   "uk": "Додати «гостьовий» режим для доглядальниці: коротка історія прийомів у телефоні."
+  },
+  {
+   "en": "WHAT I LEARNED",
+   "uk": "ЧОГО Я НАВЧИВСЯ"
+  },
+  {
+   "en": "For a home medical PUI, the value of AI isn’t intelligence — it’s removing doubt while leaving control with the person.",
+   "uk": "Для домашнього медичного PUI цінність AI не в «розумі» — а в тому, що він знімає сумнів, лишаючи контроль людині."
+  },
+  {
+   "en": "The AI should ask, not decide silently — that’s the main ethical line, and it’s what earns trust.",
+   "uk": "AI має питати, а не вирішувати мовчки — це головна етична межа, і саме вона дає довіру."
+  },
+  {
+   "en": "Physical feedback (light + sound + touch) reads faster than any screen — the whole product rests on it.",
+   "uk": "Фізичний фідбек (світло + звук + дотик) читається швидше за будь-який екран — на ньому тримається весь продукт."
+  },
+  {
+   "en": "Privacy by default: a log without medication names is both enough and safe. Predictability beats “magic”.",
+   "uk": "Приватність за замовчуванням: лог без назв ліків і достатній, і безпечний. Передбачуваність краща за «магію»."
+  },
+  {
+   "en": "LIKE WHAT YOU SEE?",
+   "uk": "СПОДОБАЛОСЬ?"
+  },
+  {
+   "en": "Let’s design a device people trust.",
+   "uk": "Спроєктуймо пристрій, якому довіряють."
+  },
+  {
+   "en": "Start a project →",
+   "uk": "Почати проєкт →"
+  },
+  {
+   "en": "NEXT PROJECT",
+   "uk": "НАСТУПНИЙ ПРОЄКТ"
+  },
+  {
+   "both": "Mocktail Finder"
+  }
+ ],
+ "alts": []
+}
