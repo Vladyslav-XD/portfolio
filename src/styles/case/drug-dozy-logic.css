@@ -1,0 +1,203 @@
+/* Drug Dozy case page: 03 State logic and 04 Physical prototype, in the legacy page's look. On phones the twelve
+   states, the bill of materials and the six frames take two or three columns (the legacy page kept four, three and
+   six, and cut them off). The frames' rings breathe, pulse and blink for a few seconds once they come into view. */
+
+.dd-say--muted { color: var(--muted); }
+
+/* 03: the main path and its branches, the twelve states, three safe behaviours, the logic table. */
+.dd-logic { --case-title-width: 820px; }
+.dd-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 34px 0 0;
+  font-size: 12.5px;
+}
+.dd-flow__state {
+  padding: 9px 13px;
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--paper);
+}
+.dd-flow__state--ai,
+.dd-flow__state--green,
+.dd-flow__state--red,
+.dd-flow__state--yellow { border: 0; }
+.dd-flow__state--ai { background: var(--blue); color: var(--cream); font-weight: 700; }
+.dd-flow__state--green { background: var(--dd-ok); color: var(--cream); }
+.dd-flow__state--red { background: var(--red); color: var(--cream); }
+.dd-flow__state--yellow { background: var(--yellow); color: var(--black); font-weight: 700; }
+.dd-flow__arrow { color: var(--muted); }
+.dd-states {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 34px;
+}
+.dd-state {
+  padding: 18px;
+  background: var(--surface);
+}
+.dd-state__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-12);
+}
+.dd-state__name > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dd-state__mark {
+  flex: none;
+  width: 11px;
+  height: 11px;
+}
+.dd-state__text {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.dd-modes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 0;
+}
+.dd-mode {
+  padding: var(--space-24);
+  background: var(--surface);
+}
+.dd-mode__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-16);
+}
+.dd-mode__text {
+  margin: var(--space-10) 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Tables: a dark head row in the label face, rows between hairlines, every other one faintly striped. */
+.dd-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.dd-table--logic {
+  min-width: 820px;
+  font-size: var(--text-13);
+}
+.dd-table th {
+  padding: var(--space-12) var(--space-14);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-size: var(--text-12);
+  letter-spacing: .04em;
+  text-align: left;
+}
+.dd-table td { padding: 11px var(--space-14); }
+.dd-table tbody tr { border-top: var(--rule-hair) solid var(--hair); }
+.dd-table tbody tr:nth-child(even) { background: var(--dd-stripe); }
+
+/* 04: sensors and actuators, the bill of materials, six frames. */
+.dd-prototype { --case-title-width: 760px; }
+.dd-parts {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 40px;
+}
+.dd-parts__card {
+  padding: 30px;
+  background: var(--surface);
+}
+.dd-parts__label {
+  margin: 0 0 var(--space-16);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.dd-parts__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-part {
+  display: flex;
+  gap: var(--space-12);
+}
+.dd-part__name {
+  flex: none;
+  min-width: 96px;
+  font-size: var(--text-12);
+}
+.dd-part__text { font-size: var(--text-14); }
+.dd-part--optional .dd-part__text { color: var(--muted); }
+.dd-part--enclosure {
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: var(--rule-hair) solid var(--hair);
+}
+.dd-bom { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dd-bom__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-10);
+  padding: var(--space-16) 18px;
+  background: var(--surface);
+}
+.dd-bom__name { font-size: 13.5px; }
+.dd-bom__price {
+  font-size: var(--text-13);
+  color: var(--blue-text);
+}
+.dd-frames { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dd-frame {
+  padding: var(--space-20) var(--space-16);
+  background: var(--surface);
+  text-align: center;
+}
+.dd-frame__ring {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto var(--space-12);
+  border: var(--rule-mid) solid;
+  border-radius: 50%;
+}
+.dd-ring--grey { border-color: var(--dd-grey); }
+.dd-ring--yellow { border-color: var(--yellow); }
+.dd-ring--blue { border-color: var(--blue); }
+.dd-ring--purple { border-color: var(--dd-purple); }
+.dd-ring--green { border-color: var(--dd-ok); }
+.dd-ring--red { border-color: var(--red); }
+.dd-frame__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-12);
+}
+.dd-frame__text {
+  margin: 6px 0 0;
+  font-size: var(--text-12);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.dd-frames[data-play] [data-motion="breathe"] { animation: dd-breathe 1.8s ease-in-out 2.5; }
+.dd-frames[data-play] [data-motion="pulse"] { animation: dd-pulse 1.05s ease-in-out 4.5; }
+.dd-frames[data-play] [data-motion="blink"] { animation: dd-blink .8s steps(2) 6; }
+@media (prefers-reduced-motion: reduce) {
+  .dd-frames[data-play] [data-motion] { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .dd-states,
+  .dd-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dd-parts { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .dd-bom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dd-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

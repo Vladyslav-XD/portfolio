@@ -8,9 +8,10 @@ import { appPages } from './app-page.mjs';
 import { paceTape } from './cases/pace-tape.mjs';
 import { mocktailFinder } from './cases/mocktail-finder.mjs';
 import { charon } from './cases/charon.mjs';
+import { drugDozy } from './cases/drug-dozy.mjs';
 import { tverdokhlib } from './cases/tverdokhlib.mjs';
 import { languageCourse } from './cases/language-course.mjs';
 import { racePlanner } from './cases/race-planner.mjs';
 import { stories } from '../data/stories.mjs';
 
-export const pages = [home, art, notFound, ...stories.map(storyPage), ...appPages, paceTape, mocktailFinder, charon, tverdokhlib, languageCourse, racePlanner];
+export const pages = [home, art, notFound, ...stories.map(storyPage), ...appPages, paceTape, mocktailFinder, charon, drugDozy, tverdokhlib, languageCourse, racePlanner];

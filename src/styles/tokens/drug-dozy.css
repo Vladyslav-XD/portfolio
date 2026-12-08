@@ -7,4 +7,71 @@
   --dd-yellow: #F2C200;
   --dd-night: #DEDCD6;
   --dd-green: #2E9E5B;
+
+  /* Drug Dozy case page: the blue band's pale and misty blues (kicker, labels, lead), its cream lines and fills; the
+     shadows of the organiser and the device; the faint stripe of a table row. */
+  --dd-blue-pale: #C5CFFB;
+  --dd-blue-mist: #DBE2FC;
+  --dd-cream-10: rgba(244, 241, 232, .1);
+  --dd-cream-12: rgba(244, 241, 232, .12);
+  --dd-cream-14: rgba(244, 241, 232, .14);
+  --dd-cream-15: rgba(244, 241, 232, .15);
+  --dd-cream-28: rgba(244, 241, 232, .28);
+  --dd-cream-32: rgba(244, 241, 232, .32);
+  --dd-cream-35: rgba(244, 241, 232, .35);
+  --dd-shadow: rgba(20, 17, 11, .3);
+  --dd-shadow-soft: rgba(20, 17, 11, .22);
+  --dd-stripe: rgba(20, 17, 11, .03);
+  --dd-white: #FFFFFF;
+
+  /* The colours of the states (their squares, frames and verdicts): grey, dark green, purple, sky; the night lid's
+     indigo dot. Green and purple as text: the legacy colours in the light theme, lighter ones in the dark (K5). */
+  --dd-grey: #6b7280;
+  --dd-ok: #0A7C3F;
+  --dd-purple: #7838DC;
+  --dd-sky: #38bdf8;
+  --dd-indigo: #818cf8;
+  --dd-ok-text: #0A7C3F;
+  --dd-purple-text: #7838DC;
+
+  /* The live demo's device: its status window, its compartments and track, its dim and pale texts, and its lights
+     (each state's ring and glow, the compartments' dots, labels and edges). */
+  --dd-window: #070603;
+  --dd-cell: #211f19;
+  --dd-track: #2a2620;
+  --dd-dim: #8a8577;
+  --dd-pale: #b3ad9d;
+  --dd-led-green: #22c55e;
+  --dd-led-red: #ef4444;
+  --dd-led-blue: #4d78ff;
+  --dd-led-purple: #9a6ef0;
+  --dd-led-mint: #86efac;
+  --dd-led-rose: #f6a6a0;
+  --dd-led-lilac: #c9b8f0;
+  --dd-dot-morning: #fbbf24;
+  --dd-dot-evening: #f97316;
+  --dd-glow-grey: rgba(138, 133, 119, .3);
+  --dd-glow-yellow: rgba(242, 194, 0, .5);
+  --dd-glow-blue: rgba(30, 63, 207, .5);
+  --dd-glow-purple: rgba(120, 56, 220, .6);
+  --dd-glow-purple-soft: rgba(120, 56, 220, .5);
+  --dd-glow-green: rgba(34, 197, 94, .55);
+  --dd-glow-red: rgba(239, 68, 68, .5);
+  --dd-glow-alarm: rgba(214, 35, 26, .55);
+  --dd-glow-alarm-soft: rgba(214, 35, 26, .5);
+  --dd-yellow-60: rgba(242, 194, 0, .6);
+  --dd-yellow-35: rgba(242, 194, 0, .35);
+  --dd-yellow-16: rgba(242, 194, 0, .16);
+  --dd-yellow-14: rgba(242, 194, 0, .14);
+  --dd-yellow-10: rgba(242, 194, 0, .1);
+  --dd-green-60: rgba(34, 197, 94, .6);
+  --dd-green-10: rgba(34, 197, 94, .1);
+  --dd-red-60: rgba(239, 68, 68, .6);
+  --dd-red-10: rgba(239, 68, 68, .1);
+  --dd-purple-18: rgba(120, 56, 220, .18);
+}
+
+:root[data-theme="dark"] {
+  --dd-ok-text: #2E9E5B;
+  --dd-purple-text: #9A6EF0;
 }

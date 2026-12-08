@@ -1,0 +1,497 @@
+/* Drug Dozy case page: 06 Interactive prototype, in the legacy page's look. The device is a dark object in both
+   themes (the legacy page's turned cream in its dark theme); its ring takes each state's colour, glow and motion
+   (data-state on the demo), each motion running at most 5 s. On phones the controls take two columns, what the AI
+   sees three (two on the narrowest), the hints two. K5: the compartments' grey hint is the warm grey that reads on
+   black; the offline control keeps ink text on its yellow tint; the AI's result and the log's dark yellow, dark green
+   and purple are the page's passing colours (dark yellow: black on a yellow mark). */
+
+.dd-demo {
+  --case-title-width: 760px;
+  --dd-lead-width: 720px;
+  --dd-lead-margin: 20px 0 28px;
+  --dd-lead-line: 1.6;
+}
+.dd-safe {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin-bottom: 18px;
+  padding: var(--space-12) var(--space-16);
+  border: var(--rule-mid) solid var(--yellow);
+  background: var(--dd-yellow-14);
+}
+.dd-safe__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yellow);
+  animation: dd-blink 1s steps(2) 4;
+}
+.dd-safe__text {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+/* The state's light: grey when idle; yellow, blue, purple, green or red. */
+.dd-demo__grid {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: var(--space-24);
+  align-items: start;
+  --dd-led: var(--dd-dim);
+  --dd-glow: var(--dd-glow-grey);
+  --dd-conf: var(--dd-dim);
+}
+.dd-demo__grid:is([data-state="REMINDER_PENDING"], [data-state="CONFIRMATION_REQUIRED"], [data-state="SAFE_MODE"]) {
+  --dd-led: var(--yellow);
+  --dd-glow: var(--dd-glow-yellow);
+}
+.dd-demo__grid:is([data-state="GUIDED_OPEN"], [data-state="SYNC_LOG"]) {
+  --dd-led: var(--dd-led-blue);
+  --dd-glow: var(--dd-glow-blue);
+}
+.dd-demo__grid[data-state="RISK_EVALUATION"] { --dd-led: var(--dd-led-purple); --dd-glow: var(--dd-glow-purple); }
+.dd-demo__grid[data-state="MANUAL_OVERRIDE"] { --dd-led: var(--dd-led-purple); --dd-glow: var(--dd-glow-purple-soft); }
+.dd-demo__grid[data-state="OPEN_CORRECT"] { --dd-led: var(--dd-led-green); --dd-glow: var(--dd-glow-green); }
+.dd-demo__grid[data-state="OPEN_WRONG_COMPARTMENT"] { --dd-led: var(--dd-led-red); --dd-glow: var(--dd-glow-red); }
+.dd-demo__grid[data-state="RISK_WARNING"] { --dd-led: var(--dd-led-red); --dd-glow: var(--dd-glow-alarm); }
+.dd-demo__grid[data-state="MISSED_DOSE"] { --dd-led: var(--dd-led-red); --dd-glow: var(--dd-glow-alarm-soft); }
+.dd-demo__grid[data-result="normal"] { --dd-conf: var(--dd-led-green); }
+.dd-demo__grid[data-result="risky"] { --dd-conf: var(--dd-led-red); }
+.dd-demo__grid[data-result="uncertain"] { --dd-conf: var(--yellow); }
+
+/* The device. */
+.dd-device {
+  padding: var(--space-22);
+  border: 2.5px solid var(--rule);
+  background: var(--black);
+  box-shadow: 14px 14px 0 var(--dd-shadow-soft);
+  --focus-colour: var(--focus-on-dark);
+}
+.dd-device__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-10);
+  margin: 0 0 var(--space-16);
+}
+.dd-device__name {
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+  color: var(--dd-night);
+}
+.dd-device__clock {
+  text-align: right;
+  font-size: var(--text-12);
+  color: var(--dd-dim);
+}
+.dd-device__window {
+  margin-bottom: var(--space-16);
+  padding: var(--space-20) 18px;
+  border: var(--rule-hair) solid var(--dd-cream-10);
+  background: var(--dd-window);
+  text-align: center;
+}
+.dd-led {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 2px auto var(--space-14);
+}
+.dd-led__ring {
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--dd-led);
+  border-radius: 50%;
+  box-shadow: 0 0 44px 6px var(--dd-glow), inset 0 0 20px var(--dd-glow);
+}
+.dd-demo__grid[data-state="REMINDER_PENDING"] .dd-led__ring { animation: dd-breathe 1.8s ease-in-out 2.5; }
+.dd-demo__grid[data-state="RISK_EVALUATION"] .dd-led__ring { animation: dd-pulse 1.05s ease-in-out 4.5; }
+.dd-demo__grid[data-state="RISK_WARNING"] .dd-led__ring { animation: dd-blink .8s steps(2) 6; }
+.dd-demo__grid[data-state="CONFIRMATION_REQUIRED"] .dd-led__ring { animation: dd-breathe 1.6s ease-in-out 2.5; }
+.dd-demo__grid[data-state="MISSED_DOSE"] .dd-led__ring { animation: dd-blink 1s steps(2) 4; }
+.dd-demo__grid[data-state="SAFE_MODE"] .dd-led__ring { animation: dd-breathe 2s ease-in-out 2.5; }
+.dd-led__icon {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--dd-led);
+}
+.dd-device__main {
+  min-height: 26px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -.01em;
+  color: var(--cream);
+}
+.dd-device__sub {
+  min-height: 34px;
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--dd-pale);
+}
+.dd-conf { margin-top: var(--space-12); }
+.dd-conf__top {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 5px;
+  font-size: var(--text-12);
+  color: var(--dd-dim);
+}
+.dd-conf__pct { color: var(--dd-conf); }
+.dd-conf__track {
+  height: 6px;
+  overflow: hidden;
+  background: var(--dd-track);
+}
+.dd-conf__bar {
+  width: calc(var(--dd-confidence, 0) * 100%);
+  height: 100%;
+  background: var(--dd-conf);
+  transition: width .8s ease;
+}
+.dd-conf__reason {
+  margin: 6px 0 0;
+  font-size: var(--text-12);
+  color: var(--dd-dim);
+  text-align: left;
+}
+
+/* The compartments: grey at rest; yellow when due (lit and breathing while the reminder runs); green, red or yellow
+   once opened, by the verdict. */
+.dd-device__lids {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-lid {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 13px var(--space-14);
+  border: var(--rule-hair) solid var(--dd-cream-14);
+  background: var(--dd-cell);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  --dd-label: var(--dd-pale);
+}
+.dd-lid:disabled { cursor: default; }
+.dd-lid__dot {
+  position: absolute;
+  top: 11px;
+  right: var(--space-12);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dd-dot);
+  box-shadow: 0 0 10px var(--dd-dot);
+}
+.dd-lid__dot--morning { --dd-dot: var(--dd-dot-morning); }
+.dd-lid__dot--noon { --dd-dot: var(--dd-sky); }
+.dd-lid__dot--evening { --dd-dot: var(--dd-dot-evening); }
+.dd-lid__dot--night { --dd-dot: var(--dd-indigo); }
+.dd-lid__slot {
+  display: block;
+  font-size: var(--text-12);
+  color: var(--dd-label);
+}
+.dd-lid__time {
+  display: block;
+  margin-top: 1px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.dd-lid__hint {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--text-12);
+  color: var(--muted-on-black);
+}
+.dd-lid[data-look="due"] { border-color: var(--dd-yellow-35); --dd-label: var(--yellow); }
+.dd-lid:is([data-look="call"], [data-look="ask"]) {
+  border-color: var(--dd-yellow-60);
+  background: var(--dd-yellow-10);
+  --dd-label: var(--yellow);
+}
+.dd-lid[data-look="call"] .dd-lid__dot { animation: dd-breathe 1.4s ease-in-out 3.5; }
+.dd-lid[data-look="ask"] .dd-lid__dot { --dd-dot: var(--yellow); }
+.dd-lid[data-look="ok"] {
+  border-color: var(--dd-green-60);
+  background: var(--dd-green-10);
+  --dd-label: var(--dd-led-mint);
+}
+.dd-lid[data-look="ok"] .dd-lid__dot { --dd-dot: var(--dd-led-green); }
+.dd-lid[data-look="bad"] {
+  border-color: var(--dd-red-60);
+  background: var(--dd-red-10);
+  --dd-label: var(--dd-led-rose);
+}
+.dd-lid[data-look="bad"] .dd-lid__dot { --dd-dot: var(--dd-led-red); }
+.dd-confirm {
+  display: flex;
+  gap: 9px;
+  margin-top: var(--space-14);
+}
+.dd-confirm__yes,
+.dd-confirm__no {
+  flex: 1;
+  padding: 13px;
+  font-weight: 600;
+  font-size: var(--text-13);
+  cursor: pointer;
+}
+.dd-confirm__yes {
+  border: 0;
+  background: var(--dd-ok);
+  color: var(--dd-white);
+}
+.dd-confirm__no {
+  border: var(--rule-hair) solid var(--red);
+  background: var(--dd-track);
+  color: var(--dd-led-rose);
+}
+.dd-manual {
+  width: 100%;
+  margin-top: var(--space-12);
+  padding: var(--space-12);
+  border: var(--rule-hair) solid var(--dd-purple);
+  background: var(--dd-purple-18);
+  color: var(--dd-led-lilac);
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+/* The controls, what the AI sees, the last event, the caregiver and the log. */
+.dd-demo__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+.dd-panel {
+  padding: var(--space-20);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--surface);
+}
+.dd-panel__label {
+  margin: 0 0 var(--space-14);
+  font-size: var(--text-12);
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.dd-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.dd-control {
+  padding: 13px 8px;
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: var(--text-13);
+  cursor: pointer;
+}
+.dd-control--yellow { border-color: var(--yellow); }
+.dd-control--red { border-color: var(--red); }
+.dd-control[data-off] { background: var(--dd-yellow-16); }
+.dd-slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-14);
+  padding: 9px 11px;
+  border: var(--rule-hair) solid var(--hair);
+  background: var(--paper);
+}
+.dd-slots__label {
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.dd-slot {
+  padding: 6px 11px;
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: var(--text-12);
+  cursor: pointer;
+}
+.dd-slot[aria-pressed="true"] {
+  background: var(--dd-blue);
+  color: var(--cream);
+}
+.dd-sees {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+.dd-sees__item {
+  min-width: 0;
+  padding: 9px var(--space-10);
+  border: var(--rule-hair) solid var(--hair);
+  background: var(--paper);
+}
+.dd-sees__name {
+  margin: 0 0 4px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.dd-sees__value {
+  margin: 0;
+  font-size: var(--text-12);
+  overflow-wrap: anywhere;
+}
+.dd-event__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 11px var(--space-16);
+  border-bottom: var(--rule-hair) solid var(--dd-cream-14);
+}
+.dd-event__name,
+.dd-event__live {
+  font-size: var(--text-12);
+  color: var(--muted-on-black);
+}
+.dd-event__live {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dd-event__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dd-led);
+}
+.dd-event__json {
+  margin: 0;
+  padding: 15px var(--space-20);
+  overflow-x: auto;
+  font-size: var(--text-12);
+  line-height: 1.6;
+  color: var(--dd-night);
+}
+.dd-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-12);
+}
+.dd-care,
+.dd-log {
+  padding: var(--space-14) var(--space-16);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--surface);
+}
+.dd-care[data-alerted="true"] { border-color: var(--blue); }
+.dd-care__label,
+.dd-log__label {
+  margin: 0 0 8px;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-label);
+  color: var(--muted);
+}
+.dd-care__state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: var(--text-13);
+  color: var(--muted);
+}
+.dd-care[data-alerted="true"] .dd-care__state { color: var(--blue-text); }
+.dd-care__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hair);
+}
+.dd-care[data-alerted="true"] .dd-care__dot { background: var(--dd-blue); }
+.dd-log__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-log__entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--text-12);
+}
+.dd-log__time {
+  flex: none;
+  color: var(--muted);
+}
+
+/* The five scenario hints. */
+.dd-hints {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: var(--space-20);
+}
+.dd-hint {
+  padding: var(--space-14) 15px;
+  background: var(--surface);
+}
+.dd-hint__label {
+  margin: 0 0 5px;
+  font-size: var(--text-12);
+}
+.dd-hint__text {
+  margin: 0;
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-safe__dot,
+  .dd-demo__grid[data-state] .dd-led__ring,
+  .dd-lid[data-look] .dd-lid__dot { animation: none; }
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .dd-sees { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .dd-demo__grid,
+  .dd-device__lids,
+  .dd-pair { grid-template-columns: minmax(0, 1fr); }
+  .dd-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dd-control,
+  .dd-slot,
+  .dd-confirm__yes,
+  .dd-confirm__no,
+  .dd-manual {
+    min-width: var(--target);
+    min-height: var(--target);
+  }
+}
+@media (max-width: 640px) {
+  .dd-sees { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dd-hints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .dd-sees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
