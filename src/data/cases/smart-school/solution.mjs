@@ -1,6 +1,6 @@
 // IT Smart School case page: 06 The solution (the dashboard, the calendar, the journal, the messenger in two themes),
 // 07 Colours and typeface, the call to action and the next project. Texts are the legacy page's, word for word, in
-// both languages; the image descriptions get new Ukrainian (added).
+// both languages; the image descriptions got new Ukrainian (added: approved on 8 Dec 2026).
 
 import { added, english } from './intro.mjs';
 

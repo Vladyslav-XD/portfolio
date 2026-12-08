@@ -1,8 +1,8 @@
 // The three parts of the landing page that the legacy case page drew from the landing page's own markup
 // (pe-pricing.dc.html, pe-teachers.dc.html, pe-reviews.dc.html): pricing, teachers and reviews. Their texts are the
 // landing page's, in English on both pages, word for word. `title` is the heading in two parts, the second underlined
-// in red. The photos' descriptions are the legacy names; their Ukrainian is new copy (rebuild step 4), not yet
-// proofread by Vlad.
+// in red. The photos' descriptions are the legacy names; their Ukrainian is new copy (rebuild step 4),
+// approved by Vlad on 8 Dec 2026.
 
 const added = (en, uk) => ({ en, uk });
 

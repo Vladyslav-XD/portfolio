@@ -3,7 +3,7 @@
 
 const same = (text) => ({ en: text, uk: text });
 // An image description or hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
-// waiting for Vlad's proofread.
+// approved by Vlad on 8 Dec 2026.
 const added = (en, uk) => ({ en, uk });
 
 const PROBLEM = { en: 'PROBLEM', uk: 'ПРОБЛЕМА' };

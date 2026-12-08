@@ -6,7 +6,7 @@
 export const same = (text) => ({ en: text, uk: text });
 /** A text the legacy page shows in English in both languages. */
 export const english = (text) => ({ ...same(text), english: true });
-/** New Ukrainian copy (rebuild step 4), not yet proofread by Vlad: an image description the legacy page had in
+/** New Ukrainian copy (rebuild step 4), approved by Vlad on 8 Dec 2026: an image description the legacy page had in
     English only, and the page's Ukrainian title. */
 export const added = (en, uk) => ({ en, uk });
 

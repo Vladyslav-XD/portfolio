@@ -3,7 +3,7 @@
 
 export const same = (text) => ({ en: text, uk: text });
 // An image description or hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild
-// step 4), waiting for Vlad's proofread. Once he has approved it, it becomes added() and goes into the fixture.
+// step 4), approved by Vlad on 8 Dec 2026 (the fixture lists it). New copy that still waits for his proofread is draft().
 export const added = (en, uk) => ({ en, uk });
 const draft = (en, uk) => ({ en, uk });
 

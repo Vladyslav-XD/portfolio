@@ -1,8 +1,8 @@
 // E-commerce UX Audit case page, sections 10 and 11: trust and repeat purchases, the first screen and the structure. The legacy page's texts, word for word, in both languages; a mock's
 // texts are listed in reading order.
 
-// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
-// proofread by Vlad.
+// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
+// approved by Vlad on 8 Dec 2026.
 const added = (en, uk) => ({ en, uk });
 
 // 10 · Findings before the first purchase and after it, and what a returning buyer is worth.

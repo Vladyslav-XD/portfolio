@@ -6,7 +6,7 @@
 import { english } from './intro.mjs';
 
 // An image description or hidden name the legacy page had in English only (or not at all): its Ukrainian is new copy
-// (rebuild step 4), not yet proofread by Vlad.
+// (rebuild step 4), approved by Vlad on 8 Dec 2026.
 const added = (en, uk) => ({ en, uk });
 
 const APP_LANGUAGE = { en: 'Shown in the app’s own visual language', uk: 'У власній візуальній мові застосунку' };

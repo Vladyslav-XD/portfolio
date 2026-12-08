@@ -1,7 +1,7 @@
 // E-commerce UX Audit case page, section 13: the mobile walkthrough. The legacy page's texts, word for word, in both languages.
 
-// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
-// proofread by Vlad.
+// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
+// approved by Vlad on 8 Dec 2026.
 const added = (en, uk) => ({ en, uk });
 
 // Ten screens, as seen (screenshots), as a schematic and as they should be; the captions are shared by the three views.

@@ -1,8 +1,8 @@
 // E-commerce UX Audit case page, section 12: the tone switch and the music. The legacy page's texts, word for word, in both languages; a mock's
 // texts are listed in reading order.
 
-// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
-// proofread by Vlad.
+// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
+// approved by Vlad on 8 Dec 2026.
 const added = (en, uk) => ({ en, uk });
 
 // The 18+ switch: a screenshot, its mock, the verdict and scores, findings, what switches; then the music.

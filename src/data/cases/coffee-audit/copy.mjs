@@ -2,8 +2,8 @@
 // texts are listed in reading order.
 
 const same = (text) => ({ en: text, uk: text });
-// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), not yet
-// proofread by Vlad.
+// An image description the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
+// approved by Vlad on 8 Dec 2026.
 const added = (en, uk) => ({ en, uk });
 
 // The origin line, the mock of three cards and the findings.

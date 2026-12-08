@@ -3,8 +3,8 @@
 // tests/static/case-texts.test.mjs keeps them. J11 (Vlad): version 1.2 is named as its story names it.
 
 const same = (text) => ({ en: text, uk: text });
-// A hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild step 4), waiting for Vlad's
-// proofread.
+// A hidden name the legacy page had in English only: its Ukrainian is new copy (rebuild step 4),
+// approved by Vlad on 8 Dec 2026.
 const added = (en, uk) => ({ en, uk });
 
 export const APP_STORE = 'https://apps.apple.com/app/id6811610325';
