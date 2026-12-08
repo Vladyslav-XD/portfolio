@@ -3,7 +3,7 @@
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's answers to part 1: the new words approved with six changes (Cowork's proofread), the budgets accepted, go on with part 2 after splitting the page checks into parallel jobs. His yes for every push of rebuild until the end of step 4 still holds; no merge into main and no release without his separate yes.
 
 ## Tests and CI
-- The page checks (every page at every size, theme and motion setting) moved from `tests/browser/` to `tests/pages/`, run by `npm run test:pages`. On GitHub they run in six jobs side by side, "Page checks (1/6)" to "(6/6)": each takes every sixth check (`PAGE_CHECKS=k/n`, `tests/lib/parts.mjs`), 75 or 76 of today's 452. In one job they took 21 of the 27 minutes on 8 Dec 2026; part 2 adds about 400. `npm test` is now `test:site`, `test:pages` and `test:stories`.
+- The page checks (every page at every size, theme and motion setting) moved from `tests/browser/` to `tests/pages/`, run by `npm run test:pages`. On GitHub they run in six jobs side by side, "Page checks (1/6)" to "(6/6)": each takes every sixth check (`PAGE_CHECKS=k/n`, `tests/lib/parts.mjs`), 75 or 76 of today's 452. `PAGES=<ids>` checks only some pages, for a quick run while one is being built. In one job they took 21 of the 27 minutes on 8 Dec 2026; part 2 adds about 400. `npm test` is now `test:site`, `test:pages` and `test:stories`.
 - The monthly check runs `npm test` in one job: its limit went from 60 to 120 minutes (40 minutes on 8 Dec 2026, about 30 more after part 2).
 - The code rules now cover `tests/pages/` too. Tests: `tests/unit/parts.test.mjs` (each check in exactly one part; a wrong part is an error), `tests/unit/workflows.test.mjs` (parts 1/6 to 6/6, `npm test` is all three, the monthly limit).
 

@@ -2,7 +2,8 @@
 // in both languages, light and dark, with and without motion (a phone story: 360 × 560, 390 × 664 and 1440 px): no sideways scroll, no text under 12 px, 44 px targets on phones, contrast, keyboard order and visible focus,
 // nothing focusable inside closed panels, no console errors, no request to another host (the home page: only the two distance services).
 // On GitHub (ci.yml) n jobs side by side share the checks, each named in PAGE_CHECKS (k/n): every n-th check from the
-// k-th (tests/lib/parts.mjs). Without PAGE_CHECKS every check runs.
+// k-th (tests/lib/parts.mjs). Without PAGE_CHECKS every check runs. PAGES (page ids, separated by commas, such as
+// charon,story-charon) checks only those pages, for a quick run while one page is being built.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -37,10 +38,13 @@ const SIZES = [...WIDTHS.map((width) => [width, heightFor(width)]), [390, 664]];
 const STORY_SIZES = [[360, 560], [390, 664], [1440, 900]];
 const isStory = (built) => built.id.startsWith('story-');
 
+const only = process.env.PAGES ? process.env.PAGES.split(',').map((id) => id.trim()) : null;
+for (const id of only || []) assert.ok(builtPages.some((built) => built.id === id), `PAGES names a page that does not exist: "${id}"`);
+
 /** Every check, in order: a page at one size, in one theme, with or without motion. */
 function allChecks() {
   const list = [];
-  for (const built of builtPages) {
+  for (const built of builtPages.filter((page) => !only || only.includes(page.id))) {
     for (const [width, height] of isStory(built) ? STORY_SIZES : SIZES) {
       for (const theme of ['light', 'dark']) {
         for (const reducedMotion of isStory(built) ? [false] : [false, true]) list.push({ built, width, height, theme, reducedMotion });

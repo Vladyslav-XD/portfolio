@@ -20,7 +20,7 @@ Locally the same thing is one command:
 npm test
 ```
 
-It needs Node (the current LTS or newer) and Google Chrome. If Chrome is somewhere unusual, set `CHROME_BIN` to its path. The page checks and the phone stories slide by slide take the longest; to run only a part of them: `PAGE_CHECKS=2/6 npm run test:pages` (every sixth check from the second) or `STORIES=pace-tape,charon npm run test:stories`.
+It needs Node (the current LTS or newer) and Google Chrome. If Chrome is somewhere unusual, set `CHROME_BIN` to its path. The page checks and the phone stories slide by slide take the longest; to run only a part of them: `PAGE_CHECKS=2/6 npm run test:pages` (every sixth check from the second), `PAGES=charon,story-charon npm run test:pages` (only those pages) or `STORIES=pace-tape,charon npm run test:stories`.
 
 A browser test never waits a fixed time for a result. It waits for the condition it checks (`tests/lib/wait.mjs`: `until`, `untilEqual`, `waitFor`). A check that something does not happen first waits for a sign that the code which would make it happen has run (Vercel's script asked for, the kit's Privacy control in a legacy footer), then watches for `QUIET_MS` (500 ms). To find a test that only passes on a fast machine, run the browser tests with Chrome's CPU throttling, every page four times slower:
 
