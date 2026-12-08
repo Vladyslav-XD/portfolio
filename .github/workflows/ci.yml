@@ -1,6 +1,7 @@
 # Builds the site and runs every test: quality, unit, static, legacy and browser (headless Chrome on the runner),
-# and the phone stories slide by slide (tests/stories/) in four groups side by side, so each job ends well inside
-# its time limit. Together they are `npm test`. Runs on every push and pull request, on the current Node LTS.
+# the page checks (tests/pages/) in six parts and the phone stories slide by slide (tests/stories/) in four groups,
+# side by side, so each job ends well inside its time limit. Together they are `npm test`. Runs on every push and pull
+# request, on the current Node LTS.
 # Nothing is posted when a run is green. GitHub emails the owner when a run fails.
 
 name: CI
@@ -20,7 +21,8 @@ jobs:
   test:
     name: Build and test (Node LTS)
     runs-on: ubuntu-latest
-    # The site tests took 17 min on 7 Dec 2026; 30 leaves room (Vlad, 7 Dec 2026).
+    # The site tests took 17 min on 7 Dec 2026; 30 leaves room (Vlad, 7 Dec 2026). With the page checks they took
+    # 27 min on 8 Dec 2026, so those moved to the job "pages".
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -28,6 +30,26 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm run test:site
+
+  # Every page at every size, theme and motion setting (tests/pages/): every sixth check from the k-th in part k/6
+  # (tests/unit/workflows.test.mjs checks that the parts are 1/6 to 6/6). 452 checks took 21 min in one job on
+  # 8 Dec 2026; the ten case pages of step 4, part 2 add about 400.
+  pages:
+    name: Page checks (${{ matrix.checks }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        checks: ['1/6', '2/6', '3/6', '4/6', '5/6', '6/6']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm run test:pages
+        env:
+          PAGE_CHECKS: ${{ matrix.checks }}
 
   # Every story in exactly one group (tests/unit/workflows.test.mjs checks it); about 27 slides each.
   stories:

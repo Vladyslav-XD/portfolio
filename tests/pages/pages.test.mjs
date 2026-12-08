@@ -1,9 +1,12 @@
 // Every rebuilt page at 360, 390, 1280 and 1440 px, and on a short phone screen (390 × 664: the browser bars showing),
 // in both languages, light and dark, with and without motion (a phone story: 360 × 560, 390 × 664 and 1440 px): no sideways scroll, no text under 12 px, 44 px targets on phones, contrast, keyboard order and visible focus,
 // nothing focusable inside closed panels, no console errors, no request to another host (the home page: only the two distance services).
+// On GitHub (ci.yml) n jobs side by side share the checks, each named in PAGE_CHECKS (k/n): every n-th check from the
+// k-th (tests/lib/parts.mjs). Without PAGE_CHECKS every check runs.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { partOf } from '../lib/parts.mjs';
 import { builtPages, mayAsk } from '../lib/site.mjs';
 import { WIDTHS, contrast, heightFor, keyboardWalk, noSidewaysScroll, noSmallText, nothingFocusableWhenClosed, onceMoreIfStalled, otherHosts, phoneTargets, problems, settle, startBrowser } from '../lib/browser.mjs';
 
@@ -34,23 +37,32 @@ const SIZES = [...WIDTHS.map((width) => [width, heightFor(width)]), [390, 664]];
 const STORY_SIZES = [[360, 560], [390, 664], [1440, 900]];
 const isStory = (built) => built.id.startsWith('story-');
 
-for (const built of builtPages) {
-  for (const [width, height] of isStory(built) ? STORY_SIZES : SIZES) {
-    for (const theme of ['light', 'dark']) {
-      for (const reducedMotion of isStory(built) ? [false] : [false, true]) {
-        const name = `${built.url} at ${width}×${height} px, ${theme}${reducedMotion ? ', reduced motion' : ''}`;
-        // Twice the time: a page whose process stalls on the runner is opened once more (onceMoreIfStalled).
-        test(name, { timeout: 180000 }, () => onceMoreIfStalled(name, async () => {
-          const page = await browser.open(built.url, { width, height, theme, reducedMotion });
-          try {
-            assert.equal(await page.evaluate('document.documentElement.lang'), built.lang);
-            assert.equal(await page.evaluate(`document.documentElement.getAttribute('data-theme') || 'light'`), theme);
-            await checkPage(page, width, built.id);
-          } finally {
-            page.disconnect();
-          }
-        }));
+/** Every check, in order: a page at one size, in one theme, with or without motion. */
+function allChecks() {
+  const list = [];
+  for (const built of builtPages) {
+    for (const [width, height] of isStory(built) ? STORY_SIZES : SIZES) {
+      for (const theme of ['light', 'dark']) {
+        for (const reducedMotion of isStory(built) ? [false] : [false, true]) list.push({ built, width, height, theme, reducedMotion });
       }
     }
   }
+  return list;
+}
+
+const mine = partOf(process.env.PAGE_CHECKS);
+
+for (const { built, width, height, theme, reducedMotion } of allChecks().filter((check, index) => mine(index))) {
+  const name = `${built.url} at ${width}×${height} px, ${theme}${reducedMotion ? ', reduced motion' : ''}`;
+  // Twice the time: a page whose process stalls on the runner is opened once more (onceMoreIfStalled).
+  test(name, { timeout: 180000 }, () => onceMoreIfStalled(name, async () => {
+    const page = await browser.open(built.url, { width, height, theme, reducedMotion });
+    try {
+      assert.equal(await page.evaluate('document.documentElement.lang'), built.lang);
+      assert.equal(await page.evaluate(`document.documentElement.getAttribute('data-theme') || 'light'`), theme);
+      await checkPage(page, width, built.id);
+    } finally {
+      page.disconnect();
+    }
+  }));
 }

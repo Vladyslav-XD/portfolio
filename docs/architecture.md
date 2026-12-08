@@ -361,7 +361,7 @@ If the browser console on the deployed site shows a "Refused to …" line that n
 
 `tests/quality/` checks the code itself, with the standard library only: no ESLint, no Stylelint. It runs in `npm test`, in CI and in the Vercel build.
 
-**JavaScript** in `src/scripts`, `src/components`, `src/pages`, `src/data`, `build` and the tests (`tests/lib`, `tests/unit`, `tests/static`, `tests/browser`, `tests/quality`). `tests/lib/js-tokens.mjs` is a small tokenizer: it tells code from strings, the text of template literals, regular expressions and comments (a `/` is a regular expression after an operator or a keyword such as `return`, a division after a value), and code inside `${…}` is code. What it cannot read (a string or a bracket never closed) fails the check "every file can be read" instead of being guessed. `tests/lib/js-functions.mjs` finds the functions (`function`, arrow functions, methods) and measures each one; `tests/lib/js-rules.mjs` holds the rules:
+**JavaScript** in `src/scripts`, `src/components`, `src/pages`, `src/data`, `build` and the tests (`tests/lib`, `tests/unit`, `tests/static`, `tests/browser`, `tests/pages`, `tests/stories`, `tests/quality`). `tests/lib/js-tokens.mjs` is a small tokenizer: it tells code from strings, the text of template literals, regular expressions and comments (a `/` is a regular expression after an operator or a keyword such as `return`, a division after a value), and code inside `${…}` is code. What it cannot read (a string or a bracket never closed) fails the check "every file can be read" instead of being guessed. `tests/lib/js-functions.mjs` finds the functions (`function`, arrow functions, methods) and measures each one; `tests/lib/js-rules.mjs` holds the rules:
 
 | Rule | Limit |
 |---|---|

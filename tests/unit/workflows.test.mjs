@@ -108,7 +108,7 @@ test('monthly.yml switches itself on again after every run', () => {
   assert.match(workflow('monthly.yml'), /run: gh workflow enable monthly\.yml/);
 });
 
-test('ci.yml checks every phone story slide by slide, each in exactly one group, and the site tests apart', async () => {
+test('ci.yml checks every phone story slide by slide, each in exactly one group, and the site tests apart; npm test is all three', async () => {
   const text = workflow('ci.yml');
   assert.match(text, /\n      - run: npm run test:site\n/);
   assert.match(text, /\n      - run: npm run test:stories\n        env:\n          STORIES: \$\{\{ matrix\.stories \}\}\n/);
@@ -118,7 +118,22 @@ test('ci.yml checks every phone story slide by slide, each in exactly one group,
   const { stories } = await import('../../src/data/stories.mjs');
   assert.deepEqual([...named].sort(), stories.map((story) => story.id).sort(), 'each story once, in one group');
   const scripts = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).scripts;
-  assert.equal(scripts.test, 'npm run test:site && npm run test:stories', 'npm test is both parts');
+  assert.equal(scripts.test, 'npm run test:site && npm run test:pages && npm run test:stories', 'npm test is all three parts');
+});
+
+test('ci.yml runs the page checks in six parts side by side, 1/6 to 6/6, and the site tests do not run them again', () => {
+  const text = workflow('ci.yml');
+  assert.match(text, /\n      - run: npm run test:pages\n        env:\n          PAGE_CHECKS: \$\{\{ matrix\.checks \}\}\n/);
+  const parts = text.match(/\n        checks: \[([^\]]+)\]\n/);
+  assert.ok(parts, 'no list of parts in ci.yml');
+  assert.deepEqual(parts[1].split(',').map((part) => part.trim().replace(/'/g, '')), ['1/6', '2/6', '3/6', '4/6', '5/6', '6/6']);
+  const scripts = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).scripts;
+  assert.match(scripts['test:pages'], /node --test "tests\/pages\/\*\.test\.mjs"$/);
+  assert.doesNotMatch(scripts['test:site'], /tests\/pages/);
+});
+
+test('monthly.yml gives npm test in one job 120 minutes: it took 40 on 8 Dec 2026, before part 2 added about 30', () => {
+  assert.match(workflow('monthly.yml'), /\n    name: Build and test \(Node \$\{\{ matrix\.node \}\}\)\n    runs-on: ubuntu-latest\n(?: +#.*\n)*    timeout-minutes: 120\n/);
 });
 
 test('ci.yml gives the site tests 30 minutes: they took 17 on 7 Dec 2026, and 20 left too little room', () => {
