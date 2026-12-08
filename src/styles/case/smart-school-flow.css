@@ -1,0 +1,176 @@
+/* IT Smart School case page: 05 User flow. Three roles behind three tabs; under a role's row of steps the open step
+   shows its detail (src/scripts/case/smart-school-flow.js). Without a script there are no tabs: every role shows,
+   one under another, each step followed by its detail.
+   K5: the screen names under the steps, the chips and the ANY SCREEN row are 12 px (10 and 11 px on the legacy page). */
+
+.ss-paths {
+  --case-title-width: 760px;
+  --case-title-gap: 22px;
+}
+.ss-flow { border: 2.5px solid var(--rule); }
+
+/* A role's colour, on its tab and on its open step; the focus ring that shows on that colour. */
+.ss-flow__tab--student,
+.ss-flow__role--student {
+  --ss-accent: var(--blue);
+  --ss-on-accent: var(--cream);
+  --ss-ring: var(--focus-on-red);
+}
+.ss-flow__tab--teacher,
+.ss-flow__role--teacher {
+  --ss-accent: var(--red);
+  --ss-on-accent: var(--cream);
+  --ss-ring: var(--focus-on-red);
+}
+.ss-flow__tab--mentor,
+.ss-flow__role--mentor {
+  --ss-accent: var(--yellow);
+  --ss-on-accent: var(--black);
+  --ss-ring: var(--focus-on-light);
+}
+
+.ss-flow__tabs {
+  display: flex;
+  border-bottom: 2.5px solid var(--rule);
+}
+.ss-flow__tab {
+  flex: 1;
+  padding: var(--space-16) var(--space-14);
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(14px, 1.6vw, 18px);
+  letter-spacing: -.01em;
+  cursor: pointer;
+  --focus-offset: var(--focus-offset-inside);
+}
+.ss-flow__tab:not(:last-child) { border-right: 2.5px solid var(--rule); }
+.ss-flow__tab[aria-selected="true"],
+html.js .ss-step[data-open] {
+  background: var(--ss-accent);
+  color: var(--ss-on-accent);
+  --focus-colour: var(--ss-ring);
+}
+
+.ss-flow__role { padding: 28px; }
+html.js .ss-flow__role:not([data-open]),
+html.js .ss-flow__name,
+html.js .ss-step:not([data-open]) + .ss-detail { display: none; }
+html:not(.js) .ss-flow__role + .ss-flow__role { border-top: 2.5px solid var(--rule); }
+.ss-flow__name {
+  margin: 0 0 var(--space-16);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* The way in: Log in → the role's dashboard → what the role can do. */
+.ss-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin: 0 0 var(--space-24);
+  font-size: var(--text-13);
+}
+.ss-path__box {
+  padding: var(--space-10) var(--space-14);
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--surface);
+}
+.ss-path__box--now {
+  border: 0;
+  background: var(--ss-accent);
+  color: var(--ss-on-accent);
+  font-weight: 700;
+}
+.ss-path__arrow,
+.ss-path__can { color: var(--muted); }
+
+/* The steps in a row, and the open step's detail under the whole row, 2 px of the rule colour between them. */
+.ss-steps--5 { grid-template-columns: repeat(5, 1fr); }
+.ss-steps--4 { grid-template-columns: repeat(4, 1fr); }
+.ss-steps--3 { grid-template-columns: repeat(3, 1fr); }
+html:not(.js) .ss-steps { grid-template-columns: 1fr; }
+.ss-step {
+  padding: var(--space-16);
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  --focus-offset: var(--focus-offset-inside);
+}
+html:not(.js) .ss-step { cursor: default; }
+.ss-step__name {
+  display: block;
+  font-weight: 700;
+  font-size: var(--text-15);
+  line-height: 1.05;
+}
+.ss-step__screen {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+html.js .ss-step[data-open] .ss-step__screen { color: inherit; }
+.ss-detail {
+  grid-column: 1 / -1;
+  padding: var(--space-22);
+  background: var(--paper);
+}
+html.js .ss-detail {
+  order: 1;
+  margin-top: -3px;
+}
+.ss-detail__title {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: var(--text-16);
+}
+.ss-detail__text {
+  max-width: 640px;
+  margin: 0 0 var(--space-14);
+  font-weight: 500;
+  font-size: var(--text-14);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Chips: short facts in outlined boxes, here and beside the screens of 06. */
+.ss-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-12);
+  list-style: none;
+}
+.ss-chip {
+  padding: 5px var(--space-10);
+  border: var(--rule-hair) solid var(--rule);
+}
+.ss-chips--row .ss-chip { padding: 6px 11px; }
+
+/* What any screen offers: dashed boxes. */
+.ss-any {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  margin: 18px 0 0;
+  font-size: var(--text-12);
+  color: var(--muted);
+}
+.ss-any__item {
+  padding: 5px var(--space-10);
+  border: var(--rule-hair) dashed var(--rule);
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .ss-flow__role { padding: var(--space-16); }
+  .ss-flow .ss-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
