@@ -35,7 +35,7 @@ docs/             this file and maintenance.md
 dist/             build output, git-ignored
 ```
 
-Legacy pages (not rebuilt yet) still sit in the repository root with their own `assets/` folder. `build/legacy.json` lists them; the build copies them into `dist/` unchanged, so every existing URL keeps working. When a page is rebuilt, its entry leaves `legacy.json` and its old files are deleted.
+Since rebuild step 4, part 2 (8 Dec 2026) no page is legacy: `build/legacy.json` lists no page and every page is built from `src/`. The legacy files (the old pages, the React runtime, their scripts) still sit in the repository root, unpublished, until the clean-up of part 3; the build still copies the folders in `paths` (`assets`, `pace-tape`) into `dist/`. What this document says about legacy pages below (their bridge, their analytics kit, their soft navigation) describes code that is no longer reached and goes with that clean-up.
 
 ## The build
 
@@ -294,7 +294,7 @@ A story is a short phone version of a case: slides in the product's own colours 
 
 ## Case pages
 
-A case page is the long version of a project, rebuilt in step 4 from the legacy page with its look, its texts and its behaviour: `/<id>.html` in English (the legacy address) and `/uk/<id>.html` in Ukrainian. Pace Tape came first (step 4, part 1); the other ten follow.
+A case page is the long version of a project, rebuilt in step 4 from the legacy page with its look, its texts and its behaviour: `/<id>.html` in English (the legacy address) and `/uk/<id>.html` in Ukrainian. Pace Tape came first (step 4, part 1); the other ten followed in part 2, each built by the recipe below.
 
 - **The page.** `src/pages/case.mjs` (`casePage`) makes the page module from `src/pages/cases/<id>.mjs`: the shared header with "← All work" (to `/#works`), the case's sections, the shared footer with Privacy, and the cursor ring of the legacy case pages, which grows over links and buttons (`data-grow`). The title is the legacy page's. The description is the legacy page's, or else the work row's lead line and description; the Ukrainian page always takes the row's Ukrainian texts.
 - **Shared parts** (`src/components/case/parts.mjs`, `src/styles/case/case.css`): a section with its kicker, its title (it rises into place, not with reduced motion and not when the language switch keeps the place) and its lead; the numbered list; the red call to action, which wipes in; the card of the next project.

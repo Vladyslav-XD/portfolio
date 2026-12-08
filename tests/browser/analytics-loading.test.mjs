@@ -24,10 +24,11 @@ let browser;
 before(async () => { browser = await startAnalyticsBrowser(); });
 after(async () => { await browser?.close(); });
 
+// One test per page for the checks that visit every page: a page that fails is named, and the time limit is a page's.
 const options = { timeout: 120000 };
 
-test('on a local address a rebuilt page loads no analytics and sends nothing, even after "Allow"', options, async () => {
-  for (const built of builtPages) {
+for (const built of builtPages) {
+  test(`${built.url}: on a local address a rebuilt page loads no analytics and sends nothing, even after "Allow"`, options, async () => {
     const page = await browser.open(built.url, { width: 1280, inject: STUBS, consent: 'granted' });
     if (built.id === 'art') {
       await clickOn(page, '[data-js="painting"]');
@@ -42,11 +43,11 @@ test('on a local address a rebuilt page loads no analytics and sends nothing, ev
     assert.equal(count(page, site.analyticsScript), 0, built.url);
     assert.deepEqual(page.errors, [], built.url);
     page.disconnect();
-  }
-});
+  });
+}
 
-test('on a public address, after "Allow", a rebuilt page contacts its own origin and the documented Clarity and Google hosts only', options, async () => {
-  for (const built of builtPages) {
+for (const built of builtPages) {
+  test(`${built.url}: on a public address, after "Allow", a rebuilt page contacts its own origin and the documented Clarity and Google hosts only`, options, async () => {
     const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl, consent: 'granted' });
     await analyticsStarted(page, true, built.url);
     const own = new URL(browser.publicUrl).host;
@@ -66,11 +67,11 @@ test('on a public address, after "Allow", a rebuilt page contacts its own origin
     assert.equal(await page.evaluate(`window['ga-disable-${GOOGLE_ID}']`), false, built.url);
     assert.deepEqual(page.errors.filter((error) => !error.includes('clarity.ms') && !error.includes('googletagmanager.com') && !mayAsk(built.id).some((host) => error.includes(host))), [], built.url);
     page.disconnect();
-  }
-});
+  });
+}
 
-test('on a public address, before an answer and after "Don’t allow", a rebuilt page loads only Vercel', options, async () => {
-  for (const built of builtPages) {
+for (const built of builtPages) {
+  test(`${built.url}: on a public address, before an answer and after "Don’t allow", a rebuilt page loads only Vercel`, options, async () => {
     for (const consent of [undefined, 'denied']) {
       const page = await browser.open(built.url, { width: 1280, origin: browser.publicUrl, consent });
       const where = `${built.url}, ${consent || 'no answer'}`;
@@ -81,8 +82,8 @@ test('on a public address, before an answer and after "Don’t allow", a rebuilt
       assert.equal(await page.evaluate('document.cookie'), '', `${where}: no cookies`);
       page.disconnect();
     }
-  }
-});
+  });
+}
 
 test('inside a frame a rebuilt page loads no analytics', options, async () => {
   const page = await browser.open('/framed.html', { width: 1280, origin: browser.publicUrl, consent: 'granted' });
@@ -207,8 +208,7 @@ test('after "Allow" a legacy page asks Clarity and Google for the project tags a
   for (const legacyPage of legacyWithAnalytics) assert.deepEqual(await askedByLegacyPage(legacyPage, 'granted'), [CLARITY_TAG, GOOGLE_TAG].sort(), legacyPage.file);
 });
 
-test('legacy and rebuilt pages report to the same Clarity and Google Analytics projects', () => {
-  if (!legacy.paths.includes('assets')) return;
+test('legacy and rebuilt pages report to the same Clarity and Google Analytics projects', { skip: noLegacy.skip }, () => {
   const loader = readDist('assets/js/vf-analytics.js');
   for (const address of [site.analyticsScript, CLARITY_TAG, GOOGLE_TAG]) assert.ok(loader.includes(JSON.stringify(address)), address);
 });
