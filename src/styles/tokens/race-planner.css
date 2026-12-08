@@ -1,0 +1,7 @@
+/* Race Planner: its own colours. Only its pages load this sheet, its phone story and its case page
+   (tokens.css holds the site's colours, which every page loads). */
+:root {
+  /* Race Planner: the app's magenta and the dark ground of its screens. */
+  --rp-magenta: #C20092;
+  --rp-ground: #1C1D1D;
+}

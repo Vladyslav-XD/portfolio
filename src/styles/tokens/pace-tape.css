@@ -1,0 +1,25 @@
+/* Pace Tape: its own colours. Only its pages load this sheet, its phone story and its case page
+   (tokens.css holds the site's colours, which every page loads). */
+:root {
+  /* Pace Tape: the app's paper and ink, and the three tapes of its icon. */
+  --pt-paper: #EDEBE4;
+  --pt-ink: #0A0A0A;
+  --pt-swim: #00C8FF;
+  --pt-bike: #B6FF00;
+  --pt-run: #FF3EA5;
+  /* Pace Tape case page, the demos of section 06: white cards, the soft shadow it said no to, the note under the
+     type demo, a struck-out line; the grey iOS form it said no to, with greys and a blue that pass 4.5:1 (K5). */
+  --pt-white: #FFFFFF;
+  --pt-soft-edge: #d9d6cc;
+  --pt-soft-shadow: rgba(10, 10, 10, .28);
+  --pt-note: #45433D;
+  --pt-struck: #8a877e;
+  --pt-mock-ground: #F2F2F7;
+  --pt-mock-ink: #1c1c1e;
+  --pt-mock-muted: #6e6e73;
+  --pt-mock-blue: #0071E3;
+  --pt-mock-ad: #d1d1d6;
+  --pt-mock-ad-text: #48484a;
+  /* Figma's canvas grey, around the final screens of section 07. */
+  --pt-figma: #3a3a3a;
+}

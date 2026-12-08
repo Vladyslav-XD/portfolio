@@ -87,7 +87,7 @@ test('JavaScript rule "repeated lines": seven lines, closing brackets and overla
   assert.deepEqual(repeatedLines([readScript('a.js', lines(9, 'step(value);'))]), []);
 });
 
-test('CSS rule "colours": a raw colour outside tokens.css is found; tokens, strings, comments and names are not colours', () => {
+test('CSS rule "colours": a raw colour outside tokens.css and tokens/<id>.css is found; tokens, strings, comments and names are not colours', () => {
   const source = [
     '.a { color: #fff; }',
     '.b { background: rgb(0 0 0 / 50%); }',
@@ -97,11 +97,13 @@ test('CSS rule "colours": a raw colour outside tokens.css is found; tokens, stri
     '.f { width: calc(100% - var(--gold-size)); color: transparent; border-color: currentcolor; }',
   ].join('\n');
   assert.deepEqual(css('colours', source), [
-    `${SHEET}:1 \`color\` has the colour #fff; use a token from tokens.css`,
-    `${SHEET}:2 \`background\` has the colour rgb(…); use a token from tokens.css`,
-    `${SHEET}:3 \`border-color\` has the colour red; use a token from tokens.css`,
+    `${SHEET}:1 \`color\` has the colour #fff; use a token from tokens.css or the project's tokens/<id>.css`,
+    `${SHEET}:2 \`background\` has the colour rgb(…); use a token from tokens.css or the project's tokens/<id>.css`,
+    `${SHEET}:3 \`border-color\` has the colour red; use a token from tokens.css or the project's tokens/<id>.css`,
   ]);
   assert.deepEqual(css('colours', ':root { --red: #D6231A; }', 'src/styles/tokens.css'), []);
+  assert.deepEqual(css('colours', ':root { --mf-teal: #0E5C57; }', 'src/styles/tokens/mocktail-finder.css'), []);
+  assert.equal(css('colours', '.x { color: #fff; }', 'src/styles/stories/tokens.css.bak').length, 1, 'only a sheet named tokens.css or in tokens/');
 });
 
 test('CSS rule "!important": allowed where it is listed, found anywhere else', () => {

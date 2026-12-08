@@ -4,26 +4,14 @@
 // left them hidden). The App Store panorama is a named Tab stop that the arrow keys scroll on a phone. The app's privacy
 // and support pages open in the page's language. Labels the legacy page coloured below 4.5:1 take the passing colours.
 
-import { test, before, after } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { startBrowser } from '../lib/browser.mjs';
+import { casePages } from '../lib/case-page.mjs';
 import { until } from '../lib/wait.mjs';
 
-let browser;
-before(async () => { browser = await startBrowser(); });
-after(async () => { await browser?.close(); });
+const withPage = casePages();
 
 const options = { timeout: 90000 };
-
-async function withPage(path, settings, run) {
-  const page = await browser.open(path, { width: 1280, ...settings });
-  try {
-    await run(page);
-    assert.deepEqual(page.errors, []);
-  } finally {
-    page.disconnect();
-  }
-}
 
 /** The launch screen's animations: how many, whether any repeats, when the last one ends (ms) and whether all ended. */
 const MOTIONS = `(() => {

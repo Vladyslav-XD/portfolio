@@ -30,7 +30,7 @@ export function casePage(page) {
     file: `${page.id}.html`,
     sitemap: true,
     kind: 'case',
-    styles: [...STYLES, ...page.styles],
+    styles: [...STYLES, `tokens/${page.id}.css`, ...page.styles],
     script: page.script,
     render(ctx) {
       const { t } = ctx;

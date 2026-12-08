@@ -3,12 +3,13 @@
 // one case a test may run once more; both with the processor time of Chrome's processes and Chrome's own log), and a
 // page that never settles is an error with a reason. So a red run
 // names its cause. A test's tab closes when the test lets go of it. The sideways check lets text run past the window
-// only inside a box that scrolls or clips sideways and fits in it. And a moment the page notes stands exactly among
-// its requests.
+// only inside a box that scrolls or clips sideways and fits in it. The 12 px check leaves out only the text inside a
+// mock marked data-scaled-mock (Language Course on phones), which the contrast check still reads. And a moment the page
+// notes stands exactly among its requests.
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { NOTE_MOMENT, noSidewaysScroll, onceMoreIfStalled, problems, settle, startBrowser, watchMoments } from '../lib/browser.mjs';
+import { NOTE_MOMENT, contrast, noSidewaysScroll, noSmallText, onceMoreIfStalled, problems, settle, startBrowser, watchMoments } from '../lib/browser.mjs';
 import { chromeProcesses } from '../lib/chrome-processes.mjs';
 
 let browser;
@@ -136,6 +137,33 @@ test('the sideways check: text may run past the window inside a box that scrolls
       '<div.wide-band> "In a band wider than the window", which scrolls or clips sideways, runs outside the window',
       '<p> "Too wide on its own" runs outside the window',
     ]);
+  } finally { page.disconnect(); }
+});
+
+test('the 12 px check skips text only inside an element marked data-scaled-mock; the contrast check still reads it', options, async () => {
+  const page = await browser.open('/404.html', { width: 390, height: 664 });
+  try {
+    await page.evaluate(`(() => {
+      const box = document.body.appendChild(document.createElement('div'));
+      Object.assign(box.style, { position: 'fixed', top: '0', left: '0', zIndex: '1000', background: '#fff' });
+      const add = (attribute, text, color) => {
+        const holder = box.appendChild(document.createElement('div'));
+        if (attribute) holder.setAttribute(attribute, '');
+        const line = holder.appendChild(document.createElement('p'));
+        Object.assign(line.style, { fontSize: '8px', margin: '0', color });
+        line.textContent = text;
+      };
+      add('data-scaled-mock', 'Small text in a mock', '#000');
+      add('data-scaled-mock', 'Pale text in a mock', '#bbb');
+      add('data-scaled', 'Small text under another marker', '#000');
+      add('', 'Small text with no marker', '#000');
+    })()`);
+    assert.deepEqual(await problems(page, noSmallText), [
+      '<p> "Small text under another marker" is 8px',
+      '<p> "Small text with no marker" is 8px',
+    ]);
+    const pale = (await problems(page, contrast)).filter((line) => line.includes('in a mock'));
+    assert.deepEqual(pale, ['<p> "Pale text in a mock" has contrast 1.92:1']);
   } finally { page.disconnect(); }
 });
 

@@ -177,8 +177,9 @@ export const noSidewaysScroll = `() => { ${HELPERS}
   return out;
 }`;
 
+/** No text under 12 px, except in a mock scaled down like a screenshot on phones (Language Course: data-scaled-mock). */
 export const noSmallText = `() => { ${HELPERS}
-  return textElements().filter((el) => !srOnly(el) && parseFloat(getComputedStyle(el).fontSize) < 12).map((el) => label(el) + ' is ' + getComputedStyle(el).fontSize);
+  return textElements().filter((el) => !srOnly(el) && !el.closest('[data-scaled-mock]') && parseFloat(getComputedStyle(el).fontSize) < 12).map((el) => label(el) + ' is ' + getComputedStyle(el).fontSize);
 }`;
 
 /** Stand-alone controls on phones are at least 44 × 44 px. Links inside a sentence are exempt. */

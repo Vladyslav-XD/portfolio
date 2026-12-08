@@ -1,0 +1,9 @@
+/* Bookworm Community: its own colours. Only its pages load this sheet, its phone story and its case page
+   (tokens.css holds the site's colours, which every page loads). */
+:root {
+  /* Bookworm Community: the product's cream paper, its brown and orange, and the white behind its pictures. */
+  --bw-paper: #FFF8DB;
+  --bw-brown: #5A2D1B;
+  --bw-orange: #E08A12;
+  --bw-white: #FCFCFC;
+}

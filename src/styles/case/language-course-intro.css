@@ -1,0 +1,364 @@
+/* Language Course Landing case page: its palette, the frame of its sections, the hero, 01 The brief and 02 UI kit,
+   in the legacy page's look. K5 (rebuild step 4): the 11 px labels of the UI kit are 12 px; the labels on its chalk
+   cards are the light theme's muted grey in both themes; the names on the red swatch are white. */
+
+/* The landing page's typeface (Cyrillic in Fixel Text, fonts-language-course.css), and the legacy page's dark theme,
+   for the whole page (its header and footer were in it too). */
+.case-page--language-course { --lc-font: Mulish, 'Fixel Text', sans-serif; }
+:root[data-theme="dark"] .case-page--language-course {
+  --paper: var(--lc-night);
+  --surface: var(--lc-night-surface);
+  --rule: var(--lc-night-rule);
+  --muted: var(--lc-night-muted);
+  --hair: var(--lc-night-hair);
+  --stone: var(--lc-night-stone);
+}
+
+/* A section, and the column of at most 1320 px inside it. */
+.case-page--language-course .case-section {
+  padding: clamp(56px, 6vw, 92px) clamp(20px, 5vw, 64px);
+}
+.lc-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.lc-head__kicker {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--blue-text);
+}
+.lc-head__title {
+  max-width: 820px;
+  margin: 14px 0 8px;
+  font-weight: 800;
+  font-size: clamp(26px, 3.6vw, 50px);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.lc-head__lead {
+  max-width: 820px;
+  margin: 0 0 32px;
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.62;
+}
+
+/* What rises into place after others of the same parent starts 70 ms later for each, as on the legacy page. */
+.case-page--language-course [data-reveal] ~ [data-reveal] { animation-delay: 70ms; }
+.case-page--language-course [data-reveal] ~ [data-reveal] ~ [data-reveal] { animation-delay: 140ms; }
+.case-page--language-course [data-reveal] ~ [data-reveal] ~ [data-reveal] ~ [data-reveal] { animation-delay: 210ms; }
+
+/* The hero: the case on the left, the cover on the right. */
+.lc-hero {
+  display: grid;
+  grid-template-columns: 1.02fr .98fr;
+  gap: var(--space-5);
+  border-bottom: var(--rule-thick) solid var(--rule);
+  background: var(--rule);
+}
+.lc-hero > * { min-width: 0; }
+.lc-hero__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 600px;
+  padding: clamp(40px, 4.5vw, 68px) clamp(24px, 4vw, 56px);
+  background: var(--surface);
+}
+.lc-hero__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.lc-hero__kicker,
+.lc-hero__year {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--blue-text);
+}
+.lc-hero__year { color: var(--muted); }
+.lc-hero__title {
+  margin: 24px 0 0;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 84px);
+  line-height: .84;
+  letter-spacing: -.03em;
+}
+.lc-hero__accent { color: var(--red-text); }
+.lc-hero__lead {
+  max-width: 520px;
+  margin: 22px 0 0;
+  font-weight: 500;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.45;
+}
+.lc-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 34px 0 0;
+  font-size: var(--text-12);
+}
+.lc-fact__label {
+  letter-spacing: var(--track-wide);
+  color: var(--muted);
+}
+.lc-fact__text { margin: 5px 0 0; }
+.lc-hero__cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--lc-cover);
+}
+.lc-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* 01 The brief: three aims on the blue, then the red band. */
+.lc-task {
+  background: var(--blue);
+  color: var(--cream);
+}
+.lc-task .lc-head__kicker { color: var(--lc-sky-soft); }
+.lc-task .lc-head__title {
+  max-width: 900px;
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 56px);
+  line-height: .98;
+}
+.lc-task .lc-head__lead {
+  max-width: 860px;
+  margin-bottom: 40px;
+  color: var(--lc-sky);
+}
+.lc-aims {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--rule-mid) solid var(--lc-cream-28);
+  background: var(--lc-cream-28);
+}
+.lc-aim {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-height: 220px;
+  padding: 30px 28px;
+  background: var(--blue);
+}
+.lc-aim__number {
+  font-size: var(--text-12);
+  letter-spacing: var(--track-chip);
+  color: var(--lc-sky-soft);
+}
+.lc-aim__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 23px;
+  letter-spacing: -.01em;
+}
+.lc-aim__text {
+  margin: 0;
+  font-weight: 500;
+  font-size: var(--text-15);
+  line-height: 1.55;
+  color: var(--lc-sky);
+}
+.lc-task__band {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: var(--space-5) 0 0;
+  padding: var(--space-22) 28px;
+  border: var(--rule-mid) solid var(--lc-cream-28);
+  border-top: none;
+  background: var(--red);
+  font-weight: 600;
+  font-size: clamp(15px, 1.6vw, 19px);
+  line-height: 1.4;
+}
+.lc-task__arrow {
+  font-weight: 900;
+  font-size: clamp(15px, 1.6vw, 20px);
+  line-height: normal;
+}
+
+/* 02 UI kit: the logotype and the buttons beside the colours, all on chalk cards. */
+.lc-section--kit .lc-head__lead { margin-bottom: 36px; }
+.lc-system {
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  gap: var(--space-5);
+  border: var(--rule-mid) solid var(--rule);
+  background: var(--rule);
+}
+.lc-system > * { min-width: 0; }
+.lc-system__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.lc-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--lc-chalk);
+  --focus-colour: var(--focus-on-light);
+}
+.lc-card--logo {
+  justify-content: center;
+  gap: 8px;
+  min-height: 188px;
+  padding: clamp(30px, 3.4vw, 48px);
+}
+.lc-card--buttons {
+  gap: 18px;
+  padding: clamp(30px, 3.4vw, 46px);
+}
+.lc-card--colours { padding: clamp(28px, 3vw, 40px); }
+.lc-card__label,
+.lc-card__hint {
+  margin: 0;
+  font-size: var(--text-12);
+  letter-spacing: var(--track-kicker);
+  color: var(--fixed-muted);
+}
+.lc-card__hint { letter-spacing: normal; }
+.lc-card__note {
+  margin: 0;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--lc-note);
+}
+.lc-card__note--colours {
+  margin-top: 18px;
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+.lc-wordmark {
+  margin: 0;
+  font-family: var(--lc-font);
+  font-weight: 800;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -.01em;
+  color: var(--lc-navy);
+}
+.lc-wordmark__red { color: var(--lc-red); }
+
+/* The landing page's button, primary and outlined; pictures of it, so they lift under the mouse but take no focus. */
+.lc-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-14);
+}
+.lc-buttons--wide {
+  flex-wrap: nowrap;
+  gap: var(--space-12);
+}
+.lc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-14) 26px;
+  border-radius: 10px;
+  background: var(--lc-navy);
+  color: var(--lc-white);
+  font-family: var(--lc-font);
+  font-weight: 700;
+  font-size: var(--text-15);
+  cursor: pointer;
+  transition: filter var(--time-hover), transform var(--time-hover);
+}
+.lc-button--outline {
+  padding: 13px 25px;
+  border: var(--rule-mid) solid var(--lc-navy);
+  background: var(--lc-white);
+  color: var(--lc-navy);
+}
+.lc-button--wide {
+  flex: 1;
+  padding: 13px 18px;
+  border-radius: 9px;
+  font-size: var(--text-14);
+}
+
+/* The six colours; a click copies a colour's code. */
+.lc-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+.lc-card__copy {
+  margin: 0;
+  font-size: var(--text-12);
+  color: var(--blue);
+}
+.lc-swatches {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lc-swatches > li { display: flex; }
+.lc-swatch {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  padding: 18px;
+  border: none;
+  background: var(--lc-navy);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s;
+  --focus-offset: 2px;
+}
+.lc-swatch--royal { background: var(--lc-royal); }
+.lc-swatch--red { background: var(--lc-red); color: var(--lc-white); }
+.lc-swatch--light { background: var(--lc-light); color: var(--lc-navy); }
+.lc-swatch--cloud,
+.lc-swatch--white {
+  border: var(--rule-hair) solid var(--hair);
+  background: var(--lc-cloud);
+  color: var(--lc-navy);
+}
+.lc-swatch--white { background: var(--lc-white); }
+.lc-swatch__name {
+  font-family: var(--lc-font);
+  font-weight: 800;
+  font-size: var(--text-15);
+}
+.lc-swatch__hex { font-size: var(--text-12); }
+
+@media (hover: hover) {
+  .lc-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .lc-swatch:hover { transform: scale(1.015); }
+}
+
+@media (max-width: 1100px) {
+  .lc-aims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .lc-hero,
+  .lc-system,
+  .lc-aims,
+  .lc-swatches { grid-template-columns: minmax(0, 1fr); }
+}

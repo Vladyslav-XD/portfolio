@@ -1,0 +1,8 @@
+/* IT Smart School: its own colours. Only its pages load this sheet, its phone story and its case page
+   (tokens.css holds the site's colours, which every page loads). */
+:root {
+  /* IT Smart School: the slides' grey paper, the white behind its pictures and the journal page's own grey. */
+  --ss-paper: #F3F4F7;
+  --ss-white: #FCFCFC;
+  --ss-journal: #F1F2F6;
+}

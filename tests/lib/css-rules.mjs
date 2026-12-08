@@ -6,6 +6,9 @@
 const GROUPS = /^@(?:media|supports|container|layer|keyframes|-webkit-keyframes|document)\b/i;
 
 /** `!important` is allowed only here: file, selector and property, with the reason. */
+/** The sheets that hold colour values: the site's tokens.css and each project's src/styles/tokens/<id>.css. */
+const isTokenSheet = (file) => file.endsWith('/tokens.css') || /\/styles\/tokens\/[\w-]+\.css$/.test(file);
+
 export const IMPORTANT = [
   { file: 'src/styles/base.css', selector: '[hidden]', property: 'display', reason: 'the hidden attribute must hide whatever display a component sets' },
   { file: 'src/styles/base.css', selector: 'html:not(.js) .u-js-only', property: 'display', reason: 'controls that need JavaScript stay hidden without it, whatever display a component sets' },
@@ -130,11 +133,11 @@ export const RULES = [
   },
   {
     id: 'colours',
-    title: 'colours only through tokens (no raw colour values outside tokens.css)',
-    check: (sheet) => (sheet.file.endsWith('/tokens.css') ? [] : sheet.rules.flatMap((rule) => rule.declarations
+    title: 'colours only through tokens (no raw colour values outside tokens.css and the projects\' tokens/<id>.css)',
+    check: (sheet) => (isTokenSheet(sheet.file) ? [] : sheet.rules.flatMap((rule) => rule.declarations
       .map((declaration) => ({ declaration, colour: rawColour(declaration) }))
       .filter(({ colour }) => colour)
-      .map(({ declaration, colour }) => `${sheet.file}:${declaration.line} \`${declaration.property}\` has the colour ${colour}; use a token from tokens.css`))),
+      .map(({ declaration, colour }) => `${sheet.file}:${declaration.line} \`${declaration.property}\` has the colour ${colour}; use a token from tokens.css or the project's tokens/<id>.css`))),
   },
   {
     id: 'important',

@@ -5,15 +5,11 @@
     { "file": "charon.html", "lastmod": "2026-09-22" },
     { "file": "coffee-audit.html", "lastmod": "2026-09-22" },
     { "file": "drug-dozy.html", "lastmod": "2026-09-22" },
-    { "file": "language-course.html", "lastmod": "2026-09-22" },
     { "file": "my-eco-pharmacy.html", "lastmod": "2026-09-22" },
     { "file": "race-planner.html", "lastmod": "2026-09-22" },
     { "file": "smart-school.html", "lastmod": "2026-10-14" },
     { "file": "tverdokhlib.html", "lastmod": "2026-09-22" },
-    { "file": "My Eco Logo.dc.html" },
-    { "file": "pe-pricing.dc.html" },
-    { "file": "pe-reviews.dc.html" },
-    { "file": "pe-teachers.dc.html" }
+    { "file": "My Eco Logo.dc.html" }
   ],
   "paths": ["assets", "pace-tape"],
   "robotsDisallow": ["/*.dc.html$"]

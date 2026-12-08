@@ -2,10 +2,23 @@
 
 Repo: Vladyslav-XD/portfolio · branch rebuild. Vlad's answers to part 1: the new words approved with six changes (Cowork's proofread), the budgets accepted, go on with part 2 after splitting the page checks into parallel jobs. His yes for every push of rebuild until the end of step 4 still holds; no merge into main and no release without his separate yes.
 
+## What a visitor gets
+- Mocktail Finder (`/mocktail-finder.html`, `/uk/mocktail-finder.html`): the case page rebuilt with the shared header, footer and cursor ring. Version 1.2 is named as in the phone story (Vlad's decision J11): "LIVE ON THE APP STORE · 1.2" / «ВЖЕ В APP STORE · 1.2», and the number tile "3 · APP STORE RELEASES: 1.0 · 1.1 · 1.2" / «РЕЛІЗИ В APP STORE: 1.0 · 1.1 · 1.2» (the tile said "2 · RELEASES"). Its launch screen plays once instead of looping; with reduced motion the blue band and the call to action now show (the legacy page left them hidden).
+- Language Course Landing (`/language-course.html`, `/uk/language-course.html`): rebuilt; its three landing fragments (`pe-pricing`, `pe-teachers`, `pe-reviews`) are now parts of it, and on phones each shows its laptop layout scaled down like a screenshot, its text still real text (Vlad's decision 6, option A).
+
+## K5
+- Mocktail Finder: every 10 and 11 px label is 12 px; the teal kickers and "22 SEP" on paper #0E8C82 (3.65:1) → the story's #0E5C57 (6.92:1), dark theme unchanged (#3fb7ab, 7.5:1); the flow boxes "Recipe" and "My Recipes" cream (3.65:1) → ink (4.57:1) on the same teal; decision "03" #A88A00 on paper (2.95:1) → ink on a yellow mark. The launch word stays cream on the gradient: it is the app's logotype inside `role="img"`, which the contrast rule leaves out.
+- Language Course: the hero's "2025", ROLE / DELIVERABLE / TOOLS and NEXT PROJECT #857f72 → #6f6a59 (3.52 → 4.79:1); the UI kit's labels 11 → 12 px in #6f6a59 in both themes (light 3.88 → 5.27:1, dark 2.68 → 5.27:1); "↳ CLICK TO COPY HEX" 11 → 12 px; the signal red swatch's name and code white instead of cream on #E1251B (4.15 → 4.69:1).
+
+## Decided here
+- Each project's colours moved out of `tokens.css` into `src/styles/tokens/<id>.css`, which only its story and its case page load. `tokens.css`, which every page loads, went from 8.2 to 4.1 KB; the 404 page's CSS had reached 16,380 of its 16,384 bytes. `tests/static/tokens.test.mjs` keeps every project's colours on its own pages only.
+- The case pages' browser tests share `tests/lib/case-page.mjs` (one browser per test file, a page that runs without errors).
+
 ## Tests and CI
 - The page checks (every page at every size, theme and motion setting) moved from `tests/browser/` to `tests/pages/`, run by `npm run test:pages`. On GitHub they run in six jobs side by side, "Page checks (1/6)" to "(6/6)": each takes every sixth check (`PAGE_CHECKS=k/n`, `tests/lib/parts.mjs`), 75 or 76 of today's 452. `PAGES=<ids>` checks only some pages, for a quick run while one is being built. In one job they took 21 of the 27 minutes on 8 Dec 2026; part 2 adds about 400. `npm test` is now `test:site`, `test:pages` and `test:stories`.
 - The monthly check runs `npm test` in one job: its limit went from 60 to 120 minutes (40 minutes on 8 Dec 2026, about 30 more after part 2).
 - The copy test: a project's list of allowed dashes and English names (`tests/static/allowed/<id>.json`) now holds for its own pages only, and a list entry that is only "—" (Pace Tape's empty table cell) no longer lets every long dash on the site pass. No page had a dash that relied on it.
+- The 12 px check leaves out text inside a mock marked `data-scaled-mock` (Language Course on phones, decision 6, option A); `tests/browser/test-library.test.mjs` proves it covers only that marker.
 - The code rules now cover `tests/pages/` too. Tests: `tests/unit/parts.test.mjs` (each check in exactly one part; a wrong part is an error), `tests/unit/workflows.test.mjs` (parts 1/6 to 6/6, `npm test` is all three, the monthly limit).
 
 # Rebuild step 4, part 1: shared case-page parts, the four app pages and Pace Tape (2026-12-08)

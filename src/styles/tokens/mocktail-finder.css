@@ -1,0 +1,27 @@
+/* Mocktail Finder: its own colours. Only its pages load this sheet, its phone story and its case page
+   (tokens.css holds the site's colours, which every page loads). */
+:root {
+  /* Mocktail Finder: the app's paper, its teal and mint, and the white glass of the cover. */
+  --mf-paper: #EDEBE4;
+  --mf-teal: #0E5C57;
+  --mf-mint: #5FD3C4;
+  --mf-glass: #FFFFFF;
+  /* Mocktail Finder case page: the app's teal behind the flow's boxes, its teal as a mark (it lightens in the dark
+     theme) and as kicker text (K5: on paper the app's dark teal, 6.9:1; the legacy #0E8C82 had 3.7:1), the launch
+     screen's gradient and the track of its bar, the panorama's ground, the pale blues on the blue band. */
+  --mf-teal-ground: #0E8C82;
+  --mf-teal-mark: #0E8C82;
+  --mf-teal-text: var(--mf-teal);
+  --mf-launch-top: #00B8A6;
+  --mf-launch-bottom: #0098B6;
+  --mf-launch-track: rgba(244, 241, 232, .28);
+  --mf-pano-ground: #0B3A3F;
+  --mf-blue-pale: #C5CFFB;
+  --mf-blue-mist: #DBE2FC;
+}
+
+:root[data-theme="dark"] {
+  /* Mocktail Finder case page: the legacy page's teal of the dark theme, as mark and as text (7.5:1 on its surface). */
+  --mf-teal-mark: #3fb7ab;
+  --mf-teal-text: #3fb7ab;
+}

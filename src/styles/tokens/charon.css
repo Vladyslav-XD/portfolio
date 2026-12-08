@@ -1,0 +1,26 @@
+/* CHARON: its own colours. Only its pages load this sheet, its phone story and its case page
+   (tokens.css holds the site's colours, which every page loads). */
+:root {
+  /* CHARON: the site's night, bone, violet and lines, then the ravens and their ash, the same in both themes. */
+  --ch-night: #0B0A0A;
+  --ch-ground: #111010;
+  --ch-bone: #E9E5DC;
+  --ch-violet: #9D4EDD;
+  --ch-line: #2A2725;
+  --ch-muted: #8C877C;
+  --ch-raven: #0F0B16;
+  --ch-raven-edge: rgba(201, 168, 255, .42);
+  --ch-raven-belly: #1A1424;
+  --ch-raven-fold: rgba(157, 78, 221, .3);
+  --ch-raven-glow: rgba(157, 78, 221, .22);
+  --ch-raven-eye: #C9A8FF;
+  --ch-raven-wing: #171126;
+  --ch-raven-far-wing: #0C0913;
+  --ch-raven-shadow: rgba(5, 2, 12, .8);
+  --ch-raven-shadow-on-light: rgba(20, 17, 11, .28);
+  --ch-ash-1: #4A4058;
+  --ch-ash-2: #3A3630;
+  --ch-ash-3: #6A5F85;
+  --ch-ash-4: #241F2E;
+  --ch-ash-5: #120E1A;
+}

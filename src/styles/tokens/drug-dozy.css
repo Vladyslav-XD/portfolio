@@ -1,0 +1,10 @@
+/* Drug Dozy: its own colours. Only its pages load this sheet, its phone story and its case page
+   (tokens.css holds the site's colours, which every page loads). */
+:root {
+  /* Drug Dozy: the cover, the marks, the organiser's lids and the verdicts, the same in both themes. */
+  --dd-blue: #1E3FCF;
+  --dd-red: #D6231A;
+  --dd-yellow: #F2C200;
+  --dd-night: #DEDCD6;
+  --dd-green: #2E9E5B;
+}

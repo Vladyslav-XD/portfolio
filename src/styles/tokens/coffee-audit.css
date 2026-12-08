@@ -1,0 +1,14 @@
+/* E-commerce UX Audit: its own colours. Only its pages load this sheet, its phone story and its case page
+   (tokens.css holds the site's colours, which every page loads). */
+:root {
+  /* E-commerce UX Audit: the cover's path line, the screenshots' ground, the shop's colours in the "Should be" mocks. */
+  --ca-path: #322c23;
+  --ca-shot: #fff;
+  --ca-mock-paper: #FAFAF7;
+  --ca-mock-ink: #1a1a1a;
+  --ca-mock-rule: #E2E0DA;
+  --ca-mock-muted: #5a5a5a;
+  --ca-mock-button: #111;
+  --ca-mock-stripe: #ECEAE4;
+  --ca-mock-stripe-light: #F4F2EC;
+}
