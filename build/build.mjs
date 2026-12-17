@@ -31,13 +31,14 @@ function filesUnder(dir) {
 }
 
 /**
- * The link preview picture under a name with a hash of its content, like the CSS and JS: a new picture gets a new
- * address, so messengers, which keep pictures by address, fetch it again. Its first address (public/) keeps serving
- * it for the posts that already link there. Returns the new address.
+ * A picture that other programs keep by its address, under a name with a hash of its content, like the CSS and JS:
+ * a new picture gets a new address, so it is fetched again. The link preview picture (messengers keep it) and the
+ * page icon (browsers keep an icon for weeks). The first address (public/) keeps serving the same file, for the
+ * posts and bookmarks that already name it. Returns the new address.
  */
-function publishShareImage(site) {
-  const content = readFileSync(path.join(PUBLIC, site.ogImage));
-  const address = path.posix.join(path.posix.dirname(site.ogImage), hashedName(site.ogImage, content));
+function publishHashed(first) {
+  const content = readFileSync(path.join(PUBLIC, first));
+  const address = path.posix.join(path.posix.dirname(first), hashedName(first, content));
   write(address.slice(1), content);
   return address;
 }
@@ -144,7 +145,8 @@ export async function build({ log = console.log } = {}) {
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
   cpSync(PUBLIC, DIST, { recursive: true, filter: notJunk });
-  const shareImage = publishShareImage(site);
+  const shareImage = publishHashed(site.ogImage);
+  const icon = publishHashed(site.icon);
   await checkData();
 
   const image = imageReader();
@@ -156,7 +158,7 @@ export async function build({ log = console.log } = {}) {
   const build = fingerprint([...known.values()].map((module) => module.name).sort().join(' '));
   for (const { page, assets } of published) {
     for (const { code } of LANGS) {
-      const ctx = context({ page, lang: code, pages, site, assets: { ...assets, build }, image, shareImage });
+      const ctx = context({ page, lang: code, pages, site, assets: { ...assets, build, icon }, image, shareImage });
       write(pageFile(page.file, code), String(page.render(ctx)));
     }
   }

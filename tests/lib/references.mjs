@@ -1,9 +1,10 @@
 // Which files in dist/ does nothing point to?
 // A file counts as referenced when its path (or, for a relative link, the end of its path) appears in a page,
 // a style sheet, a script or another text file of the site. Pages, robots.txt, sitemap.xml and favicon.ico are
-// entry points, and so are the two earlier addresses of the link preview picture: the pages name its fingerprinted
-// copy, and posts shared before 7 Dec 2026 still link to og-image.png (and posts of Paintings and the case pages
-// shared before 1 Dec 2026 to og-cover.png). A licence file counts when something next to it is referenced. A copied
+// entry points, and so are the earlier addresses of the link preview picture and of the page icon: the pages name
+// their fingerprinted copies, posts shared before 7 Dec 2026 still link to og-image.png (posts of Paintings and the
+// case pages shared before 1 Dec 2026 to og-cover.png, since 17 Dec 2026 a byte copy of og-image.png), and browsers
+// and bookmarks from before 17 Dec 2026 hold favicon.png. A licence file counts when something next to it is referenced. A copied
 // app (build/lib/hosting.mjs: the Pace Tape Widgetbook) loads its own files at run time, so all of them count once a
 // page links to its folder.
 
@@ -12,7 +13,7 @@ import path from 'node:path';
 import { APPS } from '../../build/lib/hosting.mjs';
 
 const TEXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg', '.webmanifest']);
-const ENTRY_POINTS = new Set(['robots.txt', 'sitemap.xml', 'favicon.ico', 'assets/meta/og-image.png', 'assets/meta/og-cover.png']);
+const ENTRY_POINTS = new Set(['robots.txt', 'sitemap.xml', 'favicon.ico', 'assets/meta/og-image.png', 'assets/meta/og-cover.png', 'assets/meta/favicon.png']);
 const LICENCE = /(^|[-/])(OFL|LICEN[CS]E)[^/]*$/i;
 
 export function filesUnder(dir, base = dir) {

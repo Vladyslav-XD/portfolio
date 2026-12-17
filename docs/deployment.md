@@ -21,7 +21,7 @@ The site is built into `dist/` and only `dist/` is deployed. Vercel reads `verce
 
 - Every public address keeps working. A rebuilt page keeps its file name; its Ukrainian version is the same name under `/uk/`.
 - Every page is built from `src/`. The one copied folder is `public/pace-tape/widgetbook/`; it is outside the site's Content-Security-Policy rule in `vercel.json` and has a narrow policy of its own there (a unit test keeps both rules in step with `build/lib/hosting.mjs`).
-- Social-sharing images live in `public/assets/meta/`. `og-image.png` and `og-cover.png` are earlier addresses of the preview picture that old posts may still link to: keep them.
+- The link preview card and the page icon live in `public/assets/meta/`. Pages name both by a fingerprinted address that the build writes (`og-image.<hash>.png`, `favicon.<hash>.png`), so a new picture gets a new address. `og-image.png`, `og-cover.png` (since 17 Dec 2026 a byte copy of `og-image.png`, so old posts get the current card) and `favicon.png` are earlier addresses that old posts, browsers and bookmarks may still hold: keep them. `/favicon.ico` stays in the site root. These pictures have the brand colours baked in: redraw them when a brand colour token changes (a test fails until then).
 - Do not commit `dist/`, caches, local server files or credentials.
 
 More: [architecture.md](architecture.md) (how the site is built) and [maintenance.md](maintenance.md) (what runs by itself, what a red run means).

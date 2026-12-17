@@ -15,21 +15,35 @@ requireDist();
 
 const bytes = (file) => readFileSync(path.join(DIST, file));
 
-// The link preview picture is published under a name with a hash of its content (build/build.mjs), so a new picture
-// gets a new address: messengers keep pictures by address (Vlad, 7 Dec 2026). Its first address keeps serving it.
-const shareImage = path.posix.join(path.posix.dirname(site.ogImage), `og-image.${createHash('sha256').update(bytes(site.ogImage)).digest('hex').slice(0, 10)}.png`);
+// The link preview picture and the page icon are published under a name with a hash of their content
+// (build/build.mjs), so a new picture gets a new address: messengers keep a preview picture by its address (Vlad,
+// 7 Dec 2026), browsers an icon (17 Dec 2026). The first address keeps serving the same file.
+const hashed = (first) => path.posix.join(path.posix.dirname(first), `${path.posix.basename(first, '.png')}.${createHash('sha256').update(bytes(first)).digest('hex').slice(0, 10)}.png`);
+const shareImage = hashed(site.ogImage);
+const icon = hashed(site.icon);
+const pageFiles = () => ['', 'uk', 'stories', 'uk/stories'].flatMap((folder) => readdirSync(path.join(DIST, folder)).filter((name) => name.endsWith('.html')).map((name) => path.posix.join(folder, name)));
 
 test('the link preview image is a 1200 × 630 PNG under its fingerprinted name, and every page names that one', () => {
   const png = bytes(shareImage);
   assert.deepEqual([png.subarray(1, 4).toString('latin1'), png.subarray(12, 16).toString('latin1')], ['PNG', 'IHDR']);
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   assert.ok(png.equals(bytes(site.ogImage)), 'the first address serves the same picture');
-  const pages = ['', 'uk', 'stories', 'uk/stories'].flatMap((folder) => readdirSync(path.join(DIST, folder)).filter((name) => name.endsWith('.html')).map((name) => path.posix.join(folder, name)));
+  const pages = pageFiles();
   assert.ok(pages.length > 40);
   for (const file of pages) {
     const html = readDist(file);
     assert.ok(!html.includes('og-cover.png') && !html.includes(site.ogImage), `${file} points to an old address of the preview picture`);
     for (const [, image] of html.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]*)">/g)) assert.equal(image, site.origin + shareImage, file);
+  }
+});
+
+test('the page icon is a 256 × 256 PNG under its fingerprinted name, every page names that one, and its first address serves the same file', () => {
+  const png = bytes(icon);
+  assert.deepEqual([png.subarray(1, 4).toString('latin1'), png.readUInt32BE(16), png.readUInt32BE(20)], ['PNG', 256, 256]);
+  assert.ok(png.equals(bytes(site.icon)), 'the first address serves the same picture');
+  for (const file of pageFiles()) {
+    const links = [...readDist(file).matchAll(/<link rel="icon"[^>]*>/g)].map((match) => match[0]);
+    assert.deepEqual(links, [`<link rel="icon" type="image/png" href="${icon}">`], file);
   }
 });
 

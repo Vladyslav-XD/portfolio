@@ -11,7 +11,8 @@ ${ctx.alternates.map((alt) => html`<link rel="alternate" hreflang="${alt.lang}" 
 /**
  * What link previews show. Open Graph (messengers, LinkedIn) and the X card may each have a shorter description
  * of their own (share.description, share.card); their title is the page's title. The picture is named by its
- * fingerprinted address (ctx.shareImage, build/build.mjs); its size is read from the file.
+ * fingerprinted address (ctx.shareImage, build/build.mjs); its size is read from the file. The page icon has a
+ * fingerprinted address too (ctx.assets.icon): browsers keep an icon by its address.
  */
 function openGraph(ctx, { title, description, share }) {
   const image = ctx.image(site.ogImage);
@@ -72,7 +73,7 @@ export function layout({ ctx, title, description, share = {}, structured, robots
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-${indexable ? seoLinks(ctx) : null}${indexable ? openGraph(ctx, { title, description, share }) : null}${robots ? html`<meta name="robots" content="${robots}">\n` : null}${structured ? structuredData(structured) : null}${scriptSettings(ctx)}<link rel="icon" type="image/png" href="${site.icon}">
+${indexable ? seoLinks(ctx) : null}${indexable ? openGraph(ctx, { title, description, share }) : null}${robots ? html`<meta name="robots" content="${robots}">\n` : null}${structured ? structuredData(structured) : null}${scriptSettings(ctx)}<link rel="icon" type="image/png" href="${ctx.assets.icon}">
 <link rel="stylesheet" href="${ctx.assets.css}">
 ${scripts(ctx)}
 </head>

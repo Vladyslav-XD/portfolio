@@ -1,10 +1,13 @@
-// Reads a PNG screenshot into pixels. Covers what Chrome writes: 8 bits per channel, RGB or RGBA, not interlaced.
-// Node's own zlib, nothing else.
+// Reads a PNG file into pixels: a screenshot, or a picture of the site. Covers 8 bits per channel, RGB or RGBA, not
+// interlaced (what Chrome writes); any other PNG is refused with a message that says what it is. Node's own zlib,
+// nothing else.
 
 import { inflateSync } from 'node:zlib';
 
 const SIGNATURE_LENGTH = 8;
+const RGB = 2;
 const RGBA = 6;
+const KINDS = { 0: 'greyscale', 2: 'RGB', 3: 'a palette', 4: 'greyscale with alpha', 6: 'RGBA' };
 
 /** The chunks of a PNG file as [{ type, data }]. */
 function chunks(file) {
@@ -39,7 +42,12 @@ function unfilter(filter, row, above, step) {
 /** Resolves a PNG file (a Buffer) to { width, height, data }, where data holds 4 bytes (RGBA) per pixel. */
 export function readPng(file) {
   const parts = chunks(file);
-  const header = parts.find((part) => part.type === 'IHDR').data;
+  const header = parts.find((part) => part.type === 'IHDR')?.data;
+  if (!header) throw new Error('Not a PNG file: it has no IHDR chunk.');
+  const [depth, kind, interlaced] = [header[8], header[9], header[12]];
+  if (depth !== 8 || ![RGB, RGBA].includes(kind) || interlaced !== 0) {
+    throw new Error(`This PNG reader covers 8 bits per channel, RGB or RGBA, not interlaced. This file has ${depth} bits per channel, ${KINDS[kind] || `colour type ${kind}`}${interlaced ? ', interlaced' : ''}.`);
+  }
   const width = header.readUInt32BE(0);
   const height = header.readUInt32BE(4);
   const step = header[9] === RGBA ? 4 : 3;
