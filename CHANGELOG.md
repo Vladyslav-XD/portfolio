@@ -1,3 +1,34 @@
+# The icon, the preview card and the copy of the design values (2026-12-17)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, then main. One batch from Vlad (a paste of 17 Dec 2026), with his yes for the push, the fast-forward of main and the release.
+
+## What a visitor gets
+- The page icon and `/favicon.ico` have the brand red of the tokens, #D6231A; until now they had the red from before 23 Nov 2026, #E1251B. The picture is the same, only the red changed. The files are Vlad's, copied byte for byte (sha256 `224d3891…` and `3cc2154f…`).
+- Pages name the icon by an address with a hash of its content, `/assets/meta/favicon.<hash>.png`, as they do for the preview card: browsers keep an icon by its address. `/assets/meta/favicon.png` serves the same file, and `/favicon.ico` stays in the site root.
+- `/assets/meta/og-cover.png`, the oldest address of the link preview card, is a byte copy of `og-image.png` now: old posts that link to it get the current card, not the previous one with the old red and the old job title.
+- Two word fixes, approved copy: the My Eco Pharmacy story's swatch label is «Помаранчевий · #FB5410» (as on the case page), and the Ukrainian Drug Dozy page says «на сталих ~1,5 с» and «Середня затримка ~1,5 с», with a decimal comma. English keeps "~1.5 s".
+- Nothing else: no title, no other text, no other picture and no design value changed. `src/styles/tokens.css` is untouched.
+
+## For the people who work on the site
+- `tests/static/brand-pictures.test.mjs` ties the pictures that carry the brand colours as pixels to the tokens: every PNG in `public/assets/meta/` and every frame of `public/favicon.ico` must show the exact `--red`, `--blue` and `--yellow` on at least 1 % of the picture, with no colour within 24 per channel of a token more common than the token. Proof: run in a scratch checkout of 44eba24 with the three old files, the test failed for `favicon.png`, `og-cover.png` and the three `.ico` frames (and for "og-cover equals og-image"), and passed for `og-image.png`.
+- `build/design-copy.mjs` writes `design/tokens.json`, the copy of the 92 design values for the Figma file and the Claude design system. `tests/static/design-copy.test.mjs` fails when the copy is not what the program writes, or when a second reader of `tokens.css` that shares no code with it disagrees. `tests/browser/design-values.test.mjs` lets Chrome resolve every colour and size token on the home page, in both themes, at 1440 and 390 px. `design/synced.json` records when Cowork last compared the outside copies with the file; a test fails when the file has changed since. See architecture, "Design values".
+
+## Decided here
+- The program read all 92 values: 43 colours, 22 px lengths, 10 `clamp()`, 4 em, 4 fonts, 3 easings, 2 times, 3 layers, 1 percentage. There was no value it could not read.
+- In the copy a colour is a hex colour and an alpha (`rgba(8, 6, 3, .92)` is `#080603` with 0.92). A value that is `var(--other)` is a reference: `--focus-on-red` and `--focus-colour`.
+- The kind of a value is read from how it is written, not from the token's name. So the four letter-spacing tokens have the kind "em", and `--radius-round` the kind "percentage".
+- The browser check is a new file in `tests/browser/`, not a part of an existing one: none is about tokens. It runs in the same CI job as the other browser tests.
+- `--record-sync` writes the sha256 and sets the date of both copies to today. It leaves each `result` line as it is and says so: the person who runs it writes what Cowork compared.
+- `build/design-copy.mjs` compares its own path as the file system resolves it. Started through a linked folder (macOS's `/var`), the first version did nothing and said nothing; its test, which runs the program in a copy outside the repository, found that. `build/build.mjs` has the same comparison and was left as it is: it is always started from the repository.
+- The PNG reader of the tests (`tests/lib/png.mjs`) refuses a PNG it does not cover (a palette, 16 bits, interlaced) with a message, instead of reading it wrongly.
+- The two Drug Dozy sentences moved from the fixture's legacy list to its `approved` list, with the new Ukrainian wording.
+
+## Not checked
+- Safari, Firefox, a real phone. Whether a browser that already holds the old icon shows the new one at once: the new address is there for that, but no test can see a browser's own icon store.
+
+## Open questions for Vlad
+- None. The two questions of 8 Dec 2026 are answered by this batch.
+
 # Rebuild step 4: Vlad's answers to part 3, and the release (2026-12-08)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, then main. Vlad's answers to part 3 (a paste of 8 Dec 2026), with his yes for the release of rebuild to main by a fast-forward.
@@ -27,6 +58,7 @@ Repo: Vladyslav-XD/portfolio · branch rebuild, then main. Vlad's answers to par
 - Safari and Firefox (the Widgetbook under its policy too: `'wasm-unsafe-eval'` needs Safari 16 or Firefox 102), a real phone, a screen reader. Every check ran in headless Chrome.
 
 ## Open questions for Vlad
+Both were answered on 17 Dec 2026 with a yes: see the section of that day above.
 - The My Eco Pharmacy story still says «Помаранч · #FB5410» where the case page now says «Помаранчевий». Change the story too? / В історії My Eco Pharmacy лишилося «Помаранч · #FB5410», а на сторінці кейсу тепер «Помаранчевий». Змінити й в історії?
 - Drug Dozy: the legacy body text says «~1.5 с» with a point; the label now has a comma, «≈1,5 с». Change the body text too? / У тексті Drug Dozy лишилося «~1.5 с» з крапкою, а в підписі тепер кома. Змінити й у тексті?
 

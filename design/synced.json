@@ -1,0 +1,17 @@
+{
+  "about": "When the copies of the design values outside the repository were last compared with design/tokens.json. Written by: node build/design-copy.mjs --record-sync, which is run only after Cowork says both copies were compared. A test fails when design/tokens.json has changed since.",
+  "file": "design/tokens.json",
+  "sha256": "73bfd8c238af284c91aa8823d1f449c7512c4602af8392ed86c4a0666bd7a04f",
+  "copies": [
+    {
+      "name": "Figma file \"vladfilon.com · Design System\"",
+      "compared": "2026-12-17",
+      "result": "Compared by Cowork: 83 of 83 variables equal to tokens.css at 44eba24. 9 tokens are not variables in Figma: radius-round, the two time values, the three easings, the three layers."
+    },
+    {
+      "name": "Claude design system \"Vlad Filon\"",
+      "compared": "2026-12-17",
+      "result": "Compared by Cowork: its token file is unchanged since it was generated from tokens.css at 44eba24."
+    }
+  ]
+}

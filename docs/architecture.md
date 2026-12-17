@@ -16,6 +16,7 @@ How vladfilon.com is built. Read this before changing anything; `docs/maintenanc
 build/            the build script and its helpers (Node, standard library only)
   build.mjs       entry point: node build/build.mjs  →  dist/
   serve.mjs       local preview of dist/ with the same headers, redirects and 404 as Vercel
+  design-copy.mjs writes design/tokens.json from src/styles/tokens.css (see "Design values")
   lib/            html tag, i18n, image sizes, fingerprints, sitemap, HTML reader, static server, hosting (the copied apps
                   that stay outside the Content-Security-Policy)
 src/
@@ -33,6 +34,8 @@ public/           static files copied as they are (fonts, images, audio, video, 
                   pace-tape/widgetbook/ (the Pace Tape component catalog, a Flutter web build, never edited here)
 tests/            quality/, unit/, static/, browser/, pages/, stories/, live/, lib/
 docs/             this file and maintenance.md
+design/           tokens.json, the copy of the design values for the tools outside the code, and synced.json, the record
+                  of when those tools were compared with it (see "Design values"); not deployed
 dist/             build output, git-ignored
 ```
 
@@ -143,6 +146,15 @@ Everything else is CSS reacting to attributes.
 The rule: each edge of every ring reaches 3:1 against the pixels it is drawn over. `tests/browser/focus-rings.test.mjs` measures it on the rendered page: for every focus stop, both themes, phone menu and viewer open and closed, it takes three screenshots of the ring (as it is, without it, in a marker colour) and compares each ring pixel with the same pixel without the ring. An edge passes when its pixels at 3:1 or more add up to at least a 2 px line along the control's side (the minimum area of WCAG 2.4.13, asked of each edge on its own), so a ring crossing a thin rule or a letter for a few pixels still passes, and an edge lying on a rule of the same lightness does not. Pixels the ring covers only in part (the smoothed edge of a round ring) count for the part they cover. An edge outside the window or under the sticky header is not on screen and is not measured: the hero painting's top edge on laptops (under the header), its right edge on laptops and both side edges on phones (outside the window). The test prints how many edges it left out. With the phone menu open, Tab past its last item closes the menu, so the walk goes on over the page with the menu closed.
 
 **Breakpoints** (from the verified design): phone header and menu below 900 px; music label hidden below 640 px; Paintings hero in one column up to 760 px; wall in 2 columns up to 1000 px and 1 column up to 620 px.
+
+## Design values
+
+`src/styles/tokens.css` is the original of every design value: 92 custom properties. Everything else is a copy.
+
+- **The copy in the repository.** `node build/design-copy.mjs` reads `tokens.css` as text and writes `design/tokens.json`: every token, in the order of `tokens.css`, with its name and its CSS text. A colour has its light and its dark value (the light one when the dark theme does not redefine it), each as a hex colour and an alpha; a `var(--other)` stays a reference to that token. A length in px is a number. A `clamp()` also has the number it resolves to in a 1440 px and in a 390 px wide window. An em value (the letter spacing of labels) also has its percent. A font has its stack and its first family. An easing, a time, a layer and `--radius-round` keep their CSS text only. No value is typed into the program; a value it cannot read as one of these kinds stops it, with the token's name. The same `tokens.css` gives the same file to the last character. `design/` is not deployed.
+- **What the tests check.** `tests/static/design-copy.test.mjs` (in CI and in the Vercel build) fails if `design/tokens.json` is not what the program writes, or if a second reader of `tokens.css`, which shares no code with the program (`tests/lib/token-reader.mjs`), disagrees with a value of the copy; it names the token. `tests/browser/design-values.test.mjs` (in CI) is one more reader, the browser: on the home page, in both themes, in a 1440 px and a 390 px wide window, Chrome resolves every colour token and every size token to the value in the copy.
+- **The copies outside the repository.** The Figma file "vladfilon.com · Design System" and the Claude design system "Vlad Filon". CI cannot read them (Figma opens variables to programs on the Enterprise plan only). Cowork fills them from `design/tokens.json` and compares them with it. `design/synced.json` records that: the sha256 of `design/tokens.json` at the last comparison and, for each copy, the date and one line on the result. A test fails when `design/tokens.json` has changed since. Then Cowork brings both copies up to date, and `node build/design-copy.mjs --record-sync` writes the new sha256 and the date. The record says what Cowork reported; no program in the repository reads the outside copies.
+- **Not copied by a program.** The 46 text styles in Figma. Their sizes come from the components' style sheets; Cowork compared them with the built site on 9 Dec 2026 (62 of 62 values equal).
 
 ## JavaScript
 
