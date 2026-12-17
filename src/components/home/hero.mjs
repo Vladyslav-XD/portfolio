@@ -19,7 +19,7 @@ function block({ id, key = id, name, limits = {} }, content) {
 }
 
 function nameBlock({ t }) {
-  return block({ id: 'name', name: t(hero.blockNames.name) }, html`<div class="hero-name"><p class="hero-name__greeting t-label">${t(hero.greeting)}</p><h1 class="hero-name__title t-display">${lines(hero.name)}</h1></div><div class="hero-name__lines"><p class="hero-name__role">${t(hero.role)}</p><p class="hero-name__line">${t(hero.line)}</p></div>`);
+  return block({ id: 'name', name: t(hero.blockNames.name) }, html`<div class="hero-name"><p class="hero-name__greeting t-label">${t(hero.greeting)}</p><h1 class="hero-name__title t-display t-name">${lines(hero.name)}</h1></div><div class="hero-name__lines"><p class="hero-name__role">${t(hero.role)}</p><p class="hero-name__line">${t(hero.line)}</p></div>`);
 }
 
 /** A service: a block to move on laptops; on phones its button covers the tile and opens the sheet. */

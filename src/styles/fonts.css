@@ -1,7 +1,8 @@
 /* Self-hosted fonts. Latin: Archivo (variable), Hanken Grotesk 400–700, Space Mono 400/700.
    Ukrainian partners (Cyrillic, № and ₴ only): Fixel Display ExtraBold, Fixel Text 400–700 (MacPaw, OFL),
    IBM Plex Mono 400/700 (IBM, OFL). Licences sit next to the files in public/assets/fonts/.
-   The Archivo faces expose 125 % width at 700–900 only: every display text renders at that width. */
+   The Archivo faces expose 125 % width at 700–900 only: every display text renders at that width.
+   VF Name is the face of the name VLAD FILON alone: the variable Archivo with a dotted i, in one small file. */
 
 @font-face {
   font-family: 'Archivo';
@@ -20,6 +21,19 @@
   font-display: swap;
   src: url('/assets/fonts/archivo/archivo-latin-normal-100-900.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* VF Name: the name VLAD FILON in its own face. It is the variable Archivo with one change, the dotted i, and holds
+   only the nine characters of the name; any other character falls through to Archivo. Its widths at every weight
+   are Archivo's own data, so the name is exactly as wide as in Archivo on every system. */
+@font-face {
+  font-family: 'VF Name';
+  font-style: normal;
+  font-weight: 700 900;
+  font-stretch: 125%;
+  font-display: swap;
+  src: url('/assets/fonts/vf-name/vf-name.woff2') format('woff2');
+  unicode-range: U+0020, U+0041, U+0044, U+0046, U+0049, U+004C, U+004E, U+004F, U+0056;
 }
 
 @font-face {

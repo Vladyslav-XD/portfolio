@@ -30,6 +30,6 @@ export function homeFooter(ctx) {
   ];
   return html`<footer class="home-footer">
 <div class="home-footer__top"><div><p class="home-footer__label t-label">${t(footer.elsewhere)}</p><div class="home-footer__links">${links}</div></div>${whatsapp(ctx)}</div>
-<div class="home-footer__bottom"><p class="home-footer__brand"><span class="home-footer__name t-display">${site.brand}</span><span class="home-footer__year t-label">${footer.year}</span></p><div class="home-footer__end">${privacyOpen({ t })}<span class="home-footer__place t-label">${t(footer.place)}</span></div></div>
+<div class="home-footer__bottom"><p class="home-footer__brand"><span class="home-footer__name t-display t-name">${site.brand}</span><span class="home-footer__year t-label">${footer.year}</span></p><div class="home-footer__end">${privacyOpen({ t })}<span class="home-footer__place t-label">${t(footer.place)}</span></div></div>
 </footer>`;
 }

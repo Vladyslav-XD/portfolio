@@ -43,6 +43,8 @@ h1[tabindex="-1"]:focus { outline: none; }
   font-variation-settings: 'wdth' 125;
 }
 .t-label { font-family: var(--font-label); }
+/* The name VLAD FILON, on top of .t-display: its own face first. */
+.t-name { font-family: 'VF Name', var(--font-display); }
 
 /* Utilities */
 .u-sr-only {
