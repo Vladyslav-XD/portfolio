@@ -1,3 +1,40 @@
+# The dotted i in the name VLAD FILON (2026-12-17)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild. A task from Vlad (a paste of 17 Dec 2026) and his answer of the same day (one variable font file from Cowork instead of two static ones), with his yes for the push of rebuild. `main` moves only after Vlad has looked at the preview in Safari and on his iPhone and writes «так».
+
+## What a visitor gets
+- In FILON the capital I is drawn as a stem and a dot, everywhere the name is shown: on the first screen of the home page in both languages, in the footer of every page that has one (34 of the 58 pages; the phone stories and the 404 page have none) and on the link preview picture. The dot is as tall as the top arm of the F, and the gap under it equals the gap between the two arms of the F.
+- The name is exactly as wide as before, and nothing on a page moves. Until the small font file arrives, or if it never does, the name is drawn as before, in the same place.
+- The text in the HTML is the same: "VLAD FILON" stays real text in capital letters, so screen readers, search engines and copy-paste get the same words.
+- The link preview picture is Vlad's file, copied byte for byte (sha256 `cbf1f09e…`): today's card with the same change to the I. 684 pixels differ from the card before, all inside the gap of the I. `og-cover.png` is a byte copy of it again, and the build gives the picture a new fingerprinted address.
+- Nothing else: no other text, colour, size or file changed. `src/styles/tokens.css`, `design/tokens.json` and `design/synced.json` are untouched.
+
+## For the people who work on the site
+- VF Name is the face of the name: the variable Archivo with only the nine characters of "VLAD FILON" and a redrawn capital I. One file, `public/assets/fonts/vf-name/vf-name.woff2` (4,348 bytes, sha256 `abf89ed8…`), Vlad's file from Cowork, copied byte for byte, with Archivo's licence next to it. `fonts.css` declares one face (weights 700 to 900, width 125 %, the nine characters only); the type role `.t-name` puts it before the display stack on three elements: `.hero-name__title`, `.home-footer__name`, `.site-footer__home`. See architecture, "The name".
+- It is a brand asset and not a token, so the copies outside the repository do not carry it as a value; in the Figma file the name is the vector component "Wordmark".
+- A rule: fonts are cached for 30 days at a fixed address, so a changed font file always gets a new file name and never replaces a file under the same name.
+- `tests/static/name.test.mjs` (3 tests) and `tests/browser/name.test.mjs` (30 tests) guard it; maintenance lists them, what a red run means, and how to rebuild the file ("To rebuild VF Name"). The recipe is `design/vf-name/make-font.py`.
+
+## Decided here
+- The first files from Cowork were two static ones (weights 900 and 800). With them, in headless Chrome on this Mac, the footer name was 115.578125 px wide in VF Name and 115.5625 px in Archivo: 1/64 px, Chrome's smallest layout step, more than the 0.01 px the task allows. On the home page the year after the name moved by that much. The first screen (weight 900) was equal. Work stopped before any commit, as the task says, and Vlad chose a new file from Cowork over an allowance in the tests.
+- Why the static file differed: weight 800 lies between two masters of Archivo. There Chrome on macOS keeps the fractions of the letter widths (the name at 1000 px: 7703.34 px) and Chrome on Linux rounds them (7705 px, Cowork's measurement), while a static file holds whole numbers only. The variable file has Archivo's own width data, so each system does to it what it does to Archivo.
+- With the variable file, on this Mac: at 1000 px the name is 7595.75, 7649.546875, 7703.34375, 7778.671875 and 7854 px wide at weights 700, 750, 800, 850 and 900, the same in both faces to the last digit (on Linux Cowork measured 7595, 7650, 7705, 7778 and 7854, also the same in both). On `/` at 1440 and 390 px, `/art.html`, `/uk/charon.html` and `/pace-tape-privacy.html`, no box of any element of the page changes when the name's family is set to Archivo alone (117 to 1,537 boxes a page). The first screen is 624 × 177.094 px at 1440 and 337.984 × 98.25 px at 390, the footer name 115.5625 px wide.
+- The tests compare the boxes to 0.01 px, with no allowance for a layout step.
+- Each new test was shown to fail without what it guards, one break at a time, everything put back. Static, 13 breaks: no face; two faces; one more character; no `font-stretch`; weight 800 only; another file; a second file in the folder; a changed licence; no `t-name` on each of the three elements; `t-name` on another element; a changed text. Browser, 6 breaks: `.t-name` without VF Name (the face, dot and missing-file tests go red); no face (all but the size test); another font in the file (size, dot, missing file, widths); the static 800 file of the first handoff (size, missing file and widths on all six page and window pairs); the face for weight 800 only; the first screen without `t-name`.
+- The static test also checks that the face covers the same weights as the two display faces of Archivo, since the task says its weight and width lines are theirs.
+- The width proof at 1000 px runs on every page and window of the browser test, not once: it shares the page the other tests already open.
+- When the file is refused, `document.fonts` reports the face with the status `error` and Chrome draws the name in Archivo; the test checks both, and that the page did ask for the file.
+- `make-font.py` was not run here: fontTools is not installed on this Mac, and Vlad said not to install it. The file was checked another way, with a small WOFF2 reader in Node: it holds exactly the nine characters, and its `fvar`, `avar` and `STAT` tables equal Archivo's byte for byte.
+- No preload link for the file, as the task says.
+
+## Not checked
+- Safari, Firefox, a real phone: every check ran in headless Chrome. Vlad looks at the preview in Safari and on his iPhone before `main` moves.
+- That `make-font.py` gives the same bytes (Cowork ran it twice and reports the same file).
+- The Figma file: the record of the "Wordmark" component is Cowork's.
+
+## Open questions for Vlad
+- None.
+
 # The icon, the preview card and the copy of the design values (2026-12-17)
 
 Repo: Vladyslav-XD/portfolio · branch rebuild, then main. One batch from Vlad (a paste of 17 Dec 2026), with his yes for the push, the fast-forward of main and the release.

@@ -35,7 +35,8 @@ public/           static files copied as they are (fonts, images, audio, video, 
 tests/            quality/, unit/, static/, browser/, pages/, stories/, live/, lib/
 docs/             this file and maintenance.md
 design/           tokens.json, the copy of the design values for the tools outside the code, and synced.json, the record
-                  of when those tools were compared with it (see "Design values"); not deployed
+                  of when those tools were compared with it (see "Design values"); vf-name/make-font.py, the recipe of
+                  the name's font file (see "The name"); not deployed
 dist/             build output, git-ignored
 ```
 
@@ -110,7 +111,7 @@ Order: `tokens.css` → `fonts.css` → `base.css` → `components/*.css` → `p
 | `.block` | a component | `.painting-card` |
 | `.block__element` | a part of it | `.painting-card__title` |
 | `.block--modifier` | a variant | `.painting-card--hero` |
-| `.t-…` | a type role (font family and width only) | `.t-display`, `.t-label` |
+| `.t-…` | a type role (font family and width only) | `.t-display`, `.t-label`, `.t-name` (the name VLAD FILON, on top of `.t-display`: see "The name") |
 | `.u-…` | a utility with one job | `.u-sr-only`, `.u-js-only` |
 
 - State is never a class. It is an attribute the markup needs anyway: `aria-expanded`, `aria-pressed`, `aria-current`, `open`, `hidden`, or `data-state` / `data-theme`.
@@ -155,6 +156,19 @@ The rule: each edge of every ring reaches 3:1 against the pixels it is drawn ove
 - **What the tests check.** `tests/static/design-copy.test.mjs` (in CI and in the Vercel build) fails if `design/tokens.json` is not what the program writes, or if a second reader of `tokens.css`, which shares no code with the program (`tests/lib/token-reader.mjs`), disagrees with a value of the copy; it names the token. `tests/browser/design-values.test.mjs` (in CI) is one more reader, the browser: on the home page, in both themes, in a 1440 px and a 390 px wide window, Chrome resolves every colour token and every size token to the value in the copy.
 - **The copies outside the repository.** The Figma file "vladfilon.com · Design System" and the Claude design system "Vlad Filon". CI cannot read them (Figma opens variables to programs on the Enterprise plan only). Cowork fills them from `design/tokens.json` and compares them with it. `design/synced.json` records that: the sha256 of `design/tokens.json` at the last comparison and, for each copy, the date and one line on the result. A test fails when `design/tokens.json` has changed since. Then Cowork brings both copies up to date, and `node build/design-copy.mjs --record-sync` writes the new sha256 and the date. The record says what Cowork reported; no program in the repository reads the outside copies.
 - **Not copied by a program.** The 46 text styles in Figma. Their sizes come from the components' style sheets; Cowork compared them with the built site on 9 Dec 2026 (62 of 62 values equal).
+
+## The name
+
+The name VLAD FILON has a face of its own, **VF Name**. In FILON the capital I is drawn as a stem and a dot: the dot is as tall as the top arm of the F, and the gap under it equals the gap between the two arms of the F (Vlad, 17 Dec 2026).
+
+- **What it is.** The variable Archivo itself (weight and width), with only the nine characters of the name kept (eight letters and the space, with the kerning between them) and the capital I redrawn in every master. One file, `public/assets/fonts/vf-name/vf-name.woff2` (4.3 KB), with Archivo's licence next to it (SIL Open Font License 1.1; Archivo reserves no font name). `fonts.css` declares one face, with the weight and width lines of the Archivo faces (700 to 900, 125 %) and a `unicode-range` of exactly the nine characters. No preload: the browser asks for the file together with Archivo.
+- **Where it is used.** The type role `.t-name`, on top of `.t-display`, puts VF Name before the display stack. Three elements carry it and no other: the `h1` of the home page's first screen (`.hero-name__title`, weight 900), the name in the home page's footer (`.home-footer__name`) and the name in the footer of every other page (`.site-footer__home`), both at weight 800. The link preview picture (`og-image.png` and its copy `og-cover.png`) shows the same name as pixels.
+- **The HTML text is unchanged.** "VLAD FILON" stays real text in capital letters, so screen readers, search engines and copy-paste get the same words. Only the drawing of one letter changes. Any character outside the nine falls through to Archivo.
+- **The same size with and without the file, on every system.** Everything that says how wide a letter is at each weight and width is Archivo's own data, untouched (the `hmtx` and `HVAR` tables, the kerning and its variations, `avar`, `fvar`). So each system does to VF Name exactly what it does to Archivo, and a file that arrives late, or never, moves nothing: until then the name is drawn in Archivo in the same boxes. A static file per weight could not do that. Weight 800 lies between two masters, and there the systems round differently: at 1000 px Chrome on macOS gives the name 7703.34 px in Archivo (it keeps the fractions) and Chrome on Linux 7705 px (Cowork's measurement), while a static file holds whole numbers only. With the first, static files the footer name was 1/64 px wider than in Archivo on a Mac (115.578 against 115.5625 px) and the year after it moved by that much.
+- **A brand asset, not a token.** The face of the name is like a logo, not a design value of the system: `tokens.css`, `design/tokens.json` and `design/synced.json` do not know it, and the copies outside the repository do not carry it as a value. In the Figma file the name is the vector component "Wordmark".
+- **A changed font file gets a new file name.** Fonts are cached for 30 days at a fixed address ("Hosting"), so a changed font file never replaces a file under the same name: it gets a new name, and `fonts.css` names it.
+- **Tests.** `tests/static/name.test.mjs`: the one face in every page's style sheet, the file by its sha256, the licence, the class on the three elements and nowhere else, the text. `tests/browser/name.test.mjs`, in Chrome on the two home pages and Paintings, in a laptop and a phone window: the face is loaded; every box of the name is the same in VF Name, in Archivo alone and with the file refused (to 0.01 px, less than Chrome's smallest layout step); the i has its dot at 1 and 2 pixels per point; at 1000 px the name is as wide in both faces at weights 700, 750, 800, 850 and 900.
+- **The recipe** is `design/vf-name/make-font.py`: it makes the file from the repository's own Archivo file and takes the sides of the new I from Archivo's I and its levels from Archivo's F, master by master, so no number is typed in. It needs Python with fontTools, so it is documentation: the build and the tests never run it (maintenance, "To rebuild VF Name").
 
 ## JavaScript
 
@@ -339,7 +353,7 @@ Vercel serves `/404.html` for every unknown address. That file contains the copy
 
 - **Content-Security-Policy** without `'unsafe-inline'`: scripts, styles, fonts, images and media only from the site itself, plus the two hosts Microsoft documents for Clarity, the three Google documents for Google Analytics and, for connections only, the two services of the home page's distance line (below). Every address gets this header except the Pace Tape Widgetbook (`/pace-tape/widgetbook/`, its files, and the folder's address without the slash, which answers with the app too): that copied Flutter app compiles WebAssembly, which `script-src 'self'` refuses, and it did not start under the site's policy when that was tried on 8 Dec 2026. Its folder has a narrow policy of its own instead (Vlad, 8 Dec 2026): `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'`, with `object-src 'none'` and the same `base-uri`, `form-action` and `frame-ancestors` as the site; no other host and nothing inline. Under it the app starts and all 124 use cases draw as they do without a policy (compared picture by picture in Chrome on 8 Dec 2026, with the search field, a text selection, the Addons panel and the Tab key). One thing the policy refuses: the `<style>` element Flutter's engine adds, eight rules for its hidden native controls (the selection and caret colour of the hidden text field, the size of a hidden slider, no outline on the view); Chrome notes it in the console and nothing on screen changes. Both rules' `source` and the app's policy in `vercel.json` must match `cspSource()`, `appSource()` and `APP_POLICY` of `build/lib/hosting.mjs`, and a unit test checks it.
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` that allows motion sensors and autoplay for this site only and switches camera, microphone, location and payment off.
-- `/assets/site/*` (hashed CSS and JS): cached for a year, immutable. Fonts: 30 days. HTML: always revalidated.
+- `/assets/site/*` (hashed CSS and JS): cached for a year, immutable. Fonts: 30 days, at a fixed address, so a changed font file always gets a new file name ("The name"). HTML: always revalidated.
 
 `build/serve.mjs` and the tests use the same `vercel.json`, so headers, the 404 and the trailing-slash rule behave locally as they do on Vercel.
 
