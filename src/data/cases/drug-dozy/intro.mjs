@@ -111,7 +111,7 @@ export const principles = {
     {
       number: added('LAW 02', 'ЗАКОН 02'), name: added('Doherty Threshold', 'Поріг Доерті'),
       rule: { en: 'Keep response fast and, above all, steady.', uk: 'Тримай відгук швидким і, головне, сталим.' },
-      text: { en: 'I pinned RISK_EVALUATION to a fixed ~1.5 s and captioned it “Checking…”. My usability test proved why it matters: when that time drifted, people tapped again — so the top P0 change I logged was a steady timer with a progress cue.', uk: 'Я зафіксував RISK_EVALUATION на сталих ~1.5 с і підписав «Checking…». Мій юзабіліті-тест довів, чому це важливо: коли час «плавав», люди тиснули знову — тож головною зміною P0 я записав сталий таймер із індикатором прогресу.' },
+      text: { en: 'I pinned RISK_EVALUATION to a fixed ~1.5 s and captioned it “Checking…”. My usability test proved why it matters: when that time drifted, people tapped again — so the top P0 change I logged was a steady timer with a progress cue.', uk: 'Я зафіксував RISK_EVALUATION на сталих ~1,5 с і підписав «Checking…». Мій юзабіліті-тест довів, чому це важливо: коли час «плавав», люди тиснули знову — тож головною зміною P0 я записав сталий таймер із індикатором прогресу.' },
       proof: added('≈1.5 s fixed · P0 fix from testing', '≈1,5 с стабільно · виправлення P0 після тестування'),
     },
     {

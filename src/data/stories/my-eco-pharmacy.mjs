@@ -99,7 +99,7 @@ export const myEcoPharmacy = {
       heading: { en: 'Living green, energetic orange, clean white.', uk: 'Живий зелений, енергійний помаранч, чистий білий.' },
       swatches: [
         { colour: 'green', label: { en: 'Green · #4F8A2C', uk: 'Зелений · #4F8A2C' }, text: { en: 'Nature, life and harmony: trust, calm and health.', uk: 'Природа, життя й гармонія: довіра, спокій і здоров’я.' } },
-        { colour: 'orange', label: { en: 'Orange · #FB5410', uk: 'Помаранч · #FB5410' }, text: { en: 'Energy and optimism: openness and warmth.', uk: 'Енергія й оптимізм: відкритість і тепло.' } },
+        { colour: 'orange', label: { en: 'Orange · #FB5410', uk: 'Помаранчевий · #FB5410' }, text: { en: 'Energy and optimism: openness and warmth.', uk: 'Енергія й оптимізм: відкритість і тепло.' } },
         { colour: 'white', label: { en: 'White · #FCFCFC', uk: 'Білий · #FCFCFC' }, text: { en: 'Cleanliness, simplicity and transparency.', uk: 'Чистота, простота й прозорість.' } },
       ],
       type: { label: { en: 'Type · Nunito', uk: 'Шрифт · Nunito' }, text: { en: 'Rounded, friendly, reliable. Clear at small sizes on screen and in print.', uk: 'Округлий, дружній, надійний. Чіткий на малих розмірах на екрані й у друці.' } },

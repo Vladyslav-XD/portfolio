@@ -79,7 +79,7 @@ export const testing = {
   ],
   jitter: {
     label: added('LATENCY · JITTER · CONSISTENCY', 'ЗАТРИМКА · JITTER · СТАБІЛЬНІСТЬ'),
-    text: { en: 'A ~1.5 s average delay is fine on its own. The key thing: when RISK_EVALUATION occasionally took longer, people started pressing again. It’s not the average but the variability of response (jitter) that most destroys the sense of control — so the evaluation time must stay steady, even if that means showing progress.', uk: 'Середня затримка ~1.5 с сама по собі нормальна. Головне: коли RISK_EVALUATION часом тривала довше, люди починали тиснути знову. Руйнує відчуття контролю не середнє, а варіативність відгуку (jitter) — тож час оцінки має лишатися сталим, навіть ціною показу прогресу.' },
+    text: { en: 'A ~1.5 s average delay is fine on its own. The key thing: when RISK_EVALUATION occasionally took longer, people started pressing again. It’s not the average but the variability of response (jitter) that most destroys the sense of control — so the evaluation time must stay steady, even if that means showing progress.', uk: 'Середня затримка ~1,5 с сама по собі нормальна. Головне: коли RISK_EVALUATION часом тривала довше, люди починали тиснути знову. Руйнує відчуття контролю не середнє, а варіативність відгуку (jitter) — тож час оцінки має лишатися сталим, навіть ціною показу прогресу.' },
   },
   insights: {
     title: { en: '5 key insights', uk: '5 ключових інсайтів' },
