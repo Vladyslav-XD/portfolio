@@ -86,6 +86,17 @@ test('every address gets the security headers; hashed files are cached for a yea
   assert.equal(headersFor('/art.html', hosting)['Cache-Control'], undefined);
 });
 
+// A browser prints a console warning on every page for a feature of this header that it does not know. Chrome has
+// removed both: interest-cohort (FLoC) and browsing-topics (the Topics API: deprecated in Chrome 144; no other engine
+// had it). The site has no ads and no ad network, so no script on it calls either, with or without an entry.
+test('the Permissions-Policy header names neither browsing-topics nor interest-cohort, on any address', () => {
+  for (const pathname of ['/', '/uk/art.html', '/pace-tape.html', '/pace-tape/widgetbook/', '/no-such-page']) {
+    const value = headersFor(pathname, hosting)['Permissions-Policy'];
+    assert.ok(value, `${pathname} has the header`);
+    assert.doesNotMatch(value, /browsing-topics|interest-cohort/, `${pathname}: a feature current Chrome no longer knows; take it out of vercel.json`);
+  }
+});
+
 // A page names the hashed files of its own build, which a new deployment takes away. So no page may be cached:
 // vercel.json sets nothing for them, and Vercel's default ("public, max-age=0, must-revalidate") asks the server on
 // every visit.

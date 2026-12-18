@@ -17,7 +17,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "accelerometer=(self), gyroscope=(self), magnetometer=(self), autoplay=(self), camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+          "value": "accelerometer=(self), gyroscope=(self), magnetometer=(self), autoplay=(self), camera=(), microphone=(), geolocation=(), payment=(), usb=()"
         }
       ]
     },

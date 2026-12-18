@@ -1,6 +1,34 @@
-# The dotted i in the name VLAD FILON (2026-12-17)
+# The Permissions-Policy header without browsing-topics (2026-12-18)
 
-Repo: Vladyslav-XD/portfolio · branch rebuild. A task from Vlad (a paste of 17 Dec 2026) and his answer of the same day (one variable font file from Cowork instead of two static ones), with his yes for the push of rebuild. `main` moves only after Vlad has looked at the preview in Safari and on his iPhone and writes «так».
+Repo: Vladyslav-XD/portfolio · branch rebuild, then main. Vlad's answer to the report on the name (a paste of 18 Dec 2026), with his yes for the push and the release of this small batch.
+
+## What a visitor gets
+- Nothing to see. The `Permissions-Policy` header no longer names `browsing-topics`; nothing else in the header changed. For that entry current Chrome printed one console warning on every page ("Unrecognized feature: 'browsing-topics'"); the warning is gone.
+
+## Why (Vlad's decision)
+- The entry switched Chrome's Topics API off for this site. The site has no ads and no ad network, so no script on it calls that API, with or without the entry: the older Chrome versions that still know it lose nothing.
+- Chrome is removing the API (Chromium's "Intent to Deprecate and Remove: Topics API" of 7 Nov 2025: deprecated in Chrome 144, removal planned for Chrome 150, and the permissions policy feature goes with it), and no other browser engine had it. Chrome 159 no longer knows the feature. So the entry protected fewer visitors every month, and the warning would have stayed for good.
+
+## For the people who work on the site
+- `vercel.json` is the one place where the header is written. The local server (the tests' and `build/serve.mjs`) reads the same file, so it follows by itself.
+- `tests/unit/hosting.test.mjs` keeps `browsing-topics` and `interest-cohort` out of the header, on every address. Shown once: with the old value the test fails and prints the value.
+- Architecture, "Hosting", says what the header switches off and why those two are not in it. The list there has USB now: the header always named it, the sentence left it out. Maintenance has the row for a red run.
+- The changelog entry of the name says that it was released: 18 Dec 2026, 93e5c9e.
+
+## Decided here
+- The guard is the unit test on the header's value, not a browser test: the browser tests record console errors, and Chrome prints this note as a warning.
+- Seen in Chrome 159 on the local server, before the push: no page prints the warning any more (the two home pages, Paintings, two case pages, the Widgetbook).
+- Seen on the way, nothing changed: `ipwho.is`, the first location service of the home page's distance line, counts its free limit per site. It answered 429 to the local address of this computer, and 200 to the preview and to the live site; on a 429 the page asks the second service, as built.
+
+## Not checked
+- Safari and Firefox, and Chrome versions before 159.
+
+## Open questions for Vlad
+- None.
+
+# The dotted i in the name VLAD FILON (2026-12-17, released 2026-12-18)
+
+Repo: Vladyslav-XD/portfolio · branch rebuild, then main. A task from Vlad (a paste of 17 Dec 2026) and his answer of the same day (one variable font file from Cowork instead of two static ones), with his yes for the push of rebuild. Released on 18 Dec 2026: after Vlad's «так» in the chat, `main` moved to 93e5c9e by a fast-forward, with no force push and no merge commit. The live site then passed the same checks as the preview.
 
 ## What a visitor gets
 - In FILON the capital I is drawn as a stem and a dot, everywhere the name is shown: on the first screen of the home page in both languages, in the footer of every page that has one (34 of the 58 pages; the phone stories and the 404 page have none) and on the link preview picture. The dot is as tall as the top arm of the F, and the gap under it equals the gap between the two arms of the F.
@@ -28,7 +56,7 @@ Repo: Vladyslav-XD/portfolio · branch rebuild. A task from Vlad (a paste of 17 
 - No preload link for the file, as the task says.
 
 ## Not checked
-- Safari, Firefox, a real phone: every check ran in headless Chrome. Vlad looks at the preview in Safari and on his iPhone before `main` moves.
+- Safari, Firefox, a real phone: every check here ran in headless Chrome, on the preview and, after the release, on the live site. The task left Safari and the iPhone to Vlad, on the preview, before his «так».
 - That `make-font.py` gives the same bytes (Cowork ran it twice and reports the same file).
 - The Figma file: the record of the "Wordmark" component is Cowork's.
 
